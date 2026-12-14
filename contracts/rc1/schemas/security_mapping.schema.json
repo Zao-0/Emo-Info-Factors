@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.finlm.example/1.0.0-rc1/security_mapping.schema.json",
+  "title": "FinLM security mapping v1",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0-rc1"
+    },
+    "record_id": {
+      "$ref": "common.schema.json#/$defs/record_id"
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$"
+    },
+    "supersedes_record_id": {
+      "$ref": "common.schema.json#/$defs/record_id"
+    },
+    "mapping_id": {
+      "$ref": "common.schema.json#/$defs/mapping_id"
+    },
+    "entity_id": {
+      "$ref": "common.schema.json#/$defs/entity_id"
+    },
+    "security_id": {
+      "$ref": "common.schema.json#/$defs/security_id"
+    },
+    "registry_versions": {
+      "$ref": "common.schema.json#/$defs/registry_versions"
+    },
+    "symbol": {
+      "type": "string",
+      "minLength": 1
+    },
+    "exchange_mic": {
+      "type": "string",
+      "pattern": "^[A-Z0-9]{4}$"
+    },
+    "currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "security_type": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{1,95}$"
+    },
+    "mapping_role": {
+      "enum": [
+        "issuer",
+        "fund_vehicle",
+        "depositary_underlying"
+      ]
+    },
+    "temporal": {
+      "$ref": "common.schema.json#/$defs/temporal"
+    },
+    "snapshot_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "active",
+        "inactive"
+      ]
+    },
+    "provenance": {
+      "$ref": "common.schema.json#/$defs/provenance"
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/evidence"
+      },
+      "minItems": 0
+    }
+  },
+  "required": [
+    "schema_version",
+    "record_id",
+    "recorded_at",
+    "mapping_id",
+    "entity_id",
+    "security_id",
+    "registry_versions",
+    "symbol",
+    "exchange_mic",
+    "currency",
+    "security_type",
+    "mapping_role",
+    "temporal",
+    "snapshot_version",
+    "status",
+    "provenance",
+    "evidence"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,286 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://finml.local/contracts/information-v2.1/raw_retail_post.schema.json",
+  "title": "raw_retail_post",
+  "description": "Immutable provider-observed post revision. Original text is retained; platform target hints are unresolved. Unverified historical versions are never admitted to historical replay.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "finml.raw_retail_post/0.1.0"
+    },
+    "normalizer_version": {
+      "const": "0.1.0"
+    },
+    "post_identity": {
+      "type": "string",
+      "pattern": "^guba_post_[a-f0-9]{64}$"
+    },
+    "source_id": {
+      "const": "cnopendata_guba_posts"
+    },
+    "provider": {
+      "const": "CnOpenData"
+    },
+    "upstream_platform": {
+      "const": "eastmoney_guba"
+    },
+    "source_document_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "available_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source_observation": {
+      "type": "object",
+      "properties": {
+        "run_dir": {
+          "type": "string",
+          "minLength": 1
+        },
+        "response_file": {
+          "type": "string",
+          "pattern": "^responses/[^/\\\\]+\\.json$"
+        },
+        "response_file_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "row_index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "source_row_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "run_dir",
+        "response_file",
+        "response_file_sha256",
+        "row_index",
+        "source_row_sha256"
+      ],
+      "additionalProperties": false
+    },
+    "source_coverage": {
+      "const": "unknown"
+    },
+    "historical_replay_eligible": {
+      "const": false
+    },
+    "record_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "record_id": {
+      "type": "string",
+      "pattern": "^rrp_[a-f0-9]{64}$"
+    },
+    "source_revision_id": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "revision_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "content_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "source_url": {
+      "const": null
+    },
+    "author_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "author_namespace": {
+      "const": "eastmoney_guba"
+    },
+    "author_identity_status": {
+      "enum": [
+        "reported",
+        "missing_or_invalid"
+      ]
+    },
+    "author_nickname": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "posting_client": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "content_kind": {
+      "const": "post"
+    },
+    "publication_relation": {
+      "const": "unknown"
+    },
+    "content": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "content": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "image_urls": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "title",
+        "content",
+        "image_urls"
+      ],
+      "additionalProperties": false
+    },
+    "content_field_status": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "enum": [
+            "reported",
+            "not_reported"
+          ]
+        },
+        "content": {
+          "enum": [
+            "reported",
+            "not_reported"
+          ]
+        },
+        "image_urls": {
+          "enum": [
+            "reported",
+            "not_reported"
+          ]
+        }
+      },
+      "required": [
+        "title",
+        "content",
+        "image_urls"
+      ],
+      "additionalProperties": false
+    },
+    "content_coverage": {
+      "const": "provider_fields_only_fullness_unverified"
+    },
+    "platform_target_hint": {
+      "type": "object",
+      "properties": {
+        "bar_code": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "bar_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "security_mapping_status": {
+          "const": "unresolved"
+        }
+      },
+      "required": [
+        "bar_code",
+        "bar_name",
+        "security_mapping_status"
+      ],
+      "additionalProperties": false
+    },
+    "published_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "published_at_raw": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "published_at_status": {
+      "enum": [
+        "not_reported",
+        "invalid_or_timezone_missing",
+        "reported_offset_timestamp"
+      ]
+    },
+    "known_from": {
+      "const": null
+    },
+    "first_seen_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "historical_content_version": {
+      "const": "unverified"
+    }
+  },
+  "required": [
+    "schema_version",
+    "normalizer_version",
+    "post_identity",
+    "source_id",
+    "provider",
+    "upstream_platform",
+    "source_document_id",
+    "available_at",
+    "source_observation",
+    "source_coverage",
+    "historical_replay_eligible",
+    "record_sha256",
+    "record_id",
+    "source_revision_id",
+    "revision_sha256",
+    "content_sha256",
+    "source_url",
+    "author_id",
+    "author_namespace",
+    "author_identity_status",
+    "author_nickname",
+    "posting_client",
+    "content_kind",
+    "publication_relation",
+    "content",
+    "content_field_status",
+    "content_coverage",
+    "platform_target_hint",
+    "published_at",
+    "published_at_raw",
+    "published_at_status",
+    "known_from",
+    "first_seen_at",
+    "historical_content_version"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0.0-rc1",
+  "record_id": "rec_relationship_ascend_supplier",
+  "recorded_at": "2024-03-20T08:00:00Z",
+  "relationship_id": "rel_ascend_supplier",
+  "registry_versions": {
+    "vocabulary": "1.0.0-rc1",
+    "event_taxonomy": "1.0.0-rc1",
+    "sources": "1.0.0-rc1",
+    "semantic_channels": "1.0.0-rc1",
+    "economic_directions": "1.0.0-rc1",
+    "relationship_types": "1.0.0-rc1",
+    "linkage_methods": "1.0.0-rc1",
+    "taxonomy_channel_mappings": "1.0.0-rc1"
+  },
+  "source_entity_id": "ent_ascend",
+  "target_entity_id": "ent_supplier",
+  "relationship_type": "supplier_of",
+  "scope": {
+    "description": "Only the named unit's accelerator supply",
+    "business_unit_ids": [
+      "ent_ascend"
+    ]
+  },
+  "temporal": {
+    "valid_from": {
+      "precision": "month",
+      "value": "2023-10"
+    },
+    "valid_to": null,
+    "known_from": "2024-03-20T08:00:00Z",
+    "available_at": "2024-03-20T08:00:00Z"
+  },
+  "status": "active",
+  "confidence": 1,
+  "snapshot_version": "2024Q2-fixture-v1",
+  "provenance": {
+    "source_type": "enriched",
+    "external_sources": [
+      {
+        "source_id": "synthetic_database",
+        "reference": "Synthetic profile fixture, not a real assertion",
+        "source_version": "fixture-v1",
+        "known_from": "2024-03-20T08:00:00Z",
+        "retrieved_at": "2024-03-20T08:00:00Z"
+      }
+    ]
+  },
+  "evidence": []
+}

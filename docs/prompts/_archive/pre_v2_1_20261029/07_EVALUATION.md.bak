@@ -1,0 +1,76 @@
+# 07 — Evaluation and Research Validation
+
+Read all RC1 contracts and outputs from modules 01–06.
+
+Implement a shared evaluation framework covering both semantic-data quality and quantitative-model performance.
+
+The evaluation layer must be point-in-time aware and versioned.
+
+For Structured Event extraction, evaluate at minimum:
+
+```text
+schema-valid rate
+atomic event splitting
+taxonomy coverage
+semantic-channel validity
+economic-direction accuracy
+measurement extraction accuracy
+comparison/provenance accuracy
+hallucinated numeric value rate
+unsupported inference rate
+entity-resolution coverage
+provisional/resolved action rates
+cluster deduplication quality
+episode grouping quality
+new-taxonomy/channel request rate
+```
+
+Implement the required RC1 real-news smoke-test report over approximately 100–300 representative documents before approving unrestricted historical Structured Event generation.
+
+For Event–Asset linking, evaluate:
+
+```text
+linkage-method correctness
+point-in-time evidence validity
+false graph propagation
+exposure-link correctness
+security-mapping correctness
+coverage by linkage method
+```
+
+For Impact Models and Quant Models, support where applicable:
+
+```text
+loss
+Pearson IC
+Spearman RankIC
+cross-sectional rank quality
+portfolio return
+long/short return
+turnover
+drawdown
+coverage
+missingness
+feature stability
+incremental performance over traditional-factor baseline
+```
+
+Evaluate event factors incrementally:
+
+```text
+Traditional only
+vs
+Traditional + semantic measurements
+vs
+Traditional + measurements + information state
+vs
+optional learned impact features
+```
+
+Do not interpret a stronger combined model as proof that any individual LLM inference is economically causal.
+
+Final model evaluation must use chronological splits and point-in-time features. Random row-level final evaluation is prohibited.
+
+Support configurable horizons from 1–20 trading sessions and report only the horizons actually configured for an experiment; current default is 1/3/5.
+
+All reports must record data versions, schema/ontology versions, universe, snapshots, feature definitions, model configuration, target convention, and decision cutoff so results can be reproduced.

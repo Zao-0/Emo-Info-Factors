@@ -1,0 +1,167 @@
+{
+  "schema_version": "1.0.0-rc1",
+  "record_id": "rec_impact_linear",
+  "recorded_at": "2024-04-02T08:00:00Z",
+  "impact_id": "imp_linear",
+  "decision": {
+    "security": {
+      "security_id": "sec_supplier_common",
+      "record_id": "rec_mapping_supplier"
+    },
+    "decision_date": "2024-04-02",
+    "decision_cutoff": "2024-04-02T15:59:59.999999Z",
+    "market": "cn",
+    "timezone": "Asia/Shanghai",
+    "calendar_id": "XSHG",
+    "calendar_version": "fixture-calendar-v1",
+    "decision_cutoff_version": "local-eod-v1",
+    "availability_mode": "public_information_replay"
+  },
+  "registry_versions": {
+    "vocabulary": "1.0.0-rc1",
+    "event_taxonomy": "1.0.0-rc1",
+    "sources": "1.0.0-rc1",
+    "semantic_channels": "1.0.0-rc1",
+    "economic_directions": "1.0.0-rc1",
+    "relationship_types": "1.0.0-rc1",
+    "linkage_methods": "1.0.0-rc1",
+    "taxonomy_channel_mappings": "1.0.0-rc1"
+  },
+  "snapshots": {
+    "entity": {
+      "snapshot_id": "snp_entity",
+      "record_id": "rec_snapshot_entity",
+      "snapshot_version": "2024Q2-fixture-v1"
+    },
+    "relationship": {
+      "snapshot_id": "snp_relationship",
+      "record_id": "rec_snapshot_relationship",
+      "snapshot_version": "2024Q2-fixture-v1"
+    },
+    "security_mapping": {
+      "snapshot_id": "snp_security_mapping",
+      "record_id": "rec_snapshot_security_mapping",
+      "snapshot_version": "2024Q2-fixture-v1"
+    }
+  },
+  "model": {
+    "model_type": "linear",
+    "model_version": "fixture-linear-v1",
+    "artifact": {
+      "uri": "urn:finlm:fixture:linear",
+      "sha256": "7f2fe580edb35154041fa3d4b41dd6d3adaef0c85d2ff6309f1d4b520eeecda3",
+      "version": "fixture-v1"
+    },
+    "training_cutoff": "2023-12-31T00:00:00Z",
+    "prediction_protocol": "out_of_sample",
+    "preprocessing_version": "identity-v1"
+  },
+  "availability": {
+    "known_from": "2024-04-02T08:00:00Z",
+    "available_at": "2024-04-02T08:00:00Z"
+  },
+  "event_assets": [
+    {
+      "event_asset_id": "lnk_technology",
+      "record_id": "rec_link_technology"
+    },
+    {
+      "event_asset_id": "lnk_capacity",
+      "record_id": "rec_link_capacity"
+    }
+  ],
+  "event_clusters": [
+    {
+      "event_cluster_id": "clu_supplier_esg",
+      "record_id": "rec_cluster_supplier_esg"
+    }
+  ],
+  "semantic_measurements": [
+    {
+      "factor": {
+        "factor_id": "fac_capacity_change",
+        "record_id": "rec_factor_capacity_change"
+      },
+      "measurement": {
+        "status": "present",
+        "value": 0.233
+      },
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "lineage_record_ids": [
+        "rec_extraction_interim"
+      ]
+    }
+  ],
+  "information_state": [
+    {
+      "factor": {
+        "factor_id": "fac_independent_action_count",
+        "record_id": "rec_factor_independent_action_count"
+      },
+      "measurement": {
+        "status": "present",
+        "value": 4
+      },
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "lineage_record_ids": [
+        "rec_episode_supplier_esg"
+      ]
+    }
+  ],
+  "learned_predictions": [
+    {
+      "target_id": "next_close_return",
+      "target_version": "1.0.0",
+      "horizon_sessions": 1,
+      "measurement": {
+        "status": "present",
+        "value": 0.001
+      },
+      "unit": {
+        "code": "ratio"
+      }
+    },
+    {
+      "target_id": "next_close_return",
+      "target_version": "1.0.0",
+      "horizon_sessions": 3,
+      "measurement": {
+        "status": "present",
+        "value": 0.002
+      },
+      "unit": {
+        "code": "ratio"
+      }
+    },
+    {
+      "target_id": "next_close_return",
+      "target_version": "1.0.0",
+      "horizon_sessions": 5,
+      "measurement": {
+        "status": "present",
+        "value": -0.001
+      },
+      "unit": {
+        "code": "ratio"
+      }
+    }
+  ],
+  "prediction_status": "available",
+  "target_definition": {
+    "target_id": "next_close_return",
+    "target_version": "1.0.0",
+    "mode": "raw_return",
+    "horizons": [
+      1,
+      3,
+      5
+    ],
+    "offset_unit": "trading_session",
+    "entry_offset": 1,
+    "base_formula": "close[t+1+h]/close[t+1]-1",
+    "price_convention": "total_return",
+    "adjustment_methodology": "Point-in-time split/dividend ledger; future adjustments confined to realized labels."
+  }
+}

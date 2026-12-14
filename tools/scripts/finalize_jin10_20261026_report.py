@@ -1,0 +1,6 @@
+import sys as _bootstrap_sys
+from pathlib import Path as _BootstrapPath
+_bootstrap_sys.path.insert(0, str(_BootstrapPath(__file__).resolve().parents[2]))
+import json
+from pathlib import Path
+p=Path('C:/works/FinML/data/raw_news/jin10/source_data'); f=p/'_incremental_20261026_am_result.json'; r=json.loads(f.read_text(encoding='utf-8')); r['source_head_utc']={'flash':'2026-10-26T01:09:24Z','news':'2026-10-26T01:10:08Z'}; r['fixed_end_exclusive_utc']='2026-10-26T01:18:50Z'; r['source_head_gap_seconds']={'flash':566,'news':522}; r['prior_pending_ids']=['233299','233303','233200','233196','233181']; r['coverage_note']='Both starts reached; source heads precede fixed end, leaving an observed head-to-cutoff gap that is not classified as definite missing news.'; f.write_text(json.dumps(r,ensure_ascii=False,indent=2)+'\n',encoding='utf-8'); c={'status':'complete_to_source_head','start_reached':{'flash':True,'news':True},'source_head_utc':r['source_head_utc'],'fixed_end_exclusive_utc':r['fixed_end_exclusive_utc'],'source_head_gap_seconds':r['source_head_gap_seconds'],'observed_head_gap_not_definite_missing':True,'prior_pending_ids':r['prior_pending_ids']}; (p/'_incremental_20261026_am_coverage.json').write_text(json.dumps(c,ensure_ascii=False,indent=2)+'\n',encoding='utf-8'); print(json.dumps(c,ensure_ascii=False))

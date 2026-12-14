@@ -1,0 +1,22 @@
+{
+  "observed_at": "2026-11-25T14:27:12+08:00",
+  "listings": [
+    {
+      "symbol": "920309.BJ",
+      "name": "菊乐股份",
+      "company_legal_name": "四川菊乐食品股份有限公司",
+      "list_date": "2026-11-17",
+      "source": "北京证券交易所",
+      "source_ref": "https://www.bse.cn/issue_report_meeting/200029849.html",
+      "listing_notice": "https://www.bse.cn/disclosure/2026/2026-11-13/1794561006861_870474.pdf"
+    },
+    {
+      "symbol": "920067.BJ",
+      "name": "华晟智能",
+      "company_legal_name": "青岛华晟智能装备股份有限公司",
+      "list_date": "2026-11-23",
+      "source": "中国证券监督管理委员会青岛监管局",
+      "source_ref": "https://www.csrc.gov.cn/qingdao/c101719/c7672295/content.shtml"
+    }
+  ]
+}

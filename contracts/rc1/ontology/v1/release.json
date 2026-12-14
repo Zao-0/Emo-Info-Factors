@@ -1,0 +1,840 @@
+{
+  "ontology_version": "1.0.0-rc1",
+  "schema_version": "1.0.0-rc1",
+  "status": "frozen_release_candidate",
+  "verified_on": "2026-09-11",
+  "counts": {
+    "storage_schemas": 16,
+    "ontology_schemas": 10,
+    "registries": 9,
+    "families": 15,
+    "event_types": 56,
+    "event_subtypes": 179,
+    "channels": 52,
+    "directions": 6,
+    "relationships": 27,
+    "linkage_methods": 7,
+    "mapping_rules": 131,
+    "ontology_bundles": 18,
+    "storage_records": 70,
+    "negative_fixtures_rejected": 5,
+    "tests_passed": 114
+  },
+  "case_results": [
+    {
+      "case_id": "analyst_research_actions",
+      "events": 8,
+      "effects": 8,
+      "actions": 8,
+      "status": "passed"
+    },
+    {
+      "case_id": "brands_facilities_hiring",
+      "events": 4,
+      "effects": 4,
+      "actions": 4,
+      "status": "passed"
+    },
+    {
+      "case_id": "capacity_and_capex",
+      "events": 1,
+      "effects": 3,
+      "actions": 1,
+      "status": "passed"
+    },
+    {
+      "case_id": "commodity_cost_exposure",
+      "events": 1,
+      "effects": 2,
+      "actions": 1,
+      "status": "passed"
+    },
+    {
+      "case_id": "comparisons_and_surprise",
+      "events": 2,
+      "effects": 2,
+      "actions": 2,
+      "status": "passed"
+    },
+    {
+      "case_id": "credit_and_exchange_status",
+      "events": 12,
+      "effects": 12,
+      "actions": 12,
+      "status": "passed"
+    },
+    {
+      "case_id": "customer_base_composition",
+      "events": 2,
+      "effects": 4,
+      "actions": 2,
+      "status": "passed"
+    },
+    {
+      "case_id": "customer_risk",
+      "events": 1,
+      "effects": 1,
+      "actions": 1,
+      "status": "passed"
+    },
+    {
+      "case_id": "esg_review_evidence_gates",
+      "events": 4,
+      "effects": 4,
+      "actions": 4,
+      "status": "passed"
+    },
+    {
+      "case_id": "governance_change",
+      "events": 1,
+      "effects": 1,
+      "actions": 1,
+      "status": "passed"
+    },
+    {
+      "case_id": "industry_inventory",
+      "events": 1,
+      "effects": 1,
+      "actions": 1,
+      "status": "passed"
+    },
+    {
+      "case_id": "mixed_regional_demand",
+      "events": 4,
+      "effects": 4,
+      "actions": 4,
+      "status": "passed"
+    },
+    {
+      "case_id": "narrative_tone_and_intensity",
+      "events": 2,
+      "effects": 2,
+      "actions": 2,
+      "status": "passed"
+    },
+    {
+      "case_id": "object_and_participant_links",
+      "events": 3,
+      "effects": 0,
+      "actions": 3,
+      "status": "passed"
+    },
+    {
+      "case_id": "policy_guidance_decision",
+      "events": 3,
+      "effects": 4,
+      "actions": 3,
+      "status": "passed"
+    },
+    {
+      "case_id": "private_technology_link",
+      "events": 1,
+      "effects": 2,
+      "actions": 1,
+      "status": "passed"
+    },
+    {
+      "case_id": "regulatory_scope",
+      "events": 1,
+      "effects": 1,
+      "actions": 1,
+      "status": "passed"
+    },
+    {
+      "case_id": "supplier_esg_episode",
+      "events": 6,
+      "effects": 4,
+      "actions": 4,
+      "status": "passed"
+    }
+  ],
+  "compatibility": {
+    "previous_contract_archive": "releases/pre_rc1_contracts.zip",
+    "frozen_historical_datasets_rewritten": false,
+    "migration_requires_new_records": true
+  },
+  "files": [
+    {
+      "path": "config/default_experiment.json",
+      "sha256": "bee31026ea2b48fff3721bb41e41881027645efa2d1acd0dd60ffa76f62802d8"
+    },
+    {
+      "path": "examples/calendar_fixture.json",
+      "sha256": "87fc45338efd0f7ba3b08072cf9ee9b80eb8c0e0be3b20d447a0a7a3665d2283"
+    },
+    {
+      "path": "examples/invalid/ambiguous_measurement.json",
+      "sha256": "5a9d6dd7dcba290fec7d777064d30ad106590f3c517cb22101a5462e504ac459"
+    },
+    {
+      "path": "examples/invalid/future_lifecycle.json",
+      "sha256": "d579c904bda7ce14bc37bbaf5783a5c582b7f0dea32586b2cf5d754b8bb1158a"
+    },
+    {
+      "path": "examples/invalid/invalid_reference.json",
+      "sha256": "13c6bf02497387af4bad0278f07daca058c030e95f7ed30582ba276f174eefc7"
+    },
+    {
+      "path": "examples/invalid/invalid_timestamp.json",
+      "sha256": "be7a24a320161f90dec7808f1e8438e476c62abc41e66c61cdc3d55e5514e297"
+    },
+    {
+      "path": "examples/invalid/missing_event_id.json",
+      "sha256": "ef49d885e9e9e5c1e264ec867c68dda294544f2582452e918a07ac6e944b625d"
+    },
+    {
+      "path": "examples/manifest.json",
+      "sha256": "d2667847340961de6fc87845261cece8d751d2337cbede6f839dd63ea14bcfb1"
+    },
+    {
+      "path": "examples/market_inputs.json",
+      "sha256": "05faad151077d6485fcf24e03f241a00ca97ff786206d4180d0bd1e49c519aeb"
+    },
+    {
+      "path": "examples/valid/economic_action.act_3c1dcf27532ed886d73af669.json",
+      "sha256": "8b7a6a61569cc136b7bfababfbbdf967de3eacf24154c86ebbcedb84bbaae9ee"
+    },
+    {
+      "path": "examples/valid/economic_action.act_3d5fd01f92ae349c3e1345b6.json",
+      "sha256": "63fb9891345309b936839420741c0036b251a2bcd4dab83c612b868d8609e1bf"
+    },
+    {
+      "path": "examples/valid/economic_action.act_45adf076ffdb55103e5d4e3a.json",
+      "sha256": "a7d9ce30039243a75cbad30a6fc9c315cef7490d92eb9aa4823bab03128f8d1c"
+    },
+    {
+      "path": "examples/valid/economic_action.act_57ea05ab24cec961a272d996.json",
+      "sha256": "af423672c3d4d9c324cbe6decd2ba9c33b8797e76cfa74c20047ea97fcf3bc8f"
+    },
+    {
+      "path": "examples/valid/economic_action.act_8413afd11ca497fca3e88d50.json",
+      "sha256": "82887b75f11ee62b21a626ca0a9daf8713db9dad022cd6332fee2bfac7aa9a5c"
+    },
+    {
+      "path": "examples/valid/economic_action.act_9cd69d699a56d084e8e63bc6.json",
+      "sha256": "1ecd1cbef9089c6a3b047956f18fdd703aea028d2de21fa4770bc6311a6cce6f"
+    },
+    {
+      "path": "examples/valid/economic_action.act_a7b83c411fc6180cfbf6a7e8.json",
+      "sha256": "61efbf2fb31a65759f9260378cfc0013a830f362c597ffbdfc23223b90c61af3"
+    },
+    {
+      "path": "examples/valid/economic_action.act_b632202c953b90d9623c7c02.json",
+      "sha256": "9932f0e776d2dcd85e539027970f2fd460b19c4a4c1d0690e848d3e4deb65de4"
+    },
+    {
+      "path": "examples/valid/economic_action.act_b7f6501581961050561f2494.json",
+      "sha256": "13dca664bc090199068edb5462e1ded9be75f886d8c46ef1503e7dc70d5d16fb"
+    },
+    {
+      "path": "examples/valid/economic_action.act_c09c7bcc231f5777a4ddf17f.json",
+      "sha256": "90e9c475733ea2ec06f0540ec522bcfffcc3bba85b988bfe1be3385ef8fb1815"
+    },
+    {
+      "path": "examples/valid/economic_action.act_f51506a53cc04f1171392f89.json",
+      "sha256": "924fe9bde6bb6ad87ddd18982f3428836f9d6d0a2714424900751c7744809c73"
+    },
+    {
+      "path": "examples/valid/entity.anthropic.json",
+      "sha256": "4a76c25b6037d110a4d7604d2cddd165ba3fbc935f5d4bcf98b24b08dbcfe706"
+    },
+    {
+      "path": "examples/valid/entity.ascend.json",
+      "sha256": "57b0fa7d8760c06a892c6139f24e1dfc7d6261ac28b585dbce65ea766546f949"
+    },
+    {
+      "path": "examples/valid/entity.automotive.json",
+      "sha256": "7f91908babfa612bedbde1dde1c88761c0287499bdcbb98e38657e26144f01af"
+    },
+    {
+      "path": "examples/valid/entity.central_bank.json",
+      "sha256": "7185ed934909c0ebca1cdc5af4405311849dd8e0e56e3ddd6fdbf47200e29c98"
+    },
+    {
+      "path": "examples/valid/entity.customer_a.json",
+      "sha256": "4cd12e5e918d17329fc42d90136df6b5e2280faa9976bf6fa5196aa90fe3b3d8"
+    },
+    {
+      "path": "examples/valid/entity.customer_b.json",
+      "sha256": "5ae217cf57ff5cbeceb8ddf491b8b68ea611113f52cec7db638932e884b63780"
+    },
+    {
+      "path": "examples/valid/entity.customer_c.json",
+      "sha256": "b0d63423312a5b4a781f6605937595b708cc60b748ac85c87d22503e7cc70aaf"
+    },
+    {
+      "path": "examples/valid/entity.deepseek.json",
+      "sha256": "01289d1ac6a4f9ead056cd50c42cee2e77619901b4b30df343f2ff47ebc9ac58"
+    },
+    {
+      "path": "examples/valid/entity.huawei.json",
+      "sha256": "3e39423e7c14054a089a0027a2dcda378164ea37df7ca5efcdd9f96fa1c028fa"
+    },
+    {
+      "path": "examples/valid/entity.openai.json",
+      "sha256": "964a08426a0b3e62b2f5a15f4d8076426878bb25dcd7ac8bffb7ad44aa0cc12c"
+    },
+    {
+      "path": "examples/valid/entity.spacex.json",
+      "sha256": "977246ef9fc9782bdd6b5842b13f0d43a2cda61c7c6e5ae99c446676eb6094cf"
+    },
+    {
+      "path": "examples/valid/entity.supplier.json",
+      "sha256": "3562f12bcb41da5367a9107d160930b47f82834d69ebb03950236b4cb773fea5"
+    },
+    {
+      "path": "examples/valid/entity.supplier_revision.json",
+      "sha256": "216c5c0380fbec101b675c3b4a0520e5c6ff65a5b62594ebaa471ff9ea208b28"
+    },
+    {
+      "path": "examples/valid/event_asset.capacity.json",
+      "sha256": "306e6c33234e86d49afbd87f85c43f8f1d4b1b8a2601065063192d20e2b5a3c9"
+    },
+    {
+      "path": "examples/valid/event_asset.technology.json",
+      "sha256": "3bc4d37d72f69a51d7e6467cdc3f5b26077862b373989d14d932b5481378b69c"
+    },
+    {
+      "path": "examples/valid/event_cluster.3c1dcf27532ed886d73af669.json",
+      "sha256": "fa26b9904ef12b3ee8fc08976e366518e263bb4a8b0769f5c6f3b4cd13544b79"
+    },
+    {
+      "path": "examples/valid/event_cluster.3d5fd01f92ae349c3e1345b6.json",
+      "sha256": "0b93ad23cdee4c5d17de40159c3ae216ad91f6d0ce110a71d3f5a4e3db2be6db"
+    },
+    {
+      "path": "examples/valid/event_cluster.45adf076ffdb55103e5d4e3a.json",
+      "sha256": "447749c56eaac6eb654709bf919ea1425a0142401a86ee3536ffa368ba6b5959"
+    },
+    {
+      "path": "examples/valid/event_cluster.57ea05ab24cec961a272d996.json",
+      "sha256": "34d48c757912098558137a22a9be1f05826647de84695844600dcd6c3f23859e"
+    },
+    {
+      "path": "examples/valid/event_cluster.8413afd11ca497fca3e88d50.json",
+      "sha256": "ff4b89f117d681d7e5f80bfd0923880bf46af8f2e53f46b87f9025f3d12804aa"
+    },
+    {
+      "path": "examples/valid/event_cluster.a7b83c411fc6180cfbf6a7e8.json",
+      "sha256": "1b4a31267ab0365c817c36480361dd4a471488b422d61b4d05b9793c409f082d"
+    },
+    {
+      "path": "examples/valid/event_cluster.b632202c953b90d9623c7c02.json",
+      "sha256": "2b0ba21cb24ca0e449a66fbe3b6ecb6cc9b972128b81231e30b56e11c3080368"
+    },
+    {
+      "path": "examples/valid/event_cluster.b7f6501581961050561f2494.json",
+      "sha256": "a124cf8a4e2f94f317542bf3d3fcf30c66d5ad8da70c0c4f861399ea3bea0ead"
+    },
+    {
+      "path": "examples/valid/event_cluster.c09c7bcc231f5777a4ddf17f.json",
+      "sha256": "e63e5e424fefa4fdb04703600830d9cd0bb4e0ea6d861f9b269fb29b36b71e91"
+    },
+    {
+      "path": "examples/valid/event_cluster.f51506a53cc04f1171392f89.json",
+      "sha256": "334fa8a7d6dfb7436b687dab35fbd16c64afbe3a20a57d068725961ad3a1e6a9"
+    },
+    {
+      "path": "examples/valid/event_cluster.supplier_esg.json",
+      "sha256": "02a951192a5b186fa1ece07bc62b0c98ef73c80e80f4e5b914d09765b68ab2ec"
+    },
+    {
+      "path": "examples/valid/event_episode.supplier_esg.json",
+      "sha256": "a836731dedc16661506d7b4d9a7c18c0d1e6bbde5cf780396d38a0516139a7ed"
+    },
+    {
+      "path": "examples/valid/factor_definition.capacity_change.json",
+      "sha256": "8f7a5afc11b3d3c84056bbb54c1cdeb722b510acdacd5a53ad3473b8e1bb1a4b"
+    },
+    {
+      "path": "examples/valid/factor_definition.context_return.json",
+      "sha256": "6fd7a0b5c2a1dbe95c3576050f01a98bdf96c9535bbb94e69217afb8770b55be"
+    },
+    {
+      "path": "examples/valid/factor_definition.independent_action_count.json",
+      "sha256": "7ec6c1eff1dea199e528f51ce066eca037ab8ccc4da5708840cf7cf664da2b4c"
+    },
+    {
+      "path": "examples/valid/factor_definition.intraday_return.json",
+      "sha256": "7f906fa76eddb71c46a8b96ed1caabba187085281e283c8cbc8c1b668eda4684"
+    },
+    {
+      "path": "examples/valid/impact_output.linear.json",
+      "sha256": "90ad88dbc7d5bc7790344a0953a2f7a2a8af3979b06d469c1c287047d5560632"
+    },
+    {
+      "path": "examples/valid/impact_output.rule.json",
+      "sha256": "cb45fc06a0b5e02205301cec7fcaebccbc6e43c78c31861c714261259aa36430"
+    },
+    {
+      "path": "examples/valid/market_context.wti.json",
+      "sha256": "09aeac6aa00c7a1ea2b694d39b6a8d69af034c6a66a24d5fbc272a220e503521"
+    },
+    {
+      "path": "examples/valid/quant_dataset.manifest.json",
+      "sha256": "3dbb5d387e60d897bb6b69a52226c470c6156f05bce75bf10a0ce21690915bd4"
+    },
+    {
+      "path": "examples/valid/quant_dataset.row.json",
+      "sha256": "426f6db497d7125d2cb2235dd7420082924cc3cf559bcd1188aede6759be844d"
+    },
+    {
+      "path": "examples/valid/raw_news.decision.json",
+      "sha256": "6e5c114e010af18a2fe9f1c0b0efc940fef3bb23603672e4a4c536e25774983d"
+    },
+    {
+      "path": "examples/valid/raw_news.guidance.json",
+      "sha256": "aaa6fea2cd40529687f50feb104dc9f3778c1613b0e6ddeb4aa648670685436d"
+    },
+    {
+      "path": "examples/valid/raw_news.implementation.json",
+      "sha256": "03cc8a599e551df4d272ac2dd850a4895cb4689750f08c8812b7a3261ce17bd9"
+    },
+    {
+      "path": "examples/valid/raw_news.interim.json",
+      "sha256": "bc024a75c114cdf0033022bf7687cfdd07190fb17a27f0ab3a10614665ec1b51"
+    },
+    {
+      "path": "examples/valid/raw_news.metadata_only.json",
+      "sha256": "c9a43cc6d751ffb25e88a8d7cbb7fdf9ac43f0246d3750bc826ac3ad122b83bb"
+    },
+    {
+      "path": "examples/valid/raw_news.repeat.json",
+      "sha256": "3da77fc16b6c84f0a055c00fe071f3d0b891c83c4a32bb7ce0961aa87e13d832"
+    },
+    {
+      "path": "examples/valid/raw_news.supplier_esg.json",
+      "sha256": "78f83844bd0af0c10e24b1cef5e6de9c0af444195237158c614bc60615d3c955"
+    },
+    {
+      "path": "examples/valid/raw_news.technology.json",
+      "sha256": "f546dbab9fc007fc374a4730dc2d012f2f49738025af2e44652921dd0f6d8ed4"
+    },
+    {
+      "path": "examples/valid/relationship.ascend_supplier.json",
+      "sha256": "34e1da9fcd7dead71e9f5327e3c715cf9b8daeb443f64a1bb8d04274c0f882e0"
+    },
+    {
+      "path": "examples/valid/relationship.supplier_customer_a.json",
+      "sha256": "c21ac453c81556ba5824693ed2e33c94f28f7a01bfa5b7de634d524fa51601db"
+    },
+    {
+      "path": "examples/valid/relationship.supplier_customer_b.json",
+      "sha256": "aab81767238b4503d9bfec68345c36dc937cc6290f80a9f1bc051b552cccb1e0"
+    },
+    {
+      "path": "examples/valid/relationship.supplier_customer_c.json",
+      "sha256": "4c6f3479f6c9bb9396ec919b2516f816c61c5b5f5a050c8784672787ab0554b9"
+    },
+    {
+      "path": "examples/valid/security_mapping.supplier.json",
+      "sha256": "c1a5f279c479659c018cf6cdd92cc6ec6d5106bb04d0cd735a9493ece107f1df"
+    },
+    {
+      "path": "examples/valid/snapshot.entity.json",
+      "sha256": "f148e4a6499557e33da8ec31328ad799cbea6db4815ec50bc1981ec72382497b"
+    },
+    {
+      "path": "examples/valid/snapshot.relationship.json",
+      "sha256": "e0e3363411b20ccea84cdffc79d2dd698bf376aa396b12b83d80736db8454cdd"
+    },
+    {
+      "path": "examples/valid/snapshot.security_mapping.json",
+      "sha256": "d9f25b0732375471c8b40ef80ee4150f206cbdd34d171860d5417b0a9154ca11"
+    },
+    {
+      "path": "examples/valid/structured_event.decision.json",
+      "sha256": "5658521b159c69285b21ee569c260086d10108644fd55b2533fc2129901d8493"
+    },
+    {
+      "path": "examples/valid/structured_event.guidance.json",
+      "sha256": "58e54510d378a8365162524b07a83f9e2018ae67c0206c6f6ca0c5d6d63236a4"
+    },
+    {
+      "path": "examples/valid/structured_event.implementation.json",
+      "sha256": "aed210a5e758fdb2fc0c98f0ef815447bfeec6be97b60e187b75f02a14f52e7b"
+    },
+    {
+      "path": "examples/valid/structured_event.interim.json",
+      "sha256": "007eb742615fd8c97e6109ce1c8a21b434861f4b436de0dda69f3ebe779eb1cb"
+    },
+    {
+      "path": "examples/valid/structured_event.repeat.json",
+      "sha256": "4e2dd458c40d42793702caaa346c875c50453a5e407e782f3e913bc7de9fc98b"
+    },
+    {
+      "path": "examples/valid/structured_event.supplier_esg.json",
+      "sha256": "30f862247472fecefeb32b299507e8f5cfbd45f328b1478da790295ee8dbb181"
+    },
+    {
+      "path": "examples/valid/structured_event.technology.json",
+      "sha256": "34b29f2033e2b2ae26ae28e84986d8b58700eb06647fd288b33002da55ab888e"
+    },
+    {
+      "path": "FINALIZATION.md",
+      "sha256": "88412c567196db0fbdc076625a5c2d23a8cfa7dd7c8d881ffe4328e4271736ea"
+    },
+    {
+      "path": "ontology/__init__.py",
+      "sha256": "d64eb9f532e0a0c060cfecba12b2670545af1f8b5050ae53eb497e94e1d3b1ce"
+    },
+    {
+      "path": "ontology/build.py",
+      "sha256": "e06b7a90bc81a309ea71da019e74cdc9109417d72effe65972e5826c91eaf0fc"
+    },
+    {
+      "path": "ontology/contracts.py",
+      "sha256": "3879e3e7127a6c85a4c36d7d5b4c97525b4b2c66ba5d7cc58fd7cd7e6d6b8d31"
+    },
+    {
+      "path": "ontology/examples.py",
+      "sha256": "06c1e1736f75df7aa47987d4c88b6ab07bac91c334ae29bfeaed8dc0cc348eeb"
+    },
+    {
+      "path": "ontology/rc1_examples.py",
+      "sha256": "87978e4e6105c56612f96ee93013e6d11b84913347d8dd4ac2f54dd61b4c3781"
+    },
+    {
+      "path": "ontology/release.py",
+      "sha256": "023503f6aac6bb0115e5b52b0f2e3905e1de95aa25b1394ab0c6817a5410b56b"
+    },
+    {
+      "path": "ontology/v1/ACCEPTANCE.md",
+      "sha256": "451dd7b476c549964a4096bc4efd92adaab9368fa8e71330fa51e6fd9d25fa31"
+    },
+    {
+      "path": "ontology/v1/examples/analyst_research_actions.json",
+      "sha256": "960db61ef1529506ff6f81904d070de4a57b793cec01abf72e819d5ad46c7b87"
+    },
+    {
+      "path": "ontology/v1/examples/brands_facilities_hiring.json",
+      "sha256": "ebb1dd70676b80e420c7f2bdc4a5b6c5695e4b93e6244937910b571b9e6b2b87"
+    },
+    {
+      "path": "ontology/v1/examples/capacity_and_capex.json",
+      "sha256": "960d68659cacf4afc91dac198199a3cc062fdd1ead45f187120325eca75d29b3"
+    },
+    {
+      "path": "ontology/v1/examples/commodity_cost_exposure.json",
+      "sha256": "1243bb9cd48b3d4ff3556b523bc479eb1d06abaa01d31280e83f91e27bb23530"
+    },
+    {
+      "path": "ontology/v1/examples/comparisons_and_surprise.json",
+      "sha256": "44988de1962f2f3cd2b30e67c5b9e61ff5e5cdbad9e6ca59326af87eb1cd4406"
+    },
+    {
+      "path": "ontology/v1/examples/credit_and_exchange_status.json",
+      "sha256": "a768a3674d43b4d8a68886981d70a762516e7157c746c850ce25be3655a4f85d"
+    },
+    {
+      "path": "ontology/v1/examples/customer_base_composition.json",
+      "sha256": "37c310b1705d57d2e3e7211f79cb8c510c5694e71440264ab502c1c817a245b1"
+    },
+    {
+      "path": "ontology/v1/examples/customer_risk.json",
+      "sha256": "bd756b518e56be3d1b986b4ee803adf038f121e438930f81156e4d159f0dfd58"
+    },
+    {
+      "path": "ontology/v1/examples/esg_review_evidence_gates.json",
+      "sha256": "fe043b41daa3f5ff3e4bac660f0bf6ef4dec801f4744094c22f1313ad9cbd5cb"
+    },
+    {
+      "path": "ontology/v1/examples/governance_change.json",
+      "sha256": "02558729811bd0120e192b8a05b4d33c63e0eed6dce934207e35231437d582d0"
+    },
+    {
+      "path": "ontology/v1/examples/industry_inventory.json",
+      "sha256": "77b5af4e92e94c6dcf2b092be530deb7041beabb95b3b9715f3e38642ff4bbd8"
+    },
+    {
+      "path": "ontology/v1/examples/mixed_regional_demand.json",
+      "sha256": "2966ec3ad4f2bc42d00baceeedc78e0e2e9893e6e27401dbf722d9524122c51e"
+    },
+    {
+      "path": "ontology/v1/examples/narrative_tone_and_intensity.json",
+      "sha256": "903e24d58e34be5efeeb85a7164351751d2e552816aa0178cd0fe89f5fc8a9d9"
+    },
+    {
+      "path": "ontology/v1/examples/object_and_participant_links.json",
+      "sha256": "c00dbaf0626101a2d6e36414423a28d958c1471e516e0987ade1917a2c5c0fd8"
+    },
+    {
+      "path": "ontology/v1/examples/policy_guidance_decision.json",
+      "sha256": "010ca22be91a715a86ca7f9442291da5958d13c467726e452013a0b5a1a85442"
+    },
+    {
+      "path": "ontology/v1/examples/private_technology_link.json",
+      "sha256": "5583cb6b2a8a04032bdbc58ff487ee676d4d09a60b6fd554846aad7d7d5bdec1"
+    },
+    {
+      "path": "ontology/v1/examples/regulatory_scope.json",
+      "sha256": "b821a61906f2b9246ffb608c450710defd554108cce9041e61fde9c4a3fd0968"
+    },
+    {
+      "path": "ontology/v1/examples/supplier_esg_episode.json",
+      "sha256": "581ef233d007e2e016ae2079baa81e73468670107067f17e18c2649391e01dbb"
+    },
+    {
+      "path": "ontology/v1/INTEGRATION.md",
+      "sha256": "bea7feedc8c6d0243c9e684689ff01f0e4b7bc17d87333960135e07eb8dedb97"
+    },
+    {
+      "path": "ontology/v1/README.md",
+      "sha256": "3d29cba512fce31eaa3f968f34639a3ee073d29ebf617bc16a3a24b4cbc91688"
+    },
+    {
+      "path": "ontology/v1/registries/concepts_v1.json",
+      "sha256": "c30ad4ecd0b805bd24eaccf11c227d49b5bcd2db9616d3223fe1aa6a1d17eafd"
+    },
+    {
+      "path": "ontology/v1/registries/economic_directions_v1.json",
+      "sha256": "31b4e76d4a87a48b5b13b6c70b2f346748e4c62f450e80215f2c0f1bbdf64196"
+    },
+    {
+      "path": "ontology/v1/registries/event_taxonomy_v1.json",
+      "sha256": "acd4395561981979d879c41e69fffebaa8a1bebe51d2364122c549070d1be48c"
+    },
+    {
+      "path": "ontology/v1/registries/linkage_methods_v1.json",
+      "sha256": "808004019e2d2529b123745cf853d0c2113a932b3c2cb5efd1c9c262b472884c"
+    },
+    {
+      "path": "ontology/v1/registries/relationship_types_v1.json",
+      "sha256": "ac30e49d437138a87e778d9fe808ab0cb13ff847e50656af1ef119217c432c65"
+    },
+    {
+      "path": "ontology/v1/registries/semantic_channels_v1.json",
+      "sha256": "2fcda9ec5951781408dd7559b742eb2ca3df8dac097e5fe9051fa12db8abf52b"
+    },
+    {
+      "path": "ontology/v1/registries/taxonomy_channel_mappings_v1.json",
+      "sha256": "33a4c67bcc6b55534b92990acab50d6b26a8e24566a47082e345e6c835caa474"
+    },
+    {
+      "path": "ontology/v1/schemas/action.schema.json",
+      "sha256": "6fd687e36f8b6d29705eb92056edbf359247b8e585f84faff5e43f10082437c1"
+    },
+    {
+      "path": "ontology/v1/schemas/cluster.schema.json",
+      "sha256": "80365a231780dc6246d01db919cebaeafbd2283d393b10eda58ab05c6af39a15"
+    },
+    {
+      "path": "ontology/v1/schemas/effect.schema.json",
+      "sha256": "a321548f81dcdf568d47ee8182105e3785ca9df82b0d0200a9f18f09ce22589b"
+    },
+    {
+      "path": "ontology/v1/schemas/episode.schema.json",
+      "sha256": "24b7cda174f7df9bb944f44d6378f0833bca0d610ec0812f9604701dc8dff2b2"
+    },
+    {
+      "path": "ontology/v1/schemas/event.schema.json",
+      "sha256": "1893dba3c48fd75a5340c5d0a69861bed2a88706361f5afd68f64dd02a84ff66"
+    },
+    {
+      "path": "ontology/v1/schemas/exposure.schema.json",
+      "sha256": "48a461a4ee14e2f3e56db34d223fdb5e7ed261b75255da2100dffefff632544c"
+    },
+    {
+      "path": "ontology/v1/schemas/link.schema.json",
+      "sha256": "3054ccd4e4dd889b9b9dd4f7c44136d9dbfa4aacfd2c26526feda8c915ea0c50"
+    },
+    {
+      "path": "ontology/v1/schemas/ontology_bundle.schema.json",
+      "sha256": "ad9d1e4586451a27e8baab96d85a6c94511596282080f59b7dfb1e54e5fcc2e6"
+    },
+    {
+      "path": "ontology/v1/schemas/registry.schema.json",
+      "sha256": "b18b0d4b06ca0ea066b6cd858d8e58d071b422ae7d2e4422fd6f9d20d0e6fe34"
+    },
+    {
+      "path": "ontology/v1/schemas/relationship.schema.json",
+      "sha256": "13e1581db0a8e2d00550d1a45d3491bf67624cfdece66e2dcd56f326b22c9b2b"
+    },
+    {
+      "path": "ontology/v1/SOURCES.md",
+      "sha256": "0c9b125a29612b08ca57212bf1ecec6c45be5fa5d35c699d38e47a79815afbd1"
+    },
+    {
+      "path": "ontology/validate.py",
+      "sha256": "cacbff5dfb00245b4a88dde13c81f54a35aee48ea2f4bcb42dc8f95ce759a687"
+    },
+    {
+      "path": "registries/concepts_v1.json",
+      "sha256": "c30ad4ecd0b805bd24eaccf11c227d49b5bcd2db9616d3223fe1aa6a1d17eafd"
+    },
+    {
+      "path": "registries/economic_directions_v1.json",
+      "sha256": "31b4e76d4a87a48b5b13b6c70b2f346748e4c62f450e80215f2c0f1bbdf64196"
+    },
+    {
+      "path": "registries/event_taxonomy_v1.json",
+      "sha256": "318b0d3a8b59db9cec2090ca2d2a633eecebbb49fccd948fe1d8b1125830075d"
+    },
+    {
+      "path": "registries/linkage_methods_v1.json",
+      "sha256": "808004019e2d2529b123745cf853d0c2113a932b3c2cb5efd1c9c262b472884c"
+    },
+    {
+      "path": "registries/relationship_types_v1.json",
+      "sha256": "ac30e49d437138a87e778d9fe808ab0cb13ff847e50656af1ef119217c432c65"
+    },
+    {
+      "path": "registries/semantic_channels_v1.json",
+      "sha256": "2fcda9ec5951781408dd7559b742eb2ca3df8dac097e5fe9051fa12db8abf52b"
+    },
+    {
+      "path": "registries/sources_v1.json",
+      "sha256": "402fd71187887cea71b2cd68f061b95cf3a0f925a8c472d69fc2373bd1710b59"
+    },
+    {
+      "path": "registries/taxonomy_channel_mappings_v1.json",
+      "sha256": "33a4c67bcc6b55534b92990acab50d6b26a8e24566a47082e345e6c835caa474"
+    },
+    {
+      "path": "registries/vocabulary_v1.json",
+      "sha256": "97a7267819e8c23ee8615d4595941879f4345bf3130eaf7a5cd84c8228c655cd"
+    },
+    {
+      "path": "releases/pre_rc1_contracts.zip",
+      "sha256": "e78a3e0b3005ac9be7bb7215a6ae02ccc9b367e78bc887bcfdf4ff637dcf6431"
+    },
+    {
+      "path": "requirements-schema.txt",
+      "sha256": "cc981f48fc81733711483d6ef0efae16cdc952dcf27aa1c906b24041890fecd8"
+    },
+    {
+      "path": "SCHEMA_DESIGN_NOTES.md",
+      "sha256": "bfd0a2941612a8d2694cf27be723a94834fd05528e9d28b908fb500f61828a90"
+    },
+    {
+      "path": "SCHEMA_FILES.md",
+      "sha256": "3e6812ed46ebeeefde96ac0d2948722dbc208102bf15d085f1e0fdd0da7e64e8"
+    },
+    {
+      "path": "schema_validation/__init__.py",
+      "sha256": "a9ec385aa942ac8b8a5daf9c8d2f9de8b81fc735ff9e745dfa626a9e79c436b5"
+    },
+    {
+      "path": "schema_validation/check.py",
+      "sha256": "c163a3976b8a6d1a9a19abba76cd2ec431969b7db7d937c8e90e6902d4d91e4a"
+    },
+    {
+      "path": "schema_validation/measurements.py",
+      "sha256": "70444a6d20bd1d931680d16bb6e8ab89af61cae5fedbd8e8f33c9ebb5c4037da"
+    },
+    {
+      "path": "schema_validation/projection.py",
+      "sha256": "038802ff9c88a9fcdf092e3764185f4c96764bcf47232d548acc1babea9005ce"
+    },
+    {
+      "path": "schema_validation/rc1.py",
+      "sha256": "d90b38cd95de670ed41e1158651e7cde67b7e35b62545c8feba4641db5515a0d"
+    },
+    {
+      "path": "schema_validation/validate.py",
+      "sha256": "3066e922d32094e04d7e945596b129ec8fc7338f91469cea7f29ae6f29ab5bfb"
+    },
+    {
+      "path": "SCHEMA_VALIDATION_REPORT.md",
+      "sha256": "f109d848cbb73e15493cafc931e1407e9e2c22a0399cc96f25fa361a8551076a"
+    },
+    {
+      "path": "schemas/common.schema.json",
+      "sha256": "12c633e6c1bba815e4d37c22299a3c4369131a0655b66af0eba24b556ed93aae"
+    },
+    {
+      "path": "schemas/economic_action.schema.json",
+      "sha256": "e5222f0eb394d8b715dc5e8701f7f2c6b92de8acb10d7986f576eea83788f1bd"
+    },
+    {
+      "path": "schemas/entity.schema.json",
+      "sha256": "785620997273e69a0bea6871fa11f16d8fc42042d456fde0fd2fb18eb42d1e66"
+    },
+    {
+      "path": "schemas/event_asset.schema.json",
+      "sha256": "6b7f4f2bd8fe12292fde7a4912b031bba034e3da086ceca3fcb66bb2bf95cb36"
+    },
+    {
+      "path": "schemas/event_cluster.schema.json",
+      "sha256": "d3e7f9faf69694d09a78192797e2a44c90d46b5d10aacd5e4d0ef15ee05dba44"
+    },
+    {
+      "path": "schemas/event_episode.schema.json",
+      "sha256": "c955f7da65e4f2d18b77bf0cda8140cc5b7e8523555c41a713ef6206b14335e8"
+    },
+    {
+      "path": "schemas/exposure.schema.json",
+      "sha256": "4baf6fd518bfae14a8084acee5fa5ebda9b6ca6363d3ad5cdc61e2dafc1edfbd"
+    },
+    {
+      "path": "schemas/factor_definition.schema.json",
+      "sha256": "d393fd40246a649d30bde8ffd2a1f2c5636a5b0c723e3a6c5d5a011d3d898934"
+    },
+    {
+      "path": "schemas/impact_output.schema.json",
+      "sha256": "7baf7403f375cac460f2e6becee387cec788885e828802d07c99ce461c98e208"
+    },
+    {
+      "path": "schemas/market_context.schema.json",
+      "sha256": "b1a6e776f9776f72977acea233f5c5f5b87c75fa7f469fdeb43f4d9ad835dae4"
+    },
+    {
+      "path": "schemas/quant_dataset.schema.json",
+      "sha256": "a23642faf625040005541b0ba7a85448c510b7d313a44d2654c2abf0128adcd9"
+    },
+    {
+      "path": "schemas/raw_news.schema.json",
+      "sha256": "13d4f2a0998808c3b2008b2b47b67aa33b3299b7a8150449717504835fe4cc02"
+    },
+    {
+      "path": "schemas/relationship.schema.json",
+      "sha256": "ee569b70e9fbe22f76b377665fc456cc137c1fbc21237c3d61f0c7fef27a219d"
+    },
+    {
+      "path": "schemas/security_mapping.schema.json",
+      "sha256": "bcf5bf1c1247f923f7ae87ad30226f7e19ef521f6cc6697d2b3424173f03ec5f"
+    },
+    {
+      "path": "schemas/snapshot.schema.json",
+      "sha256": "b84fbd9d37db12d59045a3959bef90e847143af9ff43c62283e231a02299cca8"
+    },
+    {
+      "path": "schemas/structured_event.schema.json",
+      "sha256": "6d1b8226737f029ab53a204eb6fe37acd3a3c78501b1c8bf29b059c55945cd96"
+    },
+    {
+      "path": "tests/test_ontology.py",
+      "sha256": "2233f1794c4d601a4c7f829a00ad263865f8339f00be98797eaafa88fccec174"
+    },
+    {
+      "path": "tests/test_rc1_finalization.py",
+      "sha256": "9a6acb14290016198e939c1e4215b7f3a7095d1d17cebb64c09fe208bb68c2e3"
+    },
+    {
+      "path": "tests/test_schema_contracts.py",
+      "sha256": "e27ff42915bf479c7061e9044fdf543452d9ade927d8a9c2bbe7e132cfb75b65"
+    },
+    {
+      "path": "tools/align_schema_examples.py",
+      "sha256": "e17dafcafe580927b38c638ed746aaf2bedcfef5dc1325307d0f402f484f12fc"
+    },
+    {
+      "path": "tools/build_schema_assets.py",
+      "sha256": "593020f8d669386e0c1c93454cfa15364e4c1fdf370c727c778c1633fbe1160f"
+    },
+    {
+      "path": "tools/build_schema_examples.py",
+      "sha256": "11176a8d607807cf139c4390b776cdb8b169ef3715a0f08c3078edb0c6ca2b6c"
+    },
+    {
+      "path": "tools/schema_rc1.py",
+      "sha256": "40bbb44c6cf72dbc6cdc003b178c44750b24227b8c2a7c1872adc4c0e19d8307"
+    }
+  ],
+  "hash_scope": "All shipped payload except release.json and RELEASE.md (self-referential metadata); archive SHA-256 in sidecar.",
+  "standalone_validation": {
+    "status": "passed",
+    "source_tree_imports": false,
+    "tests_passed": 114
+  }
+}

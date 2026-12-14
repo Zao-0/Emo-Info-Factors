@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0.0-rc1",
+  "record_id": "rec_raw_supplier_esg",
+  "recorded_at": "2024-04-02T08:00:00Z",
+  "document_id": "doc_supplier_esg",
+  "registry_versions": {
+    "vocabulary": "1.0.0-rc1",
+    "event_taxonomy": "1.0.0-rc1",
+    "sources": "1.0.0-rc1",
+    "semantic_channels": "1.0.0-rc1",
+    "economic_directions": "1.0.0-rc1",
+    "relationship_types": "1.0.0-rc1",
+    "linkage_methods": "1.0.0-rc1",
+    "taxonomy_channel_mappings": "1.0.0-rc1"
+  },
+  "source": "synthetic_fixture",
+  "publisher": "Synthetic test publisher",
+  "source_reference": "fixture:supplier_esg",
+  "source_url": "https://example.invalid/supplier_esg",
+  "headline": "SYNTHETIC: supplier_esg",
+  "body": "An allegation of environmental violations concerns Example Supplier. Customers A, B and C each independently announce a supplier investigation.",
+  "language": "en",
+  "full_text_status": "retained",
+  "retention_basis": "Original synthetic fixture",
+  "published_at_original": "2024-04-02 16:00:00 +08:00",
+  "original_timezone": "Asia/Shanghai",
+  "published_at_utc": "2024-04-02T08:00:00Z",
+  "published_at_et": "2024-04-02T04:00:00-04:00",
+  "published_at_bjt": "2024-04-02T16:00:00+08:00",
+  "retrieved_at_utc": "2024-04-02T08:00:00Z",
+  "first_received_at": "2024-04-02T08:00:00Z",
+  "availability": {
+    "known_from": "2024-04-02T08:00:00Z",
+    "available_at": "2024-04-02T08:00:00Z"
+  },
+  "keywords": [],
+  "mentioned_entities_raw": [],
+  "market_day_labels": [
+    {
+      "market": "cn",
+      "calendar_id": "XSHG",
+      "calendar_version": "fixture-calendar-v1",
+      "timezone": "Asia/Shanghai",
+      "local_date": "2024-04-02",
+      "day_type": "trading_day"
+    },
+    {
+      "market": "us",
+      "calendar_id": "XNYS",
+      "calendar_version": "fixture-calendar-v1",
+      "timezone": "America/New_York",
+      "local_date": "2024-04-02",
+      "day_type": "trading_day"
+    }
+  ],
+  "content_hash": {
+    "algorithm": "sha256",
+    "value": "3edb31dd39856dd3239c0cf749340902540c5a8e00624bb0be29c08e465114f1",
+    "basis": "body_utf8"
+  },
+  "collection_metadata": {
+    "collector_version": "fixture-v1",
+    "collection_rule_version": "fixture-v1",
+    "scope_type": "systematic_scope",
+    "scope_topics": [
+      "financial_events"
+    ],
+    "scope_selected_at": "2020-01-01T00:00:00Z",
+    "dataset_version": "fixture-v1",
+    "collection_phase": "frozen_historical",
+    "historical_start": "2020-01-01",
+    "historical_end": "2026-09-01"
+  }
+}

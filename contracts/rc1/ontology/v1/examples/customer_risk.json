@@ -1,0 +1,202 @@
+{
+  "ontology_version": "1.0.0-rc1",
+  "case_id": "customer_risk",
+  "description": "SYNTHETIC / 客户付款能力恶化不等同客户数量减少",
+  "evidence": [
+    {
+      "record_id": "rec_evidence_customer_payment",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "evidence_id": "evd_customer_payment",
+      "document_id": "doc_customer_payment",
+      "outlet_id": "synthetic_fixture",
+      "provenance_root_id": "root_customer_payment",
+      "source_role": "supplied_document",
+      "source_version": "fixture-1",
+      "source_reference": "synthetic:customer_payment",
+      "text": "主要客户流动性恶化且延期付款，采购合同尚未取消。",
+      "content_sha256": "335dfb23b7befa7aa0867808ce5acba6445e2edb0f77f1afb5f4f85c065c45a5"
+    }
+  ],
+  "entities": [
+    {
+      "record_id": "rec_entity_company",
+      "known_from": "2024-03-20T08:00:00Z",
+      "available_at": "2024-03-20T08:00:00Z",
+      "entity_id": "ent_company",
+      "name": "示例上市公司",
+      "entity_type": "listed_company",
+      "parent_entity_ids": [],
+      "industry_ids": [],
+      "security_ids": [
+        "sec_company"
+      ]
+    },
+    {
+      "record_id": "rec_entity_customer",
+      "known_from": "2024-03-20T08:00:00Z",
+      "available_at": "2024-03-20T08:00:00Z",
+      "entity_id": "ent_customer",
+      "name": "示例主要客户",
+      "entity_type": "private_company",
+      "parent_entity_ids": [],
+      "industry_ids": [],
+      "security_ids": []
+    }
+  ],
+  "security_mappings": [
+    {
+      "record_id": "rec_security_company",
+      "known_from": "2024-03-20T08:00:00Z",
+      "available_at": "2024-03-20T08:00:00Z",
+      "security_id": "sec_company",
+      "entity_id": "ent_company",
+      "symbol": "COMPANY.FIXTURE",
+      "exchange_mic": "XSHG",
+      "currency": "CNY",
+      "valid_from": {
+        "precision": "year",
+        "value": "2020"
+      },
+      "valid_to": null
+    }
+  ],
+  "relationships": [],
+  "exposures": [],
+  "snapshots": [],
+  "events": [
+    {
+      "record_id": "rec_event_customer_payment",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_id": "evt_customer_payment",
+      "document_id": "doc_customer_payment",
+      "driver_ids": [],
+      "industry_ids": [],
+      "related_entity_ids": [],
+      "taxonomy": {
+        "event_family": "commercial",
+        "event_type": "customer_risk_update",
+        "event_subtype": "payment_deterioration"
+      },
+      "actor_entity_ids": [
+        "ent_company"
+      ],
+      "object_entity_ids": [
+        "ent_customer"
+      ],
+      "scope": {
+        "entity_ids": [
+          "ent_company"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "statement": "主要客户流动性恶化且延期付款，采购合同尚未取消。",
+      "assertion_status": "reported_fact",
+      "lifecycle_stage": "formal_announcement",
+      "state": "actual",
+      "economic_action_id": "act_50abc667fe607414795b64e6",
+      "measurements": [],
+      "evidence_ids": [
+        "evd_customer_payment"
+      ]
+    }
+  ],
+  "effects": [
+    {
+      "record_id": "rec_effect_customer_payment",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "effect_id": "eff_customer_payment",
+      "event_id": "evt_customer_payment",
+      "channel_id": "customer_risk",
+      "economic_direction": "increase",
+      "direction_basis": "rule_inference",
+      "direction_evidence_status": "supported",
+      "perspective": "source",
+      "entity_id": "ent_company",
+      "scope": {
+        "entity_ids": [
+          "ent_company"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "state": "actual",
+      "measurement_refs": [],
+      "components": [],
+      "provenance": {
+        "source_type": "inferred",
+        "evidence_ids": [
+          "evd_customer_payment"
+        ],
+        "rule_id": "map_customer_risk_update__customer_risk",
+        "assumptions": [
+          "延期付款提高回款风险；不声称客户已流失"
+        ],
+        "dependency_record_ids": []
+      }
+    }
+  ],
+  "actions": [
+    {
+      "record_id": "rec_action_customer_payment",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "economic_action_id": "act_50abc667fe607414795b64e6",
+      "identity": {
+        "actor_entity_ids": [
+          "ent_company"
+        ],
+        "object_entity_ids": [
+          "ent_customer"
+        ],
+        "event_type": "customer_risk_update",
+        "event_subtype": "payment_deterioration",
+        "scope_key": "{\"business_units\": [], \"entity_ids\": [\"ent_company\"], \"metric_basis\": \"stated source metric\", \"period\": \"2024 report period\", \"products\": [], \"regions\": [], \"segments\": []}",
+        "occurrence_key": "source-action:customer_payment"
+      },
+      "identity_fingerprint": "50abc667fe607414795b64e640e13a6ecca0f0d43e8dd2d4bce3ab907049e37c",
+      "identity_status": "resolved",
+      "identity_evidence_ids": [
+        "evd_customer_payment"
+      ],
+      "identity_explanation": "同一主体、动作、对象、范围与具名源动作锚点；数值和转载机构不参与身份计算",
+      "event_ids": [
+        "evt_customer_payment"
+      ]
+    }
+  ],
+  "clusters": [
+    {
+      "record_id": "rec_cluster_0",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_cluster_id": "clu_action_0",
+      "economic_action_id": "act_50abc667fe607414795b64e6",
+      "event_ids": [
+        "evt_customer_payment"
+      ],
+      "report_evidence_ids": [
+        "evd_customer_payment"
+      ],
+      "counts": {
+        "report_count": 1,
+        "unique_outlet_count": 1,
+        "provenance_root_count": 1,
+        "independent_action_count": 1
+      }
+    }
+  ],
+  "episodes": [],
+  "links": []
+}

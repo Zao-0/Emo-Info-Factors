@@ -1,0 +1,860 @@
+{
+  "description": "Bounded manual fact and scope annotations, exact retained CLS/Jin10 UTF-8 body hashes and Unicode offsets. Coverage limited to reviewed facts in each article.",
+  "documents": [
+    {
+      "news_id": "doc_cls_detail_2530770",
+      "source_file": "data/raw_news/cls/tele_20261111.json",
+      "sha256": "579c1bc1123bccbd2ede363a7378e8e93325e7e2b0e6a224a2dd955ce75b832c"
+    },
+    {
+      "news_id": "doc_cls_detail_2531166",
+      "source_file": "data/raw_news/cls/tele_20261111.json",
+      "sha256": "cb89e802e219cf3abca4de5c394eee73157779fa57a86e732d623473b5bb371a"
+    },
+    {
+      "news_id": "doc_cls_detail_2530822",
+      "source_file": "data/raw_news/cls/tele_20261111.json",
+      "sha256": "9ee45201e630c06ee7870b25c3a7b213d53172f17d2b7bd04ff030be4d5866e8"
+    },
+    {
+      "news_id": "doc_cls_detail_2530845",
+      "source_file": "data/raw_news/cls/tele_20261111.json",
+      "sha256": "b372e8d158c3be83f1ab6cc840726cb9e8df401a570142ed9d65dd69d8fc08e6"
+    },
+    {
+      "news_id": "doc_cls_detail_2530869",
+      "source_file": "data/raw_news/cls/tele_20261111.json",
+      "sha256": "1cf749581b295176ae5eb6d60126cb47158f82d9174cf72edc786eb50ea40e5f"
+    },
+    {
+      "news_id": "doc_cls_detail_2531060",
+      "source_file": "data/raw_news/cls/tele_20261111.json",
+      "sha256": "a40c2a9997f868aa87c45e85ac71eeea2bd0e3966586cc1413ad0b0cee050252"
+    },
+    {
+      "news_id": "doc_cls_detail_2531112",
+      "source_file": "data/raw_news/cls/tele_20261111.json",
+      "sha256": "a40c2a9997f868aa87c45e85ac71eeea2bd0e3966586cc1413ad0b0cee050252"
+    },
+    {
+      "news_id": "doc_cls_detail_2531018",
+      "source_file": "data/raw_news/cls/tele_20261111.json",
+      "sha256": "073268e26710aae4a035f4b573f5e9d06f98077881423a9527f971e2329e40ab"
+    },
+    {
+      "news_id": "doc_cls_detail_2531197",
+      "source_file": "data/raw_news/cls/tele_20261111.json",
+      "sha256": "484952dff4ecfd4c1e44dd634b213972221fb73a4e15bd689be2eb388e881431"
+    },
+    {
+      "news_id": "doc_cls_detail_2531201",
+      "source_file": "data/raw_news/cls/tele_20261111.json",
+      "sha256": "38f9977f1581a3e7a0f1846a4b64800a7ec63c0d092e581c94ff063d091528ba"
+    },
+    {
+      "news_id": "doc_cls_detail_2532299",
+      "source_file": "data/raw_news/cls/tele_20261112.json",
+      "sha256": "02082924e9360acd6a21de4cac8add7afa83d3a4ece6133ea663047441d64669"
+    },
+    {
+      "news_id": "doc_cls_detail_2532555",
+      "source_file": "data/raw_news/cls/tele_20261112.json",
+      "sha256": "be35630134242ebb8709bc0455be0cbaeee9454cc04cf767ffb7642f07197e80"
+    },
+    {
+      "news_id": "doc_cls_detail_2532681",
+      "source_file": "data/raw_news/cls/tele_20261112.json",
+      "sha256": "a53ca31cf109863a2b7a742c4708f9bb98558c12bb4b3fb090ac2ae486131756"
+    },
+    {
+      "news_id": "doc_cls_detail_2533186",
+      "source_file": "data/raw_news/cls/tele_20261113.json",
+      "sha256": "5617c7238984a76feb10f22840f3ef694d9601e4618645cd5e92991b2f5f694f"
+    },
+    {
+      "news_id": "doc_cls_detail_2533187",
+      "source_file": "data/raw_news/cls/tele_20261113.json",
+      "sha256": "0ea36fb019440b28579e799c24d2c19bf549838003e91e1086e3b105f8cea971"
+    },
+    {
+      "news_id": "doc_cls_detail_2533188",
+      "source_file": "data/raw_news/cls/tele_20261113.json",
+      "sha256": "16a8a7a61f87ab5a8d577e5791b869d41185a3df19d96f5998c14203c9b12b26"
+    },
+    {
+      "news_id": "doc_cls_detail_2533192",
+      "source_file": "data/raw_news/cls/tele_20261113.json",
+      "sha256": "71d192588738e37bb44e829b109108a789e63586012c1affd5bed1e631256c5b"
+    },
+    {
+      "news_id": "doc_cls_detail_2533193",
+      "source_file": "data/raw_news/cls/tele_20261113.json",
+      "sha256": "ebcfcf2654eed2b4e898551c6abd6947f3428e71463486073f05931a6ecf8228"
+    },
+    {
+      "news_id": "doc_cls_detail_2533349",
+      "source_file": "data/raw_news/cls/tele_20261113.json",
+      "sha256": "01e5bc3425ce3868be5ff25e2914375eadd0775492946f6c7ec6ddb0ff35a0cd"
+    },
+    {
+      "news_id": "doc_cls_detail_2533396",
+      "source_file": "data/raw_news/cls/tele_20261113.json",
+      "sha256": "d6a2e2b000b04f673db85eab1fb2e8a2b3bad5362bc824d7ce3739d80cfa3159"
+    },
+    {
+      "news_id": "doc_cls_detail_2533614",
+      "source_file": "data/raw_news/cls/tele_20261113.json",
+      "sha256": "bceeff5381abfcc1886d6660c16feb5571521a4f0fe80b9d3dd04c1b48f5c84e"
+    },
+    {
+      "news_id": "doc_cls_detail_2533737",
+      "source_file": "data/raw_news/cls/tele_20261113.json",
+      "sha256": "f47f1d6d8f8f404659cfb79e1678c8d600b763b40a69cbae1954346432329719"
+    },
+    {
+      "news_id": "doc_cls_detail_2533967",
+      "source_file": "data/raw_news/cls/tele_20261113.json",
+      "sha256": "1a70d890024abca5c2fac99317a5f932b369cac37f2aa3dbcb379e4a4c60e87b"
+    },
+    {
+      "news_id": "doc_cls_detail_2534383",
+      "source_file": "data/raw_news/cls/tele_20261114.json",
+      "sha256": "bb5edb9bf73bdd1af52aadc745ef2118a21b7cede253de8f1f2553bca800e826"
+    },
+    {
+      "news_id": "doc_cls_detail_2534425",
+      "source_file": "data/raw_news/cls/tele_20261114.json",
+      "sha256": "8f59e5d806c6555e34db3babfe209a1fecb519b9d4c7d7cf8b22552a9165ab5d"
+    },
+    {
+      "news_id": "doc_cls_detail_2534665",
+      "source_file": "data/raw_news/cls/tele_20261115.json",
+      "sha256": "0a7736a9bff39c97a73fbada3706d4ed2d92e577a6e3d9f971b9217262ac194a"
+    },
+    {
+      "news_id": "doc_cls_detail_2534871",
+      "source_file": "data/raw_news/cls/tele_20261116.json",
+      "sha256": "eb7690652e37743c7290e4b8760dc1f0772e799eda6c0a56f236cdf44dfb3408"
+    },
+    {
+      "news_id": "doc_jin10_20261116082703382800",
+      "source_file": "data/raw_news/jin10/flash_20261116.json",
+      "sha256": "e3784d67bdfc9e5a4311affcc8dbb3c24275b91eb6795807a76817e60e6918e8"
+    },
+    {
+      "news_id": "doc_cls_detail_2534850",
+      "source_file": "data/raw_news/cls/tele_20261116.json",
+      "sha256": "a91828513279402286dc9bc41c62a170cfc41e7ee90e81446673731e39f2b537"
+    },
+    {
+      "news_id": "doc_cls_detail_2534837",
+      "source_file": "data/raw_news/cls/article_20261116.json",
+      "sha256": "e590d365f1aa141a1ebeddc5938386030e4202dd249749e4d9cd6cba939dbbf8"
+    },
+    {
+      "news_id": "doc_jin10_20261116092056119800",
+      "source_file": "data/raw_news/jin10/flash_20261116.json",
+      "sha256": "b9d2b6d48d490e462a4f82b73ee2b05f13041cae4683b302dab0560e40a3b19e"
+    },
+    {
+      "news_id": "doc_cls_detail_2534896",
+      "source_file": "data/raw_news/cls/tele_20261116.json",
+      "sha256": "f47ef41819e47a9582b5b9afbf25ba63a481c7cd445f3b9ef21c68895cafa816"
+    }
+  ],
+  "facts": [
+    {
+      "event_key": "jieli_chip_ir",
+      "fact_key": "jieli_customer",
+      "level_hint": "stock",
+      "target_labels": [
+        "杰理科技"
+      ],
+      "summary": "杰理科技称三款端侧 AI 芯片已实现客户批量立项导入。",
+      "spans": [
+        {
+          "news_id": "doc_cls_detail_2530770",
+          "quote": "公司JL280N/JL380N/JL681N端侧AI芯片已经实现客户批量立项导入",
+          "start": 73,
+          "relation": "primary"
+        }
+      ],
+      "dimensions": {
+        "INNOVATION_PRODUCT": 1
+      },
+      "status": "confirmed",
+      "confidence": 0.75,
+      "etf_roles": {},
+      "reason": null
+    },
+    {
+      "event_key": "chaoying_ir",
+      "fact_key": "chaoying_pcb",
+      "level_hint": "stock",
+      "target_labels": [
+        "超颖电子"
+      ],
+      "summary": "超颖电子称面向 AI 算力及存储的高阶 PCB 正在推进客户认证及小批量供货。",
+      "spans": [
+        {
+          "news_id": "doc_cls_detail_2531166",
+          "quote": "面向AI算力、存储方向的高阶PCB产品是重点布局方向，目前正有序推进客户认证及小批量供货",
+          "start": 144,
+          "relation": "primary"
+        }
+      ],
+      "dimensions": {
+        "INNOVATION_PRODUCT": 1
+      },
+      "status": "confirmed",
+      "confidence": 0.75,
+      "etf_roles": {},
+      "reason": null
+    },
+    {
+      "event_key": "openai_odessia",
+      "fact_key": "odessia_report",
+      "level_hint": null,
+      "target_labels": [
+        "OpenAI"
+      ],
+      "summary": "财联社援引消息称 OpenAI 收购旅游规划助手 Odessia。",
+      "spans": [
+        {
+          "news_id": "doc_cls_detail_2530822",
+          "quote": "OpenAI据悉收购AI旅游规划助手Odessia",
+          "start": 11,
+          "relation": "primary"
+        }
+      ],
+      "dimensions": null,
+      "status": "rumor",
+      "confidence": 0.75,
+      "etf_roles": {},
+      "reason": "收购消息尚待核实；没有可核实的 A 股或行业直接对象"
+    },
+    {
+      "event_key": "openai_investor_q3",
+      "fact_key": "openai_q3_sales",
+      "level_hint": null,
+      "target_labels": [
+        "OpenAI"
+      ],
+      "summary": "据财联社援引报道，OpenAI 向投资者披露三季度收入达100亿美元。",
+      "spans": [
+        {
+          "news_id": "doc_cls_detail_2530845",
+          "quote": "据报道，OpenAI周二向投资者通报称，公司第三季度营收跃升至100亿美元",
+          "start": 11,
+          "relation": "primary"
+        }
+      ],
+      "dimensions": null,
+      "status": "confirmed",
+      "confidence": 0.75,
+      "etf_roles": {},
+      "reason": "企业自身收入或利润率变动，未见其他市场主体的直接影响证据"
+    },
+    {
+      "event_key": "openai_investor_q3",
+      "fact_key": "openai_q3_margin",
+      "level_hint": null,
+      "target_labels": [
+        "OpenAI"
+      ],
+      "summary": "据财联社援引报道，OpenAI 调整后营业利润率从二季度的-150%改善至三季度的-109%。",
+      "spans": [
+        {
+          "news_id": "doc_cls_detail_2530869",
+          "quote": "据报道，OpenAI告知投资者，第二季度至第三季度期间，调整后营业利润率从-150%改善至-109%",
+          "start": 11,
+          "relation": "primary"
+        }
+      ],
+      "dimensions": null,
+      "status": "confirmed",
+      "confidence": 0.75,
+      "etf_roles": {},
+      "reason": "企业自身收入或利润率变动，未见其他市场主体的直接影响证据"
+    },
+    {
+      "event_key": "159915_flow_nov10",
+      "fact_key": "159915_nov10_inflow",
+      "level_hint": null,
+      "target_labels": [],
+      "summary": "据同花顺iFinD，创业板ETF易方达月内获超180亿元资金净流入。",
+      "spans": [
+        {
+          "news_id": "doc_cls_detail_2531060",
+          "quote": "同花顺iFinD数据显示，创业板ETF易方达（159915）月内获超180亿元资金净流入",
+          "start": 65,
+          "relation": "primary"
+        },
+        {
+          "news_id": "doc_cls_detail_2531112",
+          "quote": "同花顺iFinD数据显示，创业板ETF易方达（159915）月内获超180亿元资金净流入",
+          "start": 65,
+          "relation": "same_fact"
+        }
+      ],
+      "dimensions": null,
+      "status": "confirmed",
+      "confidence": 0.75,
+      "etf_roles": {
+        "159915.SZ": "product_activity"
+      },
+      "reason": "ETF产品自身资金流"
+    },
+    {
+      "event_key": "159530_flow_nov10",
+      "fact_key": "159530_nov10_inflow",
+      "level_hint": null,
+      "target_labels": [],
+      "summary": "截至11月10日，机器人ETF易方达月内获16.6亿元资金净流入。",
+      "spans": [
+        {
+          "news_id": "doc_cls_detail_2531018",
+          "quote": "同花顺iFinD数据显示，截至昨日，机器人ETF易方达（159530）月内获16.6亿元资金净流入",
+          "start": 86,
+          "relation": "primary"
+        }
+      ],
+      "dimensions": null,
+      "status": "confirmed",
+      "confidence": 0.75,
+      "etf_roles": {
+        "159530.SZ": "product_activity"
+      },
+      "reason": "ETF产品自身资金流"
+    },
+    {
+      "event_key": "beijing_robot_action_plan_2026",
+      "fact_key": "beijing_robot_service",
+      "level_hint": "industry_l3",
+      "target_labels": [
+        "机器人"
+      ],
+      "summary": "北京的行动方案提出建立具身智能机器人企业上市一对一服务机制。",
+      "spans": [
+        {
+          "news_id": "doc_cls_detail_2531197",
+          "quote": "建立具身智能机器人企业上市“一对一”服务机制，培育优势龙头企业。",
+          "start": 100,
+          "relation": "primary"
+        }
+      ],
+      "dimensions": null,
+      "status": "confirmed",
+      "confidence": 0.75,
+      "etf_roles": {},
+      "reason": "政策仅覆盖北京具身智能机器人企业；地域保留在单位摘要中"
+    },
+    {
+      "event_key": "beijing_robot_action_plan_2026",
+      "fact_key": "beijing_robot_target",
+      "level_hint": "industry_l3",
+      "target_labels": [
+        "机器人"
+      ],
+      "summary": "北京计划到2028年培育不少于5家国际一流、10家国内领先的人形机器人整机企业。",
+      "spans": [
+        {
+          "news_id": "doc_cls_detail_2531201",
+          "quote": "力争到2028年，培育不少于5家国际一流、10家国内领先的人形机器人整机企业",
+          "start": 146,
+          "relation": "primary"
+        }
+      ],
+      "dimensions": null,
+      "status": "confirmed",
+      "confidence": 0.75,
+      "etf_roles": {},
+      "reason": null
+    },
+    {
+      "event_key": "huawei_marks",
+      "fact_key": "huawei_starmarks",
+      "level_hint": null,
+      "target_labels": [
+        "华为"
+      ],
+      "summary": "天眼查记录显示，华为技术有限公司的4枚“华为星芒”商标均已注册。",
+      "spans": [
+        {
+          "news_id": "doc_cls_detail_2532299",
+          "quote": "4枚“华为星芒”商标均于2023年2月申请，国际分类涉及科学仪器、珠宝钟表、广告销售和网站服务，目前均为已注册状态。",
+          "start": 66,
+          "relation": "primary"
+        }
+      ],
+      "dimensions": null,
+      "status": "confirmed",
+      "confidence": 0.75,
+      "etf_roles": {},
+      "reason": "商标注册主体为未上市公司，没有明确的上市公司或行业直接影响"
+    },
+    {
+      "event_key": "pv_chain_nov12",
+      "fact_key": "pv_silicon_output",
+      "level_hint": "industry_l3",
+      "target_labels": [
+        "硅料硅片"
+      ],
+      "summary": "集邦咨询称国内多晶硅企业继续减产，预计11月国内硅料产量降至约9.5万吨。",
+      "spans": [
+        {
+          "news_id": "doc_cls_detail_2532555",
+          "quote": "本月国内多晶硅企业继续减产，预计全月国内硅料产量降至9.5万吨左右",
+          "start": 71,
+          "relation": "primary"
+        }
+      ],
+      "dimensions": null,
+      "status": "confirmed",
+      "confidence": 0.75,
+      "etf_roles": {},
+      "reason": null
+    },
+    {
+      "event_key": "anjitech_disclosure",
+      "fact_key": "anjitech_fund_holder",
+      "level_hint": "stock",
+      "target_labels": [
+        "安集科技"
+      ],
+      "summary": "安集科技披露，华夏上证科创板半导体材料设备主题ETF于11月11日增持后持股比例达5%。",
+      "spans": [
+        {
+          "news_id": "doc_cls_detail_2532681",
+          "quote": "安集科技(688019.SH)公告称，公司股东华夏上证科创板半导体材料设备主题交易型开放式指数证券投资基金于2026年11月11日通过集中竞价增持公司股份799,249股。本次权益变动后，该基金持有公司股份11,417,828股，占总股本5.00%。",
+          "start": 40,
+          "relation": "primary"
+        }
+      ],
+      "dimensions": null,
+      "status": "confirmed",
+      "confidence": 0.75,
+      "etf_roles": {},
+      "reason": null
+    },
+    {
+      "event_key": "hengdao_robot",
+      "fact_key": "hengdao_robot_statement",
+      "level_hint": "stock",
+      "target_labels": [
+        "恒道科技"
+      ],
+      "summary": "恒道科技称，面向机器人关节零部件的热流道系统已进入测试阶段，尚未量产。",
+      "spans": [
+        {
+          "news_id": "doc_cls_detail_2533186",
+          "quote": "机器人板块关节零部件热流道系统已进入测试阶段，尚未量产。",
+          "start": 209,
+          "relation": "primary"
+        }
+      ],
+      "dimensions": null,
+      "status": "confirmed",
+      "confidence": 0.75,
+      "etf_roles": {},
+      "reason": null
+    },
+    {
+      "event_key": "jinge_capacity",
+      "fact_key": "jinge_capacity_statement",
+      "level_hint": "stock",
+      "target_labels": [
+        "金戈新材"
+      ],
+      "summary": "金戈新材称当前产线长期满负荷运行，产能瓶颈制约业务发展。",
+      "spans": [
+        {
+          "news_id": "doc_cls_detail_2533187",
+          "quote": "公司当前产能利用率、产销率持续处于高位，现有产线长期满负荷运行，产能瓶颈已经成为制约公司业务快速发展的主要因素。",
+          "start": 54,
+          "relation": "primary"
+        }
+      ],
+      "dimensions": null,
+      "status": "confirmed",
+      "confidence": 0.75,
+      "etf_roles": {},
+      "reason": null
+    },
+    {
+      "event_key": "longyuan_cooling",
+      "fact_key": "longyuan_cooling_statement",
+      "level_hint": "stock",
+      "target_labels": [
+        "隆源股份"
+      ],
+      "summary": "隆源股份称，其已量产的辅助驾驶域控制器水冷壳体前三季度取得约400万元收入。",
+      "spans": [
+        {
+          "news_id": "doc_cls_detail_2533188",
+          "quote": "一是高端汽车智能辅助驾驶域控制器的水冷壳体，终端客户为国内头部整车企业，已实现量产，今年前三季度实现销售收入约400万元。",
+          "start": 81,
+          "relation": "primary"
+        }
+      ],
+      "dimensions": null,
+      "status": "confirmed",
+      "confidence": 0.75,
+      "etf_roles": {},
+      "reason": null
+    },
+    {
+      "event_key": "kelairuidi_customer",
+      "fact_key": "kelairuidi_customer_statement",
+      "level_hint": "stock",
+      "target_labels": [
+        "科莱瑞迪"
+      ],
+      "summary": "科莱瑞迪称其足脊康复辅助器械客户以医疗机构及假肢矫形器制造厂商等机构为主。",
+      "spans": [
+        {
+          "news_id": "doc_cls_detail_2533192",
+          "quote": "公司目前康复领域的足脊康复辅助器械业务以医疗机构及假肢矫形器制造厂商等机构客户为主",
+          "start": 74,
+          "relation": "primary"
+        }
+      ],
+      "dimensions": null,
+      "status": "confirmed",
+      "confidence": 0.75,
+      "etf_roles": {},
+      "reason": null
+    },
+    {
+      "event_key": "yuelong_control",
+      "fact_key": "yuelong_control_statement",
+      "level_hint": "stock",
+      "target_labels": [
+        "悦龙科技"
+      ],
+      "summary": "悦龙科技披露，因夫妻共同财产分割及继承，张希梅取代徐锦诚成为控股股东、实际控制人。",
+      "spans": [
+        {
+          "news_id": "doc_cls_detail_2533193",
+          "quote": "公司控股股东、实际控制人由徐锦诚变更为张希梅，系徐锦诚逝世后的夫妻共同财产分割及遗产继承所致。",
+          "start": 34,
+          "relation": "primary"
+        }
+      ],
+      "dimensions": null,
+      "status": "confirmed",
+      "confidence": 0.75,
+      "etf_roles": {},
+      "reason": null
+    },
+    {
+      "event_key": "hangzhou_jinqi_jv",
+      "fact_key": "jinqi_established",
+      "level_hint": "stock",
+      "target_labels": [
+        "金固股份",
+        "上纬新材"
+      ],
+      "summary": "企查查显示，金固股份、上纬新材等共同持股的杭州金启富元机器人有限公司成立。",
+      "spans": [
+        {
+          "news_id": "doc_cls_detail_2533349",
+          "quote": "近日，杭州金启富元机器人有限公司成立，经营范围包含：智能机器人的研发；工程和技术研究和试验发展；人工智能基础软件开发；人工智能理论与算法软件开发；人工智能基础资源与技术平台等。企查查股权穿透显示，该公司由金固股份（002488）、上纬新材（688585）等共同持股。",
+          "start": 47,
+          "relation": "primary"
+        },
+        {
+          "news_id": "doc_cls_detail_2533396",
+          "quote": "近日，杭州金启富元机器人有限公司成立，经营范围包含：智能机器人的研发；工程和技术研究和试验发展；人工智能基础软件开发；人工智能理论与算法软件开发；人工智能基础资源与技术平台等。企查查股权穿透显示，该公司由金固股份、上纬新材等共同持股。",
+          "start": 44,
+          "relation": "same_fact"
+        }
+      ],
+      "dimensions": null,
+      "status": "confirmed",
+      "confidence": 0.75,
+      "etf_roles": {},
+      "reason": null
+    },
+    {
+      "event_key": "bank_sector_nov13",
+      "fact_key": "bank_morning_price",
+      "level_hint": "industry_l1",
+      "target_labels": [
+        "银行"
+      ],
+      "summary": "11月13日早盘银行板块走强，中证银行指数午间收涨1.1%。",
+      "spans": [
+        {
+          "news_id": "doc_cls_detail_2533614",
+          "quote": "银行板块早盘逆势走强，江苏银行、南京银行等银行股创历史新高，截至午间收盘，中证银行指数上涨1.1%",
+          "start": 49,
+          "relation": "primary"
+        },
+        {
+          "news_id": "doc_cls_detail_2533614",
+          "quote": "银行ETF易方达（516310）标的指数上涨1.1%",
+          "start": 21,
+          "relation": "incidental_mention"
+        }
+      ],
+      "dimensions": null,
+      "status": "confirmed",
+      "confidence": 0.75,
+      "etf_roles": {
+        "516310.SH": "incidental"
+      },
+      "reason": null
+    },
+    {
+      "event_key": "national_storage_plan_2030",
+      "fact_key": "storage_target",
+      "level_hint": null,
+      "target_labels": [],
+      "summary": "国家发展改革委、国家能源局提出2030年全国新型储能装机3亿千瓦、平均时长约3小时的目标。",
+      "spans": [
+        {
+          "news_id": "doc_cls_detail_2533737",
+          "quote": "全国新型储能装机规模达到3亿千瓦，平均储能时长3小时左右",
+          "start": 116,
+          "relation": "primary"
+        }
+      ],
+      "dimensions": null,
+      "status": "confirmed",
+      "confidence": 0.75,
+      "etf_roles": {},
+      "reason": "新型储能涉及多条技术路径，未找到单一明确的申万行业"
+    },
+    {
+      "event_key": "insurance_cost_notice",
+      "fact_key": "expense_method",
+      "level_hint": "industry_l2",
+      "target_labels": [
+        "保险Ⅱ"
+      ],
+      "summary": "金融监管总局要求财产保险公司制定内部费用分摊办法，明确归集标准、分摊方法及指标规则。",
+      "spans": [
+        {
+          "news_id": "doc_cls_detail_2533967",
+          "quote": "财险公司要结合公司实际，在符合有关监管要求的基础上，制定费用分摊内部管理办法，基于费用发生端的业务场景，明确归集标准、分摊方法、指标确定及调整规则",
+          "start": 73,
+          "relation": "primary"
+        }
+      ],
+      "dimensions": null,
+      "status": "confirmed",
+      "confidence": 0.75,
+      "etf_roles": {},
+      "reason": "具体政策对象限财产保险公司"
+    },
+    {
+      "event_key": "rail_october_ytd",
+      "fact_key": "rail_october_passengers",
+      "level_hint": "industry_l3",
+      "target_labels": [
+        "铁路运输"
+      ],
+      "summary": "今年1至10月全国铁路累计发送旅客41.3亿人次，同比增长4.7%。",
+      "spans": [
+        {
+          "news_id": "doc_cls_detail_2534383",
+          "quote": "今年1至10月全国铁路累计发送旅客41.3亿人次，同比增长4.7%",
+          "start": 43,
+          "relation": "primary"
+        }
+      ],
+      "dimensions": {
+        "BUSINESS_GROWTH": 1
+      },
+      "status": "confirmed",
+      "confidence": 0.75,
+      "etf_roles": {},
+      "reason": null
+    },
+    {
+      "event_key": "wuqing_speech_1114",
+      "fact_key": "wuqing_regulatory_cooperation",
+      "level_hint": "market",
+      "target_labels": [
+        "中国A股"
+      ],
+      "summary": "证监会主席吴清提出深化资本市场监管合作，提升市场抵御重大风险的能力。",
+      "spans": [
+        {
+          "news_id": "doc_cls_detail_2534425",
+          "quote": "深化资本市场监管合作，共同研究应对不确定难预料因素，增强确定性制度供给，不断提升资本市场抵御各类“黑天鹅”“灰犀牛”等重大风险事件的能力和韧性。",
+          "start": 108,
+          "relation": "primary"
+        }
+      ],
+      "dimensions": null,
+      "status": "confirmed",
+      "confidence": 0.75,
+      "etf_roles": {},
+      "reason": null
+    },
+    {
+      "event_key": "national_drug_list_2026",
+      "fact_key": "heyuan_albumin",
+      "level_hint": "stock",
+      "target_labels": [
+        "禾元生物"
+      ],
+      "summary": "禾元生物公告其重组人白蛋白注射液（水稻）纳入新版国家医保目录，2027年1月1日起实施。",
+      "spans": [
+        {
+          "news_id": "doc_cls_detail_2534665",
+          "quote": "禾元生物(688765.SH)公告称，公司自主研发的1类创新药奥福民®重组人白蛋白注射液(水稻)成功纳入《国家基本医疗保险、生育保险和工伤保险药品目录(2026年)》，新版目录自2027年1月1日起实施。",
+          "start": 40,
+          "relation": "primary"
+        }
+      ],
+      "dimensions": {
+        "COMPETITIVE_POSITION": 1
+      },
+      "status": "confirmed",
+      "confidence": 0.75,
+      "etf_roles": {},
+      "reason": null
+    },
+    {
+      "event_key": "citic_wealth_oct",
+      "fact_key": "oct_wealth_balance",
+      "level_hint": "industry_l1",
+      "target_labels": [
+        "银行"
+      ],
+      "summary": "中信证券测算10月末银行理财规模环比回升约9500亿元，达到36.3万亿元。",
+      "spans": [
+        {
+          "news_id": "doc_jin10_20261116082703382800",
+          "quote": "中信证券测算，2026年10月末银行理财规模环比回升约9500亿元至36.3万亿元",
+          "start": 39,
+          "relation": "primary"
+        },
+        {
+          "news_id": "doc_cls_detail_2534871",
+          "quote": "中信证券测算，2026年10月末银行理财规模环比回升约9500亿元至36.3万亿元",
+          "start": 38,
+          "relation": "same_fact"
+        }
+      ],
+      "dimensions": null,
+      "status": "confirmed",
+      "confidence": 0.75,
+      "etf_roles": {},
+      "reason": "归属银行理财业务；中信证券是测算者"
+    },
+    {
+      "event_key": "semi_forums_1116",
+      "fact_key": "semi_forums_schedule",
+      "level_hint": "industry_l2",
+      "target_labels": [
+        "半导体"
+      ],
+      "summary": "第三代半导体论坛与国际半导体照明论坛定于11月16至19日在苏州举办。",
+      "spans": [
+        {
+          "news_id": "doc_cls_detail_2534850",
+          "quote": "第十二届国际第三代半导体论坛暨第二十三届中国国际半导体照明论坛将于11月16-19日在苏州召开。",
+          "start": 185,
+          "relation": "primary"
+        }
+      ],
+      "dimensions": null,
+      "status": "confirmed",
+      "confidence": 0.75,
+      "etf_roles": {},
+      "reason": null
+    },
+    {
+      "event_key": "cloudrobo_launch",
+      "fact_key": "cloudrobo_schedule",
+      "level_hint": null,
+      "target_labels": [
+        "华为"
+      ],
+      "summary": "华为云 CloudRobo 世界模型发布会定于11月16日举办。",
+      "spans": [
+        {
+          "news_id": "doc_cls_detail_2534850",
+          "quote": "华为云CloudRobo世界模型发布会将于11月16日举办",
+          "start": 284,
+          "relation": "primary"
+        }
+      ],
+      "dimensions": null,
+      "status": "confirmed",
+      "confidence": 0.75,
+      "etf_roles": {},
+      "reason": "未上市企业产品发布预告，缺少对其他主体的直接经济影响证据"
+    },
+    {
+      "event_key": "national_drug_list_2026",
+      "fact_key": "drug_list_innovative",
+      "level_hint": "industry_l1",
+      "target_labels": [
+        "医药生物"
+      ],
+      "summary": "新版国家医保目录新增107种药品，其中包括51种1类创新药。",
+      "spans": [
+        {
+          "news_id": "doc_cls_detail_2534837",
+          "quote": "本次调整共新增107种药品，其中51个为1类创新药",
+          "start": 100,
+          "relation": "primary"
+        }
+      ],
+      "dimensions": null,
+      "status": "confirmed",
+      "confidence": 0.75,
+      "etf_roles": {},
+      "reason": "目录涵盖多种药物类别，保留准入政策的药品范围"
+    },
+    {
+      "event_key": "pboc_reverse_repo_1116",
+      "fact_key": "pboc_overnight",
+      "level_hint": "market",
+      "target_labels": [
+        "中国A股"
+      ],
+      "summary": "11月16日中国人民银行通过固定利率、数量招标开展4600亿元隔夜逆回购。",
+      "spans": [
+        {
+          "news_id": "doc_jin10_20261116092056119800",
+          "quote": "2026年11月16日中国人民银行以固定利率、数量招标方式开展了4600亿元隔夜逆回购操作",
+          "start": 5,
+          "relation": "primary"
+        }
+      ],
+      "dimensions": null,
+      "status": "confirmed",
+      "confidence": 0.75,
+      "etf_roles": {},
+      "reason": null
+    },
+    {
+      "event_key": "huichuangda_jv",
+      "fact_key": "huichuangda_holder",
+      "level_hint": "stock",
+      "target_labels": [
+        "汇创达"
+      ],
+      "summary": "企查查显示，汇创达等共同持股的广东创芯存储芯片技术有限公司成立。",
+      "spans": [
+        {
+          "news_id": "doc_cls_detail_2534896",
+          "quote": "近日，广东创芯存储芯片技术有限公司成立，经营范围包含：集成电路制造；集成电路销售；集成电路设计；集成电路芯片及产品制造；集成电路芯片设计及服务等。企查查股权穿透显示，该公司由汇创达（300909）等共同持股。",
+          "start": 38,
+          "relation": "primary"
+        }
+      ],
+      "dimensions": null,
+      "status": "confirmed",
+      "confidence": 0.75,
+      "etf_roles": {},
+      "reason": null
+    }
+  ]
+}

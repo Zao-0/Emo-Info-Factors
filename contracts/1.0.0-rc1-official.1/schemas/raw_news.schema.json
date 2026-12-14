@@ -1,0 +1,319 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.finlm.example/1.0.0-rc1-official.1/raw_news.schema.json",
+  "title": "FinLM raw news v1",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "enum": [
+        "1.0.0-rc1",
+        "1.0.0-rc1-official.1"
+      ]
+    },
+    "record_id": {
+      "$ref": "common.schema.json#/$defs/record_id"
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$"
+    },
+    "supersedes_record_id": {
+      "$ref": "common.schema.json#/$defs/record_id"
+    },
+    "document_id": {
+      "$ref": "common.schema.json#/$defs/document_id"
+    },
+    "revision_of": {
+      "$ref": "common.schema.json#/$defs/document_ref"
+    },
+    "registry_versions": {
+      "$ref": "common.schema.json#/$defs/registry_versions"
+    },
+    "source": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{1,95}$"
+    },
+    "publisher": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_reference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "headline": {
+      "type": "string",
+      "minLength": 1
+    },
+    "body": {
+      "type": "string",
+      "minLength": 1
+    },
+    "permitted_excerpt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "language": {
+      "type": "string",
+      "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$"
+    },
+    "full_text_status": {
+      "enum": [
+        "retained",
+        "not_licensed",
+        "unavailable",
+        "metadata_only"
+      ]
+    },
+    "retention_basis": {
+      "type": "string",
+      "minLength": 1
+    },
+    "published_at_original": {
+      "type": "string",
+      "minLength": 1
+    },
+    "original_timezone": {
+      "type": "string",
+      "minLength": 1
+    },
+    "published_at_utc": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$"
+    },
+    "published_at_et": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "-0[45]:00$"
+    },
+    "published_at_bjt": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "\\+08:00$"
+    },
+    "retrieved_at_utc": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$"
+    },
+    "first_received_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$"
+    },
+    "availability": {
+      "$ref": "common.schema.json#/$defs/availability"
+    },
+    "keywords": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "mentioned_entities_raw": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "market_day_labels": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/market_day_label"
+      },
+      "minItems": 1
+    },
+    "content_hash": {
+      "type": "object",
+      "properties": {
+        "algorithm": {
+          "const": "sha256"
+        },
+        "value": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "basis": {
+          "enum": [
+            "body_utf8",
+            "headline_utf8",
+            "permitted_excerpt_utf8"
+          ]
+        }
+      },
+      "required": [
+        "algorithm",
+        "value",
+        "basis"
+      ],
+      "additionalProperties": false
+    },
+    "collection_metadata": {
+      "type": "object",
+      "properties": {
+        "collector_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "collection_rule_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope_type": {
+          "enum": [
+            "systematic_scope",
+            "hotspot_scope"
+          ]
+        },
+        "scope_topics": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "scope_selected_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$"
+        },
+        "hotspot_rule_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dataset_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "collection_phase": {
+          "enum": [
+            "frozen_historical",
+            "gap_backfill",
+            "live"
+          ]
+        },
+        "historical_start": {
+          "const": "2020-01-01"
+        },
+        "historical_end": {
+          "const": "2026-09-01"
+        }
+      },
+      "required": [
+        "collector_version",
+        "collection_rule_version",
+        "scope_type",
+        "scope_topics",
+        "scope_selected_at",
+        "dataset_version",
+        "collection_phase"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "scope_type": {
+                "const": "hotspot_scope"
+              }
+            },
+            "required": [
+              "scope_type"
+            ]
+          },
+          "then": {
+            "required": [
+              "hotspot_rule_version"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "collection_phase": {
+                "const": "frozen_historical"
+              }
+            },
+            "required": [
+              "collection_phase"
+            ]
+          },
+          "then": {
+            "required": [
+              "historical_start",
+              "historical_end"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "record_id",
+    "recorded_at",
+    "document_id",
+    "registry_versions",
+    "source",
+    "publisher",
+    "source_reference",
+    "headline",
+    "language",
+    "full_text_status",
+    "retention_basis",
+    "published_at_original",
+    "original_timezone",
+    "published_at_utc",
+    "published_at_et",
+    "published_at_bjt",
+    "retrieved_at_utc",
+    "first_received_at",
+    "availability",
+    "keywords",
+    "mentioned_entities_raw",
+    "market_day_labels",
+    "content_hash",
+    "collection_metadata"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "full_text_status": {
+            "const": "retained"
+          }
+        },
+        "required": [
+          "full_text_status"
+        ]
+      },
+      "then": {
+        "required": [
+          "body"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "body"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,1271 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.finlm.example/reference-0.1.0/tables.schema.json",
+  "title": "Independent A-share reference tables, stage A",
+  "description": "Versioned reference contract; semantic integrity and parent/identity/time checks additionally use core.validate_tables. No factor arrays or private industry interfaces.",
+  "type": "object",
+  "properties": {
+    "stocks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/stocks"
+      }
+    },
+    "stock_order": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/stock_order"
+      }
+    },
+    "security_identifiers": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/security_identifiers"
+      }
+    },
+    "entities": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/entities"
+      }
+    },
+    "entity_aliases": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/entity_aliases"
+      }
+    },
+    "stock_entity_links": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/stock_entity_links"
+      }
+    },
+    "industry_nodes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/industry_nodes"
+      }
+    },
+    "stock_industry_history": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/stock_industry_history"
+      }
+    },
+    "entity_industry_assertions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/entity_industry_assertions"
+      }
+    },
+    "identity_crosswalk": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/identity_crosswalk"
+      }
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/issues"
+      }
+    },
+    "metadata": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/metadata"
+      }
+    }
+  },
+  "required": [
+    "stocks",
+    "stock_order",
+    "security_identifiers",
+    "entities",
+    "entity_aliases",
+    "stock_entity_links",
+    "industry_nodes",
+    "stock_industry_history",
+    "entity_industry_assertions",
+    "identity_crosswalk",
+    "issues",
+    "metadata"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "stocks": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "reference-0.1.0"
+        },
+        "record_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_ref": {},
+        "observed_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+        },
+        "available_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+        },
+        "source_published_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "is_demo": {
+          "type": "boolean"
+        },
+        "valid_from": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "valid_to": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "stock_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "symbol": {
+          "type": "string",
+          "pattern": "^\\d{6}\\.(SH|SZ|BJ)$"
+        },
+        "stock_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "company_legal_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "exchange": {
+          "enum": [
+            "SH",
+            "SZ",
+            "BJ"
+          ]
+        },
+        "asset_type": {
+          "const": "stock"
+        },
+        "list_date": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "delist_date": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "snapshot_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "name_valid_from": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "name_valid_to": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "issuer_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "risk_warning": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "identity_quality": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "schema_version",
+        "record_id",
+        "source",
+        "observed_at",
+        "available_at",
+        "stock_id",
+        "symbol",
+        "stock_name",
+        "company_legal_name",
+        "exchange",
+        "asset_type",
+        "list_date",
+        "delist_date",
+        "snapshot_date",
+        "issuer_id"
+      ],
+      "additionalProperties": true
+    },
+    "stock_order": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "reference-0.1.0"
+        },
+        "stock_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "row_id": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "first_seen": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+        },
+        "list_date": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+        }
+      },
+      "required": [
+        "schema_version",
+        "stock_id",
+        "row_id",
+        "first_seen",
+        "list_date",
+        "created_at"
+      ],
+      "additionalProperties": false
+    },
+    "security_identifiers": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "reference-0.1.0"
+        },
+        "record_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_ref": {},
+        "observed_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+        },
+        "available_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+        },
+        "source_published_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "is_demo": {
+          "type": "boolean"
+        },
+        "valid_from": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "valid_to": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "stock_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "symbol": {
+          "type": "string",
+          "minLength": 1
+        },
+        "verification_status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence": {}
+      },
+      "required": [
+        "schema_version",
+        "record_id",
+        "source",
+        "observed_at",
+        "available_at",
+        "stock_id",
+        "symbol",
+        "valid_from",
+        "valid_to",
+        "verification_status",
+        "evidence"
+      ],
+      "additionalProperties": true
+    },
+    "entities": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "reference-0.1.0"
+        },
+        "record_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_ref": {},
+        "observed_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+        },
+        "available_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+        },
+        "source_published_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "is_demo": {
+          "type": "boolean"
+        },
+        "valid_from": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "valid_to": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "entity_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "entity_type": {
+          "enum": [
+            "listed_company",
+            "unlisted_company",
+            "subsidiary",
+            "brand",
+            "government",
+            "other"
+          ]
+        },
+        "canonical_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "identity_quality": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "schema_version",
+        "record_id",
+        "source",
+        "observed_at",
+        "available_at",
+        "entity_id",
+        "entity_type",
+        "canonical_name"
+      ],
+      "additionalProperties": true
+    },
+    "entity_aliases": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "reference-0.1.0"
+        },
+        "record_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_ref": {},
+        "observed_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+        },
+        "available_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+        },
+        "source_published_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "is_demo": {
+          "type": "boolean"
+        },
+        "valid_from": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "valid_to": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "entity_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "alias": {
+          "type": "string",
+          "minLength": 1
+        },
+        "alias_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "verification_status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence": {}
+      },
+      "required": [
+        "schema_version",
+        "record_id",
+        "source",
+        "observed_at",
+        "available_at",
+        "entity_id",
+        "alias",
+        "alias_type",
+        "valid_from",
+        "valid_to",
+        "verification_status",
+        "evidence"
+      ],
+      "additionalProperties": true
+    },
+    "stock_entity_links": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "reference-0.1.0"
+        },
+        "record_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_ref": {},
+        "observed_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+        },
+        "available_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+        },
+        "source_published_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "is_demo": {
+          "type": "boolean"
+        },
+        "valid_from": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "valid_to": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "stock_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "entity_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "relation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "verification_status": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "schema_version",
+        "record_id",
+        "source",
+        "observed_at",
+        "available_at",
+        "stock_id",
+        "entity_id",
+        "relation",
+        "valid_from",
+        "valid_to",
+        "verification_status"
+      ],
+      "additionalProperties": true
+    },
+    "industry_nodes": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "reference-0.1.0"
+        },
+        "record_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_ref": {},
+        "observed_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+        },
+        "available_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+        },
+        "source_published_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "is_demo": {
+          "type": "boolean"
+        },
+        "valid_from": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "valid_to": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "taxonomy_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "industry_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "level": {
+          "enum": [
+            "MARKET",
+            "F",
+            "S",
+            "T"
+          ]
+        },
+        "industry_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "parent_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "taxonomy_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name_quality": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "schema_version",
+        "record_id",
+        "source",
+        "observed_at",
+        "available_at",
+        "taxonomy_id",
+        "industry_id",
+        "level",
+        "industry_name",
+        "parent_id",
+        "taxonomy_version",
+        "valid_from",
+        "valid_to"
+      ],
+      "additionalProperties": true
+    },
+    "stock_industry_history": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "reference-0.1.0"
+        },
+        "record_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_ref": {},
+        "observed_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+        },
+        "available_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+        },
+        "source_published_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "is_demo": {
+          "type": "boolean"
+        },
+        "valid_from": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "valid_to": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "stock_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "symbol": {
+          "type": "string",
+          "minLength": 1
+        },
+        "taxonomy_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "f_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "s_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "t_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "snapshot_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "assignment_quality": {
+          "type": "string",
+          "minLength": 1
+        },
+        "time_precision": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "schema_version",
+        "record_id",
+        "source",
+        "observed_at",
+        "available_at",
+        "stock_id",
+        "symbol",
+        "taxonomy_id",
+        "f_id",
+        "s_id",
+        "t_id",
+        "valid_from",
+        "valid_to",
+        "snapshot_date",
+        "assignment_quality"
+      ],
+      "additionalProperties": true
+    },
+    "entity_industry_assertions": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "reference-0.1.0"
+        },
+        "record_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_ref": {},
+        "observed_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+        },
+        "available_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+        },
+        "source_published_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "is_demo": {
+          "type": "boolean"
+        },
+        "valid_from": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "valid_to": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "entity_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "taxonomy_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "industry_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "verification_status": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "schema_version",
+        "record_id",
+        "source",
+        "observed_at",
+        "available_at",
+        "entity_id",
+        "taxonomy_id",
+        "industry_id",
+        "verification_status",
+        "valid_from",
+        "valid_to"
+      ],
+      "additionalProperties": true
+    },
+    "identity_crosswalk": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "reference-0.1.0"
+        },
+        "record_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_ref": {},
+        "observed_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+        },
+        "available_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+        },
+        "source_published_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "is_demo": {
+          "type": "boolean"
+        },
+        "valid_from": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "valid_to": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "stock_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "namespace": {
+          "type": "string",
+          "minLength": 1
+        },
+        "external_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "verification_status": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "schema_version",
+        "record_id",
+        "source",
+        "observed_at",
+        "available_at",
+        "stock_id",
+        "namespace",
+        "external_id",
+        "verification_status"
+      ],
+      "additionalProperties": true
+    },
+    "issues": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "reference-0.1.0"
+        },
+        "record_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_ref": {},
+        "observed_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+        },
+        "available_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+        },
+        "source_published_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "is_demo": {
+          "type": "boolean"
+        },
+        "valid_from": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "valid_to": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "schema_version",
+        "record_id",
+        "kind",
+        "status"
+      ],
+      "additionalProperties": true
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "reference-0.1.0"
+        },
+        "built_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+        },
+        "history_start": {
+          "const": "2023-01-01"
+        },
+        "default_taxonomy_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "stock_order_hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "stock_order_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ordered_stock_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "row_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "latest_snapshot_date": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "is_demo": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "schema_version",
+        "built_at",
+        "history_start",
+        "default_taxonomy_id",
+        "stock_order_hash",
+        "stock_order_version",
+        "ordered_stock_ids",
+        "row_count",
+        "latest_snapshot_date",
+        "is_demo"
+      ],
+      "additionalProperties": true
+    }
+  }
+}

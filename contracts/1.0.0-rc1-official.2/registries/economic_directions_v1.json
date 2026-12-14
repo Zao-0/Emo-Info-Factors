@@ -1,0 +1,84 @@
+{
+  "registry_namespace": "finlm.ontology",
+  "registry_id": "economic_directions",
+  "registry_version": "1.0.0-rc1",
+  "entries": [
+    {
+      "direction_id": "increase",
+      "definition": "同口径经济量上升",
+      "valid_usage": "必须存在可比较基准或明确上升陈述",
+      "example": "成本上升，不代表资产回报上升",
+      "invalid_usage": "仅给出10亿元支出水平不能推断同比增加",
+      "allowed_modes": [
+        "scalar",
+        "ordinal"
+      ]
+    },
+    {
+      "direction_id": "decrease",
+      "definition": "同口径经济量下降",
+      "valid_usage": "必须存在可比较基准或明确下降陈述",
+      "example": "谷物价格变动-0.36%",
+      "invalid_usage": "负利润水平不等于利润继续下降",
+      "allowed_modes": [
+        "scalar",
+        "ordinal"
+      ]
+    },
+    {
+      "direction_id": "unchanged",
+      "definition": "明确表示稳定或无重大变化",
+      "valid_usage": "需要明确稳定陈述或同口径零变化",
+      "example": "维持全年产能指引",
+      "invalid_usage": "未披露产能不能标成不变",
+      "allowed_modes": [
+        "scalar",
+        "ordinal"
+      ]
+    },
+    {
+      "direction_id": "mixed",
+      "definition": "同维度内存在重要且相反的已支持变化",
+      "valid_usage": "至少两个不同范围的上升与下降成分，且当前汇总口径无法用一个方向充分表示",
+      "example": "区域订单下降而其他区域销售强劲，总出货+1%仍为mixed",
+      "invalid_usage": "模型不确定不是混合；总量稳定不覆盖重要相反内部发展",
+      "allowed_modes": [
+        "scalar",
+        "ordinal"
+      ]
+    },
+    {
+      "direction_id": "unknown",
+      "definition": "维度已知但方向证据不足",
+      "valid_usage": "缺少基准、明确方向或方向被相互冲突的来源否定",
+      "example": "审查定价安排",
+      "invalid_usage": "不知道属于什么通道应进入待标注队列，而非任意选通道",
+      "allowed_modes": [
+        "scalar",
+        "ordinal"
+      ]
+    },
+    {
+      "direction_id": "not_applicable",
+      "definition": "该维度没有有意义的有序变化轴",
+      "valid_usage": "只用于结构通道",
+      "example": "CEO更替、客户从B2B转向D2C",
+      "invalid_usage": "新增2个品牌不等于组织结构上升",
+      "allowed_modes": [
+        "structural"
+      ]
+    }
+  ],
+  "decision_order": [
+    "无有序轴→not_applicable",
+    "重要相反内部发展→mixed；总量另存measurement",
+    "无重要相反发展且明确稳定→unchanged",
+    "同口径明确变化→increase/decrease",
+    "剩余方向不足→unknown"
+  ],
+  "notes": [
+    "不新增positive/negative；certainty、conditionality和lifecycle独立存储",
+    "unknown不表示零；unchanged允许近似稳定但阈值必须来自源或版本化标注规则",
+    "来源互相矛盾用unknown加conflicting_sources，不当作mixed"
+  ]
+}

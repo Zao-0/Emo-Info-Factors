@@ -1,0 +1,15 @@
+{
+  "model_policy": {
+    "qwen3.5-omni-plus-realtime": {
+      "reason": "User explicitly requested no further use of these two realtime models; preserve all historical assignments and request evidence.",
+      "recorded_at": "2026-11-02T13:10:24.717627+08:00",
+      "status": "disabled_by_user"
+    },
+    "qwen3.8-omni-flash-realtime": {
+      "reason": "User explicitly requested no further use of these two realtime models; preserve all historical assignments and request evidence.",
+      "recorded_at": "2026-11-02T13:10:24.717627+08:00",
+      "status": "disabled_by_user"
+    }
+  },
+  "schema_version": "bilinote-model-policy/0.1.0"
+}

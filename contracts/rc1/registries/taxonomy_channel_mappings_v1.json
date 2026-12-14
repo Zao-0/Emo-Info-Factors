@@ -1,0 +1,3084 @@
+{
+  "registry_namespace": "finlm.ontology",
+  "registry_id": "taxonomy_channel_mappings",
+  "registry_version": "1.0.0-rc1",
+  "entries": [
+    {
+      "rule_id": "map_performance_report__revenue",
+      "event_type": "performance_report",
+      "event_subtypes": [
+        "periodic_results",
+        "earnings_guidance",
+        "results_restatement"
+      ],
+      "channel_id": "revenue",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "revenue"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_performance_report__profitability",
+      "event_type": "performance_report",
+      "event_subtypes": [
+        "periodic_results",
+        "earnings_guidance",
+        "results_restatement"
+      ],
+      "channel_id": "profitability",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "profit_margin",
+          "earnings_estimate"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_performance_report__cash_flow",
+      "event_type": "performance_report",
+      "event_subtypes": [
+        "periodic_results",
+        "earnings_guidance",
+        "results_restatement"
+      ],
+      "channel_id": "cash_flow",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "operating_cash_flow"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_revenue_update__revenue",
+      "event_type": "revenue_update",
+      "event_subtypes": [
+        "revenue_measurement",
+        "sales_measurement"
+      ],
+      "channel_id": "revenue",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "revenue"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_revenue_update__pricing",
+      "event_type": "revenue_update",
+      "event_subtypes": [
+        "revenue_measurement",
+        "sales_measurement"
+      ],
+      "channel_id": "pricing",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "price_change"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_revenue_update__demand",
+      "event_type": "revenue_update",
+      "event_subtypes": [
+        "revenue_measurement",
+        "sales_measurement"
+      ],
+      "channel_id": "demand",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "order_volume"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_profit_update__profitability",
+      "event_type": "profit_update",
+      "event_subtypes": [
+        "profit_measurement",
+        "margin_measurement",
+        "impairment"
+      ],
+      "channel_id": "profitability",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "profit_margin",
+          "earnings_estimate"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_profit_update__cost",
+      "event_type": "profit_update",
+      "event_subtypes": [
+        "profit_measurement",
+        "margin_measurement",
+        "impairment"
+      ],
+      "channel_id": "cost",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "cost_change"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_cash_update__cash_flow",
+      "event_type": "cash_update",
+      "event_subtypes": [
+        "cash_flow_measurement",
+        "working_capital_update"
+      ],
+      "channel_id": "cash_flow",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "operating_cash_flow"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_cash_update__liquidity",
+      "event_type": "cash_update",
+      "event_subtypes": [
+        "cash_flow_measurement",
+        "working_capital_update"
+      ],
+      "channel_id": "liquidity",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "cash_balance"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_demand_update__demand",
+      "event_type": "demand_update",
+      "event_subtypes": [
+        "order_measurement",
+        "order_contract",
+        "demand_guidance"
+      ],
+      "channel_id": "demand",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "order_volume"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_demand_update__revenue",
+      "event_type": "demand_update",
+      "event_subtypes": [
+        "order_measurement",
+        "order_contract",
+        "demand_guidance"
+      ],
+      "channel_id": "revenue",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "revenue"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_production_update__production",
+      "event_type": "production_update",
+      "event_subtypes": [
+        "production_measurement",
+        "production_plan"
+      ],
+      "channel_id": "production",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "production_volume"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_production_update__supply_availability",
+      "event_type": "production_update",
+      "event_subtypes": [
+        "production_measurement",
+        "production_plan"
+      ],
+      "channel_id": "supply_availability",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "supply_volume"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_capacity_update__capacity",
+      "event_type": "capacity_update",
+      "event_subtypes": [
+        "capacity_measurement",
+        "capacity_plan",
+        "capacity_guidance"
+      ],
+      "channel_id": "capacity",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "capacity_change"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_capacity_update__capital_expenditure",
+      "event_type": "capacity_update",
+      "event_subtypes": [
+        "capacity_measurement",
+        "capacity_plan",
+        "capacity_guidance"
+      ],
+      "channel_id": "capital_expenditure",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "capex"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_facility_action__capacity",
+      "event_type": "facility_action",
+      "event_subtypes": [
+        "factory_opening",
+        "factory_closure",
+        "facility_suspension",
+        "facility_restart"
+      ],
+      "channel_id": "capacity",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "capacity_change"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_facility_action__production",
+      "event_type": "facility_action",
+      "event_subtypes": [
+        "factory_opening",
+        "factory_closure",
+        "facility_suspension",
+        "facility_restart"
+      ],
+      "channel_id": "production",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "production_volume"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_facility_action__operational_risk",
+      "event_type": "facility_action",
+      "event_subtypes": [
+        "factory_opening",
+        "factory_closure",
+        "facility_suspension",
+        "facility_restart"
+      ],
+      "channel_id": "operational_risk",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "outage_duration"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_inventory_update__inventory",
+      "event_type": "inventory_update",
+      "event_subtypes": [
+        "inventory_measurement",
+        "inventory_writeoff"
+      ],
+      "channel_id": "inventory",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "inventory_level"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_inventory_update__cost",
+      "event_type": "inventory_update",
+      "event_subtypes": [
+        "inventory_measurement",
+        "inventory_writeoff"
+      ],
+      "channel_id": "cost",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "cost_change"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_price_update__pricing",
+      "event_type": "price_update",
+      "event_subtypes": [
+        "price_measurement",
+        "pricing_review",
+        "price_contract"
+      ],
+      "channel_id": "pricing",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "price_change"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_cost_update__cost",
+      "event_type": "cost_update",
+      "event_subtypes": [
+        "cost_measurement",
+        "cost_guidance"
+      ],
+      "channel_id": "cost",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "cost_change"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_cost_update__profitability",
+      "event_type": "cost_update",
+      "event_subtypes": [
+        "cost_measurement",
+        "cost_guidance"
+      ],
+      "channel_id": "profitability",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "profit_margin",
+          "earnings_estimate"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_utilization_update__capacity_utilization",
+      "event_type": "utilization_update",
+      "event_subtypes": [
+        "utilization_measurement"
+      ],
+      "channel_id": "capacity_utilization",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "utilization_rate"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_customer_action__customer_base",
+      "event_type": "customer_action",
+      "event_subtypes": [
+        "customer_acquisition",
+        "customer_loss",
+        "customer_contract"
+      ],
+      "channel_id": "customer_base",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "customer_count"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_customer_action__customer_risk",
+      "event_type": "customer_action",
+      "event_subtypes": [
+        "customer_acquisition",
+        "customer_loss",
+        "customer_contract"
+      ],
+      "channel_id": "customer_risk",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "customer_concentration"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_customer_action__demand",
+      "event_type": "customer_action",
+      "event_subtypes": [
+        "customer_acquisition",
+        "customer_loss",
+        "customer_contract"
+      ],
+      "channel_id": "demand",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "order_volume"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_customer_composition_update__customer_composition",
+      "event_type": "customer_composition_update",
+      "event_subtypes": [
+        "customer_segment_entry",
+        "channel_model_transition"
+      ],
+      "channel_id": "customer_composition",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "categorical_transition",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "segment_share"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_customer_composition_update__customer_base",
+      "event_type": "customer_composition_update",
+      "event_subtypes": [
+        "customer_segment_entry",
+        "channel_model_transition"
+      ],
+      "channel_id": "customer_base",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "customer_count"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_customer_composition_update__business_model",
+      "event_type": "customer_composition_update",
+      "event_subtypes": [
+        "customer_segment_entry",
+        "channel_model_transition"
+      ],
+      "channel_id": "business_model",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "categorical_transition",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "subscription_share"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_customer_risk_update__customer_risk",
+      "event_type": "customer_risk_update",
+      "event_subtypes": [
+        "payment_deterioration",
+        "concentration_update",
+        "purchase_review"
+      ],
+      "channel_id": "customer_risk",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "customer_concentration"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_customer_risk_update__demand",
+      "event_type": "customer_risk_update",
+      "event_subtypes": [
+        "payment_deterioration",
+        "concentration_update",
+        "purchase_review"
+      ],
+      "channel_id": "demand",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "order_volume"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_supplier_action__strategic_relationship",
+      "event_type": "supplier_action",
+      "event_subtypes": [
+        "supplier_onboarding",
+        "supplier_termination",
+        "supply_contract"
+      ],
+      "channel_id": "strategic_relationship",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "categorical_transition",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "partner_count"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_supplier_action__supplier_risk",
+      "event_type": "supplier_action",
+      "event_subtypes": [
+        "supplier_onboarding",
+        "supplier_termination",
+        "supply_contract"
+      ],
+      "channel_id": "supplier_risk",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "supplier_concentration"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_supplier_action__supply_availability",
+      "event_type": "supplier_action",
+      "event_subtypes": [
+        "supplier_onboarding",
+        "supplier_termination",
+        "supply_contract"
+      ],
+      "channel_id": "supply_availability",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "supply_volume"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_supply_chain_update__supply_availability",
+      "event_type": "supply_chain_update",
+      "event_subtypes": [
+        "supply_disruption",
+        "logistics_disruption",
+        "supply_restoration"
+      ],
+      "channel_id": "supply_availability",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "supply_volume"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_supply_chain_update__supplier_risk",
+      "event_type": "supply_chain_update",
+      "event_subtypes": [
+        "supply_disruption",
+        "logistics_disruption",
+        "supply_restoration"
+      ],
+      "channel_id": "supplier_risk",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "supplier_concentration"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_supply_chain_update__cost",
+      "event_type": "supply_chain_update",
+      "event_subtypes": [
+        "supply_disruption",
+        "logistics_disruption",
+        "supply_restoration"
+      ],
+      "channel_id": "cost",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "cost_change"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_business_expansion__market_access",
+      "event_type": "business_expansion",
+      "event_subtypes": [
+        "market_entry",
+        "distribution_channel_launch",
+        "market_exit"
+      ],
+      "channel_id": "market_access",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "accessible_markets"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_business_expansion__customer_base",
+      "event_type": "business_expansion",
+      "event_subtypes": [
+        "market_entry",
+        "distribution_channel_launch",
+        "market_exit"
+      ],
+      "channel_id": "customer_base",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "customer_count"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_product_action__product_portfolio",
+      "event_type": "product_action",
+      "event_subtypes": [
+        "product_launch",
+        "product_discontinuation",
+        "product_recall"
+      ],
+      "channel_id": "product_portfolio",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "categorical_transition",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "product_count"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_product_action__technology_capability",
+      "event_type": "product_action",
+      "event_subtypes": [
+        "product_launch",
+        "product_discontinuation",
+        "product_recall"
+      ],
+      "channel_id": "technology_capability",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "benchmark_performance"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_product_action__operational_risk",
+      "event_type": "product_action",
+      "event_subtypes": [
+        "product_launch",
+        "product_discontinuation",
+        "product_recall"
+      ],
+      "channel_id": "operational_risk",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "outage_duration"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_technology_update__technology_capability",
+      "event_type": "technology_update",
+      "event_subtypes": [
+        "performance_demonstration",
+        "technology_milestone",
+        "technology_failure"
+      ],
+      "channel_id": "technology_capability",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "benchmark_performance"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_research_action__research_resources",
+      "event_type": "research_action",
+      "event_subtypes": [
+        "research_facility_creation",
+        "research_program",
+        "research_spending_update"
+      ],
+      "channel_id": "research_resources",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "research_spending"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_research_action__capital_expenditure",
+      "event_type": "research_action",
+      "event_subtypes": [
+        "research_facility_creation",
+        "research_program",
+        "research_spending_update"
+      ],
+      "channel_id": "capital_expenditure",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "capex"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_intellectual_property_action__technology_capability",
+      "event_type": "intellectual_property_action",
+      "event_subtypes": [
+        "patent_grant",
+        "license_agreement",
+        "license_termination"
+      ],
+      "channel_id": "technology_capability",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "benchmark_performance"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_intellectual_property_action__strategic_relationship",
+      "event_type": "intellectual_property_action",
+      "event_subtypes": [
+        "patent_grant",
+        "license_agreement",
+        "license_termination"
+      ],
+      "channel_id": "strategic_relationship",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "categorical_transition",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "partner_count"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_intellectual_property_action__legal_risk",
+      "event_type": "intellectual_property_action",
+      "event_subtypes": [
+        "patent_grant",
+        "license_agreement",
+        "license_termination"
+      ],
+      "channel_id": "legal_risk",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "claim_amount"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_workforce_action__workforce",
+      "event_type": "workforce_action",
+      "event_subtypes": [
+        "hiring",
+        "layoffs",
+        "headcount_measurement",
+        "labour_dispute"
+      ],
+      "channel_id": "workforce",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "headcount_change"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_workforce_action__cost",
+      "event_type": "workforce_action",
+      "event_subtypes": [
+        "hiring",
+        "layoffs",
+        "headcount_measurement",
+        "labour_dispute"
+      ],
+      "channel_id": "cost",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "cost_change"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_workforce_action__operational_risk",
+      "event_type": "workforce_action",
+      "event_subtypes": [
+        "hiring",
+        "layoffs",
+        "headcount_measurement",
+        "labour_dispute"
+      ],
+      "channel_id": "operational_risk",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "outage_duration"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_organization_action__organizational_structure",
+      "event_type": "organization_action",
+      "event_subtypes": [
+        "brand_creation",
+        "unit_creation",
+        "unit_reorganization",
+        "unit_dissolution"
+      ],
+      "channel_id": "organizational_structure",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "categorical_transition",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "new_brand_count"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_management_action__governance_structure",
+      "event_type": "management_action",
+      "event_subtypes": [
+        "executive_appointment",
+        "executive_departure",
+        "executive_replacement"
+      ],
+      "channel_id": "governance_structure",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "categorical_transition",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "board_member_count"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_governance_action__governance_structure",
+      "event_type": "governance_action",
+      "event_subtypes": [
+        "board_reconstitution",
+        "control_rights_change",
+        "governance_policy"
+      ],
+      "channel_id": "governance_structure",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "categorical_transition",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "board_member_count"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_ma_action__organizational_structure",
+      "event_type": "ma_action",
+      "event_subtypes": [
+        "acquisition",
+        "merger",
+        "divestiture",
+        "spin_off"
+      ],
+      "channel_id": "organizational_structure",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "categorical_transition",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "new_brand_count"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_ma_action__strategic_relationship",
+      "event_type": "ma_action",
+      "event_subtypes": [
+        "acquisition",
+        "merger",
+        "divestiture",
+        "spin_off"
+      ],
+      "channel_id": "strategic_relationship",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "categorical_transition",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "partner_count"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_ma_action__liquidity",
+      "event_type": "ma_action",
+      "event_subtypes": [
+        "acquisition",
+        "merger",
+        "divestiture",
+        "spin_off"
+      ],
+      "channel_id": "liquidity",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "cash_balance"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_partnership_action__strategic_relationship",
+      "event_type": "partnership_action",
+      "event_subtypes": [
+        "partnership_agreement",
+        "partnership_termination",
+        "joint_venture_formation"
+      ],
+      "channel_id": "strategic_relationship",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "categorical_transition",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "partner_count"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_financing_action__debt",
+      "event_type": "financing_action",
+      "event_subtypes": [
+        "debt_issuance",
+        "credit_facility",
+        "debt_refinancing",
+        "equity_issuance"
+      ],
+      "channel_id": "debt",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "debt_balance"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_financing_action__liquidity",
+      "event_type": "financing_action",
+      "event_subtypes": [
+        "debt_issuance",
+        "credit_facility",
+        "debt_refinancing",
+        "equity_issuance"
+      ],
+      "channel_id": "liquidity",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "cash_balance"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_financing_action__equity_share_count",
+      "event_type": "financing_action",
+      "event_subtypes": [
+        "debt_issuance",
+        "credit_facility",
+        "debt_refinancing",
+        "equity_issuance"
+      ],
+      "channel_id": "equity_share_count",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "share_count"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_capital_allocation__capital_distribution",
+      "event_type": "capital_allocation",
+      "event_subtypes": [
+        "share_buyback",
+        "dividend",
+        "investment_program",
+        "debt_repayment"
+      ],
+      "channel_id": "capital_distribution",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "distribution_amount"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_capital_allocation__capital_expenditure",
+      "event_type": "capital_allocation",
+      "event_subtypes": [
+        "share_buyback",
+        "dividend",
+        "investment_program",
+        "debt_repayment"
+      ],
+      "channel_id": "capital_expenditure",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "capex"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_capital_allocation__debt",
+      "event_type": "capital_allocation",
+      "event_subtypes": [
+        "share_buyback",
+        "dividend",
+        "investment_program",
+        "debt_repayment"
+      ],
+      "channel_id": "debt",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "debt_balance"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_capital_allocation__liquidity",
+      "event_type": "capital_allocation",
+      "event_subtypes": [
+        "share_buyback",
+        "dividend",
+        "investment_program",
+        "debt_repayment"
+      ],
+      "channel_id": "liquidity",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "cash_balance"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_distress_action__debt",
+      "event_type": "distress_action",
+      "event_subtypes": [
+        "payment_default",
+        "bankruptcy_filing",
+        "restructuring_agreement"
+      ],
+      "channel_id": "debt",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "debt_balance"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_distress_action__liquidity",
+      "event_type": "distress_action",
+      "event_subtypes": [
+        "payment_default",
+        "bankruptcy_filing",
+        "restructuring_agreement"
+      ],
+      "channel_id": "liquidity",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "cash_balance"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_distress_action__legal_risk",
+      "event_type": "distress_action",
+      "event_subtypes": [
+        "payment_default",
+        "bankruptcy_filing",
+        "restructuring_agreement"
+      ],
+      "channel_id": "legal_risk",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "claim_amount"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_legal_action__legal_risk",
+      "event_type": "legal_action",
+      "event_subtypes": [
+        "lawsuit_filing",
+        "legal_judgment",
+        "legal_settlement"
+      ],
+      "channel_id": "legal_risk",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "claim_amount"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_legal_action__cost",
+      "event_type": "legal_action",
+      "event_subtypes": [
+        "lawsuit_filing",
+        "legal_judgment",
+        "legal_settlement"
+      ],
+      "channel_id": "cost",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "cost_change"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_regulatory_action__regulatory_burden",
+      "event_type": "regulatory_action",
+      "event_subtypes": [
+        "rule_adoption",
+        "rule_repeal",
+        "permit_grant",
+        "permit_revocation",
+        "enforcement_investigation"
+      ],
+      "channel_id": "regulatory_burden",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "compliance_cost"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_regulatory_action__market_access",
+      "event_type": "regulatory_action",
+      "event_subtypes": [
+        "rule_adoption",
+        "rule_repeal",
+        "permit_grant",
+        "permit_revocation",
+        "enforcement_investigation"
+      ],
+      "channel_id": "market_access",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "accessible_markets"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_regulatory_action__legal_risk",
+      "event_type": "regulatory_action",
+      "event_subtypes": [
+        "rule_adoption",
+        "rule_repeal",
+        "permit_grant",
+        "permit_revocation",
+        "enforcement_investigation"
+      ],
+      "channel_id": "legal_risk",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "claim_amount"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_controversy_action__environmental_impact",
+      "event_type": "controversy_action",
+      "event_subtypes": [
+        "environmental_allegation"
+      ],
+      "channel_id": "environmental_impact",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "emissions"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_controversy_action__legal_risk",
+      "event_type": "controversy_action",
+      "event_subtypes": [
+        "environmental_allegation",
+        "social_allegation",
+        "governance_allegation"
+      ],
+      "channel_id": "legal_risk",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "claim_amount"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_controversy_action__operational_risk",
+      "event_type": "controversy_action",
+      "event_subtypes": [
+        "social_allegation"
+      ],
+      "channel_id": "operational_risk",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "outage_duration"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_controversy_action__governance_risk",
+      "event_type": "controversy_action",
+      "event_subtypes": [
+        "governance_allegation"
+      ],
+      "channel_id": "governance_risk",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "governance_risk_score"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_investigation_action__customer_risk",
+      "event_type": "investigation_action",
+      "event_subtypes": [
+        "customer_investigation"
+      ],
+      "channel_id": "customer_risk",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "customer_concentration"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_investigation_action__supplier_risk",
+      "event_type": "investigation_action",
+      "event_subtypes": [
+        "allegation_triggered_investigation",
+        "confirmed_supplier_violation"
+      ],
+      "channel_id": "supplier_risk",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "supplier_concentration"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_investigation_action__legal_risk",
+      "event_type": "investigation_action",
+      "event_subtypes": [
+        "customer_investigation",
+        "regulatory_investigation",
+        "internal_investigation",
+        "allegation_triggered_investigation",
+        "confirmed_supplier_violation"
+      ],
+      "channel_id": "legal_risk",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "claim_amount"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_investigation_action__strategic_relationship",
+      "event_type": "investigation_action",
+      "event_subtypes": [
+        "routine_supplier_review"
+      ],
+      "channel_id": "strategic_relationship",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "categorical_transition",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "partner_count"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_remediation_action__environmental_impact",
+      "event_type": "remediation_action",
+      "event_subtypes": [
+        "remediation_program",
+        "remediation_completion",
+        "controversy_resolution"
+      ],
+      "channel_id": "environmental_impact",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "emissions"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_remediation_action__operational_risk",
+      "event_type": "remediation_action",
+      "event_subtypes": [
+        "remediation_program",
+        "remediation_completion",
+        "controversy_resolution"
+      ],
+      "channel_id": "operational_risk",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "outage_duration"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_remediation_action__legal_risk",
+      "event_type": "remediation_action",
+      "event_subtypes": [
+        "remediation_program",
+        "remediation_completion",
+        "controversy_resolution"
+      ],
+      "channel_id": "legal_risk",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "claim_amount"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_sustainability_update__environmental_impact",
+      "event_type": "sustainability_update",
+      "event_subtypes": [
+        "emissions_measurement",
+        "sustainability_commitment"
+      ],
+      "channel_id": "environmental_impact",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "emissions"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_sustainability_update__capital_expenditure",
+      "event_type": "sustainability_update",
+      "event_subtypes": [
+        "emissions_measurement",
+        "sustainability_commitment"
+      ],
+      "channel_id": "capital_expenditure",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "capex"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_policy_communication__monetary_stance",
+      "event_type": "policy_communication",
+      "event_subtypes": [
+        "forward_guidance",
+        "policy_assessment"
+      ],
+      "channel_id": "monetary_stance",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "reserve_requirement_change"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_policy_communication__policy_rate",
+      "event_type": "policy_communication",
+      "event_subtypes": [
+        "forward_guidance",
+        "policy_assessment"
+      ],
+      "channel_id": "policy_rate",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "policy_rate_change"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_rate_action__policy_rate",
+      "event_type": "rate_action",
+      "event_subtypes": [
+        "policy_rate_setting"
+      ],
+      "channel_id": "policy_rate",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "policy_rate_change"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_rate_action__monetary_stance",
+      "event_type": "rate_action",
+      "event_subtypes": [
+        "policy_rate_setting"
+      ],
+      "channel_id": "monetary_stance",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "reserve_requirement_change"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_balance_sheet_action__monetary_stance",
+      "event_type": "balance_sheet_action",
+      "event_subtypes": [
+        "asset_purchase_program",
+        "asset_runoff_program",
+        "reserve_requirement_setting",
+        "liquidity_operation"
+      ],
+      "channel_id": "monetary_stance",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "reserve_requirement_change"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_balance_sheet_action__liquidity",
+      "event_type": "balance_sheet_action",
+      "event_subtypes": [
+        "asset_purchase_program",
+        "asset_runoff_program",
+        "reserve_requirement_setting",
+        "liquidity_operation"
+      ],
+      "channel_id": "liquidity",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "cash_balance"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_fiscal_action__fiscal_spending",
+      "event_type": "fiscal_action",
+      "event_subtypes": [
+        "budget_adoption",
+        "spending_program",
+        "subsidy_program"
+      ],
+      "channel_id": "fiscal_spending",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "fiscal_spending_change"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_fiscal_action__tax_burden",
+      "event_type": "fiscal_action",
+      "event_subtypes": [
+        "budget_adoption",
+        "spending_program",
+        "subsidy_program"
+      ],
+      "channel_id": "tax_burden",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "tax_rate_change"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_tax_action__tax_burden",
+      "event_type": "tax_action",
+      "event_subtypes": [
+        "tax_rate_setting",
+        "tax_base_revision"
+      ],
+      "channel_id": "tax_burden",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "tax_rate_change"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_tax_action__cost",
+      "event_type": "tax_action",
+      "event_subtypes": [
+        "tax_rate_setting",
+        "tax_base_revision"
+      ],
+      "channel_id": "cost",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "cost_change"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_trade_action__trade_barriers",
+      "event_type": "trade_action",
+      "event_subtypes": [
+        "tariff_setting",
+        "quota_setting",
+        "sanction_imposition",
+        "sanction_removal",
+        "trade_agreement"
+      ],
+      "channel_id": "trade_barriers",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "tariff_change"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_trade_action__market_access",
+      "event_type": "trade_action",
+      "event_subtypes": [
+        "tariff_setting",
+        "quota_setting",
+        "sanction_imposition",
+        "sanction_removal",
+        "trade_agreement"
+      ],
+      "channel_id": "market_access",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "accessible_markets"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_trade_action__cost",
+      "event_type": "trade_action",
+      "event_subtypes": [
+        "tariff_setting",
+        "quota_setting",
+        "sanction_imposition",
+        "sanction_removal",
+        "trade_agreement"
+      ],
+      "channel_id": "cost",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "cost_change"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_macro_release__macro_activity",
+      "event_type": "macro_release",
+      "event_subtypes": [
+        "activity_release"
+      ],
+      "channel_id": "macro_activity",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "gdp_growth"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_macro_release__inflation",
+      "event_type": "macro_release",
+      "event_subtypes": [
+        "inflation_release"
+      ],
+      "channel_id": "inflation",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "inflation_rate_change"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_macro_release__employment",
+      "event_type": "macro_release",
+      "event_subtypes": [
+        "employment_release"
+      ],
+      "channel_id": "employment",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "employment_change"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_commodity_update__commodity_pricing",
+      "event_type": "commodity_update",
+      "event_subtypes": [
+        "commodity_price_measurement",
+        "commodity_supply_update",
+        "commodity_inventory_update"
+      ],
+      "channel_id": "commodity_pricing",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "commodity_price_change"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_commodity_update__supply_availability",
+      "event_type": "commodity_update",
+      "event_subtypes": [
+        "commodity_price_measurement",
+        "commodity_supply_update",
+        "commodity_inventory_update"
+      ],
+      "channel_id": "supply_availability",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "supply_volume"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_commodity_update__inventory",
+      "event_type": "commodity_update",
+      "event_subtypes": [
+        "commodity_price_measurement",
+        "commodity_supply_update",
+        "commodity_inventory_update"
+      ],
+      "channel_id": "inventory",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "inventory_level"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_fx_update__fx_rate",
+      "event_type": "fx_update",
+      "event_subtypes": [
+        "fx_measurement",
+        "fx_policy_action"
+      ],
+      "channel_id": "fx_rate",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "fx_quote_change"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_fx_update__monetary_stance",
+      "event_type": "fx_update",
+      "event_subtypes": [
+        "fx_measurement",
+        "fx_policy_action"
+      ],
+      "channel_id": "monetary_stance",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "reserve_requirement_change"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_industry_update__demand",
+      "event_type": "industry_update",
+      "event_subtypes": [
+        "industry_demand_update",
+        "industry_capacity_update",
+        "industry_inventory_update",
+        "industry_consolidation"
+      ],
+      "channel_id": "demand",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "order_volume"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_industry_update__capacity",
+      "event_type": "industry_update",
+      "event_subtypes": [
+        "industry_demand_update",
+        "industry_capacity_update",
+        "industry_inventory_update",
+        "industry_consolidation"
+      ],
+      "channel_id": "capacity",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "capacity_change"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_industry_update__inventory",
+      "event_type": "industry_update",
+      "event_subtypes": [
+        "industry_demand_update",
+        "industry_capacity_update",
+        "industry_inventory_update",
+        "industry_consolidation"
+      ],
+      "channel_id": "inventory",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "inventory_level"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_industry_update__organizational_structure",
+      "event_type": "industry_update",
+      "event_subtypes": [
+        "industry_demand_update",
+        "industry_capacity_update",
+        "industry_inventory_update",
+        "industry_consolidation"
+      ],
+      "channel_id": "organizational_structure",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "categorical_transition",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "new_brand_count"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_geopolitical_action__operational_risk",
+      "event_type": "geopolitical_action",
+      "event_subtypes": [
+        "conflict_outbreak",
+        "ceasefire_agreement",
+        "diplomatic_agreement",
+        "transport_restriction"
+      ],
+      "channel_id": "operational_risk",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "outage_duration"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_geopolitical_action__trade_barriers",
+      "event_type": "geopolitical_action",
+      "event_subtypes": [
+        "conflict_outbreak",
+        "ceasefire_agreement",
+        "diplomatic_agreement",
+        "transport_restriction"
+      ],
+      "channel_id": "trade_barriers",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "tariff_change"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_geopolitical_action__supply_availability",
+      "event_type": "geopolitical_action",
+      "event_subtypes": [
+        "conflict_outbreak",
+        "ceasefire_agreement",
+        "diplomatic_agreement",
+        "transport_restriction"
+      ],
+      "channel_id": "supply_availability",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "supply_volume"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_disaster_action__operational_risk",
+      "event_type": "disaster_action",
+      "event_subtypes": [
+        "natural_disaster",
+        "public_health_emergency"
+      ],
+      "channel_id": "operational_risk",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "outage_duration"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_disaster_action__production",
+      "event_type": "disaster_action",
+      "event_subtypes": [
+        "natural_disaster",
+        "public_health_emergency"
+      ],
+      "channel_id": "production",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "production_volume"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_disaster_action__supply_availability",
+      "event_type": "disaster_action",
+      "event_subtypes": [
+        "natural_disaster",
+        "public_health_emergency"
+      ],
+      "channel_id": "supply_availability",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "supply_volume"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_narrative_update__narrative_intensity",
+      "event_type": "narrative_update",
+      "event_subtypes": [
+        "narrative_emergence",
+        "coverage_update"
+      ],
+      "channel_id": "narrative_intensity",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "mention_count"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_narrative_update__narrative_sentiment",
+      "event_type": "narrative_update",
+      "event_subtypes": [
+        "sentiment_report"
+      ],
+      "channel_id": "narrative_sentiment",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "sentiment_score"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_market_status_action__market_structure",
+      "event_type": "market_status_action",
+      "event_subtypes": [
+        "listing",
+        "delisting",
+        "trading_halt",
+        "trading_resumption",
+        "index_rebalance",
+        "stock_split",
+        "st_designation",
+        "st_removal",
+        "star_st_designation",
+        "star_st_removal",
+        "risk_warning_designation",
+        "risk_warning_removal"
+      ],
+      "channel_id": "market_structure",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "categorical_transition",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "lot_size"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_market_status_action__equity_share_count",
+      "event_type": "market_status_action",
+      "event_subtypes": [
+        "listing",
+        "delisting",
+        "trading_halt",
+        "trading_resumption",
+        "index_rebalance",
+        "stock_split"
+      ],
+      "channel_id": "equity_share_count",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "share_count"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_market_condition_update__market_liquidity",
+      "event_type": "market_condition_update",
+      "event_subtypes": [
+        "liquidity_measurement",
+        "volatility_measurement"
+      ],
+      "channel_id": "market_liquidity",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "market_depth"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_market_condition_update__market_volatility",
+      "event_type": "market_condition_update",
+      "event_subtypes": [
+        "liquidity_measurement",
+        "volatility_measurement"
+      ],
+      "channel_id": "market_volatility",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "volatility_change"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_analyst_rating_action__research_rating",
+      "event_type": "analyst_rating_action",
+      "event_subtypes": [
+        "rating_initiation",
+        "rating_upgrade",
+        "rating_downgrade"
+      ],
+      "channel_id": "research_rating",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "research_rating_score"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_analyst_estimate_action__valuation",
+      "event_type": "analyst_estimate_action",
+      "event_subtypes": [
+        "target_price_revision"
+      ],
+      "channel_id": "valuation",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "target_price_change"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_analyst_estimate_action__profitability",
+      "event_type": "analyst_estimate_action",
+      "event_subtypes": [
+        "earnings_estimate_revision"
+      ],
+      "channel_id": "profitability",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "profit_margin",
+          "earnings_estimate"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_analyst_estimate_action__revenue",
+      "event_type": "analyst_estimate_action",
+      "event_subtypes": [
+        "revenue_estimate_revision"
+      ],
+      "channel_id": "revenue",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "revenue"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_research_publication__narrative_sentiment",
+      "event_type": "research_publication",
+      "event_subtypes": [
+        "industry_outlook_revision",
+        "recommendation_publication"
+      ],
+      "channel_id": "narrative_sentiment",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "sentiment_score"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    },
+    {
+      "rule_id": "map_credit_rating_action__credit_risk",
+      "event_type": "credit_rating_action",
+      "event_subtypes": [
+        "credit_rating_initial",
+        "credit_rating_upgrade",
+        "credit_rating_downgrade",
+        "credit_outlook_revision",
+        "credit_watch_placement",
+        "credit_watch_removal"
+      ],
+      "channel_id": "credit_risk",
+      "eligibility": "candidate_only",
+      "activation": "存在该经济维度的直接陈述或单独登记并满足条件的推断规则",
+      "direction_source": "evidence_or_comparable_measurement",
+      "measurement_mapping": {
+        "eligible_metrics": [
+          "credit_spread"
+        ],
+        "require_same_scope_period_axis": true,
+        "missing_number": "retain_effect_with_empty_measurement_refs",
+        "copy_magnitude_to_other_channel": false
+      },
+      "provenance_policy": "observed_for_direct_axis_statement; inferred_for_semantic_effect; enriched_for_external_fact; derived_for_arithmetic_measurement",
+      "default_emission": false
+    }
+  ],
+  "rule_combination": "union_of_eligible_candidates_then_evidence_gate",
+  "inference_rules": [
+    {
+      "rule_id": "infer_capacity_to_potential_supply",
+      "from_channel": "capacity",
+      "to_channel": "supply_availability",
+      "conditions": [
+        "产能确实针对同一产品",
+        "标注潜在供给而非已交付产量"
+      ],
+      "direction": "preserve",
+      "magnitude": "do_not_copy",
+      "state": "inherit_conditional_or_planned"
+    },
+    {
+      "rule_id": "infer_input_price_to_cost",
+      "from_channel": "commodity_pricing",
+      "to_channel": "cost",
+      "conditions": [
+        "截止时刻可用的投入成本暴露",
+        "明确正向价格敏感性",
+        "相同原料等级基准或解释基准差异",
+        "以其他条件不变的成本压力表示"
+      ],
+      "direction": "preserve",
+      "magnitude": "proxy_only_not_total_cost",
+      "state": "conditional"
+    },
+    {
+      "rule_id": "infer_customer_concentration_risk",
+      "from_channel": "customer_base",
+      "to_channel": "customer_risk",
+      "conditions": [
+        "显式披露集中度相对基准提高",
+        "集中度作为风险代理并披露假设"
+      ],
+      "direction": "increase",
+      "magnitude": "proxy_only_not_risk_percentage",
+      "state": "inherit"
+    },
+    {
+      "rule_id": "infer_investigation_to_customer_risk",
+      "from_channel": "strategic_relationship",
+      "to_channel": "customer_risk",
+      "conditions": [
+        "具名具体负面指控或已确认违规触发核查；常规政策审查不满足",
+        "仅表述可能采购或留存风险"
+      ],
+      "direction": "increase",
+      "magnitude": "none",
+      "state": "conditional"
+    }
+  ],
+  "explicit_edges": [
+    {
+      "event_subtype": "investment_program",
+      "channel_id": "capacity",
+      "requires": "源另有明确产能信息"
+    },
+    {
+      "event_subtype": "capacity_plan",
+      "channel_id": "supply_availability",
+      "requires": "infer_capacity_to_potential_supply"
+    }
+  ]
+}

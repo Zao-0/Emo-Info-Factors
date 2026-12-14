@@ -1,0 +1,512 @@
+{
+  "ontology_version": "1.0.0-rc1",
+  "case_id": "object_and_participant_links",
+  "description": "SYNTHETIC / Government sanction targets and both acquisition participants can link directly",
+  "evidence": [
+    {
+      "record_id": "rec_evidence_sanction",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "evidence_id": "evd_sanction",
+      "document_id": "doc_sanction",
+      "outlet_id": "synthetic_fixture",
+      "provenance_root_id": "root_sanction",
+      "source_role": "supplied_document",
+      "source_version": "fixture-1",
+      "source_reference": "synthetic:sanction",
+      "text": "政府对示例公司实施具名制裁。",
+      "content_sha256": "9ff04290910db86ebad703e1c95c1b467a165f39d45ecc09e9186256a42e2939"
+    },
+    {
+      "record_id": "rec_evidence_acquisition",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "evidence_id": "evd_acquisition",
+      "document_id": "doc_acquisition",
+      "outlet_id": "synthetic_fixture",
+      "provenance_root_id": "root_acquisition",
+      "source_role": "supplied_document",
+      "source_version": "fixture-1",
+      "source_reference": "synthetic:acquisition",
+      "text": "收购方收购示例公司。",
+      "content_sha256": "8ab1b58cf6b251582c930c48ed65a90f43be3c660d4483b4bb7097114ae58fd7"
+    },
+    {
+      "record_id": "rec_evidence_acquisition_buyer",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "evidence_id": "evd_acquisition_buyer",
+      "document_id": "doc_acquisition_buyer",
+      "outlet_id": "synthetic_fixture",
+      "provenance_root_id": "root_acquisition_buyer",
+      "source_role": "supplied_document",
+      "source_version": "fixture-1",
+      "source_reference": "synthetic:acquisition_buyer",
+      "text": "示例公司收购政府持有资产。",
+      "content_sha256": "dc10e58b70fe620882211e03d1d96e84e17f8f94bc631c790941410d1203ae38"
+    }
+  ],
+  "entities": [
+    {
+      "record_id": "rec_entity_company",
+      "known_from": "2024-03-20T08:00:00Z",
+      "available_at": "2024-03-20T08:00:00Z",
+      "entity_id": "ent_company",
+      "name": "示例上市公司",
+      "entity_type": "listed_company",
+      "parent_entity_ids": [],
+      "industry_ids": [],
+      "security_ids": [
+        "sec_company"
+      ]
+    },
+    {
+      "record_id": "rec_entity_government",
+      "known_from": "2024-03-20T08:00:00Z",
+      "available_at": "2024-03-20T08:00:00Z",
+      "entity_id": "ent_government",
+      "name": "示例政府",
+      "entity_type": "government",
+      "parent_entity_ids": [],
+      "industry_ids": [],
+      "security_ids": []
+    }
+  ],
+  "security_mappings": [
+    {
+      "record_id": "rec_security_company",
+      "known_from": "2024-03-20T08:00:00Z",
+      "available_at": "2024-03-20T08:00:00Z",
+      "security_id": "sec_company",
+      "entity_id": "ent_company",
+      "symbol": "COMPANY.FIXTURE",
+      "exchange_mic": "XSHG",
+      "currency": "CNY",
+      "valid_from": {
+        "precision": "year",
+        "value": "2020"
+      },
+      "valid_to": null
+    }
+  ],
+  "relationships": [],
+  "exposures": [],
+  "snapshots": [
+    {
+      "snapshot_id": "snp_entity",
+      "version": "2024Q2-fixture-v1",
+      "kind": "entity",
+      "known_from": "2024-03-31T23:00:00Z",
+      "available_at": "2024-03-31T23:00:00Z",
+      "member_record_ids": [
+        "rec_entity_company",
+        "rec_entity_government"
+      ]
+    },
+    {
+      "snapshot_id": "snp_relationship",
+      "version": "2024Q2-fixture-v1",
+      "kind": "relationship",
+      "known_from": "2024-03-31T23:00:00Z",
+      "available_at": "2024-03-31T23:00:00Z",
+      "member_record_ids": []
+    },
+    {
+      "snapshot_id": "snp_exposure",
+      "version": "2024Q2-fixture-v1",
+      "kind": "exposure",
+      "known_from": "2024-03-31T23:00:00Z",
+      "available_at": "2024-03-31T23:00:00Z",
+      "member_record_ids": []
+    },
+    {
+      "snapshot_id": "snp_security_mapping",
+      "version": "2024Q2-fixture-v1",
+      "kind": "security_mapping",
+      "known_from": "2024-03-31T23:00:00Z",
+      "available_at": "2024-03-31T23:00:00Z",
+      "member_record_ids": [
+        "rec_security_company"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "record_id": "rec_event_sanction",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_id": "evt_sanction",
+      "document_id": "doc_sanction",
+      "driver_ids": [],
+      "industry_ids": [],
+      "related_entity_ids": [],
+      "taxonomy": {
+        "event_family": "fiscal_trade",
+        "event_type": "trade_action",
+        "event_subtype": "sanction_imposition"
+      },
+      "actor_entity_ids": [
+        "ent_government"
+      ],
+      "object_entity_ids": [
+        "ent_company"
+      ],
+      "scope": {
+        "entity_ids": [
+          "ent_government"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "statement": "政府对示例公司实施具名制裁。",
+      "assertion_status": "reported_fact",
+      "lifecycle_stage": "formal_announcement",
+      "state": "actual",
+      "economic_action_id": "act_5979689e08c8515512bea524",
+      "measurements": [],
+      "evidence_ids": [
+        "evd_sanction"
+      ]
+    },
+    {
+      "record_id": "rec_event_acquisition",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_id": "evt_acquisition",
+      "document_id": "doc_acquisition",
+      "driver_ids": [],
+      "industry_ids": [],
+      "related_entity_ids": [],
+      "taxonomy": {
+        "event_family": "corporate_transactions",
+        "event_type": "ma_action",
+        "event_subtype": "acquisition"
+      },
+      "actor_entity_ids": [
+        "ent_government"
+      ],
+      "object_entity_ids": [
+        "ent_company"
+      ],
+      "scope": {
+        "entity_ids": [
+          "ent_government"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "statement": "收购方收购示例公司。",
+      "assertion_status": "reported_fact",
+      "lifecycle_stage": "formal_announcement",
+      "state": "actual",
+      "economic_action_id": "act_c1557799f4876604776b8f0d",
+      "measurements": [],
+      "evidence_ids": [
+        "evd_acquisition"
+      ]
+    },
+    {
+      "record_id": "rec_event_acquisition_buyer",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_id": "evt_acquisition_buyer",
+      "document_id": "doc_acquisition_buyer",
+      "driver_ids": [],
+      "industry_ids": [],
+      "related_entity_ids": [],
+      "taxonomy": {
+        "event_family": "corporate_transactions",
+        "event_type": "ma_action",
+        "event_subtype": "acquisition"
+      },
+      "actor_entity_ids": [
+        "ent_company"
+      ],
+      "object_entity_ids": [
+        "ent_government"
+      ],
+      "scope": {
+        "entity_ids": [
+          "ent_company"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "statement": "示例公司收购政府持有资产。",
+      "assertion_status": "reported_fact",
+      "lifecycle_stage": "formal_announcement",
+      "state": "actual",
+      "economic_action_id": "act_56c655466eee80c4aed1b6cd",
+      "measurements": [],
+      "evidence_ids": [
+        "evd_acquisition_buyer"
+      ]
+    }
+  ],
+  "effects": [],
+  "actions": [
+    {
+      "record_id": "rec_action_sanction",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "economic_action_id": "act_5979689e08c8515512bea524",
+      "identity": {
+        "actor_entity_ids": [
+          "ent_government"
+        ],
+        "object_entity_ids": [
+          "ent_company"
+        ],
+        "event_type": "trade_action",
+        "event_subtype": "sanction_imposition",
+        "scope_key": "{\"business_units\": [], \"entity_ids\": [\"ent_government\"], \"metric_basis\": \"stated source metric\", \"period\": \"2024 report period\", \"products\": [], \"regions\": [], \"segments\": []}",
+        "occurrence_key": "source-action:sanction"
+      },
+      "identity_fingerprint": "5979689e08c8515512bea524855cddb47e2cd545ea2940062926f3a2fac9f2a7",
+      "identity_status": "resolved",
+      "identity_evidence_ids": [
+        "evd_sanction"
+      ],
+      "identity_explanation": "同一主体、动作、对象、范围与具名源动作锚点；数值和转载机构不参与身份计算",
+      "event_ids": [
+        "evt_sanction"
+      ]
+    },
+    {
+      "record_id": "rec_action_acquisition",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "economic_action_id": "act_c1557799f4876604776b8f0d",
+      "identity": {
+        "actor_entity_ids": [
+          "ent_government"
+        ],
+        "object_entity_ids": [
+          "ent_company"
+        ],
+        "event_type": "ma_action",
+        "event_subtype": "acquisition",
+        "scope_key": "{\"business_units\": [], \"entity_ids\": [\"ent_government\"], \"metric_basis\": \"stated source metric\", \"period\": \"2024 report period\", \"products\": [], \"regions\": [], \"segments\": []}",
+        "occurrence_key": "source-action:acquisition"
+      },
+      "identity_fingerprint": "c1557799f4876604776b8f0dd21a32d73684f09889b96ca907c018d3fdf566cd",
+      "identity_status": "resolved",
+      "identity_evidence_ids": [
+        "evd_acquisition"
+      ],
+      "identity_explanation": "同一主体、动作、对象、范围与具名源动作锚点；数值和转载机构不参与身份计算",
+      "event_ids": [
+        "evt_acquisition"
+      ]
+    },
+    {
+      "record_id": "rec_action_acquisition_buyer",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "economic_action_id": "act_56c655466eee80c4aed1b6cd",
+      "identity": {
+        "actor_entity_ids": [
+          "ent_company"
+        ],
+        "object_entity_ids": [
+          "ent_government"
+        ],
+        "event_type": "ma_action",
+        "event_subtype": "acquisition",
+        "scope_key": "{\"business_units\": [], \"entity_ids\": [\"ent_company\"], \"metric_basis\": \"stated source metric\", \"period\": \"2024 report period\", \"products\": [], \"regions\": [], \"segments\": []}",
+        "occurrence_key": "source-action:acquisition_buyer"
+      },
+      "identity_fingerprint": "56c655466eee80c4aed1b6cd6f3f7a7ece7c6961292de9e59bd5d5be641c5812",
+      "identity_status": "resolved",
+      "identity_evidence_ids": [
+        "evd_acquisition_buyer"
+      ],
+      "identity_explanation": "同一主体、动作、对象、范围与具名源动作锚点；数值和转载机构不参与身份计算",
+      "event_ids": [
+        "evt_acquisition_buyer"
+      ]
+    }
+  ],
+  "clusters": [
+    {
+      "record_id": "rec_cluster_0",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_cluster_id": "clu_action_0",
+      "economic_action_id": "act_5979689e08c8515512bea524",
+      "event_ids": [
+        "evt_sanction"
+      ],
+      "report_evidence_ids": [
+        "evd_sanction"
+      ],
+      "counts": {
+        "report_count": 1,
+        "unique_outlet_count": 1,
+        "provenance_root_count": 1,
+        "independent_action_count": 1
+      }
+    },
+    {
+      "record_id": "rec_cluster_1",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_cluster_id": "clu_action_1",
+      "economic_action_id": "act_c1557799f4876604776b8f0d",
+      "event_ids": [
+        "evt_acquisition"
+      ],
+      "report_evidence_ids": [
+        "evd_acquisition"
+      ],
+      "counts": {
+        "report_count": 1,
+        "unique_outlet_count": 1,
+        "provenance_root_count": 1,
+        "independent_action_count": 1
+      }
+    },
+    {
+      "record_id": "rec_cluster_2",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_cluster_id": "clu_action_2",
+      "economic_action_id": "act_56c655466eee80c4aed1b6cd",
+      "event_ids": [
+        "evt_acquisition_buyer"
+      ],
+      "report_evidence_ids": [
+        "evd_acquisition_buyer"
+      ],
+      "counts": {
+        "report_count": 1,
+        "unique_outlet_count": 1,
+        "provenance_root_count": 1,
+        "independent_action_count": 1
+      }
+    }
+  ],
+  "episodes": [],
+  "links": [
+    {
+      "record_id": "rec_link_sanction",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "link_id": "lnk_sanction",
+      "event_id": "evt_sanction",
+      "target_entity_id": "ent_company",
+      "security_id": "sec_company",
+      "event_role": "direct",
+      "linkage_method": "direct_entity",
+      "decision_cutoff": "2024-04-02T15:59:59.999999Z",
+      "availability_mode": "public_information_replay",
+      "snapshot_ids": [
+        "snp_entity",
+        "snp_relationship",
+        "snp_exposure",
+        "snp_security_mapping"
+      ],
+      "support_record_ids": [
+        "rec_entity_company",
+        "rec_security_company"
+      ],
+      "scope": {
+        "entity_ids": [
+          "ent_government"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "rule_id": "link_direct_entity_v1",
+      "explanation": "按本体登记规则及所引用的时点证据纳入目标资产候选集；不自动判断经济效应或证券回报"
+    },
+    {
+      "record_id": "rec_link_acquisition_target",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "link_id": "lnk_acquisition_target",
+      "event_id": "evt_acquisition",
+      "target_entity_id": "ent_company",
+      "security_id": "sec_company",
+      "event_role": "direct",
+      "linkage_method": "direct_entity",
+      "decision_cutoff": "2024-04-02T15:59:59.999999Z",
+      "availability_mode": "public_information_replay",
+      "snapshot_ids": [
+        "snp_entity",
+        "snp_relationship",
+        "snp_exposure",
+        "snp_security_mapping"
+      ],
+      "support_record_ids": [
+        "rec_entity_company",
+        "rec_security_company"
+      ],
+      "scope": {
+        "entity_ids": [
+          "ent_government"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "rule_id": "link_direct_entity_v1",
+      "explanation": "按本体登记规则及所引用的时点证据纳入目标资产候选集；不自动判断经济效应或证券回报"
+    },
+    {
+      "record_id": "rec_link_acquisition_buyer",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "link_id": "lnk_acquisition_buyer",
+      "event_id": "evt_acquisition_buyer",
+      "target_entity_id": "ent_company",
+      "security_id": "sec_company",
+      "event_role": "direct",
+      "linkage_method": "direct_entity",
+      "decision_cutoff": "2024-04-02T15:59:59.999999Z",
+      "availability_mode": "public_information_replay",
+      "snapshot_ids": [
+        "snp_entity",
+        "snp_relationship",
+        "snp_exposure",
+        "snp_security_mapping"
+      ],
+      "support_record_ids": [
+        "rec_entity_company",
+        "rec_security_company"
+      ],
+      "scope": {
+        "entity_ids": [
+          "ent_company"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "rule_id": "link_direct_entity_v1",
+      "explanation": "按本体登记规则及所引用的时点证据纳入目标资产候选集；不自动判断经济效应或证券回报"
+    }
+  ]
+}

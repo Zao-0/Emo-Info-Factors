@@ -1,0 +1,39 @@
+# 05 — Market Data and Traditional Factor Engine
+
+Read `00_PROJECT_SPEC.md`, `factor_definition.schema.json`, `market_context.schema.json`, `security_mapping.schema.json`, and the RC1 target convention.
+
+Implement market-data ingestion, market-context preparation, and an interpretable traditional-factor engine independent of proprietary factor libraries.
+
+Initial raw equity fields should support:
+
+```text
+open
+high
+low
+close
+volume
+amount
+turnover
+```
+
+Build approximately 100 initial interpretable market-statistics factors.
+
+Window/rolling-derived factors should remain approximately no more than 30% of the initial library.
+
+Every factor must have a schema-valid definition including required fields, formula, lookback, missing-value policy, normalization policy, interpretation, type, and version.
+
+Do not embed factor definitions repeatedly in daily rows.
+
+Initial China universe should support Shanghai A shares including STAR Market, with configurable exclusion policies for ST/*ST, new listings, long suspensions, and delisted securities.
+
+Preserve the distinction between engineering `current_survivors_mvp` and rigorous point-in-time universe membership.
+
+Keep US universe configuration flexible; do not silently interpret Nasdaq as Nasdaq-100.
+
+Implement a separate Market Context Universe containing configurable equity indices, index futures, commodity futures, rates/bond indicators, FX pairs, currency indices, and volatility indicators.
+
+Continuous futures must preserve active contract, roll state, continuous-return methodology, and roll-method version. Avoid synthetic roll jumps and future-aware back-adjustment leakage.
+
+Respect cross-market information cutoffs.
+
+Use an explicit corporate-action adjustment convention and versioned trading calendars.

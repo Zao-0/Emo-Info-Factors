@@ -1,0 +1,1397 @@
+{
+  "ontology_version": "1.0.0-rc1",
+  "case_id": "analyst_research_actions",
+  "description": "SYNTHETIC / Formal rating, valuation and research actions retain categorical and scalar distinctions",
+  "evidence": [
+    {
+      "record_id": "rec_evidence_rating_initiation",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "evidence_id": "evd_rating_initiation",
+      "document_id": "doc_rating_initiation",
+      "outlet_id": "synthetic_fixture",
+      "provenance_root_id": "root_rating_initiation",
+      "source_role": "supplied_document",
+      "source_version": "fixture-1",
+      "source_reference": "synthetic:rating_initiation",
+      "text": "研究机构正式执行rating_initiation；不自动生成市场叙事方向。",
+      "content_sha256": "63500c8431b30e21cd6bc94ae520aaeb1cc32d5f034490a2f583ba3242a7d834"
+    },
+    {
+      "record_id": "rec_evidence_rating_upgrade",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "evidence_id": "evd_rating_upgrade",
+      "document_id": "doc_rating_upgrade",
+      "outlet_id": "synthetic_fixture",
+      "provenance_root_id": "root_rating_upgrade",
+      "source_role": "supplied_document",
+      "source_version": "fixture-1",
+      "source_reference": "synthetic:rating_upgrade",
+      "text": "研究机构正式执行rating_upgrade；不自动生成市场叙事方向。",
+      "content_sha256": "7cae4ae1079decdb2beee68269b7286ecf205e5e48962e1e531a526de3f97229"
+    },
+    {
+      "record_id": "rec_evidence_rating_downgrade",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "evidence_id": "evd_rating_downgrade",
+      "document_id": "doc_rating_downgrade",
+      "outlet_id": "synthetic_fixture",
+      "provenance_root_id": "root_rating_downgrade",
+      "source_role": "supplied_document",
+      "source_version": "fixture-1",
+      "source_reference": "synthetic:rating_downgrade",
+      "text": "研究机构正式执行rating_downgrade；不自动生成市场叙事方向。",
+      "content_sha256": "3eb851713026dfb1f80d64bd205362e7dcaeecbe0d35f7db4bfe3982f9687256"
+    },
+    {
+      "record_id": "rec_evidence_target_price_revision",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "evidence_id": "evd_target_price_revision",
+      "document_id": "doc_target_price_revision",
+      "outlet_id": "synthetic_fixture",
+      "provenance_root_id": "root_target_price_revision",
+      "source_role": "supplied_document",
+      "source_version": "fixture-1",
+      "source_reference": "synthetic:target_price_revision",
+      "text": "研究机构将指定预测同比口径下调5%；为分析师预测，不是公司已实现业绩。",
+      "content_sha256": "4e380527a6cb1d19b75c786b72dc55e800e2ac41302edf839453b971072e6b42"
+    },
+    {
+      "record_id": "rec_evidence_earnings_estimate_revision",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "evidence_id": "evd_earnings_estimate_revision",
+      "document_id": "doc_earnings_estimate_revision",
+      "outlet_id": "synthetic_fixture",
+      "provenance_root_id": "root_earnings_estimate_revision",
+      "source_role": "supplied_document",
+      "source_version": "fixture-1",
+      "source_reference": "synthetic:earnings_estimate_revision",
+      "text": "研究机构将指定预测同比口径下调5%；为分析师预测，不是公司已实现业绩。",
+      "content_sha256": "4e380527a6cb1d19b75c786b72dc55e800e2ac41302edf839453b971072e6b42"
+    },
+    {
+      "record_id": "rec_evidence_revenue_estimate_revision",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "evidence_id": "evd_revenue_estimate_revision",
+      "document_id": "doc_revenue_estimate_revision",
+      "outlet_id": "synthetic_fixture",
+      "provenance_root_id": "root_revenue_estimate_revision",
+      "source_role": "supplied_document",
+      "source_version": "fixture-1",
+      "source_reference": "synthetic:revenue_estimate_revision",
+      "text": "研究机构将指定预测同比口径下调5%；为分析师预测，不是公司已实现业绩。",
+      "content_sha256": "4e380527a6cb1d19b75c786b72dc55e800e2ac41302edf839453b971072e6b42"
+    },
+    {
+      "record_id": "rec_evidence_industry_outlook_revision",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "evidence_id": "evd_industry_outlook_revision",
+      "document_id": "doc_industry_outlook_revision",
+      "outlet_id": "synthetic_fixture",
+      "provenance_root_id": "root_industry_outlook_revision",
+      "source_role": "supplied_document",
+      "source_version": "fixture-1",
+      "source_reference": "synthetic:industry_outlook_revision",
+      "text": "研究机构发布更乐观的行业展望/经济研究建议。",
+      "content_sha256": "0964aacee96f42e6c76ce15690bf4d27990047a8f40cba907c091e1815035a3e"
+    },
+    {
+      "record_id": "rec_evidence_recommendation_publication",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "evidence_id": "evd_recommendation_publication",
+      "document_id": "doc_recommendation_publication",
+      "outlet_id": "synthetic_fixture",
+      "provenance_root_id": "root_recommendation_publication",
+      "source_role": "supplied_document",
+      "source_version": "fixture-1",
+      "source_reference": "synthetic:recommendation_publication",
+      "text": "研究机构发布更乐观的行业展望/经济研究建议。",
+      "content_sha256": "0964aacee96f42e6c76ce15690bf4d27990047a8f40cba907c091e1815035a3e"
+    }
+  ],
+  "entities": [
+    {
+      "record_id": "rec_entity_company",
+      "known_from": "2024-03-20T08:00:00Z",
+      "available_at": "2024-03-20T08:00:00Z",
+      "entity_id": "ent_company",
+      "name": "示例上市公司",
+      "entity_type": "listed_company",
+      "parent_entity_ids": [],
+      "industry_ids": [],
+      "security_ids": [
+        "sec_company"
+      ]
+    },
+    {
+      "record_id": "rec_entity_analyst",
+      "known_from": "2024-03-20T08:00:00Z",
+      "available_at": "2024-03-20T08:00:00Z",
+      "entity_id": "ent_analyst",
+      "name": "示例研究机构",
+      "entity_type": "organization",
+      "parent_entity_ids": [],
+      "industry_ids": [],
+      "security_ids": []
+    }
+  ],
+  "security_mappings": [
+    {
+      "record_id": "rec_security_company",
+      "known_from": "2024-03-20T08:00:00Z",
+      "available_at": "2024-03-20T08:00:00Z",
+      "security_id": "sec_company",
+      "entity_id": "ent_company",
+      "symbol": "COMPANY.FIXTURE",
+      "exchange_mic": "XSHG",
+      "currency": "CNY",
+      "valid_from": {
+        "precision": "year",
+        "value": "2020"
+      },
+      "valid_to": null
+    }
+  ],
+  "relationships": [],
+  "exposures": [],
+  "snapshots": [],
+  "events": [
+    {
+      "record_id": "rec_event_rating_initiation",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_id": "evt_rating_initiation",
+      "document_id": "doc_rating_initiation",
+      "driver_ids": [],
+      "industry_ids": [],
+      "related_entity_ids": [],
+      "taxonomy": {
+        "event_family": "research_ratings",
+        "event_type": "analyst_rating_action",
+        "event_subtype": "rating_initiation"
+      },
+      "actor_entity_ids": [
+        "ent_analyst"
+      ],
+      "object_entity_ids": [
+        "ent_company"
+      ],
+      "scope": {
+        "entity_ids": [
+          "ent_analyst"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "statement": "研究机构正式执行rating_initiation；不自动生成市场叙事方向。",
+      "assertion_status": "reported_fact",
+      "lifecycle_stage": "formal_announcement",
+      "state": "actual",
+      "economic_action_id": "act_7d7fc6389807238ce081fd68",
+      "measurements": [
+        {
+          "measurement_id": "msr_rating_initiation",
+          "metric": "analyst_rating",
+          "value": "rating_initiation",
+          "unit": {
+            "code": "category"
+          },
+          "value_type": "categorical",
+          "scope": {
+            "entity_ids": [
+              "ent_analyst"
+            ],
+            "products": [],
+            "regions": [],
+            "business_units": [],
+            "segments": [],
+            "metric_basis": "stated source metric",
+            "period": "2024 report period"
+          },
+          "period": {
+            "kind": "unspecified",
+            "label": "2024 report period"
+          },
+          "evidence_ids": [
+            "evd_rating_initiation"
+          ],
+          "provenance": {
+            "source_type": "observed",
+            "evidence_ids": [
+              "evd_rating_initiation"
+            ],
+            "assumptions": [],
+            "dependency_record_ids": []
+          }
+        }
+      ],
+      "evidence_ids": [
+        "evd_rating_initiation"
+      ]
+    },
+    {
+      "record_id": "rec_event_rating_upgrade",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_id": "evt_rating_upgrade",
+      "document_id": "doc_rating_upgrade",
+      "driver_ids": [],
+      "industry_ids": [],
+      "related_entity_ids": [],
+      "taxonomy": {
+        "event_family": "research_ratings",
+        "event_type": "analyst_rating_action",
+        "event_subtype": "rating_upgrade"
+      },
+      "actor_entity_ids": [
+        "ent_analyst"
+      ],
+      "object_entity_ids": [
+        "ent_company"
+      ],
+      "scope": {
+        "entity_ids": [
+          "ent_analyst"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "statement": "研究机构正式执行rating_upgrade；不自动生成市场叙事方向。",
+      "assertion_status": "reported_fact",
+      "lifecycle_stage": "formal_announcement",
+      "state": "actual",
+      "economic_action_id": "act_6799dbc7a0ccb8e11a3e4033",
+      "measurements": [
+        {
+          "measurement_id": "msr_rating_upgrade",
+          "metric": "analyst_rating",
+          "value": "Hold -> Buy",
+          "unit": {
+            "code": "category"
+          },
+          "value_type": "categorical",
+          "scope": {
+            "entity_ids": [
+              "ent_analyst"
+            ],
+            "products": [],
+            "regions": [],
+            "business_units": [],
+            "segments": [],
+            "metric_basis": "stated source metric",
+            "period": "2024 report period"
+          },
+          "period": {
+            "kind": "unspecified",
+            "label": "2024 report period"
+          },
+          "evidence_ids": [
+            "evd_rating_upgrade"
+          ],
+          "provenance": {
+            "source_type": "observed",
+            "evidence_ids": [
+              "evd_rating_upgrade"
+            ],
+            "assumptions": [],
+            "dependency_record_ids": []
+          }
+        }
+      ],
+      "evidence_ids": [
+        "evd_rating_upgrade"
+      ]
+    },
+    {
+      "record_id": "rec_event_rating_downgrade",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_id": "evt_rating_downgrade",
+      "document_id": "doc_rating_downgrade",
+      "driver_ids": [],
+      "industry_ids": [],
+      "related_entity_ids": [],
+      "taxonomy": {
+        "event_family": "research_ratings",
+        "event_type": "analyst_rating_action",
+        "event_subtype": "rating_downgrade"
+      },
+      "actor_entity_ids": [
+        "ent_analyst"
+      ],
+      "object_entity_ids": [
+        "ent_company"
+      ],
+      "scope": {
+        "entity_ids": [
+          "ent_analyst"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "statement": "研究机构正式执行rating_downgrade；不自动生成市场叙事方向。",
+      "assertion_status": "reported_fact",
+      "lifecycle_stage": "formal_announcement",
+      "state": "actual",
+      "economic_action_id": "act_1e0b54a024437f7203a983f5",
+      "measurements": [
+        {
+          "measurement_id": "msr_rating_downgrade",
+          "metric": "analyst_rating",
+          "value": "rating_downgrade",
+          "unit": {
+            "code": "category"
+          },
+          "value_type": "categorical",
+          "scope": {
+            "entity_ids": [
+              "ent_analyst"
+            ],
+            "products": [],
+            "regions": [],
+            "business_units": [],
+            "segments": [],
+            "metric_basis": "stated source metric",
+            "period": "2024 report period"
+          },
+          "period": {
+            "kind": "unspecified",
+            "label": "2024 report period"
+          },
+          "evidence_ids": [
+            "evd_rating_downgrade"
+          ],
+          "provenance": {
+            "source_type": "observed",
+            "evidence_ids": [
+              "evd_rating_downgrade"
+            ],
+            "assumptions": [],
+            "dependency_record_ids": []
+          }
+        }
+      ],
+      "evidence_ids": [
+        "evd_rating_downgrade"
+      ]
+    },
+    {
+      "record_id": "rec_event_target_price_revision",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_id": "evt_target_price_revision",
+      "document_id": "doc_target_price_revision",
+      "driver_ids": [],
+      "industry_ids": [],
+      "related_entity_ids": [],
+      "taxonomy": {
+        "event_family": "research_ratings",
+        "event_type": "analyst_estimate_action",
+        "event_subtype": "target_price_revision"
+      },
+      "actor_entity_ids": [
+        "ent_analyst"
+      ],
+      "object_entity_ids": [
+        "ent_company"
+      ],
+      "scope": {
+        "entity_ids": [
+          "ent_company"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "target_price_revision",
+        "period": "2024 report period"
+      },
+      "statement": "研究机构将指定预测同比口径下调5%；为分析师预测，不是公司已实现业绩。",
+      "assertion_status": "expectation",
+      "lifecycle_stage": "formal_announcement",
+      "state": "expected",
+      "economic_action_id": "act_717639cd83e9edb6d377b069",
+      "measurements": [
+        {
+          "measurement_id": "msr_target_price_revision",
+          "metric": "target_price_change",
+          "value": -5,
+          "unit": {
+            "code": "percent"
+          },
+          "value_type": "relative_change",
+          "scope": {
+            "entity_ids": [
+              "ent_company"
+            ],
+            "products": [],
+            "regions": [],
+            "business_units": [],
+            "segments": [],
+            "metric_basis": "target_price_revision",
+            "period": "2024 report period"
+          },
+          "period": {
+            "kind": "unspecified",
+            "label": "2024 report period"
+          },
+          "evidence_ids": [
+            "evd_target_price_revision"
+          ],
+          "provenance": {
+            "source_type": "observed",
+            "evidence_ids": [
+              "evd_target_price_revision"
+            ],
+            "assumptions": [],
+            "dependency_record_ids": []
+          }
+        }
+      ],
+      "evidence_ids": [
+        "evd_target_price_revision"
+      ]
+    },
+    {
+      "record_id": "rec_event_earnings_estimate_revision",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_id": "evt_earnings_estimate_revision",
+      "document_id": "doc_earnings_estimate_revision",
+      "driver_ids": [],
+      "industry_ids": [],
+      "related_entity_ids": [],
+      "taxonomy": {
+        "event_family": "research_ratings",
+        "event_type": "analyst_estimate_action",
+        "event_subtype": "earnings_estimate_revision"
+      },
+      "actor_entity_ids": [
+        "ent_analyst"
+      ],
+      "object_entity_ids": [
+        "ent_company"
+      ],
+      "scope": {
+        "entity_ids": [
+          "ent_company"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "earnings_estimate_revision",
+        "period": "2024 report period"
+      },
+      "statement": "研究机构将指定预测同比口径下调5%；为分析师预测，不是公司已实现业绩。",
+      "assertion_status": "expectation",
+      "lifecycle_stage": "formal_announcement",
+      "state": "expected",
+      "economic_action_id": "act_76900d130815be46b57969c2",
+      "measurements": [
+        {
+          "measurement_id": "msr_earnings_estimate_revision",
+          "metric": "earnings_estimate",
+          "value": -5,
+          "unit": {
+            "code": "percent"
+          },
+          "value_type": "relative_change",
+          "scope": {
+            "entity_ids": [
+              "ent_company"
+            ],
+            "products": [],
+            "regions": [],
+            "business_units": [],
+            "segments": [],
+            "metric_basis": "earnings_estimate_revision",
+            "period": "2024 report period"
+          },
+          "period": {
+            "kind": "unspecified",
+            "label": "2024 report period"
+          },
+          "evidence_ids": [
+            "evd_earnings_estimate_revision"
+          ],
+          "provenance": {
+            "source_type": "observed",
+            "evidence_ids": [
+              "evd_earnings_estimate_revision"
+            ],
+            "assumptions": [],
+            "dependency_record_ids": []
+          }
+        }
+      ],
+      "evidence_ids": [
+        "evd_earnings_estimate_revision"
+      ]
+    },
+    {
+      "record_id": "rec_event_revenue_estimate_revision",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_id": "evt_revenue_estimate_revision",
+      "document_id": "doc_revenue_estimate_revision",
+      "driver_ids": [],
+      "industry_ids": [],
+      "related_entity_ids": [],
+      "taxonomy": {
+        "event_family": "research_ratings",
+        "event_type": "analyst_estimate_action",
+        "event_subtype": "revenue_estimate_revision"
+      },
+      "actor_entity_ids": [
+        "ent_analyst"
+      ],
+      "object_entity_ids": [
+        "ent_company"
+      ],
+      "scope": {
+        "entity_ids": [
+          "ent_company"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "revenue_estimate_revision",
+        "period": "2024 report period"
+      },
+      "statement": "研究机构将指定预测同比口径下调5%；为分析师预测，不是公司已实现业绩。",
+      "assertion_status": "expectation",
+      "lifecycle_stage": "formal_announcement",
+      "state": "expected",
+      "economic_action_id": "act_a87a90b3bf37241150a0b6fa",
+      "measurements": [
+        {
+          "measurement_id": "msr_revenue_estimate_revision",
+          "metric": "revenue",
+          "value": -5,
+          "unit": {
+            "code": "percent"
+          },
+          "value_type": "relative_change",
+          "scope": {
+            "entity_ids": [
+              "ent_company"
+            ],
+            "products": [],
+            "regions": [],
+            "business_units": [],
+            "segments": [],
+            "metric_basis": "revenue_estimate_revision",
+            "period": "2024 report period"
+          },
+          "period": {
+            "kind": "unspecified",
+            "label": "2024 report period"
+          },
+          "evidence_ids": [
+            "evd_revenue_estimate_revision"
+          ],
+          "provenance": {
+            "source_type": "observed",
+            "evidence_ids": [
+              "evd_revenue_estimate_revision"
+            ],
+            "assumptions": [],
+            "dependency_record_ids": []
+          }
+        }
+      ],
+      "evidence_ids": [
+        "evd_revenue_estimate_revision"
+      ]
+    },
+    {
+      "record_id": "rec_event_industry_outlook_revision",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_id": "evt_industry_outlook_revision",
+      "document_id": "doc_industry_outlook_revision",
+      "driver_ids": [],
+      "industry_ids": [],
+      "related_entity_ids": [],
+      "taxonomy": {
+        "event_family": "research_ratings",
+        "event_type": "research_publication",
+        "event_subtype": "industry_outlook_revision"
+      },
+      "actor_entity_ids": [
+        "ent_analyst"
+      ],
+      "object_entity_ids": [
+        "ent_company"
+      ],
+      "scope": {
+        "entity_ids": [
+          "ent_analyst"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "statement": "研究机构发布更乐观的行业展望/经济研究建议。",
+      "assertion_status": "reported_fact",
+      "lifecycle_stage": "formal_announcement",
+      "state": "actual",
+      "economic_action_id": "act_07aa5e19b2a78b9532ab76cf",
+      "measurements": [],
+      "evidence_ids": [
+        "evd_industry_outlook_revision"
+      ]
+    },
+    {
+      "record_id": "rec_event_recommendation_publication",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_id": "evt_recommendation_publication",
+      "document_id": "doc_recommendation_publication",
+      "driver_ids": [],
+      "industry_ids": [],
+      "related_entity_ids": [],
+      "taxonomy": {
+        "event_family": "research_ratings",
+        "event_type": "research_publication",
+        "event_subtype": "recommendation_publication"
+      },
+      "actor_entity_ids": [
+        "ent_analyst"
+      ],
+      "object_entity_ids": [
+        "ent_company"
+      ],
+      "scope": {
+        "entity_ids": [
+          "ent_analyst"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "statement": "研究机构发布更乐观的行业展望/经济研究建议。",
+      "assertion_status": "reported_fact",
+      "lifecycle_stage": "formal_announcement",
+      "state": "actual",
+      "economic_action_id": "act_c2730f0f538b157d1991417e",
+      "measurements": [],
+      "evidence_ids": [
+        "evd_recommendation_publication"
+      ]
+    }
+  ],
+  "effects": [
+    {
+      "record_id": "rec_effect_rating_initiation",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "effect_id": "eff_rating_initiation",
+      "event_id": "evt_rating_initiation",
+      "channel_id": "research_rating",
+      "economic_direction": "unknown",
+      "direction_basis": "no_direction_evidence",
+      "direction_evidence_status": "insufficient",
+      "perspective": "source",
+      "entity_id": "ent_analyst",
+      "scope": {
+        "entity_ids": [
+          "ent_analyst"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "state": "actual",
+      "measurement_refs": [
+        {
+          "measurement_id": "msr_rating_initiation",
+          "role": "context"
+        }
+      ],
+      "components": [],
+      "provenance": {
+        "source_type": "observed",
+        "evidence_ids": [
+          "evd_rating_initiation"
+        ],
+        "assumptions": [],
+        "dependency_record_ids": []
+      }
+    },
+    {
+      "record_id": "rec_effect_rating_upgrade",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "effect_id": "eff_rating_upgrade",
+      "event_id": "evt_rating_upgrade",
+      "channel_id": "research_rating",
+      "economic_direction": "increase",
+      "direction_basis": "explicit_change",
+      "direction_evidence_status": "supported",
+      "perspective": "source",
+      "entity_id": "ent_analyst",
+      "scope": {
+        "entity_ids": [
+          "ent_analyst"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "state": "actual",
+      "measurement_refs": [
+        {
+          "measurement_id": "msr_rating_upgrade",
+          "role": "context"
+        }
+      ],
+      "components": [],
+      "provenance": {
+        "source_type": "observed",
+        "evidence_ids": [
+          "evd_rating_upgrade"
+        ],
+        "assumptions": [],
+        "dependency_record_ids": []
+      }
+    },
+    {
+      "record_id": "rec_effect_rating_downgrade",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "effect_id": "eff_rating_downgrade",
+      "event_id": "evt_rating_downgrade",
+      "channel_id": "research_rating",
+      "economic_direction": "decrease",
+      "direction_basis": "explicit_change",
+      "direction_evidence_status": "supported",
+      "perspective": "source",
+      "entity_id": "ent_analyst",
+      "scope": {
+        "entity_ids": [
+          "ent_analyst"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "state": "actual",
+      "measurement_refs": [
+        {
+          "measurement_id": "msr_rating_downgrade",
+          "role": "context"
+        }
+      ],
+      "components": [],
+      "provenance": {
+        "source_type": "observed",
+        "evidence_ids": [
+          "evd_rating_downgrade"
+        ],
+        "assumptions": [],
+        "dependency_record_ids": []
+      }
+    },
+    {
+      "record_id": "rec_effect_target_price_revision",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "effect_id": "eff_target_price_revision",
+      "event_id": "evt_target_price_revision",
+      "channel_id": "valuation",
+      "economic_direction": "decrease",
+      "direction_basis": "explicit_change",
+      "direction_evidence_status": "supported",
+      "perspective": "source",
+      "entity_id": "ent_analyst",
+      "scope": {
+        "entity_ids": [
+          "ent_company"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "target_price_revision",
+        "period": "2024 report period"
+      },
+      "state": "expected",
+      "measurement_refs": [
+        {
+          "measurement_id": "msr_target_price_revision",
+          "role": "direct"
+        }
+      ],
+      "components": [],
+      "provenance": {
+        "source_type": "observed",
+        "evidence_ids": [
+          "evd_target_price_revision"
+        ],
+        "assumptions": [],
+        "dependency_record_ids": []
+      }
+    },
+    {
+      "record_id": "rec_effect_earnings_estimate_revision",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "effect_id": "eff_earnings_estimate_revision",
+      "event_id": "evt_earnings_estimate_revision",
+      "channel_id": "profitability",
+      "economic_direction": "decrease",
+      "direction_basis": "explicit_change",
+      "direction_evidence_status": "supported",
+      "perspective": "source",
+      "entity_id": "ent_analyst",
+      "scope": {
+        "entity_ids": [
+          "ent_company"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "earnings_estimate_revision",
+        "period": "2024 report period"
+      },
+      "state": "expected",
+      "measurement_refs": [
+        {
+          "measurement_id": "msr_earnings_estimate_revision",
+          "role": "direct"
+        }
+      ],
+      "components": [],
+      "provenance": {
+        "source_type": "observed",
+        "evidence_ids": [
+          "evd_earnings_estimate_revision"
+        ],
+        "assumptions": [],
+        "dependency_record_ids": []
+      }
+    },
+    {
+      "record_id": "rec_effect_revenue_estimate_revision",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "effect_id": "eff_revenue_estimate_revision",
+      "event_id": "evt_revenue_estimate_revision",
+      "channel_id": "revenue",
+      "economic_direction": "decrease",
+      "direction_basis": "explicit_change",
+      "direction_evidence_status": "supported",
+      "perspective": "source",
+      "entity_id": "ent_analyst",
+      "scope": {
+        "entity_ids": [
+          "ent_company"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "revenue_estimate_revision",
+        "period": "2024 report period"
+      },
+      "state": "expected",
+      "measurement_refs": [
+        {
+          "measurement_id": "msr_revenue_estimate_revision",
+          "role": "direct"
+        }
+      ],
+      "components": [],
+      "provenance": {
+        "source_type": "observed",
+        "evidence_ids": [
+          "evd_revenue_estimate_revision"
+        ],
+        "assumptions": [],
+        "dependency_record_ids": []
+      }
+    },
+    {
+      "record_id": "rec_effect_industry_outlook_revision",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "effect_id": "eff_industry_outlook_revision",
+      "event_id": "evt_industry_outlook_revision",
+      "channel_id": "narrative_sentiment",
+      "economic_direction": "increase",
+      "direction_basis": "explicit_change",
+      "direction_evidence_status": "supported",
+      "perspective": "source",
+      "entity_id": "ent_analyst",
+      "scope": {
+        "entity_ids": [
+          "ent_analyst"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "state": "actual",
+      "measurement_refs": [],
+      "components": [],
+      "provenance": {
+        "source_type": "observed",
+        "evidence_ids": [
+          "evd_industry_outlook_revision"
+        ],
+        "assumptions": [],
+        "dependency_record_ids": []
+      }
+    },
+    {
+      "record_id": "rec_effect_recommendation_publication",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "effect_id": "eff_recommendation_publication",
+      "event_id": "evt_recommendation_publication",
+      "channel_id": "narrative_sentiment",
+      "economic_direction": "increase",
+      "direction_basis": "explicit_change",
+      "direction_evidence_status": "supported",
+      "perspective": "source",
+      "entity_id": "ent_analyst",
+      "scope": {
+        "entity_ids": [
+          "ent_analyst"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "state": "actual",
+      "measurement_refs": [],
+      "components": [],
+      "provenance": {
+        "source_type": "observed",
+        "evidence_ids": [
+          "evd_recommendation_publication"
+        ],
+        "assumptions": [],
+        "dependency_record_ids": []
+      }
+    }
+  ],
+  "actions": [
+    {
+      "record_id": "rec_action_rating_initiation",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "economic_action_id": "act_7d7fc6389807238ce081fd68",
+      "identity": {
+        "actor_entity_ids": [
+          "ent_analyst"
+        ],
+        "object_entity_ids": [
+          "ent_company"
+        ],
+        "event_type": "analyst_rating_action",
+        "event_subtype": "rating_initiation",
+        "scope_key": "{\"business_units\": [], \"entity_ids\": [\"ent_analyst\"], \"metric_basis\": \"stated source metric\", \"period\": \"2024 report period\", \"products\": [], \"regions\": [], \"segments\": []}",
+        "occurrence_key": "source-action:rating_initiation"
+      },
+      "identity_fingerprint": "7d7fc6389807238ce081fd68ea4f4ec84399e6477e13939b4952bb1ec137d856",
+      "identity_status": "resolved",
+      "identity_evidence_ids": [
+        "evd_rating_initiation"
+      ],
+      "identity_explanation": "同一主体、动作、对象、范围与具名源动作锚点；数值和转载机构不参与身份计算",
+      "event_ids": [
+        "evt_rating_initiation"
+      ]
+    },
+    {
+      "record_id": "rec_action_rating_upgrade",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "economic_action_id": "act_6799dbc7a0ccb8e11a3e4033",
+      "identity": {
+        "actor_entity_ids": [
+          "ent_analyst"
+        ],
+        "object_entity_ids": [
+          "ent_company"
+        ],
+        "event_type": "analyst_rating_action",
+        "event_subtype": "rating_upgrade",
+        "scope_key": "{\"business_units\": [], \"entity_ids\": [\"ent_analyst\"], \"metric_basis\": \"stated source metric\", \"period\": \"2024 report period\", \"products\": [], \"regions\": [], \"segments\": []}",
+        "occurrence_key": "source-action:rating_upgrade"
+      },
+      "identity_fingerprint": "6799dbc7a0ccb8e11a3e40339bb8220391310f24770675cf9580298b253b8181",
+      "identity_status": "resolved",
+      "identity_evidence_ids": [
+        "evd_rating_upgrade"
+      ],
+      "identity_explanation": "同一主体、动作、对象、范围与具名源动作锚点；数值和转载机构不参与身份计算",
+      "event_ids": [
+        "evt_rating_upgrade"
+      ]
+    },
+    {
+      "record_id": "rec_action_rating_downgrade",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "economic_action_id": "act_1e0b54a024437f7203a983f5",
+      "identity": {
+        "actor_entity_ids": [
+          "ent_analyst"
+        ],
+        "object_entity_ids": [
+          "ent_company"
+        ],
+        "event_type": "analyst_rating_action",
+        "event_subtype": "rating_downgrade",
+        "scope_key": "{\"business_units\": [], \"entity_ids\": [\"ent_analyst\"], \"metric_basis\": \"stated source metric\", \"period\": \"2024 report period\", \"products\": [], \"regions\": [], \"segments\": []}",
+        "occurrence_key": "source-action:rating_downgrade"
+      },
+      "identity_fingerprint": "1e0b54a024437f7203a983f527d5bca99995b4a9ecbec9eca9ecb9e1b0ef6887",
+      "identity_status": "resolved",
+      "identity_evidence_ids": [
+        "evd_rating_downgrade"
+      ],
+      "identity_explanation": "同一主体、动作、对象、范围与具名源动作锚点；数值和转载机构不参与身份计算",
+      "event_ids": [
+        "evt_rating_downgrade"
+      ]
+    },
+    {
+      "record_id": "rec_action_target_price_revision",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "economic_action_id": "act_717639cd83e9edb6d377b069",
+      "identity": {
+        "actor_entity_ids": [
+          "ent_analyst"
+        ],
+        "object_entity_ids": [
+          "ent_company"
+        ],
+        "event_type": "analyst_estimate_action",
+        "event_subtype": "target_price_revision",
+        "scope_key": "{\"business_units\": [], \"entity_ids\": [\"ent_company\"], \"metric_basis\": \"target_price_revision\", \"period\": \"2024 report period\", \"products\": [], \"regions\": [], \"segments\": []}",
+        "occurrence_key": "source-action:target_price_revision"
+      },
+      "identity_fingerprint": "717639cd83e9edb6d377b0694a00e203c884f6a4c5c4ceaf82a67b1405776ebb",
+      "identity_status": "resolved",
+      "identity_evidence_ids": [
+        "evd_target_price_revision"
+      ],
+      "identity_explanation": "同一主体、动作、对象、范围与具名源动作锚点；数值和转载机构不参与身份计算",
+      "event_ids": [
+        "evt_target_price_revision"
+      ]
+    },
+    {
+      "record_id": "rec_action_earnings_estimate_revision",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "economic_action_id": "act_76900d130815be46b57969c2",
+      "identity": {
+        "actor_entity_ids": [
+          "ent_analyst"
+        ],
+        "object_entity_ids": [
+          "ent_company"
+        ],
+        "event_type": "analyst_estimate_action",
+        "event_subtype": "earnings_estimate_revision",
+        "scope_key": "{\"business_units\": [], \"entity_ids\": [\"ent_company\"], \"metric_basis\": \"earnings_estimate_revision\", \"period\": \"2024 report period\", \"products\": [], \"regions\": [], \"segments\": []}",
+        "occurrence_key": "source-action:earnings_estimate_revision"
+      },
+      "identity_fingerprint": "76900d130815be46b57969c23b253d4b47c864f497df289a67dc75ba571bf0a0",
+      "identity_status": "resolved",
+      "identity_evidence_ids": [
+        "evd_earnings_estimate_revision"
+      ],
+      "identity_explanation": "同一主体、动作、对象、范围与具名源动作锚点；数值和转载机构不参与身份计算",
+      "event_ids": [
+        "evt_earnings_estimate_revision"
+      ]
+    },
+    {
+      "record_id": "rec_action_revenue_estimate_revision",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "economic_action_id": "act_a87a90b3bf37241150a0b6fa",
+      "identity": {
+        "actor_entity_ids": [
+          "ent_analyst"
+        ],
+        "object_entity_ids": [
+          "ent_company"
+        ],
+        "event_type": "analyst_estimate_action",
+        "event_subtype": "revenue_estimate_revision",
+        "scope_key": "{\"business_units\": [], \"entity_ids\": [\"ent_company\"], \"metric_basis\": \"revenue_estimate_revision\", \"period\": \"2024 report period\", \"products\": [], \"regions\": [], \"segments\": []}",
+        "occurrence_key": "source-action:revenue_estimate_revision"
+      },
+      "identity_fingerprint": "a87a90b3bf37241150a0b6fa87fcd558bdb78309130da041d3c38cb4270b823b",
+      "identity_status": "resolved",
+      "identity_evidence_ids": [
+        "evd_revenue_estimate_revision"
+      ],
+      "identity_explanation": "同一主体、动作、对象、范围与具名源动作锚点；数值和转载机构不参与身份计算",
+      "event_ids": [
+        "evt_revenue_estimate_revision"
+      ]
+    },
+    {
+      "record_id": "rec_action_industry_outlook_revision",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "economic_action_id": "act_07aa5e19b2a78b9532ab76cf",
+      "identity": {
+        "actor_entity_ids": [
+          "ent_analyst"
+        ],
+        "object_entity_ids": [
+          "ent_company"
+        ],
+        "event_type": "research_publication",
+        "event_subtype": "industry_outlook_revision",
+        "scope_key": "{\"business_units\": [], \"entity_ids\": [\"ent_analyst\"], \"metric_basis\": \"stated source metric\", \"period\": \"2024 report period\", \"products\": [], \"regions\": [], \"segments\": []}",
+        "occurrence_key": "source-action:industry_outlook_revision"
+      },
+      "identity_fingerprint": "07aa5e19b2a78b9532ab76cfb7408b63dd4f9d24bd840ea333ce5f6c105f77d1",
+      "identity_status": "resolved",
+      "identity_evidence_ids": [
+        "evd_industry_outlook_revision"
+      ],
+      "identity_explanation": "同一主体、动作、对象、范围与具名源动作锚点；数值和转载机构不参与身份计算",
+      "event_ids": [
+        "evt_industry_outlook_revision"
+      ]
+    },
+    {
+      "record_id": "rec_action_recommendation_publication",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "economic_action_id": "act_c2730f0f538b157d1991417e",
+      "identity": {
+        "actor_entity_ids": [
+          "ent_analyst"
+        ],
+        "object_entity_ids": [
+          "ent_company"
+        ],
+        "event_type": "research_publication",
+        "event_subtype": "recommendation_publication",
+        "scope_key": "{\"business_units\": [], \"entity_ids\": [\"ent_analyst\"], \"metric_basis\": \"stated source metric\", \"period\": \"2024 report period\", \"products\": [], \"regions\": [], \"segments\": []}",
+        "occurrence_key": "source-action:recommendation_publication"
+      },
+      "identity_fingerprint": "c2730f0f538b157d1991417eaf11cb6a07aabca7911b2fff73aa2c86aca57553",
+      "identity_status": "resolved",
+      "identity_evidence_ids": [
+        "evd_recommendation_publication"
+      ],
+      "identity_explanation": "同一主体、动作、对象、范围与具名源动作锚点；数值和转载机构不参与身份计算",
+      "event_ids": [
+        "evt_recommendation_publication"
+      ]
+    }
+  ],
+  "clusters": [
+    {
+      "record_id": "rec_cluster_0",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_cluster_id": "clu_action_0",
+      "economic_action_id": "act_7d7fc6389807238ce081fd68",
+      "event_ids": [
+        "evt_rating_initiation"
+      ],
+      "report_evidence_ids": [
+        "evd_rating_initiation"
+      ],
+      "counts": {
+        "report_count": 1,
+        "unique_outlet_count": 1,
+        "provenance_root_count": 1,
+        "independent_action_count": 1
+      }
+    },
+    {
+      "record_id": "rec_cluster_1",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_cluster_id": "clu_action_1",
+      "economic_action_id": "act_6799dbc7a0ccb8e11a3e4033",
+      "event_ids": [
+        "evt_rating_upgrade"
+      ],
+      "report_evidence_ids": [
+        "evd_rating_upgrade"
+      ],
+      "counts": {
+        "report_count": 1,
+        "unique_outlet_count": 1,
+        "provenance_root_count": 1,
+        "independent_action_count": 1
+      }
+    },
+    {
+      "record_id": "rec_cluster_2",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_cluster_id": "clu_action_2",
+      "economic_action_id": "act_1e0b54a024437f7203a983f5",
+      "event_ids": [
+        "evt_rating_downgrade"
+      ],
+      "report_evidence_ids": [
+        "evd_rating_downgrade"
+      ],
+      "counts": {
+        "report_count": 1,
+        "unique_outlet_count": 1,
+        "provenance_root_count": 1,
+        "independent_action_count": 1
+      }
+    },
+    {
+      "record_id": "rec_cluster_3",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_cluster_id": "clu_action_3",
+      "economic_action_id": "act_717639cd83e9edb6d377b069",
+      "event_ids": [
+        "evt_target_price_revision"
+      ],
+      "report_evidence_ids": [
+        "evd_target_price_revision"
+      ],
+      "counts": {
+        "report_count": 1,
+        "unique_outlet_count": 1,
+        "provenance_root_count": 1,
+        "independent_action_count": 1
+      }
+    },
+    {
+      "record_id": "rec_cluster_4",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_cluster_id": "clu_action_4",
+      "economic_action_id": "act_76900d130815be46b57969c2",
+      "event_ids": [
+        "evt_earnings_estimate_revision"
+      ],
+      "report_evidence_ids": [
+        "evd_earnings_estimate_revision"
+      ],
+      "counts": {
+        "report_count": 1,
+        "unique_outlet_count": 1,
+        "provenance_root_count": 1,
+        "independent_action_count": 1
+      }
+    },
+    {
+      "record_id": "rec_cluster_5",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_cluster_id": "clu_action_5",
+      "economic_action_id": "act_a87a90b3bf37241150a0b6fa",
+      "event_ids": [
+        "evt_revenue_estimate_revision"
+      ],
+      "report_evidence_ids": [
+        "evd_revenue_estimate_revision"
+      ],
+      "counts": {
+        "report_count": 1,
+        "unique_outlet_count": 1,
+        "provenance_root_count": 1,
+        "independent_action_count": 1
+      }
+    },
+    {
+      "record_id": "rec_cluster_6",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_cluster_id": "clu_action_6",
+      "economic_action_id": "act_07aa5e19b2a78b9532ab76cf",
+      "event_ids": [
+        "evt_industry_outlook_revision"
+      ],
+      "report_evidence_ids": [
+        "evd_industry_outlook_revision"
+      ],
+      "counts": {
+        "report_count": 1,
+        "unique_outlet_count": 1,
+        "provenance_root_count": 1,
+        "independent_action_count": 1
+      }
+    },
+    {
+      "record_id": "rec_cluster_7",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_cluster_id": "clu_action_7",
+      "economic_action_id": "act_c2730f0f538b157d1991417e",
+      "event_ids": [
+        "evt_recommendation_publication"
+      ],
+      "report_evidence_ids": [
+        "evd_recommendation_publication"
+      ],
+      "counts": {
+        "report_count": 1,
+        "unique_outlet_count": 1,
+        "provenance_root_count": 1,
+        "independent_action_count": 1
+      }
+    }
+  ],
+  "episodes": [],
+  "links": []
+}

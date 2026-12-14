@@ -1,0 +1,89 @@
+# 01A — Historical News Backfill
+
+## Current Chinese-only browser round (2026-09-13)
+
+For the current round, follow `config/luna_news_round.json` and
+`FinLM_00-07_prompts_RC1_aligned/01A_LUNA_WORKER.md`. These specialize the
+general historical module requirements below; English sources listed below
+remain future scope and must not be actively searched in this round.
+The controlling agent follows `LUNA_NEWS_SETUP.md` for native Luna dispatch and
+the two-minute/hourly monitoring schedule.
+
+- Sources: 同花顺 (`ths`), 财联社 (`cls`), 金十数据 (`jin10`), 格隆汇 (`gelonghui`).
+- Accept and preserve these Chinese outlets' explicit quotations/attribution to
+  Reuters, Bloomberg, or other English outlets without following the attribution
+  to collect from the English outlet. Attribute the saved document to its actual
+  Chinese publisher and use that document's publication/availability time.
+- Use Beijing time, `Asia/Shanghai` / UTC+08:00 (not CET), and a versioned A-share
+  SSE/SZSE trading calendar. For trading day D use the half-open window
+  `[previous trading day 12:00:00, D 12:00:00)` in Beijing time. Exactly noon belongs
+  to the following window. Include intervening weekends/holidays. Use a new rule
+  version `cn-a-share-noon-v1`, not the project's `local-eod-v1`.
+- `market_day_labels` still describes the publication date. Store the decision
+  trading day/window assignment in a separate, versioned collection manifest;
+  do not add fields to or reinterpret the frozen raw-news schema.
+- Use sequential browser UI search/navigation and read each rendered article.
+  No crawler, bulk fetch, hidden endpoints, direct HTTP scripts, or parallel page
+  collection. After saving each article, wait a random 2–8 seconds before the next
+  navigation/action. This is rate limiting, not permission to conceal automation
+  or bypass restrictions. Stop the affected source on access challenges.
+- Preserve the original visible text as far as legally permitted; do not replace
+  it with an LLM summary or fill gaps from memory. Retain publication, attribution,
+  update/correction, and provenance evidence. Record missing coverage explicitly.
+- Controller: GPT-5.6 Luna, reasoning `medium`; first health check 120 seconds
+  after instruction dispatch, then checks 3600 seconds apart until the round
+  ends. No repeated prompts while Luna is working. Escalate errors/blockers;
+  distinguish process liveness, observed progress, partial results and completion.
+- This setup does not authorize an automatic full-range backfill. Start each
+  bounded collection round with explicit dates, calendar and completion criteria.
+
+## General historical module contract
+
+Read `00_PROJECT_SPEC.md`, `FINALIZATION.md`, `SCHEMA_DESIGN_NOTES.md`, `schemas/raw_news.schema.json`, and the source registries before implementation.
+
+Implement the historical financial-news collection and storage module for the frozen research interval:
+
+```text
+2020-01-01 through 2026-09-01
+```
+
+Initial sources are:
+
+```text
+Chinese:
+同花顺
+财联社
+金十数据
+格隆汇
+
+English:
+Reuters
+Bloomberg
+The New York Times
+```
+
+The collector must remain semantically dumb. Its responsibility is to preserve what was published, by whom, when, and under what collection rule. It must NOT classify expected return, semantic channel, event taxonomy, entity relationships, or asset relevance.
+
+Produce records conforming exactly to `raw_news.schema.json`. Do not invent fields.
+
+Preserve original publication time plus the required normalized timezone representations, retrieval/availability information, language, source identity, content hash/revision lineage, legal full-text availability state, collection rule/version, systematic versus hotspot scope, and market-day labels.
+
+Historical coverage should include company, industry, macro, policy/regulation, technology, supply-chain, commodity, geopolitical, analyst/research, credit-rating, and major hotspot information where source coverage allows.
+
+Do not bypass paywalls, authentication, robots rules, or contractual access restrictions. If full text cannot legally be retained, preserve only the permitted metadata/content representation supported by the schema.
+
+Implement deterministic deduplication aids such as canonical URL handling and content hashing, but do not perform economic-event clustering here.
+
+Use resumable date/source partitions and coverage logs. Record failed fetches and missing coverage rather than silently dropping dates.
+
+Recommended raw layout:
+
+```text
+data/raw_news/YYYY/MM/DD/
+```
+
+with versioned collection metadata.
+
+Implement unit tests and bounded sample collection tests. Do not automatically launch the full 2020–2026 backfill unless explicitly requested.
+
+Acceptance requires schema-valid output, deterministic hashes/revision handling, timezone correctness including US DST, explicit coverage reports, and no semantic/return labeling.

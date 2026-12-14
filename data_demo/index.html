@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>FinML · 金融文本与行业映射</title>
+<style>
+:root{--ink:#152942;--muted:#596c7f;--line:#d8e1e8;--teal:#006b65;--sea:#12847d;--wash:#e7f5f1;--navy:#142c45;--amber:#8b4f08;--rust:#ad4834}
+*{box-sizing:border-box}
+body{margin:0;background:#f5f8fa;color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;color:inherit}
+button,summary,select{cursor:pointer}
+button{padding:0;border:none;background:none}
+button:hover,summary:hover{color:var(--teal)}
+button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #00a695;outline-offset:3px}
+button:disabled{cursor:default;opacity:.4}
+[hidden]{display:none!important}
+h1,h2,h3,p,blockquote{margin:0}
+h1{font-size:clamp(26px,3.2vw,36px);line-height:1.32;letter-spacing:-.7px}
+h2{font-size:23px;line-height:1.45}
+h3{font-size:15px}
+small,.small{font-size:13px}
+svg{flex-shrink:0;vertical-align:middle}
+code,.code,.num{font-family:Consolas,"SFMono-Regular",monospace;font-variant-numeric:tabular-nums}
+.wrap{max-width:1216px;margin:auto;padding:0 32px}
+header{background:white;border-bottom:1px solid var(--line)}
+.bar,.spread,.row,.brand,nav,.actions,.export,.filters,.jump{display:flex;align-items:center}
+.bar,.spread{justify-content:space-between;gap:16px}
+.bar{min-height:72px}
+.brand{gap:10px;white-space:nowrap}
+.brand b{font:700 24px/1 "Segoe UI",Arial;letter-spacing:-1px}
+.brand span{color:var(--muted);padding-left:14px;border-left:1px solid var(--line);margin-left:4px;font-size:13px}
+nav{gap:28px;align-self:stretch}
+nav button{font-size:15px;font-weight:600;position:relative;color:var(--muted);white-space:nowrap}
+nav button[aria-pressed=true]{color:var(--teal)}
+nav button[aria-pressed=true]:after{content:"";position:absolute;bottom:-24px;left:0;right:0;background:var(--sea);height:3px}
+nav .num{font-size:12px;margin-left:5px}
+.actions,.row{gap:10px}
+.export,.ghost,select{border:1px solid #cdd9e1;border-radius:7px;font-size:13px;background:white;padding:8px 14px;line-height:1.5;font-weight:600;gap:8px}
+.export:hover,.ghost:hover,select:hover{border-color:var(--sea);background:var(--wash)}
+.intro{margin:32px 0 24px}
+.intro p{margin-top:6px;color:var(--muted)}
+.eyebrow{color:var(--teal);font-size:12px;font-weight:700;letter-spacing:.12em;margin-bottom:7px}
+.panel{border:1px solid var(--line);border-radius:14px;background:white;overflow:hidden;box-shadow:0 2px 4px #13263604}
+.split{display:grid;grid-template-columns:278px minmax(0,1fr);gap:20px;align-items:start}
+.list-label{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);padding:15px 19px;background:#fafcfd;font-weight:600}
+.list button{display:flex;position:relative;align-items:center;gap:13px;width:100%;text-align:left;border-top:1px solid #e3e9ee;line-height:1.5;padding:15px 16px;min-height:80px}
+.list button:hover,.sample:hover{background:#f4f9f8}
+.list button[aria-pressed=true],.sample[aria-pressed=true]{background:var(--wash);box-shadow:inset 4px 0 0 var(--sea);color:var(--teal)}
+.list .code{font-size:13px;color:var(--muted)}
+.list button[aria-pressed=true] .code{color:var(--teal);font-weight:bold}
+.list b{display:block;font-size:15px}
+.list small{color:var(--muted);display:block;margin-top:4px}
+.list .arrow{margin-left:auto}
+.arrow{font-size:20px;line-height:1;color:var(--sea)}
+.content{padding:23px 28px}
+.head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--wash);color:var(--teal);font-size:12px;border-radius:5px;line-height:1.7;padding:2px 8px;font-weight:600;white-space:nowrap}
+.pill.gold{background:#fff1d9;color:var(--amber)}
+.pill.grey{background:#edf2f6;color:var(--muted)}
+.quote{background:#f3f7fa;border-left:3px solid #80a6bb;padding:12px 17px;margin:17px 0 20px;line-height:1.6;font-size:17px}
+.quote span{font-size:12px;color:var(--muted);margin-right:12px;white-space:nowrap}
+.flow{display:grid;grid-template-columns:minmax(150px,1.12fr) 9% minmax(115px,1fr) 9% minmax(145px,1.1fr);align-items:center;gap:0;margin:4px 0 20px}
+.source{display:flex;flex-direction:column;gap:7px}
+.source div,.fact,.target{border:1px solid var(--line);border-radius:8px;min-height:52px;text-align:center;padding:7px 9px}
+.source div{display:flex;justify-content:center;align-items:center;gap:9px;font-size:14px;flex-wrap:wrap;line-height:1.4}
+.source time{font-size:12px;color:var(--muted)}
+.fact,.target{padding:13px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:86px}
+.fact{background:var(--navy);color:white;border-color:var(--navy)}
+.fact small{color:#b5cde1}
+.target{background:var(--wash);border-color:#b1dfd4;color:var(--teal)}
+.target.wait{color:var(--amber);border-color:#f1d7ad;background:#fffaee}
+.flow strong{font-size:17px}
+.wire{width:100%;height:62px}
+.explain{display:grid;grid-template-columns:70px 1fr;gap:9px 14px;font-size:14px;line-height:1.75}
+.explain dt,.muted,.sub{color:var(--muted)}
+.explain dt{font-weight:600}
+.explain dd{margin:0}
+.explain .edge{color:var(--amber)}
+.jump{color:var(--teal);font-weight:600;gap:7px;font-size:13px;margin-top:5px;width:fit-content;text-align:left}
+.jump:hover{text-decoration:underline}
+.lineage{display:grid;grid-template-columns:repeat(4,1fr);column-gap:0;margin:20px 0 16px}
+.tick{border-top:1px solid #aec4d2;position:relative;padding-top:11px}
+.tick:before{position:absolute;content:"";height:8px;width:8px;border:2px solid white;border-radius:50%;background:#80a4b9;top:-6px;left:0}
+.tick:last-child:before{background:var(--sea)}
+.tick small,.tick b{display:block}
+.tick small{font-size:12px;color:var(--muted)}
+.tick b{font-size:14px;letter-spacing:.01em}
+.tick:last-child b{color:var(--teal)}
+details{border-top:1px solid var(--line)}
+summary{font-size:13px;font-weight:600;color:var(--teal);padding:13px 0 0}
+pre{border-radius:8px;color:#dff5f4;background:var(--navy);padding:17px;max-height:420px;overflow:auto;font:13px/1.7 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+footer{color:var(--muted);font-size:12px;margin-top:24px!important;padding-bottom:24px!important}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px}
+.stat{background:white;border:1px solid var(--line);padding:15px 20px;border-radius:10px}
+.stat b{font-size:25px;display:block;line-height:1.45}
+.stat small{color:var(--muted)}
+.stat:last-child{background:var(--navy);color:white;border-color:var(--navy)}
+.stat:last-child small{color:#c4d9ea}
+.tools{padding:15px 20px;flex-wrap:wrap}
+.search{position:relative;flex-grow:1;max-width:480px}
+.search input{width:100%;border:1px solid #cdd9e1;border-radius:7px;background:#fafcfd;padding:9px 12px 9px 39px;font-size:14px}
+.search svg{position:absolute;left:12px;top:13px;color:var(--muted)}
+.table-scroll{overflow:auto}
+table{border-collapse:collapse;text-align:left;width:100%;font-size:14px;white-space:nowrap}
+th,td{border-top:1px solid #e3e9ee;padding:11px 19px}
+th{font-size:13px;background:#f3f7fa;color:var(--muted)}
+tbody tr:hover{background:#f5faf9}
+td .num{font-size:12px;color:var(--muted);margin-left:9px}
+.countbar{display:inline-block;background:#e8eff2;width:clamp(80px,12vw,155px);border-radius:8px;overflow:hidden;vertical-align:middle;line-height:0;margin-right:12px}
+.countbar i{display:inline-block;background:#248f86;min-width:3px;height:8px;border-radius:8px}
+.path{color:#7d96a7;padding:0 7px}
+.notes{font-size:13px;color:var(--muted);margin:14px 1px}
+.filters{gap:7px;flex-wrap:wrap;margin-bottom:15px}
+.filters button{font-size:14px;padding:6px 15px;border:1px solid var(--line);background:white;border-radius:20px}
+.filters button[aria-pressed=true]{color:white;background:var(--navy);border-color:var(--navy)}
+.both{display:grid;align-items:start;gap:20px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.sample{width:100%;display:grid;grid-template-columns:46px minmax(0,1fr) 50px;text-align:left;align-items:center;gap:7px;padding:13px 16px;border-top:1px solid #e3e9ee;font-size:14px}
+.sample b{display:block;font-size:14px}
+.sample .sub{display:block;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;font-size:13px}
+.sample .num{color:var(--muted);font-size:13px}
+.score{font:700 17px/1.7 Consolas,monospace;text-align:center;border-radius:6px;background:#f1f4f7;color:var(--muted)}
+.pos{color:var(--rust);background:#fdf0eb}
+.neg{color:var(--teal);background:#e0f4ec}
+.review{position:sticky;top:18px}
+.review .quote{font-size:19px;margin-bottom:14px}
+.review .explain{grid-template-columns:65px 1fr}
+.scales{margin:17px 0 15px;border-block:1px solid var(--line);padding:14px 0}
+.metric{display:grid;grid-template-columns:91px 1fr 32px 60px;align-items:center;gap:10px;margin:7px 0;font-size:14px}
+.metric b{text-align:right;font-size:17px}
+.metric small{text-align:right;color:var(--muted);font-size:12px}
+.track{height:9px;background:#edf2f5;position:relative;border-radius:5px}
+.track i{position:absolute;top:0;height:100%;border-radius:4px}
+.signed:after{content:"";background:#728798;position:absolute;top:-3px;width:1px;height:15px;left:50%}
+@media(min-width:981px){nav button{align-self:stretch}nav button[aria-pressed=true]:after{bottom:0}}
+@media(max-width:980px){
+.wrap{padding-inline:22px}.bar{min-height:auto;flex-wrap:wrap;gap:0 12px;padding-top:14px}
+nav{order:3;width:100%;justify-content:center;gap:8vw}nav button{padding:13px 0 12px}nav button[aria-pressed=true]:after{bottom:0}
+.split{grid-template-columns:1fr;gap:14px}.list{display:grid;grid-template-columns:repeat(3,1fr)}.list-label.news-only{display:none}.list button{padding:9px 13px;min-height:66px;border-right:1px solid var(--line);gap:8px}.list button:nth-child(-n+4){border-top:none}.list .arrow{display:none}.list b{font-size:14px}
+.both{grid-template-columns:minmax(0,4fr) minmax(0,5fr);gap:12px}.content{padding:19px}.metric{grid-template-columns:85px 1fr 30px 53px;gap:6px}
+.intro{margin:22px 0 18px}.sample{padding:10px;grid-template-columns:37px 1fr 34px}.sample>span{min-width:0}.stat{padding:12px}.stat b{font-size:22px}
+}
+@media(max-width:720px){
+.both{display:flex;flex-direction:column}.both>div{width:100%}.review{position:static}.all-samples{display:flex;overflow:auto}.sample{display:flex;min-width:152px;gap:6px;justify-content:space-between;border-right:1px solid var(--line);padding:11px}.sample .sub,.sample .num{display:none}.sample .score{padding:0 7px}.all-samples .sample[aria-pressed=true]{box-shadow:inset 0 -3px 0 var(--sea)}.list-label.sm-hide{display:none}
+.stat{padding:11px 14px}.stats{grid-template-columns:repeat(2,1fr)}.intro p{font-size:14px}.content{padding:17px}
+.list{grid-template-columns:repeat(2,1fr)}.list button{min-height:55px;padding:9px 11px}.list button:nth-child(4){border-top:1px solid var(--line)}.list small{display:none}.list b{font-size:13px}.list .code{font-size:12px}
+.wrap{padding-inline:14px}.brand span{display:none}.brand b{font-size:21px}.export{padding:7px 10px}.bar{gap:0}
+nav{gap:0;justify-content:space-between}nav button{font-size:14px}nav .num{font-size:11px;margin-left:3px}
+h2{font-size:20px}.quote{font-size:16px;padding:11px;margin:14px 0}.quote span{display:block;margin-bottom:3px}
+.flow{grid-template-columns:minmax(84px,1.1fr) 6% minmax(76px,1fr) 6% minmax(81px,1fr);margin-bottom:14px}
+.source div{font-size:13px;gap:0;flex-direction:column;padding:3px}.source time{font-size:11px}.flow strong{font-size:14px}.flow small{font-size:11px}.fact,.target{padding:8px 4px;min-height:77px}
+.explain,.review .explain{grid-template-columns:58px 1fr;gap:10px}
+.lineage{gap:14px 0;grid-template-columns:1fr 1fr}.filters{gap:5px}.filters button{padding:6px 11px;font-size:13px}
+.tools{padding:11px;gap:10px}.search{max-width:none;flex-basis:100%}.tools .row{flex-wrap:wrap}th,td{padding:10px 12px}footer.spread{display:block}.intro{margin-top:18px}.eyebrow{font-size:11px}
+}
+@media(max-width:400px){.list .code{display:none}.flow strong{font-size:13px}.filters button{padding:5px 8px}.wrap{padding-inline:11px}.content{padding:13px}.intro p{font-size:13px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#142c45"/><path d="M7 24V12h4v12zm7 0V7h4v17z" fill="#f6ffff"/><path d="M21 24V16h4v8zm0-11V7h4v6z" fill="#59d2b4"/></svg><b>FinML</b><span>金融文本研究</span></div>
+    <nav aria-label="展示内容">
+      <button data-page="news" aria-pressed="true">新闻处理 <span class="num">06</span></button>
+      <button data-page="industries" aria-pressed="false">行业分类 <span class="num">31</span></button>
+      <button data-page="sentiment" aria-pressed="false">人工评阅 <span class="num">10</span></button>
+    </nav>
+    <button class="export" id="export"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>导出 JSON</span></button>
+  </div>
+</header>
+<main class="wrap">
+  <noscript>请启用浏览器的 JavaScript，或在展示目录阅读 README.md、CSV 和 JSON。</noscript>
+  <section id="news">
+    <div class="intro"><div class="eyebrow">01　/　新闻事实提取</div><h1>一条新闻如何映射到市场？</h1><p>从报道中定位证据，合并重复事实，再判断直接涉及的行业、公司或市场。</p></div>
+    <div class="split">
+      <div class="panel list" id="cases"></div>
+      <article class="panel content" id="story" aria-live="polite"></article>
+    </div>
+  </section>
+  <section id="industries" hidden>
+    <div class="intro"><div class="eyebrow">02　/　申万行业分类 · 2021 版</div><h1>从一级行业到细分业务</h1><p>2026 年 11 月 6 日的在市 A 股快照。每个一级行业只展示一条二级、三级路径。</p></div>
+    <div class="stats" id="stats"></div>
+    <div class="panel">
+      <div class="spread tools">
+        <label class="search"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="search" placeholder="搜行业名称或分类代码，如硅料、480000" aria-label="筛选已展示的行业和代码"></label>
+        <div class="row">
+          <button id="clear" class="ghost" hidden>全部行业</button>
+          <span class="muted small" id="result" aria-live="polite"></span>
+          <select id="sort" aria-label="排序方式"><option value="n">股票数从多到少</option><option value="id">行业代码升序</option><option value="t">三级行业数从多到少</option></select>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table aria-label="申万一级行业和细分路径示例"><thead><tr><th>一级行业 · 代码</th><th>已匹配股票数</th><th>二级行业数</th><th>三级行业数</th><th>二级 → 三级示例</th></tr></thead><tbody id="rows"></tbody></table>
+      </div>
+    </div>
+    <p class="notes">统计口径取自申万 2021 分类字典。快照中实际有股票的一级、二级、三级行业分别为 31、131、336 个。1 只股票缺少已核实的三级归属，未计入行业股票数。分类代码与指数代码分开使用。</p>
+  </section>
+  <section id="sentiment" hidden>
+    <div class="intro"><div class="eyebrow">03　/　股吧与雪球 · 2026 年 11 月</div><h1>一句话里的预期与体验</h1><p>从 177 条人工原评中按场景选取 10 条。保留人工解读和五项原始分数，排除 AI 续写与补分。</p></div>
+    <div class="filters" id="filters" aria-label="按近期多空筛选"></div>
+    <div class="both">
+      <div class="panel"><div class="list-label sm-hide"><span>发言摘句</span><span>近期多空</span></div><div id="examples" class="all-samples"></div></div>
+      <div id="review" class="panel content review" aria-live="polite"></div>
+    </div>
+    <p class="notes">短句已去除账号及链接。样本按场景挑选，不能据此估计平台情绪分布。一级行业按 2026 年 11 月 6 日的独立快照补充，发帖时的归属可能不同。</p>
+  </section>
+</main>
+<footer class="wrap spread"><span>FinML　/　研究样本 · 仅展示处理方法</span><span>时间均为北京时间 · 仅在本地运行</span></footer>
+<script type="application/json" id="snapshot">{"news":{"revision":"scope_v2_5654130e6920aa1ff2b75088","cases":[{"id":"N01","topic":"跨源去重","title":"银行理财规模回升","unit_id":"unit_2ee756d14b9f50a36944e427","cluster_id":"cluster_b33bea79734176f7327476f9","unit_summary":"中信证券测算10月末银行理财规模环比回升约9500亿元，达到36.3万亿元。","route_status":"MAPPED","confirmation_status":"estimate_only","needs_review":true,"scope_level":"industry_l1","scope_targets":["sw:2021:480000"],"target_labels":["银行"],"scoring_eligible":true,"published_at":"2026-11-16T08:27:03+08:00","first_seen_at":"2026-11-16T09:37:56+08:00","effective_trade_date":"2026-11-16","derived_available_at":"2026-11-20T14:49:37.448611+08:00","derived_effective_trade_date":"2026-11-23","explanation":"金十与财联社引用同一项测算。中信证券是测算方，直接对象归入银行业。","caveat":"银行理财规模属于机构测算，不能据此确认银行业绩增长。","evidence":[{"source":"jin10","published_at":"2026-11-16T08:27:03+08:00","first_seen_at":"2026-11-16T09:37:56+08:00","field":"full_text","excerpt":"银行理财规模环比回升约9500亿元","start":55,"end":72},{"source":"cls","published_at":"2026-11-16T08:30:51+08:00","first_seen_at":"2026-11-16T09:45:52+08:00","field":"full_text","excerpt":"银行理财规模环比回升约9500亿元","start":54,"end":71}],"industry_path":["银行"]},{"id":"N02","topic":"行业细分","title":"硅料企业减产","unit_id":"unit_1309a66d2ebe54bc8a86cad7","cluster_id":"cluster_f5b29cc75ecb204161f95218","unit_summary":"集邦咨询称国内多晶硅企业继续减产，预计11月国内硅料产量降至约9.5万吨。","route_status":"MAPPED","confirmation_status":"source_reported","needs_review":true,"scope_level":"industry_l3","scope_targets":["sw:2021:630501"],"target_labels":["硅料硅片"],"scoring_eligible":true,"published_at":"2026-11-12T14:35:10+08:00","first_seen_at":"2026-11-12T17:01:10+08:00","effective_trade_date":"2026-11-13","derived_available_at":"2026-11-20T14:49:37.448611+08:00","derived_effective_trade_date":"2026-11-23","explanation":"定位到硅料硅片，保留“预计”的限定。相邻的电池、组件环节没有直接证据。","caveat":"产量预测仍待验证，供给变化的影响尚未确定。","evidence":[{"source":"cls","published_at":"2026-11-12T14:35:10+08:00","first_seen_at":"2026-11-12T17:01:10+08:00","field":"full_text","excerpt":"预计全月国内硅料产量降至9.5万吨左右","start":85,"end":104}],"industry_path":["电力设备","光伏设备","硅料硅片"]},{"id":"N03","topic":"行业层级","title":"财险费用分摊新要求","unit_id":"unit_b0599a2d0070f7b68d05896a","cluster_id":"cluster_c448afdb8398bbd86a39a7ca","unit_summary":"金融监管总局要求财产保险公司制定内部费用分摊办法，明确归集标准、分摊方法及指标规则。","route_status":"MAPPED","confirmation_status":"source_reported","needs_review":true,"scope_level":"industry_l2","scope_targets":["sw:2021:490200"],"target_labels":["保险Ⅱ"],"scoring_eligible":true,"published_at":"2026-11-13T17:18:41+08:00","first_seen_at":"2026-11-16T09:40:47+08:00","effective_trade_date":"2026-11-16","derived_available_at":"2026-11-20T14:49:37.448611+08:00","derived_effective_trade_date":"2026-11-23","explanation":"政策点名财险公司。系统用二级保险行业承接，保留适用范围。","caveat":"不能把财险要求扩大到整个非银金融行业，具体影响仍需复核。","evidence":[{"source":"cls","published_at":"2026-11-13T17:18:41+08:00","first_seen_at":"2026-11-16T09:40:47+08:00","field":"full_text","excerpt":"制定费用分摊内部管理办法","start":99,"end":111}],"industry_path":["非银金融","保险Ⅱ"]},{"id":"N04","topic":"多目标识别","title":"合资成立机器人公司","unit_id":"unit_6efa42378484b9ca576bf7fc","cluster_id":"cluster_9f53522423f0869a7a377df8","unit_summary":"企查查显示，金固股份、上纬新材等共同持股的杭州金启富元机器人有限公司成立。","route_status":"MAPPED","confirmation_status":"source_reported","needs_review":true,"scope_level":"stock","scope_targets":["stk_16964f9595dc3070a79c80ba","stk_eeceaf6ca419c06aa3350f01"],"target_labels":["金固股份","上纬新材"],"scoring_eligible":true,"published_at":"2026-11-13T08:51:10+08:00","first_seen_at":"2026-11-13T10:04:37+08:00","effective_trade_date":"2026-11-13","derived_available_at":"2026-11-20T14:49:37.448611+08:00","derived_effective_trade_date":"2026-11-23","explanation":"两篇报道指向同一家新公司。依据共同持股关系保留两家上市公司，合并报道时保留两个目标。","caveat":"进一步判断资本投入的影响还需要金额等证据。","evidence":[{"source":"cls","published_at":"2026-11-13T08:51:10+08:00","first_seen_at":"2026-11-13T10:04:37+08:00","field":"full_text","excerpt":"杭州金启富元机器人有限公司成立","start":50,"end":65},{"source":"cls","published_at":"2026-11-13T09:29:19+08:00","first_seen_at":"2026-11-13T10:04:52+08:00","field":"full_text","excerpt":"杭州金启富元机器人有限公司成立","start":47,"end":62}],"industry_path":[]},{"id":"N05","topic":"证据不足","title":"脑机接口产业研报","unit_id":"unit_014acc390510ad8c1f3c0867","cluster_id":"cluster_f7e64739c2c7d29112da93d7","unit_summary":"中航证券研报指出，脑机接口产业处于从技术验证向商业化落地加速转折的关键窗口期，并建议关注侵入式、半侵入式、非侵入式三类产品进展及前沿公司。","route_status":"NEEDS_REVIEW","confirmation_status":"source_reported","needs_review":true,"scope_level":null,"scope_targets":[],"target_labels":["脑机接口产业"],"scoring_eligible":false,"published_at":"2026-09-15T07:53:52+08:00","first_seen_at":"2026-10-16T17:21:55+08:00","effective_trade_date":"2026-10-19","derived_available_at":"2026-11-20T14:49:37.448611+08:00","derived_effective_trade_date":"2026-11-23","explanation":"研报提到产业方向，但当日参考数据不能唯一确定分类。系统保留候选词和证据，暂不分配行业代码。","caveat":"等待人工复核。直接目标为空，未进入计分。","evidence":[{"source":"cls","published_at":"2026-09-15T07:53:52+08:00","first_seen_at":"2026-10-16T17:21:55+08:00","field":"full_text","excerpt":"脑机接口产业处于从“技术验证”向“商业化落地”","start":381,"end":404}],"industry_path":[]},{"id":"N06","topic":"时间边界","title":"固定资产投资数据回补","unit_id":"unit_a40ab00878eaffa12335a79d","cluster_id":"cluster_51c4e93c28f43fdabe839a7b","unit_summary":"国家统计局数据显示，1—8月份全国固定资产投资（不含农户）293092亿元，同比下降7.2%。","route_status":"MAPPED","confirmation_status":"source_reported","needs_review":false,"scope_level":"market","scope_targets":["CN_A"],"target_labels":["中国A股"],"scoring_eligible":true,"published_at":"2026-09-15T10:00:43+08:00","first_seen_at":"2026-10-16T17:24:17+08:00","effective_trade_date":"2026-10-19","derived_available_at":"2026-11-20T14:49:37.448611+08:00","derived_effective_trade_date":"2026-11-23","explanation":"9 月 15 日已发布，系统到 10 月 16 日才首次收到。历史回放需分别记录原文和处理结果何时可用。","caveat":"按该版本的生效口径，原文在 10 月 19 日进入信息池，结构化结果在 11 月 23 日生效。","evidence":[{"source":"cls","published_at":"2026-09-15T10:00:43+08:00","first_seen_at":"2026-10-16T17:26:01+08:00","field":"full_text","excerpt":"全国固定资产投资（不含农户）293092亿元","start":70,"end":92},{"source":"cls","published_at":"2026-09-15T10:10:32+08:00","first_seen_at":"2026-10-16T17:24:17+08:00","field":"full_text","excerpt":"全国固定资产投资（不含农户）293092亿元","start":181,"end":203}],"industry_path":[]}]},"industries":[{"快照日期":"2026-11-06","一级行业":"机械设备","一级ID":"sw:2021:640000","已匹配股票数":617,"二级行业数":5,"三级行业数":19,"二级示例":"专用设备","二级ID":"sw:2021:640200","三级示例":"其他专用设备","三级ID":"sw:2021:640209"},{"快照日期":"2026-11-06","一级行业":"电子","一级ID":"sw:2021:270000","已匹配股票数":522,"二级行业数":6,"三级行业数":16,"二级示例":"半导体","二级ID":"sw:2021:270100","三级示例":"半导体设备","三级ID":"sw:2021:270108"},{"快照日期":"2026-11-06","一级行业":"医药生物","一级ID":"sw:2021:370000","已匹配股票数":509,"二级行业数":6,"三级行业数":16,"二级示例":"化学制药","二级ID":"sw:2021:370100","三级示例":"化学制剂","三级ID":"sw:2021:370102"},{"快照日期":"2026-11-06","一级行业":"基础化工","一级ID":"sw:2021:220000","已匹配股票数":452,"二级行业数":7,"三级行业数":33,"二级示例":"塑料","二级ID":"sw:2021:220500","三级示例":"合成树脂","三级ID":"sw:2021:220504"},{"快照日期":"2026-11-06","一级行业":"电力设备","一级ID":"sw:2021:630000","已匹配股票数":418,"二级行业数":6,"三级行业数":21,"二级示例":"光伏设备","二级ID":"sw:2021:630500","三级示例":"硅料硅片","三级ID":"sw:2021:630501"},{"快照日期":"2026-11-06","一级行业":"计算机","一级ID":"sw:2021:710000","已匹配股票数":358,"二级行业数":3,"三级行业数":5,"二级示例":"IT服务Ⅱ","二级ID":"sw:2021:710300","三级示例":"IT服务Ⅲ","三级ID":"sw:2021:710301"},{"快照日期":"2026-11-06","一级行业":"汽车","一级ID":"sw:2021:280000","已匹配股票数":326,"二级行业数":5,"三级行业数":13,"二级示例":"汽车零部件","二级ID":"sw:2021:280200","三级示例":"轮胎轮毂","三级ID":"sw:2021:280204"},{"快照日期":"2026-11-06","一级行业":"轻工制造","一级ID":"sw:2021:360000","已匹配股票数":168,"二级行业数":4,"三级行业数":14,"二级示例":"家居用品","二级ID":"sw:2021:360300","三级示例":"其他家居用品","三级ID":"sw:2021:360311"},{"快照日期":"2026-11-06","一级行业":"建筑装饰","一级ID":"sw:2021:620000","已匹配股票数":156,"二级行业数":5,"三级行业数":9,"二级示例":"工程咨询服务Ⅱ","二级ID":"sw:2021:620600","三级示例":"工程咨询服务Ⅲ","三级ID":"sw:2021:620601"},{"快照日期":"2026-11-06","一级行业":"有色金属","一级ID":"sw:2021:240000","已匹配股票数":147,"二级行业数":5,"三级行业数":14,"二级示例":"工业金属","二级ID":"sw:2021:240300","三级示例":"铝","三级ID":"sw:2021:240301"},{"快照日期":"2026-11-06","一级行业":"国防军工","一级ID":"sw:2021:650000","已匹配股票数":141,"二级行业数":5,"三级行业数":5,"二级示例":"军工电子Ⅱ","二级ID":"sw:2021:650500","三级示例":"军工电子Ⅲ","三级ID":"sw:2021:650501"},{"快照日期":"2026-11-06","一级行业":"公用事业","一级ID":"sw:2021:410000","已匹配股票数":139,"二级行业数":2,"三级行业数":9,"二级示例":"燃气Ⅱ","二级ID":"sw:2021:410300","三级示例":"燃气Ⅲ","三级ID":"sw:2021:410301"},{"快照日期":"2026-11-06","一级行业":"环保","一级ID":"sw:2021:760000","已匹配股票数":134,"二级行业数":2,"三级行业数":5,"二级示例":"环境治理","二级ID":"sw:2021:760100","三级示例":"水务及水治理","三级ID":"sw:2021:760102"},{"快照日期":"2026-11-06","一级行业":"传媒","一级ID":"sw:2021:720000","已匹配股票数":130,"二级行业数":7,"三级行业数":16,"二级示例":"游戏Ⅱ","二级ID":"sw:2021:720400","三级示例":"游戏Ⅲ","三级ID":"sw:2021:720401"},{"快照日期":"2026-11-06","一级行业":"交通运输","一级ID":"sw:2021:420000","已匹配股票数":128,"二级行业数":4,"三级行业数":13,"二级示例":"铁路公路","二级ID":"sw:2021:420900","三级示例":"高速公路","三级ID":"sw:2021:420901"},{"快照日期":"2026-11-06","一级行业":"通信","一级ID":"sw:2021:730000","已匹配股票数":128,"二级行业数":2,"三级行业数":7,"二级示例":"通信设备","二级ID":"sw:2021:730200","三级示例":"通信网络设备及器件","三级ID":"sw:2021:730204"},{"快照日期":"2026-11-06","一级行业":"食品饮料","一级ID":"sw:2021:340000","已匹配股票数":127,"二级行业数":6,"三级行业数":13,"二级示例":"白酒Ⅱ","二级ID":"sw:2021:340500","三级示例":"白酒Ⅲ","三级ID":"sw:2021:340501"},{"快照日期":"2026-11-06","一级行业":"农林牧渔","一级ID":"sw:2021:110000","已匹配股票数":113,"二级行业数":8,"三级行业数":18,"二级示例":"农产品加工","二级ID":"sw:2021:110500","三级示例":"其他农产品加工","三级ID":"sw:2021:110504"},{"快照日期":"2026-11-06","一级行业":"纺织服饰","一级ID":"sw:2021:350000","已匹配股票数":108,"二级行业数":3,"三级行业数":12,"二级示例":"服装家纺","二级ID":"sw:2021:350200","三级示例":"非运动服装","三级ID":"sw:2021:350209"},{"快照日期":"2026-11-06","一级行业":"家用电器","一级ID":"sw:2021:330000","已匹配股票数":103,"二级行业数":7,"三级行业数":12,"二级示例":"家电零部件Ⅱ","二级ID":"sw:2021:330600","三级示例":"家电零部件Ⅲ","三级ID":"sw:2021:330601"},{"快照日期":"2026-11-06","一级行业":"商贸零售","一级ID":"sw:2021:450000","已匹配股票数":100,"二级行业数":5,"三级行业数":10,"二级示例":"一般零售","二级ID":"sw:2021:450300","三级示例":"百货","三级ID":"sw:2021:450301"},{"快照日期":"2026-11-06","一级行业":"房地产","一级ID":"sw:2021:430000","已匹配股票数":95,"二级行业数":2,"三级行业数":6,"二级示例":"房地产开发","二级ID":"sw:2021:430100","三级示例":"住宅开发","三级ID":"sw:2021:430101"},{"快照日期":"2026-11-06","一级行业":"社会服务","一级ID":"sw:2021:460000","已匹配股票数":86,"二级行业数":6,"三级行业数":15,"二级示例":"专业服务","二级ID":"sw:2021:460800","三级示例":"检测服务","三级ID":"sw:2021:460802"},{"快照日期":"2026-11-06","一级行业":"非银金融","一级ID":"sw:2021:490000","已匹配股票数":77,"二级行业数":3,"三级行业数":9,"二级示例":"保险Ⅱ","二级ID":"sw:2021:490200","三级示例":"保险Ⅲ","三级ID":"sw:2021:490201"},{"快照日期":"2026-11-06","一级行业":"建筑材料","一级ID":"sw:2021:610000","已匹配股票数":76,"二级行业数":3,"三级行业数":9,"二级示例":"装修建材","二级ID":"sw:2021:610300","三级示例":"其他建材","三级ID":"sw:2021:610303"},{"快照日期":"2026-11-06","一级行业":"石油石化","一级ID":"sw:2021:750000","已匹配股票数":48,"二级行业数":3,"三级行业数":6,"二级示例":"炼化及贸易","二级ID":"sw:2021:750300","三级示例":"其他石化","三级ID":"sw:2021:750303"},{"快照日期":"2026-11-06","一级行业":"钢铁","一级ID":"sw:2021:230000","已匹配股票数":44,"二级行业数":3,"三级行业数":6,"二级示例":"普钢","二级ID":"sw:2021:230400","三级示例":"板材","三级ID":"sw:2021:230402"},{"快照日期":"2026-11-06","一级行业":"银行","一级ID":"sw:2021:480000","已匹配股票数":42,"二级行业数":5,"三级行业数":5,"二级示例":"股份制银行Ⅱ","二级ID":"sw:2021:480300","三级示例":"股份制银行Ⅲ","三级ID":"sw:2021:480301"},{"快照日期":"2026-11-06","一级行业":"煤炭","一级ID":"sw:2021:740000","已匹配股票数":33,"二级行业数":2,"三级行业数":3,"二级示例":"煤炭开采","二级ID":"sw:2021:740100","三级示例":"动力煤","三级ID":"sw:2021:740101"},{"快照日期":"2026-11-06","一级行业":"美容护理","一级ID":"sw:2021:770000","已匹配股票数":32,"二级行业数":3,"三级行业数":6,"二级示例":"个护用品","二级ID":"sw:2021:770100","三级示例":"生活用纸","三级ID":"sw:2021:770101"},{"快照日期":"2026-11-06","一级行业":"综合","一级ID":"sw:2021:510000","已匹配股票数":20,"二级行业数":1,"三级行业数":1,"二级示例":"综合Ⅱ","二级ID":"sw:2021:510100","三级示例":"综合Ⅲ","三级ID":"sw:2021:510101"}],"sentiment":[{"编号":"S155","来源":"股吧主帖","发言摘句":"果然到35左右有企稳迹象","人工解读":"推测站稳，说明可能会上涨","近期多空":2,"已有交易体验":-1,"风险提示":1,"判断把握":3,"情绪激烈度":2,"主要对象":"股票-杰克科技","评阅来源":"人工原评","一级行业":"机械设备","展示主题":"预期与体验","读法提示":"对接下来企稳有期待，已有体验却略偏负。"},{"编号":"S160","来源":"股吧主帖","发言摘句":"放量之后必回调一段时间 才能起涨","人工解读":"预测先回调","近期多空":-3,"已有交易体验":0,"风险提示":2,"判断把握":3,"情绪激烈度":2,"主要对象":"股票-*ST京化","评阅来源":"人工原评","一级行业":"机械设备","展示主题":"先后顺序","读法提示":"先回调、后上涨。近期方向取前一段。"},{"编号":"S060","来源":"股吧主帖","发言摘句":"妥妥的收割韭菜的神器！哈哈","人工解读":"用戏谑的修辞说该股票收割散户投资者，是隐含的看空。","近期多空":-3,"已有交易体验":-4,"风险提示":2,"判断把握":2,"情绪激烈度":3,"主要对象":"股票-高争民爆","评阅来源":"人工原评","一级行业":"基础化工","展示主题":"反讽","读法提示":"笑声和夸张修辞传递了对亏损的不满。"},{"编号":"S026","来源":"股吧回帖","发言摘句":"日期写错了吗","人工解读":"单纯问日期问题，因为没有上下文所以看不出是否是讽刺或者其他特殊情绪。","近期多空":0,"已有交易体验":0,"风险提示":0,"判断把握":2,"情绪激烈度":0,"主要对象":"股票-先导基电","评阅来源":"人工原评","一级行业":"电子","展示主题":"上下文不足","读法提示":"缺少上下文时，单凭问句无法确定方向。"},{"编号":"S014","来源":"雪球","发言摘句":"中芯国际和7nm的J6P是最容易衔接的","人工解读":"国产化替代，但属于长期的情况。","近期多空":0,"已有交易体验":0,"风险提示":2,"判断把握":3,"情绪激烈度":1,"主要对象":"股票-中芯国际","评阅来源":"人工原评","一级行业":"电子","展示主题":"长期条件","读法提示":"原帖讨论受限条件下的长期替代，未给出近期方向。"},{"编号":"S058","来源":"股吧回帖","发言摘句":"开采也有成本啊","人工解读":"主帖认为市值还能上涨1-7倍，但发帖人认为需要考虑矿产的开采成本，计算市值应该保守一些。","近期多空":1,"已有交易体验":0,"风险提示":2,"判断把握":2,"情绪激烈度":2,"主要对象":"股票-兴业银锡","评阅来源":"人工原评","一级行业":"有色金属","展示主题":"回复关系","读法提示":"结合主帖的估值讨论，能区分保守估算和明确看空。"},{"编号":"S165","来源":"股吧回帖","发言摘句":"业绩好，一路向下，血亏。","人工解读":"发帖人认为业绩好也拯救不了下跌的市场。","近期多空":-2,"已有交易体验":-5,"风险提示":2,"判断把握":3,"情绪激烈度":3,"主要对象":"股票-盛和资源","评阅来源":"人工原评","一级行业":"有色金属","展示主题":"持仓感受","读法提示":"强烈的亏损体验和对后市的态度要分别记录。"},{"编号":"S076","来源":"股吧回帖","发言摘句":"周线形成了向上趋势，震荡后，还是必上行一条路。","人工解读":"直接的看好，说是震荡后上行。","近期多空":4,"已有交易体验":2,"风险提示":2,"判断把握":3,"情绪激烈度":2,"主要对象":"股票-华孚时尚","评阅来源":"人工原评","一级行业":"纺织服饰","展示主题":"明确看多","读法提示":"“震荡后”给出条件，“必上行”表达了明确方向。"},{"编号":"S177","来源":"股吧主帖","发言摘句":"带量收阴，非常不妙，调整来了","人工解读":"认为开始向下调整","近期多空":-4,"已有交易体验":-2,"风险提示":3,"判断把握":3,"情绪激烈度":3,"主要对象":"股票-通则康威","评阅来源":"人工原评","一级行业":"通信","展示主题":"风险提示","读法提示":"对近期调整的判断和提示风险的强度分别计分。"},{"编号":"S174","来源":"雪球","发言摘句":"那么最好的其实是南威软件","人工解读":"相对于该股票，发帖人认为另一只股票更好","近期多空":3,"已有交易体验":2,"风险提示":1,"判断把握":2,"情绪激烈度":2,"主要对象":"股票-南威软件","评阅来源":"人工原评","一级行业":"计算机","展示主题":"比较对象","读法提示":"比较两家公司时，评分跟随作者实际更看好的对象。"}]}</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const data = JSON.parse($('snapshot').textContent);
+const news = data.news.cases, industries = data.industries, sent = data.sentiment;
+const safe = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const date = v => v.slice(0,10);
+const num = n => n.toLocaleString('en-US');
+const sign = n => n>0?'+'+n:String(n).replace('-','−');
+const modes=['news','industries','sentiment'];
+let page='news', current=0, selection=0, group=0;
+function navigate(name){
+  page=name;
+  for (const tab of modes) $(tab).hidden=tab!==name;
+  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.page===name)));
+  $('export').querySelector('span').textContent=name==='news'?'导出 JSON':'导出 CSV';
+  $('export').title='导出此页的全部样本';
+  window.scrollTo(0,0);
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>navigate(b.dataset.page));
+function jump(industry){
+  $('search').value=industry;
+  renderRows();
+  navigate('industries');
+  $('clear').focus({preventScroll:true});
+}
+function wire(merge){
+  return '<svg aria-hidden="true" class="wire" viewBox="0 0 60 62" preserveAspectRatio="none" fill="none" stroke="#7597a9" stroke-width="1.5"><path d="'+(merge?'M0 1H14Q22 1 22 10V52Q22 61 14 61H0M22 31H56':'M0 31H56')+'"/><path d="M49 25L57 31 49 37"/></svg>';
+}
+const levels={industry_l1:'一级行业',industry_l2:'二级行业',industry_l3:'三级行业',stock:'上市公司',market:'市场'};
+function showNews(index){
+  current=index;
+  const n=news[index], pending=n.route_status==='NEEDS_REVIEW', m=n.evidence.length;
+  $('cases').innerHTML='<div class="list-label news-only"><span>案例目录</span><span>6 条事实</span></div>'+news.map((x,i)=>
+    '<button aria-pressed="'+(i===index)+'" data-index="'+i+'"><span class="code">'+x.id+'</span><span><b>'+safe(x.title)+'</b><small>'+safe(x.topic)+'</small></span>'+(i===index?'<span class="arrow">›</span>':'')+'</button>').join('');
+  const sources=n.evidence.map(s=>'<div><b>'+(s.source==='cls'?'财联社':'金十数据')+'</b><time>'+s.published_at.slice(11,19)+'</time></div>').join('');
+  const path=n.industry_path;
+  const line=[['最早发布',n.published_at],['首次收到',n.first_seen_at],['原文生效',n.effective_trade_date],['结构化生效',n.derived_effective_trade_date]];
+  $('story').innerHTML='<div class="head"><h2>'+safe(n.title)+'</h2><span class="pill '+(pending?'gold':'')+'">'+(pending?'待映射':'已映射')+'</span>'+(n.needs_review&&!pending?'<span class="pill gold">仍需复核</span>':'')+'</div>'+
+    '<blockquote class="quote"><span>报道摘句</span>“'+safe(n.evidence[0].excerpt)+'”</blockquote>'+
+    '<div class="flow"><div class="source">'+sources+'</div>'+wire(m>1)+
+    '<div class="fact"><small>'+(m>1?m+' 篇报道合并':'提取结果')+'</small><strong>1 条事实</strong></div>'+wire(false)+
+    '<div class="target '+(pending?'wait':'')+'"><small>'+(pending?'待复核':levels[n.scope_level])+'</small><strong>'+(pending?'目标留空':n.target_labels.map(safe).join('、'))+'</strong></div></div>'+
+    '<dl class="explain"><dt>事实摘要</dt><dd>'+safe(n.unit_summary)+'</dd><dt>映射依据</dt><dd>'+safe(n.explanation)+
+    (path.length?'<button class="jump" id="path">'+path.map(safe).join('　›　')+'　查看行业 ↗</button>':'')+
+    '</dd><dt class="edge">使用边界</dt><dd>'+safe(n.caveat)+'</dd></dl>'+
+    '<div class="lineage">'+line.map(([a,v])=>'<div class="tick"><small>'+a+'</small><b class="num">'+date(v)+'</b></div>').join('')+'</div>'+
+    '<details><summary>查看结构化记录与摘句位置 · JSON</summary><pre>'+safe(JSON.stringify(n,null,2))+'</pre></details>';
+  if(path.length) $('path').onclick=()=>jump(path[0]);
+}
+$('cases').onclick=e=>{
+  const b=e.target.closest('button');
+  if(!b)return;
+  showNews(Number(b.dataset.index));
+  $('cases').querySelector('[aria-pressed=true]').focus({preventScroll:true});
+};
+const sum=key=>industries.reduce((n,r)=>n+r[key],0);
+$('stats').innerHTML=[['一级行业',industries.length],['二级行业',sum('二级行业数')],['三级行业',sum('三级行业数')],['已核实归属 / 在市股票',num(sum('已匹配股票数'))+' / 5,578']].map(([a,b])=>'<div class="stat"><small>'+a+'</small><b>'+b+'</b></div>').join('');
+function renderRows(){
+  const q=$('search').value.trim().toLowerCase();
+  const list=industries.filter(r=>['一级行业','二级示例','三级示例','一级ID','二级ID','三级ID'].some(k=>r[k].toLowerCase().includes(q)));
+  if($('sort').value==='id')list.sort((a,b)=>a.一级ID.localeCompare(b.一级ID));
+  if($('sort').value==='t')list.sort((a,b)=>b.三级行业数-a.三级行业数);
+  $('clear').hidden=!q;
+  $('result').textContent=list.length+' / '+industries.length+' 个行业';
+  const max=Math.max(...industries.map(t=>t.已匹配股票数));
+  $('rows').innerHTML=list.map(r=>'<tr><td><b>'+safe(r.一级行业)+'</b><span class="num">'+r.一级ID.slice(-6)+'</span></td><td><span class="countbar"><i style="width:'+r.已匹配股票数*100/max+'%"></i></span>'+r.已匹配股票数+'</td><td>'+r.二级行业数+'</td><td>'+r.三级行业数+'</td><td>'+safe(r.二级示例)+'<span class="path">→</span>'+safe(r.三级示例)+'</td></tr>').join('')||'<tr><td colspan="5">没有匹配的展示路径，请试试一级行业名称或代码。</td></tr>';
+}
+$('search').oninput=renderRows;
+$('sort').onchange=renderRows;
+$('clear').onclick=()=>{$('search').value='';renderRows();$('search').focus();};
+const labels=['全部','正分','负分','零分'];
+const visible=(r,k)=>k===0 || Math.sign(r.近期多空)===[null,1,-1,0][k];
+function renderSent(){
+  $('filters').innerHTML=labels.map((s,i)=>'<button data-group="'+i+'" aria-pressed="'+(group===i)+'">'+s+' '+sent.filter(r=>visible(r,i)).length+'</button>').join('');
+  const sc=$('examples').scrollLeft;
+  $('examples').innerHTML=sent.map((x,i)=>!visible(x,group)?'':'<button class="sample" data-index="'+i+'" aria-pressed="'+(i===selection)+'"><span class="num">'+x.编号+'</span><span><b>'+safe(x.展示主题)+'</b><span class="sub">'+safe(x.发言摘句)+'</span></span><span class="score '+(x.近期多空>0?'pos':x.近期多空<0?'neg':'')+'">'+sign(x.近期多空)+'</span></button>').join('');
+  $('examples').scrollLeft=sc;
+  const r=sent[selection], scales=[['近期多空',5,true],['已有交易体验',5,true],['风险提示',3,false],['判断把握',3,false],['情绪激烈度',5,false]];
+  const bars=scales.map(([key,max,signed])=>{
+    const v=r[key], w=Math.abs(v)*(signed?50:100)/max, l=signed?(v<0?50-w:50):0, c=signed?(v>0?'var(--rust)':'var(--sea)'):'#557ba3';
+    return '<div class="metric"><span>'+key+'</span><div class="track '+(signed?'signed':'')+'"><i style="width:'+w+'%;left:'+l+'%;background:'+c+'"></i></div><b class="num">'+(signed?sign(v):v)+'</b><small>'+(signed?'−5 ~ +5':'0 ~ '+max)+'</small></div>';
+  }).join('');
+  $('review').innerHTML='<div class="head"><h2>'+safe(r.主要对象.slice(3))+'</h2><span class="pill">'+safe(r.来源)+'</span><span class="pill grey">'+r.编号+' · 人工原评</span></div>'+
+    '<blockquote class="quote">“'+safe(r.发言摘句)+'”</blockquote><dl class="explain"><dt>人工解读</dt><dd>'+safe(r.人工解读)+'</dd><dt>读法提示</dt><dd>'+safe(r.读法提示)+'</dd></dl>'+
+    '<div class="scales">'+bars+'</div><p class="small muted">近期多空描述作者表达的方向，已有交易体验描述过去的感受。零分也可能代表未表达或信息不足。</p>'+
+    '<button id="jump2" class="jump">查看所属行业 · '+safe(r.一级行业)+' ↗</button>';
+  $('jump2').onclick=()=>jump(r.一级行业);
+}
+$('filters').onclick=e=>{
+  const b=e.target.closest('button');
+  if(!b)return;
+  group=Number(b.dataset.group);selection=sent.findIndex(r=>visible(r,group));$('examples').scrollLeft=0;
+  renderSent();$('filters').querySelector('[aria-pressed=true]').focus({preventScroll:true});
+};
+$('examples').onclick=e=>{
+  const b=e.target.closest('button');
+  if(!b)return;
+  selection=Number(b.dataset.index);renderSent();
+  const live=$('examples').querySelector('[aria-pressed=true]');
+  live.focus({preventScroll:true});
+  if($('examples').scrollWidth>$('examples').clientWidth)live.scrollIntoView({block:'nearest',inline:'nearest'});
+};
+function csv(list){
+  const keys=Object.keys(list[0]);
+  const cell=x=>'"'+String(x).replaceAll('"','""')+'"';
+  return '\ufeff'+[keys,...list.map(o=>keys.map(k=>o[k]))].map(row=>row.map(cell).join(',')).join('\r\n')+'\r\n';
+}
+$('export').onclick=()=>{
+  const json=page==='news';
+  const content=json?JSON.stringify(data.news,null,2)+'\n':csv(data[page]);
+  const url=URL.createObjectURL(new Blob([content],{type:json?'application/json':'text/csv;charset=utf-8'}));
+  const a=document.createElement('a');
+  a.href=url;a.download=page+(json?'.json':'.csv');document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+};
+showNews(0);renderRows();renderSent();
+</script>
+</body>
+</html>

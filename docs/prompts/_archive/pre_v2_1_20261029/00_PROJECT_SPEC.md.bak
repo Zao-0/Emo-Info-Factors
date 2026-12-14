@@ -1,0 +1,645 @@
+# FinLM Event-Factor Research Project — Project Specification
+
+## 1. Purpose
+
+Build an independent, reproducible research pipeline that converts public financial information and public market data into structured financial-event factors and combines them with traditional quantitative factors for stock-return research.
+
+The system is designed around the separation:
+
+```text
+Measurement
+→ Representation
+→ Forecast
+```
+
+An LLM may extract and normalize economic information, but it must not directly invent expected stock returns or collapse semantic measurements into bullish/bearish labels.
+
+This project must use independent/public data and independently developed code. Do not depend on proprietary company datasets, internal factor libraries, private training code, or other non-exportable resources.
+
+---
+
+## 2. Authoritative contracts
+
+The current authoritative data-contract release is:
+
+```text
+Ontology v1.0.0-rc1
+Schema v1.0.0-rc1
+```
+
+Before implementing any module, read and follow:
+
+```text
+FINALIZATION.md
+SCHEMA_DESIGN_NOTES.md
+config/default_experiment.json
+
+schemas/
+registries/
+```
+
+Treat the root-level `schemas/` and `registries/` directories as the canonical runtime contract.
+
+Do not redefine fields, IDs, taxonomy nodes, semantic channels, relationship types, linkage methods, provenance states, direction values, or schema semantics inside downstream modules.
+
+If implementation requirements conflict with the contract, report the conflict instead of silently modifying the contract.
+
+---
+
+## 3. Historical and live data scope
+
+Historical frozen-news research range:
+
+```text
+2020-01-01 through 2026-09-01
+```
+
+Initial Chinese sources:
+
+```text
+同花顺
+财联社
+金十数据
+格隆汇
+```
+
+Initial English sources:
+
+```text
+Reuters
+Bloomberg
+The New York Times
+```
+
+Coverage may include:
+
+```text
+company
+financial results
+industry
+technology
+supply chain
+macro
+monetary policy
+fiscal policy
+regulation
+geopolitics
+commodities
+analyst/research actions
+credit-rating actions
+market/exchange risk-status events
+important hotspot developments
+```
+
+Historical backfill and live collection are separate modules.
+
+Do not bypass authentication, paywalls, robots/access controls, contractual restrictions, or copyright restrictions.
+
+Where full text may not legally be retained, store permitted metadata, headline/excerpt/reference information according to the raw-news schema.
+
+---
+
+## 4. Main pipeline
+
+```text
+Raw News
+    ↓
+Structured Event Extraction
+    ↓
+Entity Resolution
+    ↓
+Economic Action Resolution
+    ↓
+Event Cluster / Event Episode
+    ↓
+Entity / Relationship / Exposure Snapshots
+    ↓
+Event–Asset Linking
+    ↓
+Impact / Semantic Factor Construction
+    ↓
+Traditional Factors + Market Context
+    ↓
+Quant Dataset
+    ↓
+Quant Model
+    ↓
+Evaluation / Backtest
+```
+
+The pipeline must remain reproducible and point-in-time correct.
+
+---
+
+## 5. Core semantic model
+
+Preserve the following distinctions:
+
+```text
+Event Taxonomy
+= what happened
+
+Semantic Channel
+= which economic dimension was affected
+
+Economic Direction
+= absolute direction along the channel's defined axis
+
+Measurement
+= numerical or categorical evidence
+
+Relationship
+= explicit structural connection between named entities
+
+Exposure
+= economic sensitivity to a driver without requiring a corporate relationship
+
+Linkage Method
+= why an event is eligible for a target asset
+
+Economic Action
+= one distinct real-world economic action
+
+Event Cluster
+= multiple reports/extractions referring to one economic action
+
+Event Episode
+= multiple distinct actions belonging to one continuing development
+```
+
+Do not replace any of these with expected-return labels.
+
+---
+
+## 6. Semantic effects
+
+Semantic channels are direction-neutral.
+
+Conceptually:
+
+```text
+channel
+→ economic_direction
+→ optional measurement(s)
+```
+
+Economic direction is restricted by the ontology contract, including:
+
+```text
+increase
+decrease
+unchanged
+mixed
+unknown
+not_applicable
+```
+
+`mixed` preserves materially opposing internal developments even when an aggregate metric is approximately unchanged.
+
+Do not create redundant channels such as regional versions of `demand` merely to avoid mixed states. Preserve regional/product/segment structure in scope, components, measurements, and evidence.
+
+Structural channels may use:
+
+```text
+not_applicable
+```
+
+even when associated numerical measurements exist.
+
+---
+
+## 7. Measurement and provenance
+
+Preserve the RC1 distinction between:
+
+```text
+observed
+inferred
+enriched
+derived
+```
+
+External consensus, analyst estimates, market prices, relationship data, or other external information must never appear as if observed in the source document.
+
+Measurements may include comparisons against:
+
+```text
+prior period
+prior-year same period
+previous quarter
+consensus
+company guidance
+analyst estimate
+policy target
+explicit other reference
+```
+
+Derived numerical values must remain reproducible from their referenced inputs.
+
+---
+
+## 8. Point-in-time semantics
+
+Historical replay must use only information available at the decision cutoff.
+
+Preserve the contract's distinction between concepts such as:
+
+```text
+valid_from
+known_from
+available_at
+```
+
+where applicable.
+
+A relationship economically existing in October 2023 but first publicly disclosed in March 2024 must not be available to a January 2024 model.
+
+Entity, relationship, exposure, security mapping, calendar, market universe, taxonomy, and model-generated features must be versioned.
+
+Never retroactively overwrite historical knowledge states.
+
+---
+
+## 9. Entity universe
+
+Maintain a broad:
+
+```text
+Economic Entity Universe
+```
+
+separate from:
+
+```text
+Tradable Security Universe
+```
+
+Entities may include:
+
+```text
+listed companies
+private companies
+subsidiaries
+business units
+products
+technologies
+industries
+governments
+regulators
+central banks
+commodities
+regions
+other economically meaningful entities
+```
+
+Hierarchical scope matters.
+
+Attach events to the narrowest defensible economically meaningful entity or unit.
+
+Do not infer entity IDs when resolution is uncertain; preserve unresolved mentions according to the schema.
+
+---
+
+## 10. Relationships and exposures
+
+Relationships follow `relationship_types_v1`.
+
+Exposures are separate from entity relationships.
+
+Examples:
+
+```text
+supplier → customer
+```
+
+is a graph relationship.
+
+```text
+livestock company → cereal input cost
+```
+
+is an exposure.
+
+```text
+bank → policy-rate sensitivity
+```
+
+is a macro exposure.
+
+Do not create fake corporate graph edges to represent general economic exposure.
+
+---
+
+## 11. Event–Asset linkage
+
+Use only the registered linkage methods:
+
+```text
+direct_entity
+entity_hierarchy
+relationship_graph
+profile_exposure
+industry_scope
+macro_exposure
+regulatory_exposure
+```
+
+Each link must retain the evidence/snapshot information required by the corresponding linkage method.
+
+A link means:
+
+```text
+this event is eligible to inform this asset
+```
+
+It does not by itself establish causal return impact.
+
+Do not create arbitrary relevance scores in the deterministic baseline.
+
+---
+
+## 12. Source versus target perspective
+
+Raw-news event extraction should primarily construct source-perspective semantics.
+
+Asset-conditioned semantic interpretation belongs downstream after Event–Asset linkage.
+
+Example:
+
+```text
+cereal price ↓
+```
+
+may be a source event.
+
+Only after resolving a livestock firm's cereal-input exposure may downstream processing create a target-conditioned:
+
+```text
+cost pressure ↓
+```
+
+representation.
+
+Do not make the raw extractor depend on a target portfolio.
+
+---
+
+## 13. Structured Event construction boundary
+
+The LLM is responsible for semantic extraction, not for deterministic storage metadata.
+
+The preferred pipeline is:
+
+```text
+Raw document
+→ LLM extraction candidate
+→ normalization
+→ entity resolution
+→ economic-action resolution
+→ schema assembly
+→ validation
+→ structured-event store
+```
+
+The LLM should not invent deterministic IDs, hashes, schema versions, timestamps, registry versions, or canonical action fingerprints.
+
+Economic-action identity may initially be provisional when cross-document identity cannot yet be established.
+
+---
+
+## 14. Market data and traditional factors
+
+Initial traditional-factor research uses interpretable market-statistics factors derived from fields such as:
+
+```text
+open
+high
+low
+close
+volume
+amount
+turnover
+```
+
+Target approximately 100 initial traditional factors.
+
+Window-derived factors should remain a minority of the first library, approximately no more than 30%.
+
+Factor definitions belong in the versioned factor registry/schema.
+
+---
+
+## 15. Market Context Universe
+
+Market context is separate from the tradable equity universe.
+
+Possible context inputs include:
+
+```text
+equity indices
+index futures
+commodity futures
+rates/bond indicators
+FX pairs
+currency indices
+volatility indicators
+```
+
+Continuous futures must preserve roll methodology, active contract identity, and roll state.
+
+Cross-market features must respect target-market information availability and decision cutoffs.
+
+---
+
+## 16. Initial equity universes
+
+China MVP:
+
+```text
+Shanghai-listed A shares, including STAR Market
+```
+
+with configurable filters for:
+
+```text
+ST / *ST
+new listings
+long suspensions
+delisted securities
+```
+
+Engineering MVP may use a current-survivor universe, but rigorous research should support point-in-time universe membership to avoid survivorship bias.
+
+US universe must remain configurable until the exact definition of Nasdaq coverage is selected. Do not silently equate “Nasdaq” with Nasdaq-100.
+
+---
+
+## 17. Return target and horizons
+
+Schema capability:
+
+```text
+horizon_sessions ∈ [1, 20]
+```
+
+All horizons are trading sessions.
+
+Current default experiment:
+
+```text
+[1, 3, 5]
+```
+
+The default target is:
+
+```text
+information date = t
+entry = close[t+1]
+
+return[t,h] = close[t+1+h] / close[t+1] - 1
+```
+
+Use versioned trading calendars and a consistent corporate-action adjustment convention.
+
+Do not assume all experiments must use every horizon from 1 through 20.
+
+---
+
+## 18. Impact framework
+
+Impact-model outputs must preserve:
+
+```text
+semantic_measurements
+information_state
+learned_predictions
+```
+
+Initial model families may include:
+
+```text
+rule
+linear
+mlp
+set_attention
+```
+
+Rule models may legitimately have no learned prediction.
+
+Semantic-query/cross-attention and other advanced models are later extensions.
+
+Residual-learning targets are optional experimental modes, not a core dependency.
+
+---
+
+## 19. Quant model
+
+Use a common model interface.
+
+Initial primary sequence model:
+
+```text
+LSTM
+```
+
+Reserve LightGBM and other models as optional/TODO implementations rather than assuming they are mandatory.
+
+Inputs may combine:
+
+```text
+traditional factors
+event semantic measurements
+event information-state features
+optional learned impact features
+market context
+```
+
+All preprocessing must be fit point-in-time on training data only.
+
+---
+
+## 20. Evaluation
+
+Final evaluation must be chronological.
+
+Do not use random row-level train/test splitting for final research conclusions.
+
+Shared evaluation should support, where applicable:
+
+```text
+prediction loss
+Pearson IC
+Spearman RankIC
+cross-sectional rank quality
+portfolio return
+long/short return
+turnover
+drawdown
+coverage
+missingness
+```
+
+Event extraction additionally requires semantic-quality metrics such as:
+
+```text
+schema-valid rate
+event-splitting quality
+taxonomy coverage
+entity-resolution coverage
+measurement accuracy
+direction accuracy
+hallucinated-number rate
+unsupported-inference rate
+unknown/unresolved rate
+new-taxonomy request rate
+```
+
+---
+
+## 21. RC1 smoke-test gate
+
+Before promoting Ontology/Schema `1.0.0-rc1` to final `1.0.0`, run a bounded real-news structured-event smoke test using approximately 100–300 representative documents.
+
+Cover company news, reports, macro, central-bank communication, regulation, supply-chain, ESG, technology, private companies, geopolitics, analyst research, and rating/risk-status events.
+
+Do not begin unrestricted historical event production until this smoke test is reviewed.
+
+The smoke test may identify implementation bugs or genuine ontology gaps, but downstream modules must not silently mutate the RC1 contract.
+
+---
+
+## 22. Module plan
+
+```text
+01A_HISTORICAL_NEWS
+01B_LIVE_NEWS_AGENT
+01C_EVENT_EXTRACTOR
+
+02A_ENTITY_GRAPH_HISTORY
+02B_ENTITY_GRAPH_UPDATE
+
+03_EVENT_ASSET_BUILDER
+04_IMPACT_FRAMEWORK
+05_MARKET_FACTOR_ENGINE
+06_QUANT_MODEL
+07_EVALUATION
+```
+
+All module prompts must begin by reading this specification and the RC1 contracts.
+
+Do not duplicate or redefine shared schemas inside individual modules.
+
+---
+
+## 23. Non-negotiable research rules
+
+1. No future information leakage.
+2. No silently retroactive entity/relationship/exposure updates.
+3. No invented numerical values.
+4. No enriched information represented as observed.
+5. No expected-return semantics inside event ontology.
+6. No fake relationship edges for general exposures.
+7. No arbitrary relevance scores in deterministic Event–Asset linking.
+8. No ticker symbols as permanent global entity IDs.
+9. No random final train/test split.
+10. No full production backfill before the RC1 structured-event smoke test passes.

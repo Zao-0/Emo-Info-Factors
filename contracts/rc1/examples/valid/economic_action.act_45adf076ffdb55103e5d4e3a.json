@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0.0-rc1",
+  "record_id": "rec_action_guidance",
+  "recorded_at": "2024-04-02T08:00:00Z",
+  "registry_versions": {
+    "vocabulary": "1.0.0-rc1",
+    "event_taxonomy": "1.0.0-rc1",
+    "sources": "1.0.0-rc1",
+    "semantic_channels": "1.0.0-rc1",
+    "economic_directions": "1.0.0-rc1",
+    "relationship_types": "1.0.0-rc1",
+    "linkage_methods": "1.0.0-rc1",
+    "taxonomy_channel_mappings": "1.0.0-rc1"
+  },
+  "economic_action_id": "act_45adf076ffdb55103e5d4e3a",
+  "identity": {
+    "actor_entity_ids": [
+      "ent_central_bank"
+    ],
+    "object_entity_ids": [],
+    "event_type": "policy_communication",
+    "event_subtype": "forward_guidance",
+    "scope_key": "ab39598759c93d11aef80276478248aa8365cb3f74595195ad0896ab14c124d7",
+    "occurrence_key": "source_action:evt_guidance"
+  },
+  "identity_fingerprint": "45adf076ffdb55103e5d4e3afeb94d0ebbcb62753161abe06fa08c5d2178c54e",
+  "identity_status": "resolved",
+  "identity_explanation": "Resolved source action anchor, actors, objects, mechanism and scope; amounts/outlets excluded.",
+  "events": [
+    {
+      "event_id": "evt_guidance",
+      "record_id": "rec_extraction_guidance"
+    }
+  ],
+  "availability": {
+    "known_from": "2024-04-02T08:00:00Z",
+    "available_at": "2024-04-02T08:00:00Z"
+  }
+}

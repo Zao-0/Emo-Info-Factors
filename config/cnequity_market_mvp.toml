@@ -1,0 +1,14 @@
+extends = "builtin"
+[data]
+root = "../data/market_mvp/lake"
+[orchestrator]
+workers = 1
+max_retries = 1
+retry_backoff_seconds = 2
+[universe]
+ingest = "all_a"
+ingest_listed_funds = false
+[raw_archive]
+enabled = true
+[datasets]
+best_effort = ["news_headlines"]

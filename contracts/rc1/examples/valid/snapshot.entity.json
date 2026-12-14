@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0.0-rc1",
+  "record_id": "rec_snapshot_entity",
+  "recorded_at": "2024-04-01T00:00:00Z",
+  "snapshot_id": "snp_entity",
+  "snapshot_version": "2024Q2-fixture-v1",
+  "kind": "entity",
+  "quarter": "2024Q2",
+  "mode": "quarterly_historical",
+  "status": "frozen",
+  "knowledge_cutoff": "2024-03-31T23:59:59Z",
+  "availability_mode": "public_information_replay",
+  "first_decision_cutoff": "2024-04-01T15:59:59.999999Z",
+  "members": [
+    "rec_entity_anthropic",
+    "rec_entity_ascend",
+    "rec_entity_automotive",
+    "rec_entity_central_bank",
+    "rec_entity_customer_a",
+    "rec_entity_customer_b",
+    "rec_entity_customer_c",
+    "rec_entity_deepseek",
+    "rec_entity_huawei",
+    "rec_entity_openai",
+    "rec_entity_spacex",
+    "rec_entity_supplier"
+  ],
+  "members_sha256": "eab4b4f295275bcbfb6fc223a4286d19b568e805b31b05018cdc3a8e3a495605",
+  "registry_versions": {
+    "vocabulary": "1.0.0-rc1",
+    "event_taxonomy": "1.0.0-rc1",
+    "sources": "1.0.0-rc1",
+    "semantic_channels": "1.0.0-rc1",
+    "economic_directions": "1.0.0-rc1",
+    "relationship_types": "1.0.0-rc1",
+    "linkage_methods": "1.0.0-rc1",
+    "taxonomy_channel_mappings": "1.0.0-rc1"
+  }
+}

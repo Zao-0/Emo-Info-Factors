@@ -1,0 +1,173 @@
+{
+  "schema_version": "1.0.0-rc1",
+  "record_id": "rec_extraction_technology",
+  "recorded_at": "2024-04-02T08:00:00Z",
+  "document_id": "doc_technology",
+  "source_document": {
+    "document_id": "doc_technology",
+    "record_id": "rec_raw_technology"
+  },
+  "registry_versions": {
+    "vocabulary": "1.0.0-rc1",
+    "event_taxonomy": "1.0.0-rc1",
+    "sources": "1.0.0-rc1",
+    "semantic_channels": "1.0.0-rc1",
+    "economic_directions": "1.0.0-rc1",
+    "relationship_types": "1.0.0-rc1",
+    "linkage_methods": "1.0.0-rc1",
+    "taxonomy_channel_mappings": "1.0.0-rc1"
+  },
+  "document_meta": {
+    "published_at": "2024-04-02T08:00:00Z",
+    "source": "synthetic_fixture",
+    "source_type": "primary_document",
+    "language": "en",
+    "document_type": "company_announcement",
+    "title": "SYNTHETIC: technology",
+    "market_day_labels": [
+      {
+        "market": "cn",
+        "calendar_id": "XSHG",
+        "calendar_version": "fixture-calendar-v1",
+        "timezone": "Asia/Shanghai",
+        "local_date": "2024-04-02",
+        "day_type": "trading_day"
+      },
+      {
+        "market": "us",
+        "calendar_id": "XNYS",
+        "calendar_version": "fixture-calendar-v1",
+        "timezone": "America/New_York",
+        "local_date": "2024-04-02",
+        "day_type": "trading_day"
+      }
+    ]
+  },
+  "document_scope": {
+    "primary_entities": [],
+    "mentioned_entities": [],
+    "industries": [],
+    "regions": [],
+    "topics": []
+  },
+  "availability": {
+    "known_from": "2024-04-02T08:00:00Z",
+    "available_at": "2024-04-02T08:00:00Z"
+  },
+  "events": [
+    {
+      "event_id": "evt_accelerator",
+      "event_episode_id": "epi_accelerator",
+      "taxonomy": {
+        "event_family": "innovation",
+        "event_type": "product_action",
+        "event_subtype": "product_launch",
+        "provenance": {
+          "source_type": "inferred",
+          "evidence_ids": [
+            "evd_accelerator"
+          ],
+          "method": "Source-only semantic classification"
+        }
+      },
+      "participants": [
+        {
+          "role": "subject",
+          "mention": "Ascend Computing (synthetic profile)",
+          "resolution_status": "resolved",
+          "entity_id": "ent_ascend",
+          "provenance": {
+            "source_type": "observed",
+            "evidence_ids": [
+              "evd_accelerator"
+            ]
+          }
+        }
+      ],
+      "action": {
+        "verb": "reports",
+        "description": "Synthetic scenario: Huawei Ascend Computing announces an accelerator product; the example supplier uses this unit's technology.",
+        "provenance": {
+          "source_type": "observed",
+          "evidence_ids": [
+            "evd_accelerator"
+          ]
+        }
+      },
+      "event_status": {
+        "assertion_type": "statement",
+        "status": "reported",
+        "certainty": "confirmed",
+        "conditional": false,
+        "provenance": {
+          "source_type": "observed",
+          "evidence_ids": [
+            "evd_accelerator"
+          ]
+        }
+      },
+      "time": {
+        "valid_from": {
+          "precision": "date",
+          "value": "2024-04-02"
+        },
+        "valid_to": null,
+        "known_from": "2024-04-02T08:00:00Z",
+        "available_at": "2024-04-02T08:00:00Z"
+      },
+      "lifecycle": {
+        "stage": "formal_announcement",
+        "status": "active",
+        "provenance": {
+          "source_type": "observed",
+          "evidence_ids": [
+            "evd_accelerator"
+          ]
+        }
+      },
+      "quantitative_evidence": [],
+      "conditions": [],
+      "semantic_channels": [],
+      "interpretations": [],
+      "evidence": [
+        {
+          "evidence_id": "evd_accelerator",
+          "document": {
+            "document_id": "doc_technology",
+            "record_id": "rec_raw_technology"
+          },
+          "source_role": "supplied_document",
+          "known_from": "2024-04-02T08:00:00Z",
+          "locator": {
+            "kind": "document",
+            "reference": "Body"
+          },
+          "quote": "Synthetic scenario: Huawei Ascend Computing announces an accelerator product; the example supplier uses this unit's technology.",
+          "content_sha256": "3b14046f951808601ff9b63567996272cfadab6f27a034c45b5c6b09e0deadb3"
+        }
+      ],
+      "scope": {
+        "description": "Source economic action scope",
+        "entity_ids": [
+          "ent_ascend"
+        ],
+        "business_unit_ids": [
+          "ent_ascend"
+        ]
+      },
+      "driver_ids": [],
+      "industry_ids": [],
+      "economic_action_id": "act_3c1dcf27532ed886d73af669"
+    }
+  ],
+  "extraction_meta": {
+    "model": "synthetic_fixture",
+    "model_version": "fixture-v1",
+    "prompt_version": "fixture-v1",
+    "extractor_version": "fixture-v1",
+    "generated_at": "2024-04-02T08:00:00Z",
+    "mode": "source_grounded",
+    "validation_status": "unvalidated",
+    "coverage": "complete"
+  }
+}

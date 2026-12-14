@@ -1,0 +1,170 @@
+{
+  "schema_version": "1.0.0-rc1",
+  "record_id": "rec_row_supplier",
+  "recorded_at": "2026-09-10T00:00:00Z",
+  "record_type": "row",
+  "row_id": "row_supplier",
+  "dataset_id": "ds_fixture",
+  "dataset_version": "fixture-v1",
+  "manifest_record_id": "rec_manifest_fixture",
+  "decision": {
+    "security": {
+      "security_id": "sec_supplier_common",
+      "record_id": "rec_mapping_supplier"
+    },
+    "decision_date": "2024-04-02",
+    "decision_cutoff": "2024-04-02T15:59:59.999999Z",
+    "market": "cn",
+    "timezone": "Asia/Shanghai",
+    "calendar_id": "XSHG",
+    "calendar_version": "fixture-calendar-v1",
+    "decision_cutoff_version": "local-eod-v1",
+    "availability_mode": "public_information_replay"
+  },
+  "snapshots": {
+    "entity": {
+      "snapshot_id": "snp_entity",
+      "record_id": "rec_snapshot_entity",
+      "snapshot_version": "2024Q2-fixture-v1"
+    },
+    "relationship": {
+      "snapshot_id": "snp_relationship",
+      "record_id": "rec_snapshot_relationship",
+      "snapshot_version": "2024Q2-fixture-v1"
+    },
+    "security_mapping": {
+      "snapshot_id": "snp_security_mapping",
+      "record_id": "rec_snapshot_security_mapping",
+      "snapshot_version": "2024Q2-fixture-v1"
+    }
+  },
+  "impact_outputs": [
+    {
+      "impact_id": "imp_rule",
+      "record_id": "rec_impact_rule"
+    }
+  ],
+  "features": [
+    {
+      "factor": {
+        "factor_id": "fac_intraday_return",
+        "record_id": "rec_factor_intraday_return"
+      },
+      "measurement": {
+        "status": "present",
+        "value": 0.01
+      },
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "lineage_record_ids": [],
+      "input_artifacts": [
+        {
+          "artifact": {
+            "uri": "urn:finlm:fixture:market-inputs",
+            "sha256": "05faad151077d6485fcf24e03f241a00ca97ff786206d4180d0bd1e49c519aeb",
+            "version": "fixture-v1"
+          },
+          "known_from": "2024-04-02T08:00:00Z",
+          "available_at": "2024-04-02T08:00:00Z"
+        }
+      ]
+    },
+    {
+      "factor": {
+        "factor_id": "fac_capacity_change",
+        "record_id": "rec_factor_capacity_change"
+      },
+      "measurement": {
+        "status": "present",
+        "value": 0.233
+      },
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "lineage_record_ids": [
+        "rec_extraction_interim"
+      ]
+    },
+    {
+      "factor": {
+        "factor_id": "fac_independent_action_count",
+        "record_id": "rec_factor_independent_action_count"
+      },
+      "measurement": {
+        "status": "present",
+        "value": 4
+      },
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "lineage_record_ids": [
+        "rec_episode_supplier_esg"
+      ]
+    },
+    {
+      "factor": {
+        "factor_id": "fac_context_return",
+        "record_id": "rec_factor_context_return"
+      },
+      "measurement": {
+        "status": "present",
+        "value": 0.005
+      },
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "lineage_record_ids": [
+        "rec_context_wti"
+      ],
+      "input_artifacts": [
+        {
+          "artifact": {
+            "uri": "urn:finlm:fixture:market-inputs",
+            "sha256": "05faad151077d6485fcf24e03f241a00ca97ff786206d4180d0bd1e49c519aeb",
+            "version": "fixture-v1"
+          },
+          "known_from": "2024-04-02T08:00:00Z",
+          "available_at": "2024-04-02T08:00:00Z"
+        }
+      ]
+    }
+  ],
+  "labels": [
+    {
+      "horizon_sessions": 1,
+      "measurement": {
+        "status": "present",
+        "value": 0.01
+      },
+      "entry_session": "2024-04-03",
+      "exit_session": "2024-04-08",
+      "entry_close": 100,
+      "exit_close": 101,
+      "observed_at": "2024-04-08T07:00:00Z",
+      "price_data_version": "fixture-total-return-v1"
+    },
+    {
+      "horizon_sessions": 3,
+      "measurement": {
+        "status": "present",
+        "value": 0.03
+      },
+      "entry_session": "2024-04-03",
+      "exit_session": "2024-04-10",
+      "entry_close": 100,
+      "exit_close": 103,
+      "observed_at": "2024-04-10T07:00:00Z",
+      "price_data_version": "fixture-total-return-v1"
+    },
+    {
+      "horizon_sessions": 5,
+      "measurement": {
+        "status": "present",
+        "value": 0.05
+      },
+      "entry_session": "2024-04-03",
+      "exit_session": "2024-04-12",
+      "entry_close": 100,
+      "exit_close": 105,
+      "observed_at": "2024-04-12T07:00:00Z",
+      "price_data_version": "fixture-total-return-v1"
+    }
+  ]
+}

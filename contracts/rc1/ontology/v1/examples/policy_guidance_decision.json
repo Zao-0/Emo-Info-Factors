@@ -1,0 +1,708 @@
+{
+  "ontology_version": "1.0.0-rc1",
+  "case_id": "policy_guidance_decision",
+  "description": "SYNTHETIC / 指引、决定和实施是连续过程中的不同动作，早期记录不含未来实现",
+  "evidence": [
+    {
+      "record_id": "rec_evidence_guidance",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "evidence_id": "evd_guidance",
+      "document_id": "doc_guidance",
+      "outlet_id": "synthetic_fixture",
+      "provenance_root_id": "root_guidance",
+      "source_role": "supplied_document",
+      "source_version": "fixture-1",
+      "source_reference": "synthetic:guidance",
+      "text": "未来CPI可能为进一步收紧提供空间；没有明确加息幅度。",
+      "content_sha256": "6a333c6d5218db426c4c8b1a53ed5ea6888bcb81f454e1caf64bac42abeb3ade"
+    },
+    {
+      "record_id": "rec_evidence_rate_decision",
+      "known_from": "2024-04-03T08:00:00Z",
+      "available_at": "2024-04-03T08:00:00Z",
+      "evidence_id": "evd_rate_decision",
+      "document_id": "doc_rate_decision",
+      "outlet_id": "synthetic_fixture",
+      "provenance_root_id": "root_rate_decision",
+      "source_role": "supplied_document",
+      "source_version": "fixture-1",
+      "source_reference": "synthetic:rate_decision",
+      "text": "决定政策利率上调25个基点，次日生效。",
+      "content_sha256": "5a4b9b0f7ef8549262112c0f9ef9ec1f1904da02ff3a0ae57518b5996d84d04c"
+    },
+    {
+      "record_id": "rec_evidence_rate_implementation",
+      "known_from": "2024-04-04T08:00:00Z",
+      "available_at": "2024-04-04T08:00:00Z",
+      "evidence_id": "evd_rate_implementation",
+      "document_id": "doc_rate_implementation",
+      "outlet_id": "synthetic_fixture",
+      "provenance_root_id": "root_rate_implementation",
+      "source_role": "supplied_document",
+      "source_version": "fixture-1",
+      "source_reference": "synthetic:rate_implementation",
+      "text": "此前宣布的政策利率上调现已实施。",
+      "content_sha256": "affab6d4dfe4a2c0717023987484cb7f32d60d97053632586eccbff75c2fa8ab"
+    },
+    {
+      "record_id": "rec_evidence_exposure_bank_rates",
+      "known_from": "2024-03-20T08:00:00Z",
+      "available_at": "2024-03-20T08:00:00Z",
+      "evidence_id": "evd_exposure_bank_rates",
+      "document_id": "doc_exposure_bank_rates",
+      "outlet_id": "synthetic_fixture",
+      "provenance_root_id": "root_exposure_bank_rates",
+      "source_role": "supplied_document",
+      "source_version": "fixture-1",
+      "source_reference": "synthetic:exposure_bank_rates",
+      "text": "示例公司披露该驱动对应的业务暴露及适用区域。",
+      "content_sha256": "fb646a89ca04261975ab75b0c87e5531cb7bec0c114de202817d8504f8f75130"
+    }
+  ],
+  "entities": [
+    {
+      "record_id": "rec_entity_company",
+      "known_from": "2024-03-20T08:00:00Z",
+      "available_at": "2024-03-20T08:00:00Z",
+      "entity_id": "ent_company",
+      "name": "示例上市公司",
+      "entity_type": "listed_company",
+      "parent_entity_ids": [],
+      "industry_ids": [],
+      "security_ids": [
+        "sec_company"
+      ]
+    },
+    {
+      "record_id": "rec_entity_central_bank",
+      "known_from": "2024-03-20T08:00:00Z",
+      "available_at": "2024-03-20T08:00:00Z",
+      "entity_id": "ent_central_bank",
+      "name": "示例中央银行",
+      "entity_type": "central_bank",
+      "parent_entity_ids": [],
+      "industry_ids": [],
+      "security_ids": []
+    }
+  ],
+  "security_mappings": [
+    {
+      "record_id": "rec_security_company",
+      "known_from": "2024-03-20T08:00:00Z",
+      "available_at": "2024-03-20T08:00:00Z",
+      "security_id": "sec_company",
+      "entity_id": "ent_company",
+      "symbol": "COMPANY.FIXTURE",
+      "exchange_mic": "XSHG",
+      "currency": "CNY",
+      "valid_from": {
+        "precision": "year",
+        "value": "2020"
+      },
+      "valid_to": null
+    }
+  ],
+  "relationships": [],
+  "exposures": [
+    {
+      "record_id": "rec_exposure_bank_rates",
+      "known_from": "2024-03-20T08:00:00Z",
+      "available_at": "2024-03-20T08:00:00Z",
+      "exposure_id": "exp_bank_rates",
+      "entity_id": "ent_company",
+      "exposure_kind": "macro",
+      "driver_id": "policy_rate_domestic",
+      "driver_channel_id": "policy_rate",
+      "target_channel_id": "cost",
+      "sensitivity": "same_direction",
+      "scope": {
+        "entity_ids": [
+          "ent_company"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "funding_rate_exposure",
+        "period": "2024 report period"
+      },
+      "valid_from": {
+        "precision": "year",
+        "value": "2023"
+      },
+      "valid_to": null,
+      "provenance": {
+        "source_type": "observed",
+        "evidence_ids": [
+          "evd_exposure_bank_rates"
+        ],
+        "assumptions": [],
+        "dependency_record_ids": []
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "snapshot_id": "snp_entity",
+      "version": "2024Q2-fixture-v1",
+      "kind": "entity",
+      "known_from": "2024-03-31T23:00:00Z",
+      "available_at": "2024-03-31T23:00:00Z",
+      "member_record_ids": [
+        "rec_entity_company",
+        "rec_entity_central_bank"
+      ]
+    },
+    {
+      "snapshot_id": "snp_relationship",
+      "version": "2024Q2-fixture-v1",
+      "kind": "relationship",
+      "known_from": "2024-03-31T23:00:00Z",
+      "available_at": "2024-03-31T23:00:00Z",
+      "member_record_ids": []
+    },
+    {
+      "snapshot_id": "snp_exposure",
+      "version": "2024Q2-fixture-v1",
+      "kind": "exposure",
+      "known_from": "2024-03-31T23:00:00Z",
+      "available_at": "2024-03-31T23:00:00Z",
+      "member_record_ids": [
+        "rec_exposure_bank_rates"
+      ]
+    },
+    {
+      "snapshot_id": "snp_security_mapping",
+      "version": "2024Q2-fixture-v1",
+      "kind": "security_mapping",
+      "known_from": "2024-03-31T23:00:00Z",
+      "available_at": "2024-03-31T23:00:00Z",
+      "member_record_ids": [
+        "rec_security_company"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "record_id": "rec_event_guidance",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_id": "evt_guidance",
+      "document_id": "doc_guidance",
+      "driver_ids": [],
+      "industry_ids": [],
+      "related_entity_ids": [],
+      "taxonomy": {
+        "event_family": "monetary_policy",
+        "event_type": "policy_communication",
+        "event_subtype": "forward_guidance"
+      },
+      "actor_entity_ids": [
+        "ent_central_bank"
+      ],
+      "object_entity_ids": [],
+      "scope": {
+        "entity_ids": [
+          "ent_central_bank"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "statement": "未来CPI可能为进一步收紧提供空间；没有明确加息幅度。",
+      "assertion_status": "expectation",
+      "lifecycle_stage": "policymaker_guidance",
+      "state": "conditional",
+      "economic_action_id": "act_0c82d1903b55445a5bc8206d",
+      "measurements": [],
+      "evidence_ids": [
+        "evd_guidance"
+      ]
+    },
+    {
+      "record_id": "rec_event_rate_decision",
+      "known_from": "2024-04-03T08:00:00Z",
+      "available_at": "2024-04-03T08:00:00Z",
+      "event_id": "evt_rate_decision",
+      "document_id": "doc_rate_decision",
+      "driver_ids": [
+        "policy_rate_domestic"
+      ],
+      "industry_ids": [],
+      "related_entity_ids": [],
+      "taxonomy": {
+        "event_family": "monetary_policy",
+        "event_type": "rate_action",
+        "event_subtype": "policy_rate_setting"
+      },
+      "actor_entity_ids": [
+        "ent_central_bank"
+      ],
+      "object_entity_ids": [],
+      "scope": {
+        "entity_ids": [
+          "ent_central_bank"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "policy_rate",
+        "period": "effective_2024_04_04"
+      },
+      "statement": "决定政策利率上调25个基点，次日生效。",
+      "assertion_status": "reported_fact",
+      "lifecycle_stage": "official_decision",
+      "state": "planned",
+      "economic_action_id": "act_0c7e50beea380b30de42648a",
+      "measurements": [
+        {
+          "measurement_id": "msr_rate",
+          "metric": "policy_rate_change",
+          "value": 25,
+          "unit": {
+            "code": "basis_point"
+          },
+          "value_type": "absolute_change",
+          "scope": {
+            "entity_ids": [
+              "ent_central_bank"
+            ],
+            "products": [],
+            "regions": [],
+            "business_units": [],
+            "segments": [],
+            "metric_basis": "policy_rate",
+            "period": "effective_2024_04_04"
+          },
+          "period": {
+            "kind": "unspecified",
+            "label": "effective_2024_04_04"
+          },
+          "evidence_ids": [
+            "evd_rate_decision"
+          ],
+          "provenance": {
+            "source_type": "observed",
+            "evidence_ids": [
+              "evd_rate_decision"
+            ],
+            "assumptions": [],
+            "dependency_record_ids": []
+          }
+        }
+      ],
+      "evidence_ids": [
+        "evd_rate_decision"
+      ]
+    },
+    {
+      "record_id": "rec_event_rate_implementation",
+      "known_from": "2024-04-04T08:00:00Z",
+      "available_at": "2024-04-04T08:00:00Z",
+      "event_id": "evt_rate_implementation",
+      "document_id": "doc_rate_implementation",
+      "driver_ids": [],
+      "industry_ids": [],
+      "related_entity_ids": [],
+      "taxonomy": {
+        "event_family": "monetary_policy",
+        "event_type": "rate_action",
+        "event_subtype": "policy_rate_setting"
+      },
+      "actor_entity_ids": [
+        "ent_central_bank"
+      ],
+      "object_entity_ids": [],
+      "scope": {
+        "entity_ids": [
+          "ent_central_bank"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "statement": "此前宣布的政策利率上调现已实施。",
+      "assertion_status": "reported_fact",
+      "lifecycle_stage": "implementation",
+      "state": "actual",
+      "economic_action_id": "act_d7e3f3d9350f1bc249e76c25",
+      "measurements": [],
+      "evidence_ids": [
+        "evd_rate_implementation"
+      ]
+    }
+  ],
+  "effects": [
+    {
+      "record_id": "rec_effect_guidance",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "effect_id": "eff_guidance",
+      "event_id": "evt_guidance",
+      "channel_id": "monetary_stance",
+      "economic_direction": "increase",
+      "direction_basis": "rule_inference",
+      "direction_evidence_status": "supported",
+      "perspective": "source",
+      "entity_id": "ent_central_bank",
+      "scope": {
+        "entity_ids": [
+          "ent_central_bank"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "state": "conditional",
+      "measurement_refs": [],
+      "components": [],
+      "provenance": {
+        "source_type": "inferred",
+        "evidence_ids": [
+          "evd_guidance"
+        ],
+        "rule_id": "map_policy_communication__monetary_stance",
+        "assumptions": [
+          "仅表示条件性收紧倾向，未承诺调整利率"
+        ],
+        "dependency_record_ids": []
+      }
+    },
+    {
+      "record_id": "rec_effect_guidance_rate",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "effect_id": "eff_guidance_rate",
+      "event_id": "evt_guidance",
+      "channel_id": "policy_rate",
+      "economic_direction": "unknown",
+      "direction_basis": "no_direction_evidence",
+      "direction_evidence_status": "insufficient",
+      "perspective": "source",
+      "entity_id": "ent_central_bank",
+      "scope": {
+        "entity_ids": [
+          "ent_central_bank"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "state": "conditional",
+      "measurement_refs": [],
+      "components": [],
+      "provenance": {
+        "source_type": "observed",
+        "evidence_ids": [
+          "evd_guidance"
+        ],
+        "assumptions": [],
+        "dependency_record_ids": []
+      }
+    },
+    {
+      "record_id": "rec_effect_rate",
+      "known_from": "2024-04-03T08:00:00Z",
+      "available_at": "2024-04-03T08:00:00Z",
+      "effect_id": "eff_rate",
+      "event_id": "evt_rate_decision",
+      "channel_id": "policy_rate",
+      "economic_direction": "increase",
+      "direction_basis": "explicit_change",
+      "direction_evidence_status": "supported",
+      "perspective": "source",
+      "entity_id": "ent_central_bank",
+      "scope": {
+        "entity_ids": [
+          "ent_central_bank"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "policy_rate",
+        "period": "effective_2024_04_04"
+      },
+      "state": "planned",
+      "measurement_refs": [
+        {
+          "measurement_id": "msr_rate",
+          "role": "direct"
+        }
+      ],
+      "components": [],
+      "provenance": {
+        "source_type": "observed",
+        "evidence_ids": [
+          "evd_rate_decision"
+        ],
+        "assumptions": [],
+        "dependency_record_ids": []
+      },
+      "unsigned_change": {
+        "value": 25,
+        "measurement_id": "msr_rate"
+      }
+    },
+    {
+      "record_id": "rec_effect_rate_implementation",
+      "known_from": "2024-04-04T08:00:00Z",
+      "available_at": "2024-04-04T08:00:00Z",
+      "effect_id": "eff_rate_implementation",
+      "event_id": "evt_rate_implementation",
+      "channel_id": "policy_rate",
+      "economic_direction": "increase",
+      "direction_basis": "explicit_change",
+      "direction_evidence_status": "supported",
+      "perspective": "source",
+      "entity_id": "ent_central_bank",
+      "scope": {
+        "entity_ids": [
+          "ent_central_bank"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "state": "actual",
+      "measurement_refs": [],
+      "components": [],
+      "provenance": {
+        "source_type": "observed",
+        "evidence_ids": [
+          "evd_rate_implementation"
+        ],
+        "assumptions": [],
+        "dependency_record_ids": []
+      }
+    }
+  ],
+  "actions": [
+    {
+      "record_id": "rec_action_guidance",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "economic_action_id": "act_0c82d1903b55445a5bc8206d",
+      "identity": {
+        "actor_entity_ids": [
+          "ent_central_bank"
+        ],
+        "object_entity_ids": [],
+        "event_type": "policy_communication",
+        "event_subtype": "forward_guidance",
+        "scope_key": "{\"business_units\": [], \"entity_ids\": [\"ent_central_bank\"], \"metric_basis\": \"stated source metric\", \"period\": \"2024 report period\", \"products\": [], \"regions\": [], \"segments\": []}",
+        "occurrence_key": "source-action:guidance"
+      },
+      "identity_fingerprint": "0c82d1903b55445a5bc8206deefa9c0c977ee4deae887230f9988c6b9da72e37",
+      "identity_status": "resolved",
+      "identity_evidence_ids": [
+        "evd_guidance"
+      ],
+      "identity_explanation": "同一主体、动作、对象、范围与具名源动作锚点；数值和转载机构不参与身份计算",
+      "event_ids": [
+        "evt_guidance"
+      ]
+    },
+    {
+      "record_id": "rec_action_rate_decision",
+      "known_from": "2024-04-03T08:00:00Z",
+      "available_at": "2024-04-03T08:00:00Z",
+      "economic_action_id": "act_0c7e50beea380b30de42648a",
+      "identity": {
+        "actor_entity_ids": [
+          "ent_central_bank"
+        ],
+        "object_entity_ids": [],
+        "event_type": "rate_action",
+        "event_subtype": "policy_rate_setting",
+        "scope_key": "{\"business_units\": [], \"entity_ids\": [\"ent_central_bank\"], \"metric_basis\": \"policy_rate\", \"period\": \"effective_2024_04_04\", \"products\": [], \"regions\": [], \"segments\": []}",
+        "occurrence_key": "source-action:rate_decision"
+      },
+      "identity_fingerprint": "0c7e50beea380b30de42648a90e831bc3450b915b8b9385aef6b5665c27c95eb",
+      "identity_status": "resolved",
+      "identity_evidence_ids": [
+        "evd_rate_decision"
+      ],
+      "identity_explanation": "同一主体、动作、对象、范围与具名源动作锚点；数值和转载机构不参与身份计算",
+      "event_ids": [
+        "evt_rate_decision"
+      ]
+    },
+    {
+      "record_id": "rec_action_rate_implementation",
+      "known_from": "2024-04-04T08:00:00Z",
+      "available_at": "2024-04-04T08:00:00Z",
+      "economic_action_id": "act_d7e3f3d9350f1bc249e76c25",
+      "identity": {
+        "actor_entity_ids": [
+          "ent_central_bank"
+        ],
+        "object_entity_ids": [],
+        "event_type": "rate_action",
+        "event_subtype": "policy_rate_setting",
+        "scope_key": "{\"business_units\": [], \"entity_ids\": [\"ent_central_bank\"], \"metric_basis\": \"stated source metric\", \"period\": \"2024 report period\", \"products\": [], \"regions\": [], \"segments\": []}",
+        "occurrence_key": "source-action:rate_implementation"
+      },
+      "identity_fingerprint": "d7e3f3d9350f1bc249e76c25de3eae18f7fcf9a7812fa669df26f2999088f769",
+      "identity_status": "resolved",
+      "identity_evidence_ids": [
+        "evd_rate_implementation"
+      ],
+      "identity_explanation": "同一主体、动作、对象、范围与具名源动作锚点；数值和转载机构不参与身份计算",
+      "event_ids": [
+        "evt_rate_implementation"
+      ]
+    }
+  ],
+  "clusters": [
+    {
+      "record_id": "rec_cluster_0",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_cluster_id": "clu_action_0",
+      "economic_action_id": "act_0c82d1903b55445a5bc8206d",
+      "event_ids": [
+        "evt_guidance"
+      ],
+      "report_evidence_ids": [
+        "evd_guidance"
+      ],
+      "counts": {
+        "report_count": 1,
+        "unique_outlet_count": 1,
+        "provenance_root_count": 1,
+        "independent_action_count": 1
+      }
+    },
+    {
+      "record_id": "rec_cluster_1",
+      "known_from": "2024-04-03T08:00:00Z",
+      "available_at": "2024-04-03T08:00:00Z",
+      "event_cluster_id": "clu_action_1",
+      "economic_action_id": "act_0c7e50beea380b30de42648a",
+      "event_ids": [
+        "evt_rate_decision"
+      ],
+      "report_evidence_ids": [
+        "evd_rate_decision"
+      ],
+      "counts": {
+        "report_count": 1,
+        "unique_outlet_count": 1,
+        "provenance_root_count": 1,
+        "independent_action_count": 1
+      }
+    },
+    {
+      "record_id": "rec_cluster_2",
+      "known_from": "2024-04-04T08:00:00Z",
+      "available_at": "2024-04-04T08:00:00Z",
+      "event_cluster_id": "clu_action_2",
+      "economic_action_id": "act_d7e3f3d9350f1bc249e76c25",
+      "event_ids": [
+        "evt_rate_implementation"
+      ],
+      "report_evidence_ids": [
+        "evd_rate_implementation"
+      ],
+      "counts": {
+        "report_count": 1,
+        "unique_outlet_count": 1,
+        "provenance_root_count": 1,
+        "independent_action_count": 1
+      }
+    }
+  ],
+  "episodes": [
+    {
+      "record_id": "rec_episode_policy_guidance_decision",
+      "known_from": "2024-04-04T08:00:00Z",
+      "available_at": "2024-04-04T08:00:00Z",
+      "event_episode_id": "epi_policy_guidance_decision",
+      "title": "SYNTHETIC / 指引、决定和实施是连续过程中的不同动作，早期记录不含未来实现",
+      "economic_action_ids": [
+        "act_0c82d1903b55445a5bc8206d",
+        "act_0c7e50beea380b30de42648a",
+        "act_d7e3f3d9350f1bc249e76c25"
+      ],
+      "transitions": [
+        {
+          "from_action_id": "act_0c82d1903b55445a5bc8206d",
+          "to_action_id": "act_0c7e50beea380b30de42648a",
+          "relation": "decides_after",
+          "known_from": "2024-04-03T08:00:00Z",
+          "evidence_ids": [
+            "evd_rate_decision"
+          ]
+        },
+        {
+          "from_action_id": "act_0c7e50beea380b30de42648a",
+          "to_action_id": "act_d7e3f3d9350f1bc249e76c25",
+          "relation": "implements",
+          "known_from": "2024-04-04T08:00:00Z",
+          "evidence_ids": [
+            "evd_rate_implementation"
+          ]
+        }
+      ],
+      "independent_action_count": 3
+    }
+  ],
+  "links": [
+    {
+      "record_id": "rec_link_bank_rates",
+      "known_from": "2024-04-03T08:00:00Z",
+      "available_at": "2024-04-03T08:00:00Z",
+      "link_id": "lnk_bank_rates",
+      "event_id": "evt_rate_decision",
+      "target_entity_id": "ent_company",
+      "security_id": "sec_company",
+      "event_role": "macro",
+      "linkage_method": "macro_exposure",
+      "decision_cutoff": "2024-04-03T15:59:59.999999Z",
+      "availability_mode": "public_information_replay",
+      "snapshot_ids": [
+        "snp_entity",
+        "snp_relationship",
+        "snp_exposure",
+        "snp_security_mapping"
+      ],
+      "support_record_ids": [
+        "rec_entity_company",
+        "rec_security_company",
+        "rec_exposure_bank_rates"
+      ],
+      "scope": {
+        "entity_ids": [
+          "ent_central_bank"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "policy_rate",
+        "period": "effective_2024_04_04"
+      },
+      "rule_id": "link_macro_exposure_v1",
+      "explanation": "按本体登记规则及所引用的时点证据纳入目标资产候选集；不自动判断经济效应或证券回报",
+      "driver_id": "policy_rate_domestic"
+    }
+  ]
+}

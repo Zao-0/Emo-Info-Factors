@@ -1,0 +1,306 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.finlm.example/1.0.0-rc1/event_asset.schema.json",
+  "title": "FinLM event asset v1",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0-rc1"
+    },
+    "record_id": {
+      "$ref": "common.schema.json#/$defs/record_id"
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$"
+    },
+    "supersedes_record_id": {
+      "$ref": "common.schema.json#/$defs/record_id"
+    },
+    "event_asset_id": {
+      "$ref": "common.schema.json#/$defs/event_asset_id"
+    },
+    "registry_versions": {
+      "$ref": "common.schema.json#/$defs/registry_versions"
+    },
+    "event": {
+      "$ref": "common.schema.json#/$defs/event_ref"
+    },
+    "decision": {
+      "$ref": "common.schema.json#/$defs/decision"
+    },
+    "target_entity_id": {
+      "$ref": "common.schema.json#/$defs/entity_id"
+    },
+    "origin_entity_id": {
+      "$ref": "common.schema.json#/$defs/entity_id"
+    },
+    "event_role": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{1,95}$"
+    },
+    "graph_path": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "relationship": {
+            "$ref": "common.schema.json#/$defs/relationship_ref"
+          },
+          "from_entity_id": {
+            "$ref": "common.schema.json#/$defs/entity_id"
+          },
+          "to_entity_id": {
+            "$ref": "common.schema.json#/$defs/entity_id"
+          },
+          "traversal": {
+            "enum": [
+              "forward",
+              "reverse"
+            ]
+          }
+        },
+        "required": [
+          "relationship",
+          "from_entity_id",
+          "to_entity_id",
+          "traversal"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "graph_distance": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "max_graph_distance": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 1
+    },
+    "graph_depth_override_reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "snapshots": {
+      "$ref": "common.schema.json#/$defs/snapshots"
+    },
+    "availability": {
+      "$ref": "common.schema.json#/$defs/availability"
+    },
+    "method": {
+      "const": "deterministic"
+    },
+    "rule_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "link_provenance": {
+      "type": "object",
+      "properties": {
+        "explanation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "supporting_entity_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/entity_id"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "explanation",
+        "supporting_entity_ids"
+      ],
+      "additionalProperties": false
+    },
+    "linkage_method": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{1,95}$"
+    },
+    "hierarchy_path": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/entity_id"
+      },
+      "minItems": 2,
+      "uniqueItems": true
+    },
+    "driver_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "industry_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{1,95}$"
+    },
+    "support_record_ids": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/record_id"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "schema_version",
+    "record_id",
+    "recorded_at",
+    "event_asset_id",
+    "registry_versions",
+    "event",
+    "decision",
+    "target_entity_id",
+    "origin_entity_id",
+    "event_role",
+    "snapshots",
+    "availability",
+    "method",
+    "rule_version",
+    "link_provenance",
+    "linkage_method",
+    "support_record_ids"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "max_graph_distance"
+        ],
+        "properties": {
+          "max_graph_distance": {
+            "minimum": 2
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "graph_depth_override_reason"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "linkage_method": {
+            "const": "relationship_graph"
+          }
+        },
+        "required": [
+          "linkage_method"
+        ]
+      },
+      "then": {
+        "required": [
+          "graph_path",
+          "graph_distance",
+          "max_graph_distance"
+        ],
+        "properties": {
+          "graph_path": {
+            "minItems": 1
+          },
+          "snapshots": {
+            "required": [
+              "relationship"
+            ]
+          }
+        }
+      },
+      "else": {
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "graph_path"
+              ]
+            },
+            {
+              "required": [
+                "graph_distance"
+              ]
+            },
+            {
+              "required": [
+                "max_graph_distance"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "linkage_method": {
+            "const": "entity_hierarchy"
+          }
+        },
+        "required": [
+          "linkage_method"
+        ]
+      },
+      "then": {
+        "required": [
+          "hierarchy_path"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "hierarchy_path"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "linkage_method": {
+            "enum": [
+              "profile_exposure",
+              "macro_exposure",
+              "regulatory_exposure"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "driver_id"
+        ],
+        "properties": {
+          "snapshots": {
+            "required": [
+              "exposure"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "linkage_method": {
+            "const": "industry_scope"
+          }
+        },
+        "required": [
+          "linkage_method"
+        ]
+      },
+      "then": {
+        "required": [
+          "industry_id"
+        ]
+      }
+    }
+  ]
+}

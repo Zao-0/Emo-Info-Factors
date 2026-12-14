@@ -1,0 +1,673 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.finlm.example/1.0.0-rc1-official.2/impact_output.schema.json",
+  "title": "FinLM impact output v1",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "enum": [
+        "1.0.0-rc1",
+        "1.0.0-rc1-official.1",
+        "1.0.0-rc1-official.2"
+      ]
+    },
+    "record_id": {
+      "$ref": "common.schema.json#/$defs/record_id"
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$"
+    },
+    "supersedes_record_id": {
+      "$ref": "common.schema.json#/$defs/record_id"
+    },
+    "impact_id": {
+      "$ref": "common.schema.json#/$defs/impact_id"
+    },
+    "decision": {
+      "$ref": "common.schema.json#/$defs/decision"
+    },
+    "registry_versions": {
+      "$ref": "common.schema.json#/$defs/registry_versions"
+    },
+    "snapshots": {
+      "$ref": "common.schema.json#/$defs/snapshots"
+    },
+    "model": {
+      "$ref": "common.schema.json#/$defs/model"
+    },
+    "availability": {
+      "$ref": "common.schema.json#/$defs/availability"
+    },
+    "event_assets": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/event_asset_ref"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "event_clusters": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/event_cluster_ref"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "semantic_measurements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "factor": {
+            "$ref": "common.schema.json#/$defs/factor_ref"
+          },
+          "measurement": {
+            "$ref": "common.schema.json#/$defs/numeric_cell"
+          },
+          "known_from": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$"
+          },
+          "available_at": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$"
+          },
+          "lineage_record_ids": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/$defs/record_id"
+            },
+            "minItems": 0,
+            "uniqueItems": true
+          },
+          "input_artifacts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "artifact": {
+                  "$ref": "common.schema.json#/$defs/artifact"
+                },
+                "known_from": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$"
+                },
+                "available_at": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$"
+                }
+              },
+              "required": [
+                "artifact",
+                "known_from",
+                "available_at"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          },
+          "generated_by": {
+            "$ref": "common.schema.json#/$defs/model"
+          }
+        },
+        "required": [
+          "factor",
+          "measurement",
+          "known_from",
+          "available_at",
+          "lineage_record_ids"
+        ],
+        "additionalProperties": false,
+        "anyOf": [
+          {
+            "properties": {
+              "lineage_record_ids": {
+                "minItems": 1
+              }
+            }
+          },
+          {
+            "required": [
+              "input_artifacts"
+            ]
+          }
+        ]
+      },
+      "minItems": 0
+    },
+    "information_state": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "factor": {
+            "$ref": "common.schema.json#/$defs/factor_ref"
+          },
+          "measurement": {
+            "$ref": "common.schema.json#/$defs/numeric_cell"
+          },
+          "known_from": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$"
+          },
+          "available_at": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$"
+          },
+          "lineage_record_ids": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/$defs/record_id"
+            },
+            "minItems": 0,
+            "uniqueItems": true
+          },
+          "input_artifacts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "artifact": {
+                  "$ref": "common.schema.json#/$defs/artifact"
+                },
+                "known_from": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$"
+                },
+                "available_at": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$"
+                }
+              },
+              "required": [
+                "artifact",
+                "known_from",
+                "available_at"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          },
+          "generated_by": {
+            "$ref": "common.schema.json#/$defs/model"
+          }
+        },
+        "required": [
+          "factor",
+          "measurement",
+          "known_from",
+          "available_at",
+          "lineage_record_ids"
+        ],
+        "additionalProperties": false,
+        "anyOf": [
+          {
+            "properties": {
+              "lineage_record_ids": {
+                "minItems": 1
+              }
+            }
+          },
+          {
+            "required": [
+              "input_artifacts"
+            ]
+          }
+        ]
+      },
+      "minItems": 0
+    },
+    "learned_predictions": {
+      "oneOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "target_id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{1,95}$"
+              },
+              "target_version": {
+                "type": "string",
+                "minLength": 1
+              },
+              "horizon_sessions": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 20
+              },
+              "measurement": {
+                "$ref": "common.schema.json#/$defs/numeric_cell"
+              },
+              "unit": {
+                "$ref": "common.schema.json#/$defs/unit"
+              }
+            },
+            "required": [
+              "target_id",
+              "target_version",
+              "horizon_sessions",
+              "measurement",
+              "unit"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "allOf": [
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "horizon_sessions": {
+                    "const": 1
+                  }
+                },
+                "required": [
+                  "horizon_sessions"
+                ]
+              },
+              "minContains": 0,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "horizon_sessions": {
+                    "const": 2
+                  }
+                },
+                "required": [
+                  "horizon_sessions"
+                ]
+              },
+              "minContains": 0,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "horizon_sessions": {
+                    "const": 3
+                  }
+                },
+                "required": [
+                  "horizon_sessions"
+                ]
+              },
+              "minContains": 0,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "horizon_sessions": {
+                    "const": 4
+                  }
+                },
+                "required": [
+                  "horizon_sessions"
+                ]
+              },
+              "minContains": 0,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "horizon_sessions": {
+                    "const": 5
+                  }
+                },
+                "required": [
+                  "horizon_sessions"
+                ]
+              },
+              "minContains": 0,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "horizon_sessions": {
+                    "const": 6
+                  }
+                },
+                "required": [
+                  "horizon_sessions"
+                ]
+              },
+              "minContains": 0,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "horizon_sessions": {
+                    "const": 7
+                  }
+                },
+                "required": [
+                  "horizon_sessions"
+                ]
+              },
+              "minContains": 0,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "horizon_sessions": {
+                    "const": 8
+                  }
+                },
+                "required": [
+                  "horizon_sessions"
+                ]
+              },
+              "minContains": 0,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "horizon_sessions": {
+                    "const": 9
+                  }
+                },
+                "required": [
+                  "horizon_sessions"
+                ]
+              },
+              "minContains": 0,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "horizon_sessions": {
+                    "const": 10
+                  }
+                },
+                "required": [
+                  "horizon_sessions"
+                ]
+              },
+              "minContains": 0,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "horizon_sessions": {
+                    "const": 11
+                  }
+                },
+                "required": [
+                  "horizon_sessions"
+                ]
+              },
+              "minContains": 0,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "horizon_sessions": {
+                    "const": 12
+                  }
+                },
+                "required": [
+                  "horizon_sessions"
+                ]
+              },
+              "minContains": 0,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "horizon_sessions": {
+                    "const": 13
+                  }
+                },
+                "required": [
+                  "horizon_sessions"
+                ]
+              },
+              "minContains": 0,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "horizon_sessions": {
+                    "const": 14
+                  }
+                },
+                "required": [
+                  "horizon_sessions"
+                ]
+              },
+              "minContains": 0,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "horizon_sessions": {
+                    "const": 15
+                  }
+                },
+                "required": [
+                  "horizon_sessions"
+                ]
+              },
+              "minContains": 0,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "horizon_sessions": {
+                    "const": 16
+                  }
+                },
+                "required": [
+                  "horizon_sessions"
+                ]
+              },
+              "minContains": 0,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "horizon_sessions": {
+                    "const": 17
+                  }
+                },
+                "required": [
+                  "horizon_sessions"
+                ]
+              },
+              "minContains": 0,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "horizon_sessions": {
+                    "const": 18
+                  }
+                },
+                "required": [
+                  "horizon_sessions"
+                ]
+              },
+              "minContains": 0,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "horizon_sessions": {
+                    "const": 19
+                  }
+                },
+                "required": [
+                  "horizon_sessions"
+                ]
+              },
+              "minContains": 0,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "horizon_sessions": {
+                    "const": 20
+                  }
+                },
+                "required": [
+                  "horizon_sessions"
+                ]
+              },
+              "minContains": 0,
+              "maxContains": 1
+            }
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "prediction_status": {
+      "enum": [
+        "available",
+        "unavailable",
+        "not_applicable"
+      ]
+    },
+    "prediction_missing_reason": {
+      "$ref": "common.schema.json#/$defs/missing_reason"
+    },
+    "target_definition": {
+      "$ref": "common.schema.json#/$defs/target"
+    }
+  },
+  "required": [
+    "schema_version",
+    "record_id",
+    "recorded_at",
+    "impact_id",
+    "decision",
+    "registry_versions",
+    "snapshots",
+    "model",
+    "availability",
+    "event_assets",
+    "event_clusters",
+    "semantic_measurements",
+    "information_state",
+    "learned_predictions",
+    "prediction_status"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "prediction_status": {
+            "const": "available"
+          }
+        },
+        "required": [
+          "prediction_status"
+        ]
+      },
+      "then": {
+        "required": [
+          "target_definition"
+        ],
+        "properties": {
+          "learned_predictions": {
+            "type": "array"
+          }
+        },
+        "not": {
+          "required": [
+            "prediction_missing_reason"
+          ]
+        }
+      },
+      "else": {
+        "required": [
+          "prediction_missing_reason"
+        ],
+        "properties": {
+          "learned_predictions": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "model": {
+            "properties": {
+              "model_type": {
+                "const": "rule"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "learned_predictions": {
+            "type": "null"
+          },
+          "prediction_status": {
+            "enum": [
+              "unavailable",
+              "not_applicable"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

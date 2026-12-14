@@ -1,0 +1,692 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://finml.local/contracts/bilibili-raw-v0.1/record.schema.json",
+  "title": "Bilibili bounded raw capture 0.1.0",
+  "description": "Independent immutable raw-data namespace. Current observations are never historical T+6/12/24 samples. JSON Schema validates shape; storage validates sampling limits, timezone awareness, hashes and references.",
+  "$defs": {
+    "time": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T.*(?:Z|[+-]\\d{2}:\\d{2})$"
+    },
+    "nullable_time": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/time"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "path": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+    },
+    "nullable_path": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/path"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "metric": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "status": {
+              "const": "observed"
+            },
+            "note": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "value",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "null"
+            },
+            "status": {
+              "enum": [
+                "not_reported",
+                "unsupported",
+                "access_error",
+                "invalid_value"
+              ]
+            },
+            "note": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "value",
+            "status"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "base": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "finml.bilibili_raw/0.1.0"
+        },
+        "platform": {
+          "const": "bilibili"
+        },
+        "content_kind": {
+          "enum": [
+            "dynamic",
+            "video"
+          ]
+        },
+        "content_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,128}$"
+        },
+        "historical_replay_eligible": {
+          "const": false
+        }
+      },
+      "required": [
+        "schema_version",
+        "platform",
+        "content_kind",
+        "content_id",
+        "historical_replay_eligible"
+      ]
+    },
+    "membership": {
+      "type": "object",
+      "properties": {
+        "comment_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "comment_record_path": {
+          "$ref": "#/$defs/path"
+        },
+        "comment_revision_id": {
+          "$ref": "#/$defs/hash"
+        },
+        "raw_path": {
+          "$ref": "#/$defs/nullable_path"
+        },
+        "like_count": {
+          "$ref": "#/$defs/metric"
+        },
+        "sort": {
+          "enum": [
+            "hot",
+            "latest"
+          ]
+        },
+        "rank": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sampled_at": {
+          "$ref": "#/$defs/time"
+        }
+      },
+      "required": [
+        "comment_id",
+        "comment_record_path",
+        "comment_revision_id",
+        "raw_path",
+        "like_count",
+        "sort",
+        "rank",
+        "sampled_at"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "oneOf": [
+    {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "record_type": {
+              "const": "content"
+            },
+            "metadata": {
+              "type": "object",
+              "properties": {
+                "author_uid": {
+                  "type": [
+                    "string",
+                    "integer"
+                  ]
+                },
+                "author_nickname": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://"
+                },
+                "title": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "published_at": {
+                  "$ref": "#/$defs/nullable_time"
+                },
+                "published_at_raw": {},
+                "publication_relation": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "author_uid",
+                "author_nickname",
+                "url",
+                "title",
+                "published_at"
+              ]
+            },
+            "content_revision_id": {
+              "$ref": "#/$defs/hash"
+            },
+            "content_sha256": {
+              "$ref": "#/$defs/hash"
+            },
+            "original_text_path": {
+              "$ref": "#/$defs/path"
+            },
+            "raw_path": {
+              "$ref": "#/$defs/nullable_path"
+            },
+            "first_seen_at": {
+              "$ref": "#/$defs/time"
+            },
+            "available_at": {
+              "$ref": "#/$defs/time"
+            }
+          },
+          "required": [
+            "record_type",
+            "metadata",
+            "content_revision_id",
+            "content_sha256",
+            "original_text_path",
+            "raw_path",
+            "first_seen_at",
+            "available_at"
+          ]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "record_type": {
+              "const": "content_observation"
+            },
+            "observed_at": {
+              "$ref": "#/$defs/time"
+            },
+            "content_revision_id": {
+              "$ref": "#/$defs/hash"
+            },
+            "record_path": {
+              "$ref": "#/$defs/path"
+            },
+            "raw_path": {
+              "$ref": "#/$defs/nullable_path"
+            }
+          },
+          "required": [
+            "record_type",
+            "observed_at",
+            "content_revision_id",
+            "record_path",
+            "raw_path"
+          ]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "record_type": {
+              "const": "comment"
+            },
+            "comment_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "author_uid": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "author_nickname": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "published_at": {
+              "$ref": "#/$defs/nullable_time"
+            },
+            "published_at_raw": {},
+            "text": {
+              "type": "string"
+            },
+            "comment_revision_id": {
+              "$ref": "#/$defs/hash"
+            }
+          },
+          "required": [
+            "record_type",
+            "comment_id",
+            "author_uid",
+            "author_nickname",
+            "published_at",
+            "published_at_raw",
+            "text",
+            "comment_revision_id"
+          ]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "record_type": {
+              "const": "snapshot"
+            },
+            "sampled_at": {
+              "$ref": "#/$defs/time"
+            },
+            "sampling_point": {
+              "const": "current"
+            },
+            "scheduled_for": {
+              "type": "null"
+            },
+            "availability": {
+              "enum": [
+                "available",
+                "not_found",
+                "unavailable",
+                "access_error",
+                "unknown"
+              ]
+            },
+            "availability_change": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "from": {
+                      "type": "string"
+                    },
+                    "to": {
+                      "type": "string"
+                    },
+                    "previous_observed_at": {
+                      "$ref": "#/$defs/time"
+                    },
+                    "change_observed_at": {
+                      "$ref": "#/$defs/time"
+                    },
+                    "actual_change_time": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "from",
+                    "to",
+                    "previous_observed_at",
+                    "change_observed_at",
+                    "actual_change_time"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "metrics": {
+              "type": "object",
+              "properties": {
+                "like_count": {
+                  "$ref": "#/$defs/metric"
+                },
+                "favorite_count": {
+                  "$ref": "#/$defs/metric"
+                },
+                "share_count": {
+                  "$ref": "#/$defs/metric"
+                },
+                "comment_count": {
+                  "$ref": "#/$defs/metric"
+                }
+              },
+              "required": [
+                "like_count",
+                "favorite_count",
+                "share_count",
+                "comment_count"
+              ],
+              "additionalProperties": false
+            },
+            "comment_status": {
+              "type": "object",
+              "properties": {
+                "hot": {
+                  "enum": [
+                    "observed",
+                    "not_collected",
+                    "access_error",
+                    "unsupported",
+                    "partial"
+                  ]
+                },
+                "latest": {
+                  "enum": [
+                    "observed",
+                    "not_collected",
+                    "access_error",
+                    "unsupported",
+                    "partial"
+                  ]
+                }
+              },
+              "required": [
+                "hot",
+                "latest"
+              ],
+              "additionalProperties": false
+            },
+            "comment_memberships": {
+              "type": "array",
+              "maxItems": 8,
+              "items": {
+                "$ref": "#/$defs/membership"
+              }
+            },
+            "unique_comment_count": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 8
+            },
+            "raw_path": {
+              "$ref": "#/$defs/nullable_path"
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "record_type",
+            "sampled_at",
+            "sampling_point",
+            "scheduled_for",
+            "availability",
+            "availability_change",
+            "metrics",
+            "comment_status",
+            "comment_memberships",
+            "unique_comment_count",
+            "raw_path",
+            "notes"
+          ]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "record_type": {
+              "const": "image"
+            },
+            "source_url": {
+              "type": "string",
+              "format": "uri"
+            },
+            "image_path": {
+              "$ref": "#/$defs/path"
+            },
+            "image_sha256": {
+              "$ref": "#/$defs/hash"
+            },
+            "position": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "collected_at": {
+              "$ref": "#/$defs/time"
+            },
+            "metadata": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "record_type",
+            "source_url",
+            "image_path",
+            "image_sha256",
+            "position",
+            "collected_at",
+            "metadata"
+          ]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "record_type": {
+              "const": "image_analysis"
+            },
+            "image_ref": {
+              "type": "object",
+              "properties": {
+                "image_path": {
+                  "$ref": "#/$defs/path"
+                },
+                "image_sha256": {
+                  "$ref": "#/$defs/hash"
+                },
+                "record_path": {
+                  "$ref": "#/$defs/path"
+                }
+              },
+              "required": [
+                "image_path",
+                "image_sha256"
+              ]
+            },
+            "analysis": {
+              "type": "object",
+              "properties": {
+                "image_type": {
+                  "enum": [
+                    "chart",
+                    "screenshot",
+                    "meme",
+                    "other",
+                    "mixed",
+                    "unknown"
+                  ]
+                },
+                "objective_content": {
+                  "type": "object"
+                },
+                "model_inferences": {
+                  "type": "array",
+                  "items": {
+                    "type": [
+                      "object",
+                      "string"
+                    ]
+                  }
+                },
+                "limitations": {
+                  "type": [
+                    "array",
+                    "string"
+                  ]
+                }
+              },
+              "required": [
+                "image_type",
+                "objective_content",
+                "model_inferences"
+              ]
+            },
+            "analyzed_at": {
+              "$ref": "#/$defs/time"
+            },
+            "producer": {
+              "enum": [
+                "codex_direct",
+                "cloud_vision",
+                "local_vision"
+              ]
+            },
+            "model": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "vision_interface_version": {
+              "const": "0.1.0"
+            }
+          },
+          "required": [
+            "record_type",
+            "image_ref",
+            "analysis",
+            "analyzed_at",
+            "producer",
+            "model",
+            "vision_interface_version"
+          ]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "record_type": {
+              "const": "video_note"
+            },
+            "stage": {
+              "enum": [
+                "initial",
+                "supplement"
+              ]
+            },
+            "remarks": {
+              "type": "string"
+            },
+            "generated_at": {
+              "$ref": "#/$defs/time"
+            },
+            "metadata": {
+              "type": "object"
+            },
+            "raw_path": {
+              "$ref": "#/$defs/nullable_path"
+            },
+            "markdown_sha256": {
+              "$ref": "#/$defs/hash"
+            },
+            "markdown_path": {
+              "$ref": "#/$defs/path"
+            }
+          },
+          "required": [
+            "record_type",
+            "stage",
+            "remarks",
+            "generated_at",
+            "metadata",
+            "raw_path",
+            "markdown_sha256",
+            "markdown_path"
+          ]
+        }
+      ],
+      "unevaluatedProperties": false
+    }
+  ]
+}

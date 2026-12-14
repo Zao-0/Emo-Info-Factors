@@ -1,0 +1,81 @@
+{
+  "verified_at": "2026-10-29T07:14:59.936784+00:00",
+  "credential_reference": "cnOpenDataAPI.txt",
+  "credential_value_persisted": false,
+  "official_documentation": [
+    "https://www.cnopendata.com/api-store/guba-posts",
+    "https://www.cnopendata.com/api-store/guba-reply"
+  ],
+  "live_runs": [
+    {
+      "run_id": "live-posts-one-second-20261029",
+      "endpoint": "posts",
+      "status": "bounded_requests_complete",
+      "params": {
+        "post_time_end": 1793167201000,
+        "post_time_start": 1793167200000
+      },
+      "observed_at": "2026-10-29T06:50:44.032092Z",
+      "returned_rows": 38,
+      "response_path": "data/raw_retail/cnopendata/live-posts-one-second-20261029/responses/0000-0c7973c10ef57375fda0aa27150554708767845fc3801dc1e5b96da66e2a1da6.json",
+      "response_file_sha256": "3037a219f2c766feb19c84bb03918a8d59ea6aee001fa2c7eaa4ad453f1653e2",
+      "manifest_path": "data/raw_retail/cnopendata/live-posts-one-second-20261029/manifest.json",
+      "checkpoint_binds_envelope_hash": false
+    },
+    {
+      "run_id": "live-posts-verified-store-20261029",
+      "endpoint": "posts",
+      "status": "bounded_requests_complete",
+      "params": {
+        "post_time_end": 1793167201000,
+        "post_time_start": 1793167200000
+      },
+      "observed_at": "2026-10-29T07:04:30.440140Z",
+      "returned_rows": 38,
+      "response_path": "data/raw_retail/cnopendata/live-posts-verified-store-20261029/responses/0000-0c7973c10ef57375fda0aa27150554708767845fc3801dc1e5b96da66e2a1da6.json",
+      "response_file_sha256": "c18a2fd889f39ffd2d70a9f3c6a49e793fd62185c276467dde73858bd67b80d8",
+      "manifest_path": "data/raw_retail/cnopendata/live-posts-verified-store-20261029/manifest.json",
+      "checkpoint_binds_envelope_hash": true
+    },
+    {
+      "run_id": "live-replies-one-second-20261029",
+      "endpoint": "replies",
+      "status": "bounded_requests_complete",
+      "params": {
+        "reply_time_end": 1793167201000,
+        "reply_time_start": 1793167200000
+      },
+      "observed_at": "2026-10-29T06:55:58.922657Z",
+      "returned_rows": 0,
+      "response_path": "data/raw_retail/cnopendata/live-replies-one-second-20261029/responses/0000-63b93fd13f9b315096fa4684d30b77e2b14b23f88589ce32d3627d2c6994c5ea.json",
+      "response_file_sha256": "89024d01903de1bf21db2c3e74d2488f3d1fcba6d034301ada7a9b638b6e6c39",
+      "manifest_path": "data/raw_retail/cnopendata/live-replies-one-second-20261029/manifest.json",
+      "checkpoint_binds_envelope_hash": false
+    }
+  ],
+  "normalization": {
+    "post_revision_files": 38,
+    "engagement_snapshot_files": 76,
+    "manifests": 2,
+    "repeated_run_did_not_add_files": true,
+    "historical_replay_eligible": false
+  },
+  "tests": {
+    "cnopendata_tests_passed": 50,
+    "unified_tests_passed": 465,
+    "unified_log": "archive/workspace_cleanup_20261029/validation_final.log"
+  },
+  "unknown_or_unverified": [
+    "pagination parameters and completeness",
+    "per-request maximum or total-count contract",
+    "numerical rate quota",
+    "replies nonempty field mapping and boundary behavior",
+    "full historical source coverage",
+    "Chrome collection capability"
+  ],
+  "observation_limitations": [
+    "one earlier 60-second posts-window request timed out at a 20-second client timeout",
+    "posts one-second sample included both endpoint seconds; do not assume half-open provider intervals",
+    "replies success returned an empty list; this is not proof of no platform discussion"
+  ]
+}

@@ -1,0 +1,256 @@
+{
+  "config_id": "entity_graph_history_2024q1_2026q2",
+  "config_version": "production-build-v1",
+  "status": "production_incomplete",
+  "selection_policy_authored_on": "2026-09-22",
+  "canonical_contract_version": "1.0.0-rc1",
+  "canonical_registry_mutation": false,
+  "research_interval": {
+    "start": "2024-01-01",
+    "end_inclusive": "2026-06-30"
+  },
+  "availability_mode": "public_information_replay",
+  "snapshot_policy": {
+    "baseline": "quarter_open",
+    "cutoff_timezone": "UTC",
+    "include_intraperiod_deltas": true,
+    "quarter_close_views_are_separate": true,
+    "first_decision_cutoff": "resolve_from_versioned_target_market_calendar",
+    "recording_time": "actual_pipeline_time_never_backdated",
+    "kinds": [
+      "entity",
+      "relationship",
+      "exposure",
+      "security_mapping"
+    ],
+    "quarters": [
+      {
+        "quarter": "2024Q1",
+        "knowledge_cutoff": "2023-12-31T23:59:59.999999Z"
+      },
+      {
+        "quarter": "2024Q2",
+        "knowledge_cutoff": "2024-03-31T23:59:59.999999Z"
+      },
+      {
+        "quarter": "2024Q3",
+        "knowledge_cutoff": "2024-06-30T23:59:59.999999Z"
+      },
+      {
+        "quarter": "2024Q4",
+        "knowledge_cutoff": "2024-09-30T23:59:59.999999Z"
+      },
+      {
+        "quarter": "2025Q1",
+        "knowledge_cutoff": "2024-12-31T23:59:59.999999Z"
+      },
+      {
+        "quarter": "2025Q2",
+        "knowledge_cutoff": "2025-03-31T23:59:59.999999Z"
+      },
+      {
+        "quarter": "2025Q3",
+        "knowledge_cutoff": "2025-06-30T23:59:59.999999Z"
+      },
+      {
+        "quarter": "2025Q4",
+        "knowledge_cutoff": "2025-09-30T23:59:59.999999Z"
+      },
+      {
+        "quarter": "2026Q1",
+        "knowledge_cutoff": "2025-12-31T23:59:59.999999Z"
+      },
+      {
+        "quarter": "2026Q2",
+        "knowledge_cutoff": "2026-03-31T23:59:59.999999Z"
+      }
+    ]
+  },
+  "universe": {
+    "count_unit": "distinct_core_legal_company_entities",
+    "target_min": 1000,
+    "target_max": 2000,
+    "initial_budget": 1500,
+    "budget_is_not_measured_coverage": true,
+    "allocation": {
+      "shenzhen_shanghai_hong_kong_issuers": 650,
+      "other_us_issuers": 500,
+      "other_market_issuers": 200,
+      "unlisted_key_companies": 150
+    },
+    "deduplication": "legal_issuer_with_distinct_security_and_share_class_ids",
+    "category_precedence": [
+      "shenzhen_shanghai_hong_kong_issuers",
+      "other_us_issuers",
+      "other_market_issuers",
+      "unlisted_key_companies"
+    ],
+    "auxiliary_nodes_count_toward_core_budget": false,
+    "include_period_start_evidence_before_2024": true,
+    "allow_current_survivor_filter": false,
+    "standard_pool_and_retrospective_hotspot_pool_separate": true
+  },
+  "regional_collection_bands": [
+    {
+      "rank": 1,
+      "groups": [
+        "north_america_us_ca",
+        "east_asia_including_au_nz"
+      ]
+    },
+    {
+      "rank": 2,
+      "groups": [
+        "european_union",
+        "non_eu_europe_supplement"
+      ]
+    },
+    {
+      "rank": 3,
+      "groups": [
+        "middle_east_including_mediterranean_north_africa",
+        "southeast_asia"
+      ]
+    },
+    {
+      "rank": 4,
+      "groups": [
+        "latin_america_including_mx",
+        "cis_research_region",
+        "south_africa_za",
+        "south_asia"
+      ]
+    },
+    {
+      "rank": 5,
+      "groups": [
+        "other_africa"
+      ]
+    }
+  ],
+  "regional_policy": {
+    "ranks_are_research_priorities_not_numeric_exposure_weights": true,
+    "north_america_east_asia_vs_eu": "user_allows_equal_or_higher_priority",
+    "mexico_bucket": "latin_america_including_mx",
+    "mexico_retains_north_america_geography_tag": true,
+    "non_eu_europe_is_assistant_default_supplement": true,
+    "mediterranean_north_africa_codes": [
+      "MA",
+      "DZ",
+      "TN",
+      "LY",
+      "EG"
+    ],
+    "country_or_statistical_economy_codes_separate_from_research_groups": true,
+    "bloc_membership_is_versioned_not_inferred_from_group_name": true,
+    "critical_supply_chain_overrides_collection_rank": true
+  },
+  "risk_filter": {
+    "mode": "point_in_time",
+    "mainland_exclude": [
+      "ST",
+      "*ST",
+      "delisting_period",
+      "termination_decision",
+      "bankruptcy_liquidation"
+    ],
+    "hong_kong_exclude": [
+      "formal_delisting_process",
+      "formal_delisting_decision",
+      "prolonged_suspension_with_unmet_resumption_conditions",
+      "winding_up"
+    ],
+    "us_exclude": [
+      "active_listing_noncompliance_notice",
+      "pending_suspension_or_delisting",
+      "formal_delisting_decision",
+      "bankruptcy_proceeding"
+    ],
+    "long_suspension_research_threshold_local_sessions": 60,
+    "threshold_is_exchange_legal_rule": false,
+    "unverified_historical_risk_status": "pending_verification",
+    "reinstatement_requires_dated_recovery_evidence": true,
+    "retain_historical_records_after_exclusion": true,
+    "necessary_distressed_counterparty": "auxiliary_context_only",
+    "apply_stock_delisting_rules_to_unlisted_entities": false
+  },
+  "graph_policy": {
+    "business_scope": "narrowest_defensible_scope",
+    "default_supply_chain_expansion_hops": 1,
+    "reviewed_supply_chain_expansion_hops": 2,
+    "ownership_lookthrough_depth": "until_verified_ultimate_owner_or_unknown_boundary",
+    "allow_anonymous_customer_guessing": false,
+    "allow_cooccurrence_only_edges": false,
+    "allow_assumed_numeric_weights": false,
+    "allow_current_edges_copied_to_past_quarters": false,
+    "hierarchy_cycle_policy": "reject",
+    "cross_shareholding_cycle_policy": "flag_and_require_separate_lookthrough_method"
+  },
+  "political_relationship_policy": {
+    "donor_types_separate": [
+      "corporate",
+      "associated_pac",
+      "individual",
+      "trade_association"
+    ],
+    "recipient_id_resolution_required": true,
+    "quarterly_recurrence_requires_transaction_dates": true,
+    "recurrence_window_quarters": 8,
+    "recurrence_min_positive_net_quarters": 2,
+    "recurrence_min_calendar_years": 2,
+    "recurrence_requires_complete_source_coverage": true,
+    "annual_totals_split_into_quarters": false,
+    "lobbying_is_campaign_contribution": false,
+    "deduplicate_amendments_and_separate_refunds": true,
+    "policy_favor_or_corruption_inference": false
+  },
+  "ownership_policy": {
+    "separate_rights": [
+      "registered_equity",
+      "lookthrough_economic_interest",
+      "voting_rights",
+      "actual_control"
+    ],
+    "government_levels": [
+      "central",
+      "province",
+      "municipality",
+      "district_county",
+      "foreign_sovereign"
+    ],
+    "gp_management_implies_full_economic_ownership": false,
+    "lp_commitment_implies_beneficial_distribution_percentage": false,
+    "unknown_share_is_zero": false,
+    "lookthrough_requires_time_aligned_evidence": true,
+    "lookthrough_requires_independent_nonduplicated_paths": true
+  },
+  "extensions_requiring_contract_design": [
+    "public_person_and_office",
+    "political_committee_roles",
+    "political_transaction_ledger",
+    "lobbying_ledger",
+    "ownership_rights_and_fund_interests",
+    "government_awards_and_payments",
+    "economy_trade_flow",
+    "policy_and_treaty_relations"
+  ],
+  "delivery_status": {
+    "scope_specification": "authored",
+    "source_feasibility_and_case_probes": "researched_separately",
+    "production_universe": "1500_candidate_identities_legal_dedup_and_eligibility_incomplete",
+    "production_core_graph_records": "8994_admitted_assertions_business_coverage_incomplete",
+    "production_quarterly_snapshots": "ten_quarters_40_frozen_manifests_validated_partial_coverage",
+    "point_in_time_query_implementation": "implemented_unit_and_real_release_replay_validated",
+    "contract_extensions": "official_sources_only_compatible_v2_published_semantic_gaps_unresolved"
+  },
+  "production_contract_version": "1.0.0-rc1-official.2",
+  "source_extension_authorization": "User approved official-source-only compatible contract; original RC1 unchanged.",
+  "latest_partial_release": "02a-2024q1-2026q2-v13",
+  "ready_for_03_production": false,
+  "context_candidate_authorization": {
+    "date": "2026-10-26",
+    "scope": "User requested industry-based possible competition/upstream hypotheses and geographic initial context; no inferred political closeness, control or ownership percentage is treated as observed fact.",
+    "storage": "context-candidates-v2_separate_from_RC1_relationship_edges",
+    "historical_evidence_required": true
+  }
+}

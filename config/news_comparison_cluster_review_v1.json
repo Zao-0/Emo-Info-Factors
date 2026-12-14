@@ -1,0 +1,120 @@
+{
+  "assignments": {
+    "58b25264a40170ea246b9e84fe2a9c9a42a283aa84dce27e5f4ab5762270c789": [
+      "doc_cls_detail_2328310",
+      "directors"
+    ],
+    "d09e7513d0cb4696dfb6cf324a16f5c1e0a4c72e9044ce9e6302a72d7cfe1de8": [
+      "doc_cls_detail_2328310",
+      "dividend"
+    ],
+    "cd9a598ea088029f62a4c6d4ba569fa4e558964caf42371082eb25dcf5de79f7": [
+      "doc_cls_detail_2328310",
+      "quote"
+    ],
+    "f67531f52d218ae2e4d5b768a19afa105e99bf089e505bad8e74b5fc3cc5c9b2": [
+      "doc_jin10_230139",
+      "us_borrowing_cost"
+    ],
+    "dda4ab3d56fef599d5ec94cdd256badec598b15009aaec6d1a46ae08e799a2a7": [
+      "doc_jin10_230139",
+      "uk_rate_expectations"
+    ],
+    "fcb27c82a6c8a82c1fd1800aa0deb595c34e729647a30905a6cb4912f5386c68": [
+      "doc_jin10_230139",
+      "uk_rate_expectations"
+    ],
+    "eeb3538139353bccbf7838c09c6baa73a8a8d5efdf4e6d7721bf4e3876d9a696": [
+      "doc_jin10_230145",
+      "brent_supply"
+    ],
+    "7966aedb21c0eff9d8813aa5f323c4b6d69e6246a6b5f1e72140ca926d19952c": [
+      "doc_jin10_230145",
+      "yen_intervention"
+    ],
+    "ca522ab362749cd11239148c611478c82a2a42bbd17796557a944eca1ef885f5": [
+      "doc_jin10_230145",
+      "international_rate_context"
+    ],
+    "048c5e9e9112c24d72c068fcbe16274b6daff047e917c0324d72dbfecda1995a": [
+      "doc_cls_detail_2483205",
+      "issuer_operations"
+    ],
+    "588e0b8cc73b5c0868c3a8f208c419b57ab51df51f4324a87f05c7a1f73d66e6": [
+      "doc_cls_detail_2483205",
+      "issuer_operations"
+    ],
+    "b4238f2c57d78ae68f2756b714b5e3b2ecc0ce9bebc210efb39d11c8fbdfb782": [
+      "doc_cls_detail_2482924",
+      "clinical_applications"
+    ],
+    "f7846df044f6f9fb250aa6fb0afb8ab50e47f3e179a48816d75d4a5900a12334": [
+      "doc_cls_detail_2482924",
+      "clinical_applications"
+    ],
+    "ee95290a35e1e72a97ce862ca8e2d02002c26f202bebd13c72452ec120ac15a4": [
+      "doc_cls_detail_2482924",
+      "market_estimate"
+    ],
+    "9f7a7d567e2d04017cd1fcdda1a1b7b64b859773dfb412728fb80ecd5b036e32": [
+      "doc_cls_detail_2482924",
+      "broker_research"
+    ],
+    "f1d34f4023e68e44a2b2c8a4e4b92ad19fc73cdaf7fafa5eb155cdb021c2a498": [
+      "doc_cls_detail_2482924",
+      "joint_lab"
+    ],
+    "8b93de828ba19d107f84ff8a9642cefe59d2ad7ec7a4fb412ff7a4c78e0cfe56": [
+      "doc_cls_detail_2482924",
+      "clinical_revenue"
+    ],
+    "406483496a58553302ce730b47197ca3e900ad42e5dce02b925eccddfaaf6ace": [
+      "doc_jin10_230101",
+      "saudi_pipeline"
+    ],
+    "a12ce0ba10ae28afe1a7e6b923205faf299b22907c848f08e1ae8593b1fae446": [
+      "doc_jin10_230101",
+      "saudi_pipeline"
+    ],
+    "ffc44f4fbdf08c86b55c35ae806a2ec64c40d5dddee2572d3d3e63e1e39e3db1": [
+      "doc_jin10_230101",
+      "us_fuel_prices"
+    ],
+    "b520a4b5edd7163c4782db0387392cadb77f4cfdfaa223f57ee6f28d0a6a7c64": [
+      "doc_jin10_230101",
+      "us_fuel_prices"
+    ],
+    "97c89b1f2e2a99cdbcbda4c511cc5f2daba074577453d3d384bb690702f7f74a": [
+      "doc_jin10_230101",
+      "us_government_response"
+    ],
+    "8b3a7cdac5327de1496160ae0c0f3a2d3fde600795bc93e7879c9a5debbfdeb2": [
+      "doc_jin10_230101",
+      "us_government_response"
+    ],
+    "ea0c6f53f0ec5620c88766ac9283948afdd129d81145159b274aea20c564d7e9": [
+      "doc_jin10_230101",
+      "us_government_response"
+    ],
+    "5ec7bbce4e7ecccfd68922471c14d1415bff202b5487dbc3688c221b43893b15": [
+      "doc_jin10_230101",
+      "us_government_response"
+    ],
+    "6ec2489e2267892bcfc9fdf9728f5971951fc5a4c6800f6debe73429f952b781": [
+      "doc_jin10_230101",
+      "us_government_response"
+    ],
+    "68468dc307334ecd6aa2e67a7a20cdc37d5681d47f48b6e840cedbab56e053e5": [
+      "doc_jin10_230101",
+      "us_iran_policy"
+    ],
+    "f84e85a9e3b1d8e04388e98c19c4d264f63fce85ee899bc761bbc0d80d45ae7f": [
+      "doc_jin10_230101",
+      "ukraine_russia_supply"
+    ]
+  },
+  "subset_facts": [
+    "4781d07f9569173d9ff52a679b4732e329ad00a4a905164057020d582190e6a3",
+    "d4921649f2334af9156740c5e0635f62cd2b8ed324f3541b57e16c135f19d4b2"
+  ]
+}

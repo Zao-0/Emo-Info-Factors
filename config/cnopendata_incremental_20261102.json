@@ -1,0 +1,20 @@
+{
+  "boundary_policy": "resume earliest contiguous completed endpoint boundary; shared boundary deduplication by source identity",
+  "end_inclusive": "2026-11-02T12:56:39+08:00",
+  "endpoints": [
+    "xueqiu_posts",
+    "posts",
+    "replies"
+  ],
+  "job_id": "sentiment-window-20261030-20261102",
+  "max_queries": 3000,
+  "prior_checkpoint": "data\\raw_retail\\cnopendata\\sentiment-window-20261030-20261101\\checkpoint.json",
+  "prior_contiguous_completed_end_by_endpoint": {
+    "posts": "2026-10-30T14:35:33+08:00",
+    "replies": "2026-10-30T14:35:33+08:00",
+    "xueqiu_posts": "2026-10-30T14:35:33+08:00"
+  },
+  "prior_status": "partial_provider_error",
+  "start_inclusive": "2026-10-30T14:35:33+08:00",
+  "transport": "direct_https_tls_verified"
+}

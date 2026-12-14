@@ -1,0 +1,32 @@
+{
+  "schema_version": "reference-0.1.0",
+  "status": "stage_a_implemented",
+  "schema": "tables.schema.json",
+  "history_start": "2023-01-01",
+  "default_taxonomy_id": "sw:2021",
+  "stock_order": "append_only_int64",
+  "delist_date": "inclusive_last_listed_day",
+  "validity_intervals": "left_closed_right_open",
+  "availability_boundary": "available_at < known_at",
+  "modes": {
+    "strict": "default known_at = requested date 12:00 Asia/Shanghai",
+    "reconstructed": "default known_at = release build instant plus one microsecond; explicit known_at limits evidence used; valid date is independent",
+    "latest_verified": "latest snapshot date only; only current_snapshot rows set is_current_verified; missing and stale rows are retained as such"
+  },
+  "identity_policy": "Evidence-backed identifiers, persistent IDs; current ticker is not the mutable primary key; prev_symbol alone never merges. Issuer placeholders are explicitly unresolved legal identities.",
+  "compatibility": "Independent namespace, frozen RC1 records unchanged; integer row_id is not the RC1 row_* record identifier.",
+  "tables": [
+    "stocks",
+    "stock_order",
+    "security_identifiers",
+    "entities",
+    "entity_aliases",
+    "stock_entity_links",
+    "industry_nodes",
+    "stock_industry_history",
+    "entity_industry_assertions",
+    "identity_crosswalk",
+    "issues",
+    "metadata"
+  ]
+}

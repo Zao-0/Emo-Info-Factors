@@ -1,0 +1,47 @@
+{
+  "boundary_policy": "inclusive overlap, stable source identity and revision deduplication; preserve original failed runs",
+  "contiguous_completed_end_by_endpoint": {
+    "posts": "2026-10-30T15:35:33+08:00",
+    "replies": "2026-10-30T14:35:33+08:00",
+    "xueqiu_posts": "2026-10-30T15:35:33+08:00"
+  },
+  "jobs": {
+    "posts": {
+      "end_inclusive": "2026-11-04T10:03:12+08:00",
+      "job_id": "sentiment-20261104-posts",
+      "max_queries": 5000,
+      "normalize_posts": true,
+      "page_size": 1000,
+      "slice_minutes": 15,
+      "start_inclusive": "2026-10-30T15:35:33+08:00",
+      "transport_mode": "direct_https_tls_verified"
+    },
+    "replies": {
+      "end_inclusive": "2026-11-04T10:03:12+08:00",
+      "job_id": "sentiment-20261104-replies",
+      "max_queries": 5000,
+      "normalize_posts": false,
+      "page_size": 1000,
+      "slice_minutes": 5,
+      "start_inclusive": "2026-10-30T14:35:33+08:00",
+      "transport_mode": "direct_https_tls_verified"
+    },
+    "xueqiu_posts": {
+      "end_inclusive": "2026-11-04T10:03:12+08:00",
+      "job_id": "sentiment-20261104-xueqiu_posts",
+      "max_queries": 5000,
+      "normalize_posts": false,
+      "page_size": 1000,
+      "slice_minutes": 15,
+      "start_inclusive": "2026-10-30T15:35:33+08:00",
+      "transport_mode": "direct_https_tls_verified"
+    }
+  },
+  "prior_checkpoints": [
+    "data\\raw_retail\\cnopendata\\sentiment-window-20261029-noon-20261030\\checkpoint.json",
+    "data\\raw_retail\\cnopendata\\sentiment-window-20261030-20261101\\checkpoint.json",
+    "data\\raw_retail\\cnopendata\\sentiment-window-20261030-20261102\\checkpoint.json",
+    "data\\raw_retail\\cnopendata\\sentiment-window-20261030-20261103\\checkpoint.json"
+  ],
+  "reason_for_independent_workers": "replies network failure must not stop Guba posts and Xueqiu collection"
+}

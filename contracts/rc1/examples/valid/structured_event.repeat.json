@@ -1,0 +1,170 @@
+{
+  "schema_version": "1.0.0-rc1",
+  "record_id": "rec_extraction_repeat",
+  "recorded_at": "2024-04-02T08:00:00Z",
+  "document_id": "doc_repeat",
+  "source_document": {
+    "document_id": "doc_repeat",
+    "record_id": "rec_raw_repeat"
+  },
+  "registry_versions": {
+    "vocabulary": "1.0.0-rc1",
+    "event_taxonomy": "1.0.0-rc1",
+    "sources": "1.0.0-rc1",
+    "semantic_channels": "1.0.0-rc1",
+    "economic_directions": "1.0.0-rc1",
+    "relationship_types": "1.0.0-rc1",
+    "linkage_methods": "1.0.0-rc1",
+    "taxonomy_channel_mappings": "1.0.0-rc1"
+  },
+  "document_meta": {
+    "published_at": "2024-04-02T08:00:00Z",
+    "source": "synthetic_fixture",
+    "source_type": "primary_document",
+    "language": "en",
+    "document_type": "news",
+    "title": "SYNTHETIC: repeat",
+    "market_day_labels": [
+      {
+        "market": "cn",
+        "calendar_id": "XSHG",
+        "calendar_version": "fixture-calendar-v1",
+        "timezone": "Asia/Shanghai",
+        "local_date": "2024-04-02",
+        "day_type": "trading_day"
+      },
+      {
+        "market": "us",
+        "calendar_id": "XNYS",
+        "calendar_version": "fixture-calendar-v1",
+        "timezone": "America/New_York",
+        "local_date": "2024-04-02",
+        "day_type": "trading_day"
+      }
+    ]
+  },
+  "document_scope": {
+    "primary_entities": [],
+    "mentioned_entities": [],
+    "industries": [],
+    "regions": [],
+    "topics": []
+  },
+  "availability": {
+    "known_from": "2024-04-02T08:00:00Z",
+    "available_at": "2024-04-02T08:00:00Z"
+  },
+  "events": [
+    {
+      "event_id": "evt_esg_repeat",
+      "event_episode_id": "epi_supplier_esg",
+      "taxonomy": {
+        "event_family": "esg",
+        "event_type": "controversy_action",
+        "event_subtype": "environmental_allegation",
+        "provenance": {
+          "source_type": "inferred",
+          "evidence_ids": [
+            "evd_esg_repeat"
+          ],
+          "method": "Source-only semantic classification"
+        }
+      },
+      "participants": [
+        {
+          "role": "subject",
+          "mention": "Example Supplier",
+          "resolution_status": "resolved",
+          "entity_id": "ent_supplier",
+          "provenance": {
+            "source_type": "observed",
+            "evidence_ids": [
+              "evd_esg_repeat"
+            ]
+          }
+        }
+      ],
+      "action": {
+        "verb": "reports",
+        "description": "Another publication quotes the same Example Supplier environmental allegation, with no new customer action.",
+        "provenance": {
+          "source_type": "observed",
+          "evidence_ids": [
+            "evd_esg_repeat"
+          ]
+        }
+      },
+      "event_status": {
+        "assertion_type": "allegation",
+        "status": "reported",
+        "certainty": "uncertain",
+        "conditional": false,
+        "provenance": {
+          "source_type": "observed",
+          "evidence_ids": [
+            "evd_esg_repeat"
+          ]
+        }
+      },
+      "time": {
+        "valid_from": {
+          "precision": "date",
+          "value": "2024-04-02"
+        },
+        "valid_to": null,
+        "known_from": "2024-04-02T08:00:00Z",
+        "available_at": "2024-04-02T08:00:00Z"
+      },
+      "lifecycle": {
+        "stage": "formal_announcement",
+        "status": "active",
+        "provenance": {
+          "source_type": "observed",
+          "evidence_ids": [
+            "evd_esg_repeat"
+          ]
+        }
+      },
+      "quantitative_evidence": [],
+      "conditions": [],
+      "semantic_channels": [],
+      "interpretations": [],
+      "evidence": [
+        {
+          "evidence_id": "evd_esg_repeat",
+          "document": {
+            "document_id": "doc_repeat",
+            "record_id": "rec_raw_repeat"
+          },
+          "source_role": "supplied_document",
+          "known_from": "2024-04-02T08:00:00Z",
+          "locator": {
+            "kind": "document",
+            "reference": "Body"
+          },
+          "quote": "Another publication quotes the same Example Supplier environmental allegation, with no new customer action.",
+          "content_sha256": "fcbeb60eb1f16b820326dac4019bfa9c0f5badc03cfd50d3af924b7021a856e9"
+        }
+      ],
+      "scope": {
+        "description": "Source economic action scope",
+        "entity_ids": [
+          "ent_supplier"
+        ]
+      },
+      "driver_ids": [],
+      "industry_ids": [],
+      "economic_action_id": "act_9cd69d699a56d084e8e63bc6"
+    }
+  ],
+  "extraction_meta": {
+    "model": "synthetic_fixture",
+    "model_version": "fixture-v1",
+    "prompt_version": "fixture-v1",
+    "extractor_version": "fixture-v1",
+    "generated_at": "2024-04-02T08:00:00Z",
+    "mode": "source_grounded",
+    "validation_status": "unvalidated",
+    "coverage": "complete"
+  }
+}

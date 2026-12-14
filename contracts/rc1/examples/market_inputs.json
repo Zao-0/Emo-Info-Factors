@@ -1,0 +1,11 @@
+{
+  "description": "Synthetic values only",
+  "known_from": "2024-04-02T08:00:00Z",
+  "available_at": "2024-04-02T08:00:00Z",
+  "security_id": "sec_supplier_common",
+  "open": 100,
+  "close": 101,
+  "continuous_return": 0.005,
+  "currency": "CNY",
+  "context_currency": "USD"
+}

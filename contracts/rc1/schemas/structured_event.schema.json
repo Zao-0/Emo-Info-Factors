@@ -1,0 +1,851 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.finlm.example/1.0.0-rc1/structured_event.schema.json",
+  "title": "FinLM structured event v1",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0-rc1"
+    },
+    "record_id": {
+      "$ref": "common.schema.json#/$defs/record_id"
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$"
+    },
+    "supersedes_record_id": {
+      "$ref": "common.schema.json#/$defs/record_id"
+    },
+    "document_id": {
+      "$ref": "common.schema.json#/$defs/document_id"
+    },
+    "source_document": {
+      "$ref": "common.schema.json#/$defs/document_ref"
+    },
+    "registry_versions": {
+      "$ref": "common.schema.json#/$defs/registry_versions"
+    },
+    "document_meta": {
+      "type": "object",
+      "properties": {
+        "published_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$"
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{1,95}$"
+        },
+        "source_type": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{1,95}$"
+        },
+        "language": {
+          "type": "string",
+          "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$"
+        },
+        "document_type": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{1,95}$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "market_day_labels": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/market_day_label"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "published_at",
+        "source",
+        "source_type",
+        "language",
+        "document_type",
+        "title",
+        "market_day_labels"
+      ],
+      "additionalProperties": false
+    },
+    "document_scope": {
+      "type": "object",
+      "properties": {
+        "primary_entities": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/entity_id"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "mentioned_entities": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/entity_id"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "industries": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "regions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "primary_entities",
+        "mentioned_entities",
+        "industries",
+        "regions",
+        "topics"
+      ],
+      "additionalProperties": false
+    },
+    "availability": {
+      "$ref": "common.schema.json#/$defs/availability"
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/event"
+      },
+      "minItems": 0
+    },
+    "extraction_meta": {
+      "type": "object",
+      "properties": {
+        "model": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prompt_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "extractor_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "generated_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$"
+        },
+        "mode": {
+          "enum": [
+            "source_grounded",
+            "enrichment_enabled"
+          ]
+        },
+        "validation_status": {
+          "enum": [
+            "unvalidated",
+            "structural_passed",
+            "semantic_passed"
+          ]
+        },
+        "coverage": {
+          "enum": [
+            "complete",
+            "partial",
+            "no_events"
+          ]
+        },
+        "missing_reason": {
+          "$ref": "common.schema.json#/$defs/missing_reason"
+        }
+      },
+      "required": [
+        "model",
+        "model_version",
+        "prompt_version",
+        "extractor_version",
+        "generated_at",
+        "mode",
+        "validation_status",
+        "coverage"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "coverage": {
+                "const": "partial"
+              }
+            },
+            "required": [
+              "coverage"
+            ]
+          },
+          "then": {
+            "required": [
+              "missing_reason"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "record_id",
+    "recorded_at",
+    "document_id",
+    "source_document",
+    "registry_versions",
+    "document_meta",
+    "document_scope",
+    "availability",
+    "events",
+    "extraction_meta"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "event": {
+      "type": "object",
+      "properties": {
+        "event_id": {
+          "$ref": "common.schema.json#/$defs/event_id"
+        },
+        "event_episode_id": {
+          "$ref": "common.schema.json#/$defs/event_episode_id"
+        },
+        "taxonomy": {
+          "type": "object",
+          "properties": {
+            "event_family": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{1,95}$"
+            },
+            "event_type": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{1,95}$"
+            },
+            "event_subtype": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{1,95}$"
+            },
+            "provenance": {
+              "$ref": "common.schema.json#/$defs/provenance"
+            }
+          },
+          "required": [
+            "event_family",
+            "event_type",
+            "provenance",
+            "event_subtype"
+          ],
+          "additionalProperties": false
+        },
+        "participants": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "role": {
+                "enum": [
+                  "subject",
+                  "object",
+                  "related"
+                ]
+              },
+              "mention": {
+                "type": "string",
+                "minLength": 1
+              },
+              "resolution_status": {
+                "enum": [
+                  "resolved",
+                  "unresolved",
+                  "not_applicable"
+                ]
+              },
+              "entity_id": {
+                "$ref": "common.schema.json#/$defs/entity_id"
+              },
+              "provenance": {
+                "$ref": "common.schema.json#/$defs/provenance"
+              }
+            },
+            "required": [
+              "role",
+              "mention",
+              "resolution_status",
+              "provenance"
+            ],
+            "additionalProperties": false,
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "resolution_status": {
+                      "const": "resolved"
+                    }
+                  },
+                  "required": [
+                    "resolution_status"
+                  ]
+                },
+                "then": {
+                  "required": [
+                    "entity_id"
+                  ]
+                },
+                "else": {
+                  "not": {
+                    "required": [
+                      "entity_id"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "minItems": 1
+        },
+        "action": {
+          "type": "object",
+          "properties": {
+            "verb": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{1,95}$"
+            },
+            "description": {
+              "type": "string",
+              "minLength": 1
+            },
+            "provenance": {
+              "$ref": "common.schema.json#/$defs/provenance"
+            }
+          },
+          "required": [
+            "verb",
+            "description",
+            "provenance"
+          ],
+          "additionalProperties": false
+        },
+        "event_status": {
+          "type": "object",
+          "properties": {
+            "assertion_type": {
+              "enum": [
+                "fact",
+                "statement",
+                "expectation",
+                "allegation",
+                "denial"
+              ]
+            },
+            "status": {
+              "enum": [
+                "reported",
+                "ongoing",
+                "completed",
+                "planned",
+                "cancelled"
+              ]
+            },
+            "certainty": {
+              "enum": [
+                "confirmed",
+                "probable",
+                "possible",
+                "uncertain"
+              ]
+            },
+            "conditional": {
+              "type": "boolean"
+            },
+            "provenance": {
+              "$ref": "common.schema.json#/$defs/provenance"
+            }
+          },
+          "required": [
+            "assertion_type",
+            "status",
+            "certainty",
+            "conditional",
+            "provenance"
+          ],
+          "additionalProperties": false
+        },
+        "time": {
+          "$ref": "common.schema.json#/$defs/temporal"
+        },
+        "lifecycle": {
+          "type": "object",
+          "properties": {
+            "stage": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{1,95}$"
+            },
+            "previous_stage": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{1,95}$"
+            },
+            "previous_event": {
+              "$ref": "common.schema.json#/$defs/event_ref"
+            },
+            "status": {
+              "enum": [
+                "active",
+                "resolved",
+                "cancelled",
+                "unrealized"
+              ]
+            },
+            "expected_effective_at": {
+              "$ref": "common.schema.json#/$defs/time_point"
+            },
+            "actual_effective_at": {
+              "$ref": "common.schema.json#/$defs/time_point"
+            },
+            "resolution": {
+              "type": "object",
+              "properties": {
+                "resolved_at": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$"
+                },
+                "outcome": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "provenance": {
+                  "$ref": "common.schema.json#/$defs/provenance"
+                }
+              },
+              "required": [
+                "resolved_at",
+                "outcome",
+                "provenance"
+              ],
+              "additionalProperties": false
+            },
+            "provenance": {
+              "$ref": "common.schema.json#/$defs/provenance"
+            }
+          },
+          "required": [
+            "stage",
+            "status",
+            "provenance"
+          ],
+          "additionalProperties": false,
+          "dependentRequired": {
+            "previous_stage": [
+              "previous_event"
+            ]
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "stage": {
+                    "enum": [
+                      "market_expectation",
+                      "rumor",
+                      "policymaker_guidance",
+                      "corporate_guidance",
+                      "preannouncement",
+                      "formal_announcement",
+                      "official_decision"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "actual_effective_at"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "resolution"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "active"
+                  }
+                },
+                "required": [
+                  "status"
+                ]
+              },
+              "then": {
+                "not": {
+                  "required": [
+                    "resolution"
+                  ]
+                }
+              },
+              "else": {
+                "required": [
+                  "resolution"
+                ]
+              }
+            }
+          ]
+        },
+        "quantitative_evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/measurement"
+          },
+          "minItems": 0
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/assertion"
+          },
+          "minItems": 0
+        },
+        "semantic_channels": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "effect_id": {
+                "type": "string",
+                "pattern": "^eff_[a-z0-9][a-z0-9_-]{2,95}$"
+              },
+              "channel_id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]+$"
+              },
+              "economic_direction": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]+$"
+              },
+              "direction_basis": {
+                "enum": [
+                  "explicit_change",
+                  "explicit_stability",
+                  "opposing_components",
+                  "no_direction_evidence",
+                  "categorical_transition",
+                  "rule_inference"
+                ]
+              },
+              "direction_evidence_status": {
+                "enum": [
+                  "supported",
+                  "insufficient",
+                  "conflicting_sources"
+                ]
+              },
+              "perspective": {
+                "enum": [
+                  "source",
+                  "target"
+                ]
+              },
+              "entity_id": {
+                "type": "string",
+                "pattern": "^ent_[a-z0-9][a-z0-9_-]{2,95}$"
+              },
+              "scope": {
+                "$ref": "common.schema.json#/$defs/scope"
+              },
+              "state": {
+                "enum": [
+                  "actual",
+                  "planned",
+                  "conditional",
+                  "expected"
+                ]
+              },
+              "measurement_refs": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "measurement_id": {
+                      "type": "string",
+                      "pattern": "^msr_[a-z0-9][a-z0-9_-]{2,95}$"
+                    },
+                    "role": {
+                      "enum": [
+                        "direct",
+                        "proxy",
+                        "context"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "measurement_id",
+                    "role"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 0
+              },
+              "unsigned_change": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "measurement_id": {
+                    "type": "string",
+                    "pattern": "^msr_[a-z0-9][a-z0-9_-]{2,95}$"
+                  }
+                },
+                "required": [
+                  "value",
+                  "measurement_id"
+                ],
+                "additionalProperties": false
+              },
+              "components": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "direction": {
+                      "enum": [
+                        "increase",
+                        "decrease",
+                        "unchanged"
+                      ]
+                    },
+                    "scope": {
+                      "$ref": "common.schema.json#/$defs/scope"
+                    },
+                    "evidence_ids": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^evd_[a-z0-9][a-z0-9_-]{2,95}$"
+                      },
+                      "minItems": 1,
+                      "uniqueItems": true
+                    }
+                  },
+                  "required": [
+                    "direction",
+                    "scope",
+                    "evidence_ids"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 0
+              },
+              "provenance": {
+                "$ref": "common.schema.json#/$defs/provenance"
+              },
+              "link_id": {
+                "$ref": "common.schema.json#/$defs/event_asset_id"
+              }
+            },
+            "required": [
+              "effect_id",
+              "channel_id",
+              "economic_direction",
+              "direction_basis",
+              "direction_evidence_status",
+              "perspective",
+              "entity_id",
+              "scope",
+              "state",
+              "measurement_refs",
+              "components",
+              "provenance"
+            ],
+            "additionalProperties": false,
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "perspective": {
+                      "const": "target"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "link_id"
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "economic_direction": {
+                      "const": "mixed"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "components": {
+                      "minItems": 2
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "economic_direction": {
+                      "enum": [
+                        "mixed",
+                        "unknown",
+                        "not_applicable"
+                      ]
+                    }
+                  }
+                },
+                "then": {
+                  "not": {
+                    "required": [
+                      "unsigned_change"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "minItems": 0
+        },
+        "interpretations": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/assertion"
+          },
+          "minItems": 0
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/evidence"
+          },
+          "minItems": 1
+        },
+        "economic_action_id": {
+          "$ref": "common.schema.json#/$defs/action_id"
+        },
+        "scope": {
+          "$ref": "common.schema.json#/$defs/scope"
+        },
+        "review_trigger": {
+          "enum": [
+            "routine_policy",
+            "concrete_allegation",
+            "confirmed_violation",
+            "remediation",
+            "resolution"
+          ]
+        },
+        "driver_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "industry_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{1,95}$"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "event_id",
+        "taxonomy",
+        "participants",
+        "action",
+        "event_status",
+        "time",
+        "lifecycle",
+        "evidence",
+        "economic_action_id",
+        "scope",
+        "semantic_channels",
+        "quantitative_evidence",
+        "driver_ids",
+        "industry_ids"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "event_status": {
+                "properties": {
+                  "conditional": {
+                    "const": true
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "conditions"
+            ],
+            "properties": {
+              "conditions": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

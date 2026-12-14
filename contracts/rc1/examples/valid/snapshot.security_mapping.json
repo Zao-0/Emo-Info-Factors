@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0-rc1",
+  "record_id": "rec_snapshot_security_mapping",
+  "recorded_at": "2024-04-01T00:00:00Z",
+  "snapshot_id": "snp_security_mapping",
+  "snapshot_version": "2024Q2-fixture-v1",
+  "kind": "security_mapping",
+  "quarter": "2024Q2",
+  "mode": "quarterly_historical",
+  "status": "frozen",
+  "knowledge_cutoff": "2024-03-31T23:59:59Z",
+  "availability_mode": "public_information_replay",
+  "first_decision_cutoff": "2024-04-01T15:59:59.999999Z",
+  "members": [
+    "rec_mapping_supplier"
+  ],
+  "members_sha256": "f0ea98fbf6ac16cefeb2cd7989ed7ad9a21c74254d6ee5059bcb37990098ed38",
+  "registry_versions": {
+    "vocabulary": "1.0.0-rc1",
+    "event_taxonomy": "1.0.0-rc1",
+    "sources": "1.0.0-rc1",
+    "semantic_channels": "1.0.0-rc1",
+    "economic_directions": "1.0.0-rc1",
+    "relationship_types": "1.0.0-rc1",
+    "linkage_methods": "1.0.0-rc1",
+    "taxonomy_channel_mappings": "1.0.0-rc1"
+  }
+}

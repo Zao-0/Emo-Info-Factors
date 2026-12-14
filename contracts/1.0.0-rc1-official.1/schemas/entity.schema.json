@@ -1,0 +1,212 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.finlm.example/1.0.0-rc1-official.1/entity.schema.json",
+  "title": "FinLM entity v1",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "enum": [
+        "1.0.0-rc1",
+        "1.0.0-rc1-official.1"
+      ]
+    },
+    "record_id": {
+      "$ref": "common.schema.json#/$defs/record_id"
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$"
+    },
+    "supersedes_record_id": {
+      "$ref": "common.schema.json#/$defs/record_id"
+    },
+    "entity_id": {
+      "$ref": "common.schema.json#/$defs/entity_id"
+    },
+    "registry_versions": {
+      "$ref": "common.schema.json#/$defs/registry_versions"
+    },
+    "canonical_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "entity_type": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{1,95}$"
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "language": {
+            "type": "string",
+            "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$"
+          },
+          "alias_type": {
+            "enum": [
+              "legal",
+              "trade",
+              "abbreviation",
+              "former"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "language",
+          "alias_type"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "listing_status": {
+      "enum": [
+        "listed",
+        "private",
+        "unlisted",
+        "not_applicable",
+        "unknown"
+      ]
+    },
+    "parent_entity_ids": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/entity_id"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "business_scope": {
+      "$ref": "common.schema.json#/$defs/scope"
+    },
+    "profile": {
+      "type": "object",
+      "properties": {
+        "industry": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "business_segments": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "products": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "technologies": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "geographic_exposures": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "economic_exposures": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/assertion"
+          },
+          "minItems": 0
+        },
+        "regulatory_exposures": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/assertion"
+          },
+          "minItems": 0
+        },
+        "description": {
+          "$ref": "common.schema.json#/$defs/assertion"
+        },
+        "measurements": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/measurement"
+          },
+          "minItems": 0
+        },
+        "provenance": {
+          "$ref": "common.schema.json#/$defs/provenance"
+        }
+      },
+      "required": [
+        "description",
+        "provenance"
+      ],
+      "additionalProperties": false
+    },
+    "temporal": {
+      "$ref": "common.schema.json#/$defs/temporal"
+    },
+    "snapshot_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "active",
+        "inactive",
+        "merged",
+        "dissolved"
+      ]
+    },
+    "provenance": {
+      "$ref": "common.schema.json#/$defs/provenance"
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/evidence"
+      },
+      "minItems": 0
+    }
+  },
+  "required": [
+    "schema_version",
+    "record_id",
+    "recorded_at",
+    "entity_id",
+    "registry_versions",
+    "canonical_name",
+    "entity_type",
+    "aliases",
+    "listing_status",
+    "parent_entity_ids",
+    "business_scope",
+    "profile",
+    "temporal",
+    "snapshot_version",
+    "status",
+    "provenance",
+    "evidence"
+  ],
+  "additionalProperties": false
+}

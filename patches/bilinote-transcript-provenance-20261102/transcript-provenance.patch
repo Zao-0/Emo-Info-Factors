@@ -1,0 +1,44 @@
+--- a/backend/app/services/note.py
++++ b/backend/app/services/note.py
+@@ -146,6 +146,7 @@
+                         language=data.get("language"),
+                         full_text=data["full_text"],
+                         segments=segments,
++                        raw=data.get("raw") if isinstance(data.get("raw"), dict) else None,
+                     )
+                     logger.info(f"已从缓存加载转写结果，共 {len(segments)} 段")
+                 except Exception as e:
+@@ -500,7 +501,8 @@
+             try:
+                 data = json.loads(transcript_cache_file.read_text(encoding="utf-8"))
+                 segments = [TranscriptSegment(**seg) for seg in data.get("segments", [])]
+-                return TranscriptResult(language=data.get("language"), full_text=data["full_text"], segments=segments)
++                return TranscriptResult(language=data.get("language"), full_text=data["full_text"], segments=segments,
++                    raw=data.get("raw") if isinstance(data.get("raw"), dict) else None)
+             except Exception as e:
+                 logger.warning(f"加载转写缓存失败，将重新获取：{e}")
+ 
+@@ -552,7 +554,8 @@
+             try:
+                 data = json.loads(transcript_cache_file.read_text(encoding="utf-8"))
+                 segments = [TranscriptSegment(**seg) for seg in data.get("segments", [])]
+-                return TranscriptResult(language=data["language"], full_text=data["full_text"], segments=segments)
++                return TranscriptResult(language=data["language"], full_text=data["full_text"], segments=segments,
++                    raw=data.get("raw") if isinstance(data.get("raw"), dict) else None)
+             except Exception as e:
+                 logger.warning(f"加载转写缓存失败，将重新转写：{e}")
+ 
+--- a/backend/app/routers/note.py
++++ b/backend/app/routers/note.py
+@@ -113,6 +113,11 @@
+         "full_text": full_text,
+         "segments": cleaned_segments,
+     }
++    # Preserve explicit JSON provenance without inventing a source for older clients.
++    raw = transcript.get("raw")
++    if isinstance(raw, dict):
++        json.dumps(raw, allow_nan=False)  # Validate before opening the cache for writing.
++        payload["raw"] = raw
+ 
+     os.makedirs(NOTE_OUTPUT_DIR, exist_ok=True)
+     target = os.path.join(NOTE_OUTPUT_DIR, f"{task_id}_transcript.json")

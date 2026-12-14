@@ -1,0 +1,39 @@
+# 02B — Current Entity / Relationship / Exposure Update Agent
+
+Read the output/contracts of `02A`.
+
+Implement an update agent for the latest Entity, Relationship, Exposure, and Security-Mapping state.
+
+The agent may use a strong LLM to identify candidate changes from newly available public information, but it must not directly overwrite the canonical state.
+
+Use a proposal workflow:
+
+```text
+new evidence
+→ proposed entity/relationship/exposure change
+→ validation
+→ provenance attachment
+→ accepted state update
+→ version/snapshot update
+```
+
+Preserve:
+
+```text
+valid time
+known/available time
+status
+scope
+provenance
+revision lineage
+```
+
+Support additions, changes, expiration, cancellation, and correction without deleting historical versions.
+
+Routine news mentioning two companies is not sufficient to invent a relationship.
+
+Business-unit/product scope must be retained where economically important.
+
+Provide tools to freeze the current validated state into a new snapshot, while ensuring past snapshots remain immutable.
+
+Do not implement return prediction in this module.

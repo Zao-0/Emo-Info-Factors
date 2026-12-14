@@ -1,0 +1,15 @@
+{
+  "description": "Small synthetic validation calendar; April Qingming closures are represented. Not a production calendar feed.",
+  "calendar_id": "XSHG",
+  "calendar_version": "fixture-calendar-v1",
+  "sessions": [
+    "2024-04-01",
+    "2024-04-02",
+    "2024-04-03",
+    "2024-04-08",
+    "2024-04-09",
+    "2024-04-10",
+    "2024-04-11",
+    "2024-04-12"
+  ]
+}

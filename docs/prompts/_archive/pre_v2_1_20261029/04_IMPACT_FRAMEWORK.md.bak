@@ -1,0 +1,68 @@
+# 04 — Impact Model Framework
+
+Read the RC1 schemas for Event–Asset, Structured Event, Impact Output, Factor Definition, and the current ontology registries.
+
+Implement a configurable framework converting a target asset's point-in-time Event Set into event-derived quantitative features.
+
+Preserve three output classes:
+
+```text
+semantic_measurements
+information_state
+learned_predictions
+```
+
+Do not collapse them into one opaque factor vector.
+
+Initial model families:
+
+```text
+rule
+linear
+mlp
+set_attention
+```
+
+Provide a common interface so model type is configuration-driven.
+
+The deterministic rule baseline should map registered event semantics and target linkage context into interpretable target-perspective measurements.
+
+Source-perspective semantics and target-perspective semantics must remain distinguishable.
+
+Example:
+
+```text
+source:
+commodity_pricing → decrease
+
+target livestock company:
+cost pressure → decrease
+```
+
+requires a valid profile exposure and explicit transformation/proxy provenance.
+
+Do not infer target effects without linkage/exposure evidence.
+
+Information-state features may include point-in-time quantities such as canonical/resolved action count, source diversity, independent-action count, event age, coverage, missingness, novelty/conflict indicators, and lifecycle state where supported.
+
+For learned predictions, support configurable trading-session horizons:
+
+```text
+1 <= h <= 20
+```
+
+with current default experiment:
+
+```text
+[1, 3, 5]
+```
+
+A dataset may use any unique configured subset.
+
+Rule models may legitimately output no learned predictions.
+
+Residual-learning targets are optional modes and must require valid OOF base-model predictions; they are not the default dependency.
+
+Do not ask an LLM to hallucinate numerical return forecasts.
+
+Add tests demonstrating semantic stability, mixed-state preservation, source/target separation, no future leakage, and deterministic reproducibility.

@@ -1,0 +1,432 @@
+{
+  "ontology_version": "1.0.0-rc1",
+  "case_id": "commodity_cost_exposure",
+  "description": "SYNTHETIC / 谷物价格下降0.36%→饲料原料成本压力下降，不能直接复制为全公司成本降幅",
+  "evidence": [
+    {
+      "record_id": "rec_evidence_cereal_price",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "evidence_id": "evd_cereal_price",
+      "document_id": "doc_cereal_price",
+      "outlet_id": "synthetic_fixture",
+      "provenance_root_id": "root_cereal_price",
+      "source_role": "supplied_document",
+      "source_version": "fixture-1",
+      "source_reference": "synthetic:cereal_price",
+      "text": "同一谷物现货价格基准2024年净变动为-0.36%。",
+      "content_sha256": "59d8ffb9d10332f3c5f9ab8a8bf2165b28b4a6211966dfe078113841d226c248"
+    },
+    {
+      "record_id": "rec_evidence_exposure_cereal_input",
+      "known_from": "2024-03-20T08:00:00Z",
+      "available_at": "2024-03-20T08:00:00Z",
+      "evidence_id": "evd_exposure_cereal_input",
+      "document_id": "doc_exposure_cereal_input",
+      "outlet_id": "synthetic_fixture",
+      "provenance_root_id": "root_exposure_cereal_input",
+      "source_role": "supplied_document",
+      "source_version": "fixture-1",
+      "source_reference": "synthetic:exposure_cereal_input",
+      "text": "示例公司披露该驱动对应的业务暴露及适用区域。",
+      "content_sha256": "fb646a89ca04261975ab75b0c87e5531cb7bec0c114de202817d8504f8f75130"
+    }
+  ],
+  "entities": [
+    {
+      "record_id": "rec_entity_company",
+      "known_from": "2024-03-20T08:00:00Z",
+      "available_at": "2024-03-20T08:00:00Z",
+      "entity_id": "ent_company",
+      "name": "示例上市公司",
+      "entity_type": "listed_company",
+      "parent_entity_ids": [],
+      "industry_ids": [],
+      "security_ids": [
+        "sec_company"
+      ]
+    },
+    {
+      "record_id": "rec_entity_cereals",
+      "known_from": "2024-03-20T08:00:00Z",
+      "available_at": "2024-03-20T08:00:00Z",
+      "entity_id": "ent_cereals",
+      "name": "示例谷物价格基准",
+      "entity_type": "commodity",
+      "parent_entity_ids": [],
+      "industry_ids": [],
+      "security_ids": []
+    }
+  ],
+  "security_mappings": [
+    {
+      "record_id": "rec_security_company",
+      "known_from": "2024-03-20T08:00:00Z",
+      "available_at": "2024-03-20T08:00:00Z",
+      "security_id": "sec_company",
+      "entity_id": "ent_company",
+      "symbol": "COMPANY.FIXTURE",
+      "exchange_mic": "XSHG",
+      "currency": "CNY",
+      "valid_from": {
+        "precision": "year",
+        "value": "2020"
+      },
+      "valid_to": null
+    }
+  ],
+  "relationships": [],
+  "exposures": [
+    {
+      "record_id": "rec_exposure_cereal_input",
+      "known_from": "2024-03-20T08:00:00Z",
+      "available_at": "2024-03-20T08:00:00Z",
+      "exposure_id": "exp_cereal_input",
+      "entity_id": "ent_company",
+      "exposure_kind": "input_commodity",
+      "driver_id": "cereal_spot_index",
+      "driver_channel_id": "commodity_pricing",
+      "target_channel_id": "cost",
+      "sensitivity": "same_direction",
+      "scope": {
+        "entity_ids": [
+          "ent_company"
+        ],
+        "products": [
+          "cereal_feed"
+        ],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "unhedged_input_cost_pressure",
+        "period": "2024 annual change"
+      },
+      "valid_from": {
+        "precision": "year",
+        "value": "2023"
+      },
+      "valid_to": null,
+      "provenance": {
+        "source_type": "observed",
+        "evidence_ids": [
+          "evd_exposure_cereal_input"
+        ],
+        "assumptions": [],
+        "dependency_record_ids": []
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "snapshot_id": "snp_entity",
+      "version": "2024Q2-fixture-v1",
+      "kind": "entity",
+      "known_from": "2024-03-31T23:00:00Z",
+      "available_at": "2024-03-31T23:00:00Z",
+      "member_record_ids": [
+        "rec_entity_company",
+        "rec_entity_cereals"
+      ]
+    },
+    {
+      "snapshot_id": "snp_relationship",
+      "version": "2024Q2-fixture-v1",
+      "kind": "relationship",
+      "known_from": "2024-03-31T23:00:00Z",
+      "available_at": "2024-03-31T23:00:00Z",
+      "member_record_ids": []
+    },
+    {
+      "snapshot_id": "snp_exposure",
+      "version": "2024Q2-fixture-v1",
+      "kind": "exposure",
+      "known_from": "2024-03-31T23:00:00Z",
+      "available_at": "2024-03-31T23:00:00Z",
+      "member_record_ids": [
+        "rec_exposure_cereal_input"
+      ]
+    },
+    {
+      "snapshot_id": "snp_security_mapping",
+      "version": "2024Q2-fixture-v1",
+      "kind": "security_mapping",
+      "known_from": "2024-03-31T23:00:00Z",
+      "available_at": "2024-03-31T23:00:00Z",
+      "member_record_ids": [
+        "rec_security_company"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "record_id": "rec_event_cereal_price",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_id": "evt_cereal_price",
+      "document_id": "doc_cereal_price",
+      "driver_ids": [
+        "cereal_spot_index"
+      ],
+      "industry_ids": [],
+      "related_entity_ids": [],
+      "taxonomy": {
+        "event_family": "macro_commodity",
+        "event_type": "commodity_update",
+        "event_subtype": "commodity_price_measurement"
+      },
+      "actor_entity_ids": [
+        "ent_cereals"
+      ],
+      "object_entity_ids": [],
+      "scope": {
+        "entity_ids": [
+          "ent_cereals"
+        ],
+        "products": [
+          "cereals"
+        ],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "spot_price_index",
+        "period": "2024 annual change"
+      },
+      "statement": "同一谷物现货价格基准2024年净变动为-0.36%。",
+      "assertion_status": "reported_fact",
+      "lifecycle_stage": "formal_announcement",
+      "state": "actual",
+      "economic_action_id": "act_e8cfdf944c32e5b7c7517770",
+      "measurements": [
+        {
+          "measurement_id": "msr_cereal_price",
+          "metric": "commodity_price_change",
+          "value": -0.36,
+          "unit": {
+            "code": "percent"
+          },
+          "value_type": "relative_change",
+          "scope": {
+            "entity_ids": [
+              "ent_cereals"
+            ],
+            "products": [
+              "cereals"
+            ],
+            "regions": [],
+            "business_units": [],
+            "segments": [],
+            "metric_basis": "spot_price_index",
+            "period": "2024 annual change"
+          },
+          "period": {
+            "kind": "unspecified",
+            "label": "2024 annual change"
+          },
+          "evidence_ids": [
+            "evd_cereal_price"
+          ],
+          "provenance": {
+            "source_type": "observed",
+            "evidence_ids": [
+              "evd_cereal_price"
+            ],
+            "assumptions": [],
+            "dependency_record_ids": []
+          }
+        }
+      ],
+      "evidence_ids": [
+        "evd_cereal_price"
+      ]
+    }
+  ],
+  "effects": [
+    {
+      "record_id": "rec_effect_cereal_price",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "effect_id": "eff_cereal_price",
+      "event_id": "evt_cereal_price",
+      "channel_id": "commodity_pricing",
+      "economic_direction": "decrease",
+      "direction_basis": "explicit_change",
+      "direction_evidence_status": "supported",
+      "perspective": "source",
+      "entity_id": "ent_cereals",
+      "scope": {
+        "entity_ids": [
+          "ent_cereals"
+        ],
+        "products": [
+          "cereals"
+        ],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "spot_price_index",
+        "period": "2024 annual change"
+      },
+      "state": "actual",
+      "measurement_refs": [
+        {
+          "measurement_id": "msr_cereal_price",
+          "role": "direct"
+        }
+      ],
+      "components": [],
+      "provenance": {
+        "source_type": "observed",
+        "evidence_ids": [
+          "evd_cereal_price"
+        ],
+        "assumptions": [],
+        "dependency_record_ids": []
+      },
+      "unsigned_change": {
+        "value": 0.36,
+        "measurement_id": "msr_cereal_price"
+      }
+    },
+    {
+      "record_id": "rec_effect_cereal_cost",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "effect_id": "eff_cereal_cost",
+      "event_id": "evt_cereal_price",
+      "channel_id": "cost",
+      "economic_direction": "decrease",
+      "direction_basis": "rule_inference",
+      "direction_evidence_status": "supported",
+      "perspective": "target",
+      "entity_id": "ent_company",
+      "scope": {
+        "entity_ids": [
+          "ent_company"
+        ],
+        "products": [
+          "cereal_feed"
+        ],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "unhedged_input_cost_pressure",
+        "period": "2024 annual change"
+      },
+      "state": "conditional",
+      "measurement_refs": [
+        {
+          "measurement_id": "msr_cereal_price",
+          "role": "proxy"
+        }
+      ],
+      "components": [],
+      "provenance": {
+        "source_type": "inferred",
+        "evidence_ids": [
+          "evd_cereal_price"
+        ],
+        "rule_id": "infer_input_price_to_cost",
+        "assumptions": [
+          "仅指匹配基准的未对冲投入部分",
+          "采购时点、用量及其他投入价格不变",
+          "没有成本权重、合同和套保数据，不能输出企业总成本百分比"
+        ],
+        "dependency_record_ids": [
+          "rec_exposure_cereal_input"
+        ]
+      },
+      "link_id": "lnk_cereal_cost"
+    }
+  ],
+  "actions": [
+    {
+      "record_id": "rec_action_cereal_price",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "economic_action_id": "act_e8cfdf944c32e5b7c7517770",
+      "identity": {
+        "actor_entity_ids": [
+          "ent_cereals"
+        ],
+        "object_entity_ids": [],
+        "event_type": "commodity_update",
+        "event_subtype": "commodity_price_measurement",
+        "scope_key": "{\"business_units\": [], \"entity_ids\": [\"ent_cereals\"], \"metric_basis\": \"spot_price_index\", \"period\": \"2024 annual change\", \"products\": [\"cereals\"], \"regions\": [], \"segments\": []}",
+        "occurrence_key": "source-action:cereal_price"
+      },
+      "identity_fingerprint": "e8cfdf944c32e5b7c75177709564ab8aa7e210ef14a3ab30abb9bb2f3874d1b8",
+      "identity_status": "resolved",
+      "identity_evidence_ids": [
+        "evd_cereal_price"
+      ],
+      "identity_explanation": "同一主体、动作、对象、范围与具名源动作锚点；数值和转载机构不参与身份计算",
+      "event_ids": [
+        "evt_cereal_price"
+      ]
+    }
+  ],
+  "clusters": [
+    {
+      "record_id": "rec_cluster_0",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_cluster_id": "clu_action_0",
+      "economic_action_id": "act_e8cfdf944c32e5b7c7517770",
+      "event_ids": [
+        "evt_cereal_price"
+      ],
+      "report_evidence_ids": [
+        "evd_cereal_price"
+      ],
+      "counts": {
+        "report_count": 1,
+        "unique_outlet_count": 1,
+        "provenance_root_count": 1,
+        "independent_action_count": 1
+      }
+    }
+  ],
+  "episodes": [],
+  "links": [
+    {
+      "record_id": "rec_link_cereal_cost",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "link_id": "lnk_cereal_cost",
+      "event_id": "evt_cereal_price",
+      "target_entity_id": "ent_company",
+      "security_id": "sec_company",
+      "event_role": "exposure",
+      "linkage_method": "profile_exposure",
+      "decision_cutoff": "2024-04-02T15:59:59.999999Z",
+      "availability_mode": "public_information_replay",
+      "snapshot_ids": [
+        "snp_entity",
+        "snp_relationship",
+        "snp_exposure",
+        "snp_security_mapping"
+      ],
+      "support_record_ids": [
+        "rec_entity_company",
+        "rec_security_company",
+        "rec_exposure_cereal_input"
+      ],
+      "scope": {
+        "entity_ids": [
+          "ent_company"
+        ],
+        "products": [
+          "cereal_feed"
+        ],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "unhedged_input_cost_pressure",
+        "period": "2024 annual change"
+      },
+      "rule_id": "link_profile_exposure_v1",
+      "explanation": "按本体登记规则及所引用的时点证据纳入目标资产候选集；不自动判断经济效应或证券回报",
+      "driver_id": "cereal_spot_index"
+    }
+  ]
+}

@@ -1,0 +1,740 @@
+{
+  "ontology_version": "1.0.0-rc1",
+  "case_id": "brands_facilities_hiring",
+  "description": "SYNTHETIC / 同一文件拆出品牌、工厂、研究设施和计划招聘四个动作",
+  "evidence": [
+    {
+      "record_id": "rec_evidence_expansion_document",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "evidence_id": "evd_expansion_document",
+      "document_id": "doc_expansion_document",
+      "outlet_id": "synthetic_fixture",
+      "provenance_root_id": "root_expansion_document",
+      "source_role": "supplied_document",
+      "source_version": "fixture-1",
+      "source_reference": "synthetic:expansion_document",
+      "text": "集团创建2个子品牌、设立新工厂和研究所，并计划未来两年新增70名工程师与科学家。",
+      "content_sha256": "991a9fea317cce7cb249a381b15bfd0bfa4b7ddd0b799343a77915cd4ee2db2e"
+    }
+  ],
+  "entities": [
+    {
+      "record_id": "rec_entity_company",
+      "known_from": "2024-03-20T08:00:00Z",
+      "available_at": "2024-03-20T08:00:00Z",
+      "entity_id": "ent_company",
+      "name": "示例上市公司",
+      "entity_type": "listed_company",
+      "parent_entity_ids": [],
+      "industry_ids": [],
+      "security_ids": [
+        "sec_company"
+      ]
+    },
+    {
+      "record_id": "rec_entity_brand_unit",
+      "known_from": "2024-03-20T08:00:00Z",
+      "available_at": "2024-03-20T08:00:00Z",
+      "entity_id": "ent_brand_unit",
+      "name": "示例新品牌业务单元",
+      "entity_type": "business_unit",
+      "parent_entity_ids": [
+        "ent_company"
+      ],
+      "industry_ids": [],
+      "security_ids": []
+    }
+  ],
+  "security_mappings": [
+    {
+      "record_id": "rec_security_company",
+      "known_from": "2024-03-20T08:00:00Z",
+      "available_at": "2024-03-20T08:00:00Z",
+      "security_id": "sec_company",
+      "entity_id": "ent_company",
+      "symbol": "COMPANY.FIXTURE",
+      "exchange_mic": "XSHG",
+      "currency": "CNY",
+      "valid_from": {
+        "precision": "year",
+        "value": "2020"
+      },
+      "valid_to": null
+    }
+  ],
+  "relationships": [],
+  "exposures": [],
+  "snapshots": [
+    {
+      "snapshot_id": "snp_entity",
+      "version": "2024Q2-fixture-v1",
+      "kind": "entity",
+      "known_from": "2024-03-31T23:00:00Z",
+      "available_at": "2024-03-31T23:00:00Z",
+      "member_record_ids": [
+        "rec_entity_company",
+        "rec_entity_brand_unit"
+      ]
+    },
+    {
+      "snapshot_id": "snp_relationship",
+      "version": "2024Q2-fixture-v1",
+      "kind": "relationship",
+      "known_from": "2024-03-31T23:00:00Z",
+      "available_at": "2024-03-31T23:00:00Z",
+      "member_record_ids": []
+    },
+    {
+      "snapshot_id": "snp_exposure",
+      "version": "2024Q2-fixture-v1",
+      "kind": "exposure",
+      "known_from": "2024-03-31T23:00:00Z",
+      "available_at": "2024-03-31T23:00:00Z",
+      "member_record_ids": []
+    },
+    {
+      "snapshot_id": "snp_security_mapping",
+      "version": "2024Q2-fixture-v1",
+      "kind": "security_mapping",
+      "known_from": "2024-03-31T23:00:00Z",
+      "available_at": "2024-03-31T23:00:00Z",
+      "member_record_ids": [
+        "rec_security_company"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "record_id": "rec_event_brands",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_id": "evt_brands",
+      "document_id": "doc_expansion_document",
+      "driver_ids": [],
+      "industry_ids": [],
+      "related_entity_ids": [],
+      "taxonomy": {
+        "event_family": "people_organization",
+        "event_type": "organization_action",
+        "event_subtype": "brand_creation"
+      },
+      "actor_entity_ids": [
+        "ent_company"
+      ],
+      "object_entity_ids": [
+        "ent_brand_unit"
+      ],
+      "scope": {
+        "entity_ids": [
+          "ent_company"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "statement": "集团创建2个子品牌、设立新工厂和研究所，并计划未来两年新增70名工程师与科学家。",
+      "assertion_status": "reported_fact",
+      "lifecycle_stage": "formal_announcement",
+      "state": "actual",
+      "economic_action_id": "act_6af33832d159cf375206774b",
+      "measurements": [
+        {
+          "measurement_id": "msr_brands",
+          "metric": "new_brand_count",
+          "value": 2,
+          "unit": {
+            "code": "count"
+          },
+          "value_type": "count",
+          "scope": {
+            "entity_ids": [
+              "ent_company"
+            ],
+            "products": [],
+            "regions": [],
+            "business_units": [],
+            "segments": [],
+            "metric_basis": "stated source metric",
+            "period": "2024 report period"
+          },
+          "period": {
+            "kind": "unspecified",
+            "label": "2024 report period"
+          },
+          "evidence_ids": [
+            "evd_expansion_document"
+          ],
+          "provenance": {
+            "source_type": "observed",
+            "evidence_ids": [
+              "evd_expansion_document"
+            ],
+            "assumptions": [],
+            "dependency_record_ids": []
+          }
+        }
+      ],
+      "evidence_ids": [
+        "evd_expansion_document"
+      ]
+    },
+    {
+      "record_id": "rec_event_factories",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_id": "evt_factories",
+      "document_id": "doc_expansion_document",
+      "driver_ids": [],
+      "industry_ids": [],
+      "related_entity_ids": [],
+      "taxonomy": {
+        "event_family": "operations",
+        "event_type": "facility_action",
+        "event_subtype": "factory_opening"
+      },
+      "actor_entity_ids": [
+        "ent_company"
+      ],
+      "object_entity_ids": [],
+      "scope": {
+        "entity_ids": [
+          "ent_company"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "statement": "集团创建2个子品牌、设立新工厂和研究所，并计划未来两年新增70名工程师与科学家。",
+      "assertion_status": "reported_fact",
+      "lifecycle_stage": "formal_announcement",
+      "state": "actual",
+      "economic_action_id": "act_52a12c31afcbbed4135f4193",
+      "measurements": [],
+      "evidence_ids": [
+        "evd_expansion_document"
+      ]
+    },
+    {
+      "record_id": "rec_event_research",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_id": "evt_research",
+      "document_id": "doc_expansion_document",
+      "driver_ids": [],
+      "industry_ids": [],
+      "related_entity_ids": [],
+      "taxonomy": {
+        "event_family": "innovation",
+        "event_type": "research_action",
+        "event_subtype": "research_facility_creation"
+      },
+      "actor_entity_ids": [
+        "ent_company"
+      ],
+      "object_entity_ids": [],
+      "scope": {
+        "entity_ids": [
+          "ent_company"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "statement": "集团创建2个子品牌、设立新工厂和研究所，并计划未来两年新增70名工程师与科学家。",
+      "assertion_status": "reported_fact",
+      "lifecycle_stage": "formal_announcement",
+      "state": "actual",
+      "economic_action_id": "act_e3d6fcc404731b90ab24640d",
+      "measurements": [],
+      "evidence_ids": [
+        "evd_expansion_document"
+      ]
+    },
+    {
+      "record_id": "rec_event_hiring",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_id": "evt_hiring",
+      "document_id": "doc_expansion_document",
+      "driver_ids": [],
+      "industry_ids": [],
+      "related_entity_ids": [],
+      "taxonomy": {
+        "event_family": "people_organization",
+        "event_type": "workforce_action",
+        "event_subtype": "hiring"
+      },
+      "actor_entity_ids": [
+        "ent_company"
+      ],
+      "object_entity_ids": [],
+      "scope": {
+        "entity_ids": [
+          "ent_company"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "technical_headcount",
+        "period": "next_two_years"
+      },
+      "statement": "集团创建2个子品牌、设立新工厂和研究所，并计划未来两年新增70名工程师与科学家。",
+      "assertion_status": "reported_fact",
+      "lifecycle_stage": "formal_announcement",
+      "state": "planned",
+      "economic_action_id": "act_36f29601a3d91a5be38a0851",
+      "measurements": [
+        {
+          "measurement_id": "msr_hiring",
+          "metric": "headcount_change",
+          "value": 70,
+          "unit": {
+            "code": "count"
+          },
+          "value_type": "absolute_change",
+          "scope": {
+            "entity_ids": [
+              "ent_company"
+            ],
+            "products": [],
+            "regions": [],
+            "business_units": [],
+            "segments": [],
+            "metric_basis": "technical_headcount",
+            "period": "next_two_years"
+          },
+          "period": {
+            "kind": "unspecified",
+            "label": "next_two_years"
+          },
+          "evidence_ids": [
+            "evd_expansion_document"
+          ],
+          "provenance": {
+            "source_type": "observed",
+            "evidence_ids": [
+              "evd_expansion_document"
+            ],
+            "assumptions": [],
+            "dependency_record_ids": []
+          }
+        }
+      ],
+      "evidence_ids": [
+        "evd_expansion_document"
+      ]
+    }
+  ],
+  "effects": [
+    {
+      "record_id": "rec_effect_brands",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "effect_id": "eff_brands",
+      "event_id": "evt_brands",
+      "channel_id": "organizational_structure",
+      "economic_direction": "not_applicable",
+      "direction_basis": "categorical_transition",
+      "direction_evidence_status": "supported",
+      "perspective": "source",
+      "entity_id": "ent_company",
+      "scope": {
+        "entity_ids": [
+          "ent_company"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "state": "actual",
+      "measurement_refs": [
+        {
+          "measurement_id": "msr_brands",
+          "role": "context"
+        }
+      ],
+      "components": [],
+      "provenance": {
+        "source_type": "observed",
+        "evidence_ids": [
+          "evd_expansion_document"
+        ],
+        "assumptions": [],
+        "dependency_record_ids": []
+      }
+    },
+    {
+      "record_id": "rec_effect_factory_capacity",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "effect_id": "eff_factory_capacity",
+      "event_id": "evt_factories",
+      "channel_id": "capacity",
+      "economic_direction": "unknown",
+      "direction_basis": "no_direction_evidence",
+      "direction_evidence_status": "insufficient",
+      "perspective": "source",
+      "entity_id": "ent_company",
+      "scope": {
+        "entity_ids": [
+          "ent_company"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "state": "actual",
+      "measurement_refs": [],
+      "components": [],
+      "provenance": {
+        "source_type": "observed",
+        "evidence_ids": [
+          "evd_expansion_document"
+        ],
+        "assumptions": [],
+        "dependency_record_ids": []
+      }
+    },
+    {
+      "record_id": "rec_effect_research",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "effect_id": "eff_research",
+      "event_id": "evt_research",
+      "channel_id": "research_resources",
+      "economic_direction": "increase",
+      "direction_basis": "rule_inference",
+      "direction_evidence_status": "supported",
+      "perspective": "source",
+      "entity_id": "ent_company",
+      "scope": {
+        "entity_ids": [
+          "ent_company"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "state": "actual",
+      "measurement_refs": [],
+      "components": [],
+      "provenance": {
+        "source_type": "inferred",
+        "evidence_ids": [
+          "evd_expansion_document"
+        ],
+        "rule_id": "map_research_action__research_resources",
+        "assumptions": [
+          "新设施增加研发资源；不代表研究成果或生产能力已经增加"
+        ],
+        "dependency_record_ids": []
+      }
+    },
+    {
+      "record_id": "rec_effect_hiring",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "effect_id": "eff_hiring",
+      "event_id": "evt_hiring",
+      "channel_id": "workforce",
+      "economic_direction": "increase",
+      "direction_basis": "explicit_change",
+      "direction_evidence_status": "supported",
+      "perspective": "source",
+      "entity_id": "ent_company",
+      "scope": {
+        "entity_ids": [
+          "ent_company"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "technical_headcount",
+        "period": "next_two_years"
+      },
+      "state": "planned",
+      "measurement_refs": [
+        {
+          "measurement_id": "msr_hiring",
+          "role": "direct"
+        }
+      ],
+      "components": [],
+      "provenance": {
+        "source_type": "observed",
+        "evidence_ids": [
+          "evd_expansion_document"
+        ],
+        "assumptions": [],
+        "dependency_record_ids": []
+      },
+      "unsigned_change": {
+        "value": 70,
+        "measurement_id": "msr_hiring"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "record_id": "rec_action_brands",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "economic_action_id": "act_6af33832d159cf375206774b",
+      "identity": {
+        "actor_entity_ids": [
+          "ent_company"
+        ],
+        "object_entity_ids": [
+          "ent_brand_unit"
+        ],
+        "event_type": "organization_action",
+        "event_subtype": "brand_creation",
+        "scope_key": "{\"business_units\": [], \"entity_ids\": [\"ent_company\"], \"metric_basis\": \"stated source metric\", \"period\": \"2024 report period\", \"products\": [], \"regions\": [], \"segments\": []}",
+        "occurrence_key": "source-action:brands"
+      },
+      "identity_fingerprint": "6af33832d159cf375206774be5e363688b44878276758324eb6eddb2f04fa2b1",
+      "identity_status": "resolved",
+      "identity_evidence_ids": [
+        "evd_expansion_document"
+      ],
+      "identity_explanation": "同一主体、动作、对象、范围与具名源动作锚点；数值和转载机构不参与身份计算",
+      "event_ids": [
+        "evt_brands"
+      ]
+    },
+    {
+      "record_id": "rec_action_factories",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "economic_action_id": "act_52a12c31afcbbed4135f4193",
+      "identity": {
+        "actor_entity_ids": [
+          "ent_company"
+        ],
+        "object_entity_ids": [],
+        "event_type": "facility_action",
+        "event_subtype": "factory_opening",
+        "scope_key": "{\"business_units\": [], \"entity_ids\": [\"ent_company\"], \"metric_basis\": \"stated source metric\", \"period\": \"2024 report period\", \"products\": [], \"regions\": [], \"segments\": []}",
+        "occurrence_key": "source-action:factories"
+      },
+      "identity_fingerprint": "52a12c31afcbbed4135f41932bba2f4aa04079ab70778fddfb0316f3b185fcba",
+      "identity_status": "resolved",
+      "identity_evidence_ids": [
+        "evd_expansion_document"
+      ],
+      "identity_explanation": "同一主体、动作、对象、范围与具名源动作锚点；数值和转载机构不参与身份计算",
+      "event_ids": [
+        "evt_factories"
+      ]
+    },
+    {
+      "record_id": "rec_action_research",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "economic_action_id": "act_e3d6fcc404731b90ab24640d",
+      "identity": {
+        "actor_entity_ids": [
+          "ent_company"
+        ],
+        "object_entity_ids": [],
+        "event_type": "research_action",
+        "event_subtype": "research_facility_creation",
+        "scope_key": "{\"business_units\": [], \"entity_ids\": [\"ent_company\"], \"metric_basis\": \"stated source metric\", \"period\": \"2024 report period\", \"products\": [], \"regions\": [], \"segments\": []}",
+        "occurrence_key": "source-action:research"
+      },
+      "identity_fingerprint": "e3d6fcc404731b90ab24640d151c13ec38fe0691ee0470100ff9320801ebfbf1",
+      "identity_status": "resolved",
+      "identity_evidence_ids": [
+        "evd_expansion_document"
+      ],
+      "identity_explanation": "同一主体、动作、对象、范围与具名源动作锚点；数值和转载机构不参与身份计算",
+      "event_ids": [
+        "evt_research"
+      ]
+    },
+    {
+      "record_id": "rec_action_hiring",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "economic_action_id": "act_36f29601a3d91a5be38a0851",
+      "identity": {
+        "actor_entity_ids": [
+          "ent_company"
+        ],
+        "object_entity_ids": [],
+        "event_type": "workforce_action",
+        "event_subtype": "hiring",
+        "scope_key": "{\"business_units\": [], \"entity_ids\": [\"ent_company\"], \"metric_basis\": \"technical_headcount\", \"period\": \"next_two_years\", \"products\": [], \"regions\": [], \"segments\": []}",
+        "occurrence_key": "source-action:hiring"
+      },
+      "identity_fingerprint": "36f29601a3d91a5be38a0851d8c5254238b61f12b01e10e9427d735e99e55d0f",
+      "identity_status": "resolved",
+      "identity_evidence_ids": [
+        "evd_expansion_document"
+      ],
+      "identity_explanation": "同一主体、动作、对象、范围与具名源动作锚点；数值和转载机构不参与身份计算",
+      "event_ids": [
+        "evt_hiring"
+      ]
+    }
+  ],
+  "clusters": [
+    {
+      "record_id": "rec_cluster_0",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_cluster_id": "clu_action_0",
+      "economic_action_id": "act_6af33832d159cf375206774b",
+      "event_ids": [
+        "evt_brands"
+      ],
+      "report_evidence_ids": [
+        "evd_expansion_document"
+      ],
+      "counts": {
+        "report_count": 1,
+        "unique_outlet_count": 1,
+        "provenance_root_count": 1,
+        "independent_action_count": 1
+      }
+    },
+    {
+      "record_id": "rec_cluster_1",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_cluster_id": "clu_action_1",
+      "economic_action_id": "act_52a12c31afcbbed4135f4193",
+      "event_ids": [
+        "evt_factories"
+      ],
+      "report_evidence_ids": [
+        "evd_expansion_document"
+      ],
+      "counts": {
+        "report_count": 1,
+        "unique_outlet_count": 1,
+        "provenance_root_count": 1,
+        "independent_action_count": 1
+      }
+    },
+    {
+      "record_id": "rec_cluster_2",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_cluster_id": "clu_action_2",
+      "economic_action_id": "act_e3d6fcc404731b90ab24640d",
+      "event_ids": [
+        "evt_research"
+      ],
+      "report_evidence_ids": [
+        "evd_expansion_document"
+      ],
+      "counts": {
+        "report_count": 1,
+        "unique_outlet_count": 1,
+        "provenance_root_count": 1,
+        "independent_action_count": 1
+      }
+    },
+    {
+      "record_id": "rec_cluster_3",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_cluster_id": "clu_action_3",
+      "economic_action_id": "act_36f29601a3d91a5be38a0851",
+      "event_ids": [
+        "evt_hiring"
+      ],
+      "report_evidence_ids": [
+        "evd_expansion_document"
+      ],
+      "counts": {
+        "report_count": 1,
+        "unique_outlet_count": 1,
+        "provenance_root_count": 1,
+        "independent_action_count": 1
+      }
+    }
+  ],
+  "episodes": [
+    {
+      "record_id": "rec_episode_brands_facilities_hiring",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_episode_id": "epi_brands_facilities_hiring",
+      "title": "SYNTHETIC / 同一文件拆出品牌、工厂、研究设施和计划招聘四个动作",
+      "economic_action_ids": [
+        "act_6af33832d159cf375206774b",
+        "act_52a12c31afcbbed4135f4193",
+        "act_e3d6fcc404731b90ab24640d",
+        "act_36f29601a3d91a5be38a0851"
+      ],
+      "transitions": [],
+      "independent_action_count": 4
+    }
+  ],
+  "links": [
+    {
+      "record_id": "rec_link_brands",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "link_id": "lnk_brands",
+      "event_id": "evt_brands",
+      "target_entity_id": "ent_company",
+      "security_id": "sec_company",
+      "event_role": "direct",
+      "linkage_method": "entity_hierarchy",
+      "decision_cutoff": "2024-04-02T15:59:59.999999Z",
+      "availability_mode": "public_information_replay",
+      "snapshot_ids": [
+        "snp_entity",
+        "snp_relationship",
+        "snp_exposure",
+        "snp_security_mapping"
+      ],
+      "support_record_ids": [
+        "rec_entity_company",
+        "rec_security_company",
+        "rec_entity_brand_unit"
+      ],
+      "hierarchy_path": [
+        "ent_brand_unit",
+        "ent_company"
+      ],
+      "scope": {
+        "entity_ids": [
+          "ent_company"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "rule_id": "link_entity_hierarchy_v1",
+      "explanation": "按本体登记规则及所引用的时点证据纳入目标资产候选集；不自动判断经济效应或证券回报"
+    }
+  ]
+}

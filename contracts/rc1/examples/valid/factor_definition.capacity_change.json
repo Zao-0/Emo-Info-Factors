@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0.0-rc1",
+  "record_id": "rec_factor_capacity_change",
+  "recorded_at": "2024-03-20T08:00:00Z",
+  "factor_id": "fac_capacity_change",
+  "registry_versions": {
+    "vocabulary": "1.0.0-rc1",
+    "event_taxonomy": "1.0.0-rc1",
+    "sources": "1.0.0-rc1",
+    "semantic_channels": "1.0.0-rc1",
+    "economic_directions": "1.0.0-rc1",
+    "relationship_types": "1.0.0-rc1",
+    "linkage_methods": "1.0.0-rc1",
+    "taxonomy_channel_mappings": "1.0.0-rc1"
+  },
+  "factor_version": "1.0.0-rc1",
+  "factor_name": "capacity change",
+  "family": "event_operations",
+  "factor_type": "event_semantic",
+  "formula": {
+    "language": "mathematical_text",
+    "expression": "observed_capacity_growth_percent/100"
+  },
+  "required_fields": [
+    {
+      "namespace": "event",
+      "field": "capacity_growth"
+    }
+  ],
+  "lookback": {
+    "sessions": 0,
+    "window_derived": false
+  },
+  "interpretation": "Synthetic definition: observed_capacity_growth_percent/100",
+  "unit": {
+    "code": "ratio"
+  },
+  "missing_value_policy": {
+    "method": "preserve_missing",
+    "description": "Keep reason-coded missing values"
+  },
+  "normalization_policy": {
+    "method": "none",
+    "description": "Retain declared unit"
+  },
+  "availability_rule": "All dependencies known before target cutoff",
+  "status": "active"
+}

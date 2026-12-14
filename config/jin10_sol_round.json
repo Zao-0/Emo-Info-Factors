@@ -1,0 +1,19 @@
+{
+  "round_id": "jin10-sol-2026-09-14-1130-1530",
+  "model": "gpt-5.6-sol",
+  "reasoning_effort": "medium",
+  "execution_backend": "native_subagent",
+  "tool": "node_repl/@oai/sky",
+  "source": "jin10_desktop",
+  "date": "2026-09-14",
+  "timezone": "Asia/Shanghai",
+  "start_exclusive": "11:30:00",
+  "end_inclusive": "15:30:00",
+  "read_direction": "bottom_to_top",
+  "scroll_direction": "up",
+  "screen_overlap_items": 2,
+  "pause_seconds": [2, 8],
+  "monitoring": "user_request_only",
+  "automatic_health_check": false,
+  "instruction": "config/rounds/jin10-sol-2026-09-14-1130-1530.md"
+}

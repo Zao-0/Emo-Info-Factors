@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0.0-rc1",
+  "record_id": "rec_action_customer_share",
+  "recorded_at": "2024-04-02T08:00:00Z",
+  "registry_versions": {
+    "vocabulary": "1.0.0-rc1",
+    "event_taxonomy": "1.0.0-rc1",
+    "sources": "1.0.0-rc1",
+    "semantic_channels": "1.0.0-rc1",
+    "economic_directions": "1.0.0-rc1",
+    "relationship_types": "1.0.0-rc1",
+    "linkage_methods": "1.0.0-rc1",
+    "taxonomy_channel_mappings": "1.0.0-rc1"
+  },
+  "economic_action_id": "act_b7f6501581961050561f2494",
+  "identity": {
+    "actor_entity_ids": [
+      "ent_supplier"
+    ],
+    "object_entity_ids": [
+      "ent_customer_a"
+    ],
+    "event_type": "customer_risk_update",
+    "event_subtype": "concentration_update",
+    "scope_key": "0860621c2e27cdb3f91572cb9a182aca0991cc93241f37a1a5a12171ae2f1374",
+    "occurrence_key": "source_action:evt_customer_share"
+  },
+  "identity_fingerprint": "b7f6501581961050561f2494283d4d5cc9edd5435f5f668b24398e7f9388e564",
+  "identity_status": "resolved",
+  "identity_explanation": "Resolved source action anchor, actors, objects, mechanism and scope; amounts/outlets excluded.",
+  "events": [
+    {
+      "event_id": "evt_customer_share",
+      "record_id": "rec_extraction_interim"
+    }
+  ],
+  "availability": {
+    "known_from": "2024-04-02T08:00:00Z",
+    "available_at": "2024-04-02T08:00:00Z"
+  }
+}

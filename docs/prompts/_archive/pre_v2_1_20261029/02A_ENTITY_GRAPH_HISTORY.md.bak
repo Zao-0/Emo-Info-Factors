@@ -1,0 +1,70 @@
+# 02A — Historical Entity / Relationship / Exposure Builder
+
+## Active production scope (updated 2026-09-23)
+
+For the current build, use **2024Q1–2026Q2, ten calendar quarters**, and a target of
+**1,000–2,000 distinct core companies**. Read
+[`02A_SCOPE_2024Q1_2026Q2.md`](02A_SCOPE_2024Q1_2026Q2.md) and
+[`../config/entity_graph_history_2024q1_2026q2.json`](../config/entity_graph_history_2024q1_2026q2.json)
+for the user-specific universe, regional priorities, point-in-time risk filters,
+political/ownership research boundaries, source requirements, and acceptance criteria.
+This narrower dataset does not change the project's eventual 2020–2026 capability.
+
+The scope document specifies the production build and its acceptance criteria;
+it is **not a claim that the full historical graph is complete**.
+Earlier source feasibility checks are retained separately in
+[`../research/entity_graph_2024q1_2026q2/README.md`](../research/entity_graph_2024q1_2026q2/README.md).
+Proposed contract extensions must not be silently emitted as RC1 records.
+
+Production implementation and query commands now live in
+[`../entity_graph/README.md`](../entity_graph/README.md). The current source-only
+compatible build exports admitted RC1 records and ten quarterly snapshot sets.
+See its [QA report](../data/entity_graph_history/2024q1_2026q2/releases/02a-2024q1-2026q2-v11/QA_REPORT.md)
+for measured coverage. **02A remains incomplete and is not ready for full 03
+production consumption.** Snapshot/PIT correctness alone does not establish
+canonical identity, historical eligibility or business-relationship completeness.
+
+Read `00_PROJECT_SPEC.md` and the RC1 schemas for:
+
+```text
+entity
+relationship
+exposure
+security_mapping
+snapshot
+```
+
+plus the associated registries.
+
+Build the historical point-in-time Economic Entity Universe and historical Entity/Relationship/Exposure/Security-Mapping snapshots required to replay the 2020–2026 research period.
+
+The entity universe must include relevant listed and non-listed economic entities, including companies, subsidiaries, business units, products, technologies, industries, governments, regulators, central banks, commodities, and other entities supported by the schema.
+
+Preserve entity hierarchy and narrow business scope. Do not automatically propagate a business-unit event through unrelated divisions.
+
+Relationships and exposures are different:
+
+```text
+supplier_of/customer_of
+```
+
+belongs to the Relationship Graph.
+
+```text
+company exposed to cereal input costs
+company exposed to policy rates
+```
+
+belongs to Exposure/Profile information.
+
+Use the RC1 temporal semantics consistently. Historical replay must never use facts before their `known_from`/availability date.
+
+Where appropriate, maintain quarterly historical snapshots covering the frozen research interval, plus versioned security mappings and exposure states.
+
+A later disclosure that describes an earlier economic start date must preserve both economic-valid time and knowledge time.
+
+Every relationship/exposure must retain provenance sufficient for audit. Do not use the LLM as an unquestioned truth source; generated candidate changes must be validated against retained evidence.
+
+Build deterministic snapshot generation and point-in-time lookup APIs.
+
+Acceptance requires historical replay correctness, no destructive overwrite of prior snapshots, hierarchy-cycle checks, relationship direction/inverse consistency, valid security mappings, and schema-valid records.

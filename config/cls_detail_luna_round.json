@@ -1,0 +1,62 @@
+{
+  "access_denied_policy": "stop_no_bypass",
+  "active_channels": [
+    "tele",
+    "article"
+  ],
+  "article_backfill_before": 2248867,
+  "article_policy": "save_schema_valid_body",
+  "automatic_full_scan": false,
+  "batch_count_basis": "detail_requests_including_skipped_ids",
+  "batch_pause_seconds_max": 5,
+  "batch_pause_seconds_min": 3,
+  "batch_requests_max": 1010,
+  "batch_requests_min": 990,
+  "calendar_path": "config/calendars/xshg-2019-2026.json",
+  "channel": "tele_and_article",
+  "checkpoint_path": "data/cls_detail_scanner_2026_articles/checkpoint.json",
+  "concurrency": 1,
+  "config_version": "cls-detail-luna-2026-articles-v1",
+  "container": "json_array",
+  "daily_output": "data/raw_news/cls/tele_yyyymmdd.json",
+  "daily_outputs": {
+    "article": "data/raw_news/cls/article_yyyymmdd.json",
+    "tele": "data/raw_news/cls/tele_yyyymmdd.json"
+  },
+  "date_basis": "published_at_bjt",
+  "deleted_policy": "skip_without_per_id_record_payload_log_or_counter",
+  "design_reference": "docs/legacy/CLS_Historical_Telegraph_Backfill_Guide_v2_Detail_ID_Scanner.md",
+  "execution_backend": "native_subagent",
+  "include_start_idx": true,
+  "initial_max_detail_requests": 315675,
+  "initial_phase": "2026_backfill",
+  "method": "public_detail_html",
+  "model": "gpt-5.6-luna",
+  "network_retry": {
+    "backoff_seconds": [
+      5,
+      10
+    ],
+    "max_attempts": 3
+  },
+  "parse_error_policy": "stop_and_preserve_checkpoint",
+  "proxy_mode_reason": "2026-11-01 local loopback system proxy reset/timed out; same public URL verified direct HTTPS 200 with TLS enabled",
+  "publication_end_exclusive": null,
+  "publication_start_inclusive": "2026-01-01T00:00:00+08:00",
+  "reasoning_effort": "medium",
+  "record_schema": "schemas/raw_news.schema.json",
+  "request_interval_mode": "uniform_random_per_request",
+  "request_max_interval_seconds": 0.3,
+  "request_min_interval_seconds": 0.1,
+  "request_proxy_mode": "direct",
+  "request_timeout_seconds": 25,
+  "result_path": "data/cls_detail_scanner_2026_articles/result.json",
+  "round_instruction": "config/rounds/cls-detail-luna-2026-v3.md",
+  "scan_end_idx": 2561244,
+  "scan_start_idx": 2245570,
+  "source": "cls",
+  "timezone": "Asia/Shanghai",
+  "unknown_policy": "quarantine_and_report",
+  "url_template": "https://www.cls.cn/detail/{idx}",
+  "work_directory": "data/cls_detail_scanner_2026_articles"
+}

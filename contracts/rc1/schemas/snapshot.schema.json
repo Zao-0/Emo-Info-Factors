@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.finlm.example/1.0.0-rc1/snapshot.schema.json",
+  "title": "FinLM snapshot v1",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0-rc1"
+    },
+    "record_id": {
+      "$ref": "common.schema.json#/$defs/record_id"
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$"
+    },
+    "supersedes_record_id": {
+      "$ref": "common.schema.json#/$defs/record_id"
+    },
+    "snapshot_id": {
+      "$ref": "common.schema.json#/$defs/snapshot_id"
+    },
+    "snapshot_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "kind": {
+      "enum": [
+        "entity",
+        "relationship",
+        "security_mapping",
+        "exposure"
+      ]
+    },
+    "quarter": {
+      "type": "string",
+      "pattern": "^20[0-9]{2}Q[1-4]$"
+    },
+    "mode": {
+      "enum": [
+        "quarterly_historical",
+        "latest"
+      ]
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "frozen"
+      ]
+    },
+    "knowledge_cutoff": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$"
+    },
+    "availability_mode": {
+      "enum": [
+        "public_information_replay",
+        "operational_replay"
+      ]
+    },
+    "first_decision_cutoff": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$"
+    },
+    "members": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/record_id"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "members_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "registry_versions": {
+      "$ref": "common.schema.json#/$defs/registry_versions"
+    }
+  },
+  "required": [
+    "schema_version",
+    "record_id",
+    "recorded_at",
+    "snapshot_id",
+    "snapshot_version",
+    "kind",
+    "mode",
+    "status",
+    "knowledge_cutoff",
+    "availability_mode",
+    "first_decision_cutoff",
+    "members",
+    "members_sha256",
+    "registry_versions"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "mode": {
+            "const": "quarterly_historical"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      },
+      "then": {
+        "required": [
+          "quarter"
+        ]
+      }
+    }
+  ]
+}

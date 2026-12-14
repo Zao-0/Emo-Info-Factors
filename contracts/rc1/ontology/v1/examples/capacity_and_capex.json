@@ -1,0 +1,355 @@
+{
+  "ontology_version": "1.0.0-rc1",
+  "case_id": "capacity_and_capex",
+  "description": "SYNTHETIC / 产能变化30%与100亿美元资本开支水平不可混为同一变化量",
+  "evidence": [
+    {
+      "record_id": "rec_evidence_capacity_plan",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "evidence_id": "evd_capacity_plan",
+      "document_id": "doc_capacity_plan",
+      "outlet_id": "synthetic_fixture",
+      "provenance_root_id": "root_capacity_plan",
+      "source_role": "supplied_document",
+      "source_version": "fixture-1",
+      "source_reference": "synthetic:capacity_plan",
+      "text": "计划产能增加30%，配套资本开支100亿美元；没有披露此前开支基准。",
+      "content_sha256": "7c71fb88bd8e44fb96392375fff673ba40de2cb2f65d2a0ed27ee4f530ab2044"
+    }
+  ],
+  "entities": [
+    {
+      "record_id": "rec_entity_company",
+      "known_from": "2024-03-20T08:00:00Z",
+      "available_at": "2024-03-20T08:00:00Z",
+      "entity_id": "ent_company",
+      "name": "示例上市公司",
+      "entity_type": "listed_company",
+      "parent_entity_ids": [],
+      "industry_ids": [],
+      "security_ids": [
+        "sec_company"
+      ]
+    }
+  ],
+  "security_mappings": [
+    {
+      "record_id": "rec_security_company",
+      "known_from": "2024-03-20T08:00:00Z",
+      "available_at": "2024-03-20T08:00:00Z",
+      "security_id": "sec_company",
+      "entity_id": "ent_company",
+      "symbol": "COMPANY.FIXTURE",
+      "exchange_mic": "XSHG",
+      "currency": "CNY",
+      "valid_from": {
+        "precision": "year",
+        "value": "2020"
+      },
+      "valid_to": null
+    }
+  ],
+  "relationships": [],
+  "exposures": [],
+  "snapshots": [],
+  "events": [
+    {
+      "record_id": "rec_event_capacity_plan",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_id": "evt_capacity_plan",
+      "document_id": "doc_capacity_plan",
+      "driver_ids": [],
+      "industry_ids": [],
+      "related_entity_ids": [],
+      "taxonomy": {
+        "event_family": "operations",
+        "event_type": "capacity_update",
+        "event_subtype": "capacity_plan"
+      },
+      "actor_entity_ids": [
+        "ent_company"
+      ],
+      "object_entity_ids": [],
+      "scope": {
+        "entity_ids": [
+          "ent_company"
+        ],
+        "products": [
+          "semiconductor"
+        ],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "announced_plan"
+      },
+      "statement": "计划产能增加30%，配套资本开支100亿美元；没有披露此前开支基准。",
+      "assertion_status": "reported_fact",
+      "lifecycle_stage": "formal_announcement",
+      "state": "planned",
+      "economic_action_id": "act_1d6faf78bcf403cf5720d950",
+      "measurements": [
+        {
+          "measurement_id": "msr_capacity",
+          "metric": "capacity_change",
+          "value": 30,
+          "unit": {
+            "code": "percent"
+          },
+          "value_type": "relative_change",
+          "scope": {
+            "entity_ids": [
+              "ent_company"
+            ],
+            "products": [
+              "semiconductor"
+            ],
+            "regions": [],
+            "business_units": [],
+            "segments": [],
+            "metric_basis": "stated source metric",
+            "period": "announced_plan"
+          },
+          "period": {
+            "kind": "unspecified",
+            "label": "announced_plan"
+          },
+          "evidence_ids": [
+            "evd_capacity_plan"
+          ],
+          "provenance": {
+            "source_type": "observed",
+            "evidence_ids": [
+              "evd_capacity_plan"
+            ],
+            "assumptions": [],
+            "dependency_record_ids": []
+          }
+        },
+        {
+          "measurement_id": "msr_capex",
+          "metric": "capex",
+          "value": 10000000000,
+          "unit": {
+            "code": "currency",
+            "currency": "USD"
+          },
+          "value_type": "level",
+          "scope": {
+            "entity_ids": [
+              "ent_company"
+            ],
+            "products": [
+              "semiconductor"
+            ],
+            "regions": [],
+            "business_units": [],
+            "segments": [],
+            "metric_basis": "stated source metric",
+            "period": "announced_plan"
+          },
+          "period": {
+            "kind": "unspecified",
+            "label": "announced_plan"
+          },
+          "evidence_ids": [
+            "evd_capacity_plan"
+          ],
+          "provenance": {
+            "source_type": "observed",
+            "evidence_ids": [
+              "evd_capacity_plan"
+            ],
+            "assumptions": [],
+            "dependency_record_ids": []
+          }
+        }
+      ],
+      "evidence_ids": [
+        "evd_capacity_plan"
+      ]
+    }
+  ],
+  "effects": [
+    {
+      "record_id": "rec_effect_capacity",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "effect_id": "eff_capacity",
+      "event_id": "evt_capacity_plan",
+      "channel_id": "capacity",
+      "economic_direction": "increase",
+      "direction_basis": "explicit_change",
+      "direction_evidence_status": "supported",
+      "perspective": "source",
+      "entity_id": "ent_company",
+      "scope": {
+        "entity_ids": [
+          "ent_company"
+        ],
+        "products": [
+          "semiconductor"
+        ],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "announced_plan"
+      },
+      "state": "planned",
+      "measurement_refs": [
+        {
+          "measurement_id": "msr_capacity",
+          "role": "direct"
+        }
+      ],
+      "components": [],
+      "provenance": {
+        "source_type": "observed",
+        "evidence_ids": [
+          "evd_capacity_plan"
+        ],
+        "assumptions": [],
+        "dependency_record_ids": []
+      },
+      "unsigned_change": {
+        "value": 30,
+        "measurement_id": "msr_capacity"
+      }
+    },
+    {
+      "record_id": "rec_effect_capex",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "effect_id": "eff_capex",
+      "event_id": "evt_capacity_plan",
+      "channel_id": "capital_expenditure",
+      "economic_direction": "unknown",
+      "direction_basis": "no_direction_evidence",
+      "direction_evidence_status": "insufficient",
+      "perspective": "source",
+      "entity_id": "ent_company",
+      "scope": {
+        "entity_ids": [
+          "ent_company"
+        ],
+        "products": [
+          "semiconductor"
+        ],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "announced_plan"
+      },
+      "state": "planned",
+      "measurement_refs": [
+        {
+          "measurement_id": "msr_capex",
+          "role": "direct"
+        }
+      ],
+      "components": [],
+      "provenance": {
+        "source_type": "observed",
+        "evidence_ids": [
+          "evd_capacity_plan"
+        ],
+        "assumptions": [],
+        "dependency_record_ids": []
+      }
+    },
+    {
+      "record_id": "rec_effect_potential_supply",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "effect_id": "eff_potential_supply",
+      "event_id": "evt_capacity_plan",
+      "channel_id": "supply_availability",
+      "economic_direction": "increase",
+      "direction_basis": "rule_inference",
+      "direction_evidence_status": "supported",
+      "perspective": "source",
+      "entity_id": "ent_company",
+      "scope": {
+        "entity_ids": [
+          "ent_company"
+        ],
+        "products": [
+          "semiconductor"
+        ],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "announced_plan"
+      },
+      "state": "planned",
+      "measurement_refs": [],
+      "components": [],
+      "provenance": {
+        "source_type": "inferred",
+        "evidence_ids": [
+          "evd_capacity_plan"
+        ],
+        "rule_id": "infer_capacity_to_potential_supply",
+        "assumptions": [
+          "同类芯片潜在供给能力；是否交付取决于投产和利用率"
+        ],
+        "dependency_record_ids": []
+      }
+    }
+  ],
+  "actions": [
+    {
+      "record_id": "rec_action_capacity_plan",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "economic_action_id": "act_1d6faf78bcf403cf5720d950",
+      "identity": {
+        "actor_entity_ids": [
+          "ent_company"
+        ],
+        "object_entity_ids": [],
+        "event_type": "capacity_update",
+        "event_subtype": "capacity_plan",
+        "scope_key": "{\"business_units\": [], \"entity_ids\": [\"ent_company\"], \"metric_basis\": \"stated source metric\", \"period\": \"announced_plan\", \"products\": [\"semiconductor\"], \"regions\": [], \"segments\": []}",
+        "occurrence_key": "source-action:capacity_plan"
+      },
+      "identity_fingerprint": "1d6faf78bcf403cf5720d95064e34a22b450fb269883bf9c511fa9d955445f8c",
+      "identity_status": "resolved",
+      "identity_evidence_ids": [
+        "evd_capacity_plan"
+      ],
+      "identity_explanation": "同一主体、动作、对象、范围与具名源动作锚点；数值和转载机构不参与身份计算",
+      "event_ids": [
+        "evt_capacity_plan"
+      ]
+    }
+  ],
+  "clusters": [
+    {
+      "record_id": "rec_cluster_0",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_cluster_id": "clu_action_0",
+      "economic_action_id": "act_1d6faf78bcf403cf5720d950",
+      "event_ids": [
+        "evt_capacity_plan"
+      ],
+      "report_evidence_ids": [
+        "evd_capacity_plan"
+      ],
+      "counts": {
+        "report_count": 1,
+        "unique_outlet_count": 1,
+        "provenance_root_count": 1,
+        "independent_action_count": 1
+      }
+    }
+  ],
+  "episodes": [],
+  "links": []
+}

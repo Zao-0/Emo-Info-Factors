@@ -1,0 +1,25 @@
+{
+  "batch_items_max": 10,
+  "batch_items_min": 7,
+  "calendar_path": "config/calendars/xshg-2019-2026.json",
+  "end_exclusive": "2026-11-19T07:35:56Z",
+  "model": "gpt-5.6-luna",
+  "output_dir": "data/raw_news/jin10",
+  "pause_seconds_max": 10,
+  "pause_seconds_min": 5,
+  "prior_gap_ledger": "data/raw_news/jin10/source_data/_gap_audit_20261026/audit_final.json",
+  "prior_instruction": "config/rounds/jin10-incremental-schema-checked.md",
+  "prior_recovery_report": "data/raw_news/jin10/source_data/_gap_audit_20261026/README.md",
+  "prior_round_result": "data/raw_news/jin10/source_data/_incremental_20261117_result.json",
+  "reasoning_effort": "medium",
+  "report_dir": "data/raw_news/jin10/source_data",
+  "report_prefix": "_incremental_20261119",
+  "source_data_dir": "data/raw_news/jin10/source_data",
+  "start_basis": "latest saved current-version publication per stream; inclusive overlap; retain unresolved historical gaps",
+  "start_inclusive": "2026-11-17T09:22:05Z",
+  "stream_start_inclusive": {
+    "flash": "2026-11-17T09:29:08Z",
+    "news": "2026-11-17T09:22:05Z"
+  },
+  "timezone": "Asia/Shanghai"
+}

@@ -1,0 +1,213 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.finlm.example/1.0.0-rc1-official.1/event_cluster.schema.json",
+  "title": "FinLM event cluster v1",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "enum": [
+        "1.0.0-rc1",
+        "1.0.0-rc1-official.1"
+      ]
+    },
+    "record_id": {
+      "$ref": "common.schema.json#/$defs/record_id"
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$"
+    },
+    "supersedes_record_id": {
+      "$ref": "common.schema.json#/$defs/record_id"
+    },
+    "event_cluster_id": {
+      "$ref": "common.schema.json#/$defs/event_cluster_id"
+    },
+    "registry_versions": {
+      "$ref": "common.schema.json#/$defs/registry_versions"
+    },
+    "cluster_kind": {
+      "const": "same_action"
+    },
+    "canonical_event": {
+      "$ref": "common.schema.json#/$defs/event_ref"
+    },
+    "event_episode_id": {
+      "$ref": "common.schema.json#/$defs/event_episode_id"
+    },
+    "parent_cluster": {
+      "$ref": "common.schema.json#/$defs/event_cluster_ref"
+    },
+    "child_clusters": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/event_cluster_ref"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "members": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "event": {
+            "$ref": "common.schema.json#/$defs/event_ref"
+          },
+          "action_id": {
+            "$ref": "common.schema.json#/$defs/action_id"
+          }
+        },
+        "required": [
+          "event",
+          "action_id"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "reports": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "report_id": {
+            "$ref": "common.schema.json#/$defs/report_id"
+          },
+          "document": {
+            "$ref": "common.schema.json#/$defs/document_ref"
+          },
+          "outlet_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{1,95}$"
+          },
+          "provenance_root_id": {
+            "$ref": "common.schema.json#/$defs/root_id"
+          },
+          "event_ids": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/$defs/event_id"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "observed_at": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$"
+          }
+        },
+        "required": [
+          "report_id",
+          "document",
+          "outlet_id",
+          "provenance_root_id",
+          "event_ids",
+          "observed_at"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "counts": {
+      "type": "object",
+      "properties": {
+        "report_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unique_outlet_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "provenance_root_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "independent_action_count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "report_count",
+        "unique_outlet_count",
+        "provenance_root_count",
+        "independent_action_count"
+      ],
+      "additionalProperties": false
+    },
+    "first_observed_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$"
+    },
+    "last_observed_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$"
+    },
+    "availability": {
+      "$ref": "common.schema.json#/$defs/availability"
+    },
+    "status": {
+      "enum": [
+        "active",
+        "merged",
+        "retired"
+      ]
+    },
+    "merged_into": {
+      "$ref": "common.schema.json#/$defs/event_cluster_ref"
+    },
+    "clustering_method_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "economic_action_id": {
+      "$ref": "common.schema.json#/$defs/action_id"
+    }
+  },
+  "required": [
+    "schema_version",
+    "record_id",
+    "recorded_at",
+    "event_cluster_id",
+    "registry_versions",
+    "cluster_kind",
+    "canonical_event",
+    "child_clusters",
+    "members",
+    "reports",
+    "counts",
+    "first_observed_at",
+    "last_observed_at",
+    "availability",
+    "status",
+    "clustering_method_version",
+    "economic_action_id"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "merged"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "merged_into"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "registry_version": "1.0.0-rc1",
+  "sources": {
+    "ths": {
+      "name": "同花顺",
+      "production": true
+    },
+    "cls": {
+      "name": "财联社",
+      "production": true
+    },
+    "jin10": {
+      "name": "金十数据",
+      "production": true
+    },
+    "gelonghui": {
+      "name": "格隆汇",
+      "production": true
+    },
+    "reuters": {
+      "name": "Reuters",
+      "production": true
+    },
+    "bloomberg": {
+      "name": "Bloomberg",
+      "production": true
+    },
+    "nytimes": {
+      "name": "The New York Times",
+      "production": true
+    },
+    "synthetic_fixture": {
+      "name": "Synthetic test publisher",
+      "production": false
+    },
+    "synthetic_database": {
+      "name": "Synthetic profile database",
+      "production": false
+    }
+  }
+}

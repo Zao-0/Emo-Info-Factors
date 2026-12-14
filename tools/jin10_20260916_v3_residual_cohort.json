@@ -1,0 +1,631 @@
+{
+  "review_id": "user_guided_residual_sweep_20260922",
+  "baseline_archive": "releases\\jin10_20260916_v3_before_residual_sweep_20260922.zip",
+  "cohort": [
+    {
+      "source_index": 81,
+      "document_id": "doc_jin10_20260915134921737800",
+      "content_hash": "8fcb96fd7df3b5ddc5f6774c557ba856d4dfa01329bb9d4ea54ac1f8ee2e4268"
+    },
+    {
+      "source_index": 106,
+      "document_id": "doc_jin10_20260915140031292800",
+      "content_hash": "bf6e6fe8128e204ecdeab2b257073ba528109164eadfa69175ab5974ade35f22"
+    },
+    {
+      "source_index": 130,
+      "document_id": "doc_jin10_20260915141853151800",
+      "content_hash": "4559c0cf1844e318f3c942e4ea51a7612c38bccd7bcd37831c3f9906cedf81ca"
+    },
+    {
+      "source_index": 134,
+      "document_id": "doc_jin10_20260915142105086800",
+      "content_hash": "147d35629c8d8f9d1a3a319a28b23400bb9c7d5e2701bea85d459889f13cbd9e"
+    },
+    {
+      "source_index": 136,
+      "document_id": "doc_jin10_20260915142215651800",
+      "content_hash": "142bd39cfdedad868bb6c05aa54f461ee5ba071dac6a09ffa06c6e7bddefc8b4"
+    },
+    {
+      "source_index": 160,
+      "document_id": "doc_jin10_20260915144608657800",
+      "content_hash": "6cca874b76ff637bb40d3ea4b797ba8c9354a708af779c72103678ab410616cc"
+    },
+    {
+      "source_index": 176,
+      "document_id": "doc_jin10_20260915150117632800",
+      "content_hash": "55df6fba260c7bb1b0689818fc812b58196dcbc10708adf4f7f9defb46b50b0f"
+    },
+    {
+      "source_index": 177,
+      "document_id": "doc_jin10_20260915150117642800",
+      "content_hash": "4a7f110f7e42a8de66a838d95d799ef6fdd4310b43652754868ecd19820468c5"
+    },
+    {
+      "source_index": 186,
+      "document_id": "doc_jin10_20260915150309965800",
+      "content_hash": "fa95085723fa4f81942157902f91e3ee40693a6c0a185363053fa53083f4cf9a"
+    },
+    {
+      "source_index": 190,
+      "document_id": "doc_jin10_20260915150440784800",
+      "content_hash": "f3b5d2fa6c062d5b37a60d91cbf9ba9c9cd417972b6328bb0555f4927a6d9d4b"
+    },
+    {
+      "source_index": 192,
+      "document_id": "doc_jin10_20260915150450384800",
+      "content_hash": "5d9b7128102802d152a78b5139d1d84a4c9240fc9374f1bf0618b0499ff81c3c"
+    },
+    {
+      "source_index": 225,
+      "document_id": "doc_jin10_20260915153202477800",
+      "content_hash": "3ee5aeedc1c0724645af51b6e92b916269fd49a88784899eedcb79eb6ca9740b"
+    },
+    {
+      "source_index": 243,
+      "document_id": "doc_jin10_20260915154749330800",
+      "content_hash": "3d27e6d7f10b867f1a84878834f4dfc8421f9ef847b199811aa4e31f4dc01471"
+    },
+    {
+      "source_index": 246,
+      "document_id": "doc_jin10_20260915154943359800",
+      "content_hash": "25d28482133d83ca41f1f57b10aea39d6114a97523b2cb917233748c626e7970"
+    },
+    {
+      "source_index": 263,
+      "document_id": "doc_jin10_20260915160149119800",
+      "content_hash": "a1b7c50958abd26e77358c85ca763e538b547682bf5316ee536a8314151b9f25"
+    },
+    {
+      "source_index": 288,
+      "document_id": "doc_jin10_20260915162540605800",
+      "content_hash": "75b9a461381d3ce26580171744bebe780e873c37eb875d334675bfdef95fb667"
+    },
+    {
+      "source_index": 326,
+      "document_id": "doc_jin10_20260915165002940800",
+      "content_hash": "fd4fde1a6f99283737903c5cb5f77d38fbc0668767820512164dd97664ba4044"
+    },
+    {
+      "source_index": 332,
+      "document_id": "doc_jin10_20260915165355240800",
+      "content_hash": "9db29daa620253201f8b1097af44750e72652c02d1666b1b9b20879835370b1a"
+    },
+    {
+      "source_index": 389,
+      "document_id": "doc_jin10_20260915173219406800",
+      "content_hash": "7da6e0577f581b875f3ef8287eb8f0c410952a6dab09b7f7ed529799dde5c12f"
+    },
+    {
+      "source_index": 390,
+      "document_id": "doc_jin10_20260915173225328800",
+      "content_hash": "1e53abe87e37bd1c1d44a9290d66c3207eccbdad7ecb08960dd99f1b49d8fa96"
+    },
+    {
+      "source_index": 392,
+      "document_id": "doc_jin10_20260915173302157800",
+      "content_hash": "5516acd80f7c74ee3e030175e119edc07657ee7b3326d738e89a0c0a2dd542a8"
+    },
+    {
+      "source_index": 403,
+      "document_id": "doc_jin10_20260915174347835800",
+      "content_hash": "91b6240099625fe60f8930ebe973d0038b91154a82307edea6b2a6db6e2f4963"
+    },
+    {
+      "source_index": 404,
+      "document_id": "doc_jin10_20260915174406297800",
+      "content_hash": "9ebe012f09e709c6803bb60e98efdd2edd5d68b471490122da7e7f7f54edd39e"
+    },
+    {
+      "source_index": 406,
+      "document_id": "doc_jin10_20260915174525837800",
+      "content_hash": "24cc2bd15459bdfc0ccd63124ce35e51cfa54d9c0d62a6981ff25ed5bb117e09"
+    },
+    {
+      "source_index": 414,
+      "document_id": "doc_jin10_20260915183912355800",
+      "content_hash": "9604a422f4c8b5bd8b1c800421f90b3e494d5a18cb8be8e93b5f8b7d694083c5"
+    },
+    {
+      "source_index": 415,
+      "document_id": "doc_jin10_20260915183925434800",
+      "content_hash": "f8ab48edcf1efc937fd90252949c994ff2af2222ddee3872b5177dc445eb4404"
+    },
+    {
+      "source_index": 416,
+      "document_id": "doc_jin10_20260915183935519800",
+      "content_hash": "d1dee7dc0b98fe12afb06542326f75773f9de74e7e0cdbdf03b9656a80fed0d0"
+    },
+    {
+      "source_index": 417,
+      "document_id": "doc_jin10_20260915183944777800",
+      "content_hash": "4759f2281eec0259cbeea093e026ca3eb7780cc1c834106b6ada3b2c05a3964e"
+    },
+    {
+      "source_index": 420,
+      "document_id": "doc_jin10_20260915184116185800",
+      "content_hash": "557b1f3e37d8f54ae5c5526d15f54493707e12ebe625d1462dcd19e6671c516f"
+    },
+    {
+      "source_index": 421,
+      "document_id": "doc_jin10_20260915184124207800",
+      "content_hash": "c83484fc529b332bce8754745ea142d98a0ef51979d16ec807620ca0a09d802d"
+    },
+    {
+      "source_index": 422,
+      "document_id": "doc_jin10_20260915184348526800",
+      "content_hash": "e6216d1c0735b737e592e8b5e9a4dba796ed2190bda7eb54451f3a52d5539ac9"
+    },
+    {
+      "source_index": 425,
+      "document_id": "doc_jin10_20260915184548552800",
+      "content_hash": "cd464b44ea379282a70242228662b73f7fb8622480e76c8947b9b047e6b46df4"
+    },
+    {
+      "source_index": 426,
+      "document_id": "doc_jin10_20260915184639658800",
+      "content_hash": "5b81d71bc8089ae9a0947001e13763981ddda1a54c08cb8c20e61fcf1e9a4526"
+    },
+    {
+      "source_index": 442,
+      "document_id": "doc_jin10_20260915191810894800",
+      "content_hash": "a89d7953cecaec012b3e8b9e4729edc9c875cac36771d4807e41cf29be09d47c"
+    },
+    {
+      "source_index": 453,
+      "document_id": "doc_jin10_20260915193217513800",
+      "content_hash": "540be7b0efb0a10e1bd4787f08a146f372290f1dcde23cbef90ef86ff93948bc"
+    },
+    {
+      "source_index": 460,
+      "document_id": "doc_jin10_20260915193914443800",
+      "content_hash": "24d8bfdec36885aba0d745da24479bd10573a46286424b5c3431f13f0b679f25"
+    },
+    {
+      "source_index": 461,
+      "document_id": "doc_jin10_20260915194035473800",
+      "content_hash": "03ff3b5d6ff8f4ddde261bf00b9fa9e3642e5ebe8fbbd055318934b9a5651fb2"
+    },
+    {
+      "source_index": 463,
+      "document_id": "doc_jin10_20260915194158294800",
+      "content_hash": "ccf636f814e93ada1f66088338573901cf814b6a0bf3cbfa9070de8441cc4e17"
+    },
+    {
+      "source_index": 464,
+      "document_id": "doc_jin10_20260915194233411800",
+      "content_hash": "ceb1ca32b3d957d32818b2adfce3ec73bdf65d1af4f32fe0b5de394bf6ef3d84"
+    },
+    {
+      "source_index": 465,
+      "document_id": "doc_jin10_20260915194242652800",
+      "content_hash": "56d0b1422d84f3184ca3946077bda8da21dacd597a1de2c321e8ee62fea92f39"
+    },
+    {
+      "source_index": 467,
+      "document_id": "doc_jin10_20260915194444630800",
+      "content_hash": "680eaf0f1c6f5249a3ac382ba126717994ae6e89ebf879241e33111b30f58ed8"
+    },
+    {
+      "source_index": 469,
+      "document_id": "doc_jin10_20260915194605616800",
+      "content_hash": "be999a136c453699652695bfec61aadfddf42020b863f0aeb8b93f9503344d8a"
+    },
+    {
+      "source_index": 475,
+      "document_id": "doc_jin10_20260915194933622800",
+      "content_hash": "2e1c1caf794b6c5724e2a1db2a6e6ff01dd0ef870f128f37ee5694907a200cf2"
+    },
+    {
+      "source_index": 480,
+      "document_id": "doc_jin10_20260915195057045800",
+      "content_hash": "d2a88f711041e316386de47129990e819b3f4d572556877aad99954c5a97c49a"
+    },
+    {
+      "source_index": 482,
+      "document_id": "doc_jin10_20260915195310156800",
+      "content_hash": "eed9449a1cba5f79e788e59975009ec8a781ca0762dd536e0c12ae045e5a6a6b"
+    },
+    {
+      "source_index": 500,
+      "document_id": "doc_jin10_20260915200910770800",
+      "content_hash": "54720bff50752b4b7697b6c0bbd533b811bb1da08bc4690960f6f8fee46cb7dd"
+    },
+    {
+      "source_index": 502,
+      "document_id": "doc_jin10_20260915200937923800",
+      "content_hash": "e9c1fa91216d13f50075a16ee1ce4b93aa5931b835a16457e99b2b68091c8580"
+    },
+    {
+      "source_index": 515,
+      "document_id": "doc_jin10_20260915201721437800",
+      "content_hash": "fea96ee4d40b42261ba7b61257c9483184bb9d67097bffb8c848971226a628ff"
+    },
+    {
+      "source_index": 519,
+      "document_id": "doc_jin10_20260915201832136800",
+      "content_hash": "cb700bd66f631251046122093f63aa9ff614b780a8420fe273a7ee330f4c1956"
+    },
+    {
+      "source_index": 531,
+      "document_id": "doc_jin10_20260915202608123800",
+      "content_hash": "dd735d9288bf6b14416abd1e67223c10fb973de8789b66f8a50b9ae0ba764329"
+    },
+    {
+      "source_index": 533,
+      "document_id": "doc_jin10_20260915202804484800",
+      "content_hash": "4dad97bca2259b0b700fb499d8b7b516b78500d75cbf0b5930a18365e95d152a"
+    },
+    {
+      "source_index": 550,
+      "document_id": "doc_jin10_20260915204533998800",
+      "content_hash": "456ec49b3d8b65c0e4136bb0b9a54421ad005fef179688e28c7c0f85e9125109"
+    },
+    {
+      "source_index": 551,
+      "document_id": "doc_jin10_20260915204541956800",
+      "content_hash": "213570dd009ec0002da883f21f3797266259a712bee42c973e2522c4a874584d"
+    },
+    {
+      "source_index": 552,
+      "document_id": "doc_jin10_20260915204613419800",
+      "content_hash": "90d8f5b3027c952dc14daa63c1ea9b4cefce829788d14c7e333c34cf0731f4b0"
+    },
+    {
+      "source_index": 554,
+      "document_id": "doc_jin10_20260915204643747800",
+      "content_hash": "1c39a5a8fae1f07b2c2a805e58dbc36135d8b6681a6ec05c7e9aae38a55d9e57"
+    },
+    {
+      "source_index": 555,
+      "document_id": "doc_jin10_20260915204652188800",
+      "content_hash": "280b4a899864982a6b0fe95bc683a44fa588f5201a3562dd3e11a247a22073e9"
+    },
+    {
+      "source_index": 561,
+      "document_id": "doc_jin10_20260915205301574800",
+      "content_hash": "ac5becb99d78ab5f8ad901e64b8ca1abc32d179219dec1f1de990440402bea08"
+    },
+    {
+      "source_index": 574,
+      "document_id": "doc_jin10_20260915210148933800",
+      "content_hash": "fe3e23c705a4f2af208e51d7703961be62ba1c12a706918fa2bdf7931754acd2"
+    },
+    {
+      "source_index": 575,
+      "document_id": "doc_jin10_20260915210217907800",
+      "content_hash": "84b3884375ec75c6ea3be5b99160a0e9d13e82606ce6bd61a5a405c8851ce3b0"
+    },
+    {
+      "source_index": 590,
+      "document_id": "doc_jin10_20260915210840451800",
+      "content_hash": "663b3bad6a572877e94127c8a2fb59b53a4c81eda76ffb277d545d8741ea0cd1"
+    },
+    {
+      "source_index": 595,
+      "document_id": "doc_jin10_20260915211230332800",
+      "content_hash": "582ff632ae4b06932a9be8e1f42b7558070a93be41053ebcf74cfd6a4e23d2d8"
+    },
+    {
+      "source_index": 596,
+      "document_id": "doc_jin10_20260915211454410800",
+      "content_hash": "14e58064c9929a1264be6c3f4df471dfb68ac0e8d0502294295e631441181249"
+    },
+    {
+      "source_index": 598,
+      "document_id": "doc_jin10_20260915211621253800",
+      "content_hash": "a72641c285943f8b0f642f6dcfc59c285b417cea4bde371b0fed6671e76e4cbe"
+    },
+    {
+      "source_index": 600,
+      "document_id": "doc_jin10_20260915211645461800",
+      "content_hash": "8ae278aa82f3ed125104b8eab48920260b16e7cc43896de0d0f4d05e6ba0a582"
+    },
+    {
+      "source_index": 603,
+      "document_id": "doc_jin10_20260915211800341800",
+      "content_hash": "122f9669c8208e8b70294a656ca54b7ae691b29f79d2df6509267b7ff4b8600b"
+    },
+    {
+      "source_index": 606,
+      "document_id": "doc_jin10_20260915211902850800",
+      "content_hash": "014d53c5f7bd2b2de8018044761fdc067b623a695292405311507dab40ce736b"
+    },
+    {
+      "source_index": 620,
+      "document_id": "doc_jin10_20260915212944882800",
+      "content_hash": "b3733965028ece3f30fc9333804bdc643ee65bfaa2aef4ac22cd1be3a7960bc9"
+    },
+    {
+      "source_index": 624,
+      "document_id": "doc_jin10_20260915213120328800",
+      "content_hash": "9ef64440008a91fd8436a81e67c51c3bc4a21c283166a86162e1fa2865781bee"
+    },
+    {
+      "source_index": 635,
+      "document_id": "doc_jin10_20260915214041438800",
+      "content_hash": "b64fece05a2b682f6928fd43d489896cc76bbde454aab2a70d76c622e45cae0e"
+    },
+    {
+      "source_index": 666,
+      "document_id": "doc_jin10_20260915221551144800",
+      "content_hash": "57ef07a1945b3e3e9932f395a75cb0bc0912c6d93c75abc7b49ac813834bf8df"
+    },
+    {
+      "source_index": 667,
+      "document_id": "doc_jin10_20260915221735992800",
+      "content_hash": "5904d5ba95e306ec2e34a08f369498ec0714f3fe0c8fe91a55af5ff74e4e6b90"
+    },
+    {
+      "source_index": 672,
+      "document_id": "doc_jin10_20260915222202942800",
+      "content_hash": "ebb21ca1212264690dd95acbf8058bebdcbecd264a836509bed4b32646b85ab4"
+    },
+    {
+      "source_index": 674,
+      "document_id": "doc_jin10_20260915222242708800",
+      "content_hash": "236bc8559ee996ad657dcc6d04e8942aa2708643691b4981ab162a1e4fde5dbd"
+    },
+    {
+      "source_index": 676,
+      "document_id": "doc_jin10_20260915222425985800",
+      "content_hash": "ed285ec4aebab1054ff0e2d5a91546c86d9998bbf712eaecd13a4b5f55284061"
+    },
+    {
+      "source_index": 677,
+      "document_id": "doc_jin10_20260915222550997800",
+      "content_hash": "8264b2a2d16fadf652ae1591763eccba636f8b21f9cdea4cfe72928a8c60b876"
+    },
+    {
+      "source_index": 678,
+      "document_id": "doc_jin10_20260915222620606800",
+      "content_hash": "fcc3b114580f533fc4a60f1b07be8d4bf84733cd1ac1a7bac8506ea5081908ae"
+    },
+    {
+      "source_index": 681,
+      "document_id": "doc_jin10_20260915223027927800",
+      "content_hash": "31b81835bfd378e5b9ea2c8dd2de501045a1aef1b50fcec1d8e294e035f85f49"
+    },
+    {
+      "source_index": 690,
+      "document_id": "doc_jin10_20260915223459733800",
+      "content_hash": "219266d4767a305c60c14540145789d4b16541e33c5a43efb26a038d01fe6634"
+    },
+    {
+      "source_index": 692,
+      "document_id": "doc_jin10_20260915223630762800",
+      "content_hash": "5b6c3cb506d51d2af77148de3b1e557d3e156bcb0dc3023f02e888eec4aaec76"
+    },
+    {
+      "source_index": 694,
+      "document_id": "doc_jin10_20260915223727141800",
+      "content_hash": "8fece8845164a0ba5b636c3e456f5fc69271decc0b7477cd8d413b7375ad9f9e"
+    },
+    {
+      "source_index": 712,
+      "document_id": "doc_jin10_20260915225230240800",
+      "content_hash": "e9e1f9a561d9c97c1da10d3cb868a034009cd53af9f651c80bfa06da3cfc779e"
+    },
+    {
+      "source_index": 717,
+      "document_id": "doc_jin10_20260915225451976800",
+      "content_hash": "e1ee535aa91e33b06a04e9608616c6ca17be874407893569cca47f25dfc2694c"
+    },
+    {
+      "source_index": 719,
+      "document_id": "doc_jin10_20260915225620945800",
+      "content_hash": "061415a816d093869f41847a38909d614b119b5160edd65dc10317043d5b4ff8"
+    },
+    {
+      "source_index": 720,
+      "document_id": "doc_jin10_20260915225647895800",
+      "content_hash": "85dbf99591a118717c11d12fdacae7599867fb7971ce4b2c9867833e3c18f9d9"
+    },
+    {
+      "source_index": 721,
+      "document_id": "doc_jin10_20260915225723572800",
+      "content_hash": "13fbffb406cce4ac3d7de4ce8992fc479f8bc3086610432819ddfaa5181a0cb0"
+    },
+    {
+      "source_index": 730,
+      "document_id": "doc_jin10_20260915230534860800",
+      "content_hash": "a774f76057e7b47d564709c93a6569a6cfa9c972825398267cb261bbc047e1da"
+    },
+    {
+      "source_index": 731,
+      "document_id": "doc_jin10_20260915230618163800",
+      "content_hash": "711d84b7b5e44a95c3768dda1aabe6b1d34da20dd72165679d429538feedc7d0"
+    },
+    {
+      "source_index": 741,
+      "document_id": "doc_jin10_20260915232049071800",
+      "content_hash": "3b7818eb1581edc671c886898f075f96f9b77b837c5a1191dd000a8c504aa4e8"
+    },
+    {
+      "source_index": 744,
+      "document_id": "doc_jin10_20260915232209953800",
+      "content_hash": "5b2b4b97906dff80e6f276f6425222906b751154e42e9c8e93a049f47b28ca79"
+    },
+    {
+      "source_index": 746,
+      "document_id": "doc_jin10_20260915232344676800",
+      "content_hash": "fde3911a987223987cc8a32e378aba1796b8ca255a9c7d491204aed00c178a6a"
+    },
+    {
+      "source_index": 749,
+      "document_id": "doc_jin10_20260915232847029800",
+      "content_hash": "b3de0d3fa38ae5a822d618f0c57b0ad48db36d0f2c00cd4fe2aaac0a2f8c1227"
+    },
+    {
+      "source_index": 752,
+      "document_id": "doc_jin10_20260915233130103800",
+      "content_hash": "08d3a574b9260af968a1ab5c38402441aedafb4525f0d6fe47867b9ba6641e6e"
+    },
+    {
+      "source_index": 757,
+      "document_id": "doc_jin10_20260915233307362800",
+      "content_hash": "260ded9955ea4d5391bc2573d5d5c6593530468f28546d2a12e7806c53d151c3"
+    },
+    {
+      "source_index": 772,
+      "document_id": "doc_jin10_20260915234546370800",
+      "content_hash": "858f9fb70341cfc2077151e70c560a22a10b117f065850fa2a70a3232169a0f6"
+    },
+    {
+      "source_index": 773,
+      "document_id": "doc_jin10_20260915234617152800",
+      "content_hash": "69dce746ca5b99e2adce301e133a5eb11623ec55927101ee733ed8d8172099aa"
+    },
+    {
+      "source_index": 778,
+      "document_id": "doc_jin10_20260915235010375800",
+      "content_hash": "4b4d43404d6a0df06cb7fef7bc5c75eb53660cc3c1bcee35def00c54d6496b2d"
+    },
+    {
+      "source_index": 781,
+      "document_id": "doc_jin10_20260915235058226800",
+      "content_hash": "4eafb19843d2acc040d706fc43b90ba24069f3ae8ab9d9d8c13e2e627b2c3560"
+    },
+    {
+      "source_index": 789,
+      "document_id": "doc_jin10_20260915235515182800",
+      "content_hash": "ecb188b0f5be208aa866469002cb4d4524b837c355889409c61b35cfa08fb4fc"
+    },
+    {
+      "source_index": 790,
+      "document_id": "doc_jin10_20260915235534940800",
+      "content_hash": "3a4be782a94009e808d085c98915ea12ac6ae157dc39f1ac1b0e4b2f1a975fa8"
+    },
+    {
+      "source_index": 793,
+      "document_id": "doc_jin10_20260915235922349800",
+      "content_hash": "1ecf12a3063972f7804223d13674c6802031c4fcc4ca83175187a859b994520f"
+    },
+    {
+      "source_index": 809,
+      "document_id": "doc_jin10_20260916002546864800",
+      "content_hash": "260cfac58e6ee92f46abfbf226d35a747e85321fe7e4408ed8774e7ede0fd576"
+    },
+    {
+      "source_index": 824,
+      "document_id": "doc_jin10_20260916005511467800",
+      "content_hash": "e82abd66c1707ebf09581d79df5df367aa6a0fd2670bb733ab1055266ae6a27a"
+    },
+    {
+      "source_index": 832,
+      "document_id": "doc_jin10_20260916010419822800",
+      "content_hash": "ddc54c43125dccc6f3a7b87b39be7cf3bcf726cf300960c44ea2be8c2c74b03f"
+    },
+    {
+      "source_index": 835,
+      "document_id": "doc_jin10_20260916011026714800",
+      "content_hash": "ed4e252cab71df7a9451cdbe99fb393bdccd44461beef267ed97a98b6db6e02e"
+    },
+    {
+      "source_index": 846,
+      "document_id": "doc_jin10_20260916014258454800",
+      "content_hash": "21322f730b570c4e34b13a492f8407f7eb46a2c8546f60a445fc9bcef17b3148"
+    },
+    {
+      "source_index": 855,
+      "document_id": "doc_jin10_20260916021859342800",
+      "content_hash": "21afbeb4102cc5bc72f6f5c6e6cfa62b15b60abb14aca51091791769441b384c"
+    },
+    {
+      "source_index": 859,
+      "document_id": "doc_jin10_20260916022938817800",
+      "content_hash": "4c38acc01786d40265f2b42f28a7fcea62838c32ccfd690c8176323cc41d0c95"
+    },
+    {
+      "source_index": 865,
+      "document_id": "doc_jin10_20260916023448108800",
+      "content_hash": "26afe2ae443780d4d89ed44ef1b966a6a074ddad90bc2e006fe98e75b91838be"
+    },
+    {
+      "source_index": 868,
+      "document_id": "doc_jin10_20260916023834141800",
+      "content_hash": "2c7934f1945f32144dd0de0351763e6c9a9866dc4b25d98c7fa70fec236f68c2"
+    },
+    {
+      "source_index": 887,
+      "document_id": "doc_jin10_20260916031630434800",
+      "content_hash": "4bb8eff5ac7428074714bdf0770c994cf14f867da4a4d521ea1df899f904de06"
+    },
+    {
+      "source_index": 897,
+      "document_id": "doc_jin10_20260916034300288800",
+      "content_hash": "1ab1fe3932a4f76c12b52ffe89f342bbc86b0ff3466a8f49bba1223bf91cae85"
+    },
+    {
+      "source_index": 931,
+      "document_id": "doc_jin10_20260916051828035800",
+      "content_hash": "d4be668c77fdb1c49e3259d2f51d05d4065be54d1104c5328dbf22ef1c474862"
+    },
+    {
+      "source_index": 958,
+      "document_id": "doc_jin10_20260916065729351800",
+      "content_hash": "69d26418b1434c84dbfc44c1d79b58255fd3f45689cc26f6effce2931962f92d"
+    },
+    {
+      "source_index": 961,
+      "document_id": "doc_jin10_20260916070804923800",
+      "content_hash": "a7d18deb755773f99c898e1780ef6d7dd4ccf7fb0d8c39f89d46e35673c9769e"
+    },
+    {
+      "source_index": 968,
+      "document_id": "doc_jin10_20260916073230850800",
+      "content_hash": "8b20bd7977df3f832711aea14179fbe8058904e807735e0022b02bd42d046f1b"
+    },
+    {
+      "source_index": 971,
+      "document_id": "doc_jin10_20260916074921033800",
+      "content_hash": "bfb2c5997ef048d04b1e6d1d28a263a65ef63719768fd7c07cca1abc6e37bf3f"
+    },
+    {
+      "source_index": 991,
+      "document_id": "doc_jin10_20260916081436267800",
+      "content_hash": "629eded8001d099d11994396be7fd48929331cd70dee34a4f87612c9e99468ad"
+    },
+    {
+      "source_index": 1003,
+      "document_id": "doc_jin10_20260916084638974800",
+      "content_hash": "a08be615453a4f081be68a463afe44289d22548d5cd98a5d51715df562ccedbc"
+    },
+    {
+      "source_index": 1069,
+      "document_id": "doc_jin10_230197",
+      "content_hash": "af129cb2ba334b8e789d13a2529644c53c878458c5eb50b01661bf30a4a6b115"
+    },
+    {
+      "source_index": 1074,
+      "document_id": "doc_jin10_20260916103105687800",
+      "content_hash": "481c1e5f21750220ee12cb6e2245adcd4910a0acc297904ac58b5e16a8c834a2"
+    },
+    {
+      "source_index": 1078,
+      "document_id": "doc_jin10_20260916103209405800",
+      "content_hash": "2d89125f1678c6921ca04846c2798b61828a26ea8591c387016b4843ee19670e"
+    },
+    {
+      "source_index": 1080,
+      "document_id": "doc_jin10_20260916103547667800",
+      "content_hash": "b58b28c15a89e6ec83704f07fd1f7986f5aa7f62355d135bd02ffacb598801a9"
+    },
+    {
+      "source_index": 1090,
+      "document_id": "doc_jin10_230202",
+      "content_hash": "72e09bbe12932fa84ed50056aa212d5419fb39714c684ce6ff83f920147f4a50"
+    },
+    {
+      "source_index": 1121,
+      "document_id": "doc_jin10_20260916112054498800",
+      "content_hash": "2c74d0bf12bf8d25c4706c42a1e5dd105daeaf3b98ce5bb0772c533c8a230766"
+    },
+    {
+      "source_index": 1125,
+      "document_id": "doc_jin10_20260916112438843800",
+      "content_hash": "fc58f67145c5064afb5f2f19f51a4034c3a4f1f900fbd2b3bc34ce338c37a2e2"
+    }
+  ]
+}

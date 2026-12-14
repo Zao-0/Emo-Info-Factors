@@ -1,0 +1,211 @@
+{
+  "schema_version": "1.0.0-rc1",
+  "record_id": "rec_extraction_decision",
+  "recorded_at": "2024-04-02T08:00:00Z",
+  "document_id": "doc_decision",
+  "source_document": {
+    "document_id": "doc_decision",
+    "record_id": "rec_raw_decision"
+  },
+  "registry_versions": {
+    "vocabulary": "1.0.0-rc1",
+    "event_taxonomy": "1.0.0-rc1",
+    "sources": "1.0.0-rc1",
+    "semantic_channels": "1.0.0-rc1",
+    "economic_directions": "1.0.0-rc1",
+    "relationship_types": "1.0.0-rc1",
+    "linkage_methods": "1.0.0-rc1",
+    "taxonomy_channel_mappings": "1.0.0-rc1"
+  },
+  "document_meta": {
+    "published_at": "2024-04-02T08:00:00Z",
+    "source": "synthetic_fixture",
+    "source_type": "primary_document",
+    "language": "en",
+    "document_type": "policy_document",
+    "title": "SYNTHETIC: decision",
+    "market_day_labels": [
+      {
+        "market": "cn",
+        "calendar_id": "XSHG",
+        "calendar_version": "fixture-calendar-v1",
+        "timezone": "Asia/Shanghai",
+        "local_date": "2024-04-02",
+        "day_type": "trading_day"
+      },
+      {
+        "market": "us",
+        "calendar_id": "XNYS",
+        "calendar_version": "fixture-calendar-v1",
+        "timezone": "America/New_York",
+        "local_date": "2024-04-02",
+        "day_type": "trading_day"
+      }
+    ]
+  },
+  "document_scope": {
+    "primary_entities": [],
+    "mentioned_entities": [],
+    "industries": [],
+    "regions": [],
+    "topics": []
+  },
+  "availability": {
+    "known_from": "2024-04-02T08:00:00Z",
+    "available_at": "2024-04-02T08:00:00Z"
+  },
+  "events": [
+    {
+      "event_id": "evt_rate_decision",
+      "event_episode_id": "epi_policy_tightening",
+      "taxonomy": {
+        "event_family": "monetary_policy",
+        "event_type": "rate_action",
+        "event_subtype": "policy_rate_setting",
+        "provenance": {
+          "source_type": "inferred",
+          "evidence_ids": [
+            "evd_rate_decision"
+          ],
+          "method": "Source-only semantic classification"
+        }
+      },
+      "participants": [
+        {
+          "role": "subject",
+          "mention": "Example Central Bank",
+          "resolution_status": "resolved",
+          "entity_id": "ent_central_bank",
+          "provenance": {
+            "source_type": "observed",
+            "evidence_ids": [
+              "evd_rate_decision"
+            ]
+          }
+        }
+      ],
+      "action": {
+        "verb": "reports",
+        "description": "The Example Central Bank decides to raise its policy rate by 25 basis points effective April 3, 2024.",
+        "provenance": {
+          "source_type": "observed",
+          "evidence_ids": [
+            "evd_rate_decision"
+          ]
+        }
+      },
+      "event_status": {
+        "assertion_type": "statement",
+        "status": "planned",
+        "certainty": "confirmed",
+        "conditional": false,
+        "provenance": {
+          "source_type": "observed",
+          "evidence_ids": [
+            "evd_rate_decision"
+          ]
+        }
+      },
+      "time": {
+        "valid_from": {
+          "precision": "date",
+          "value": "2024-04-02"
+        },
+        "valid_to": null,
+        "known_from": "2024-04-02T08:00:00Z",
+        "available_at": "2024-04-02T08:00:00Z"
+      },
+      "lifecycle": {
+        "stage": "official_decision",
+        "status": "active",
+        "provenance": {
+          "source_type": "observed",
+          "evidence_ids": [
+            "evd_rate_decision"
+          ]
+        },
+        "expected_effective_at": {
+          "precision": "date",
+          "value": "2024-04-03"
+        },
+        "previous_stage": "policymaker_guidance",
+        "previous_event": {
+          "event_id": "evt_guidance",
+          "record_id": "rec_extraction_guidance"
+        }
+      },
+      "quantitative_evidence": [
+        {
+          "metric": "policy_rate_change",
+          "measurement": {
+            "status": "present",
+            "value": 25
+          },
+          "unit": {
+            "code": "basis_point"
+          },
+          "value_type": "absolute_change",
+          "period": {
+            "kind": "instant",
+            "start": {
+              "precision": "date",
+              "value": "2024-04-03"
+            }
+          },
+          "scope": {
+            "description": "Example Central Bank",
+            "entity_ids": [
+              "ent_central_bank"
+            ]
+          },
+          "provenance": {
+            "source_type": "observed",
+            "evidence_ids": [
+              "evd_rate_decision"
+            ]
+          },
+          "measurement_id": "msr_rate_decision_0"
+        }
+      ],
+      "conditions": [],
+      "semantic_channels": [],
+      "interpretations": [],
+      "evidence": [
+        {
+          "evidence_id": "evd_rate_decision",
+          "document": {
+            "document_id": "doc_decision",
+            "record_id": "rec_raw_decision"
+          },
+          "source_role": "supplied_document",
+          "known_from": "2024-04-02T08:00:00Z",
+          "locator": {
+            "kind": "document",
+            "reference": "Body"
+          },
+          "quote": "The Example Central Bank decides to raise its policy rate by 25 basis points effective April 3, 2024.",
+          "content_sha256": "85e83e180b3b1fe6921c391d1a0bff352787360ce99716f8fd354a050f922249"
+        }
+      ],
+      "scope": {
+        "description": "Source economic action scope",
+        "entity_ids": [
+          "ent_central_bank"
+        ]
+      },
+      "driver_ids": [],
+      "industry_ids": [],
+      "economic_action_id": "act_57ea05ab24cec961a272d996"
+    }
+  ],
+  "extraction_meta": {
+    "model": "synthetic_fixture",
+    "model_version": "fixture-v1",
+    "prompt_version": "fixture-v1",
+    "extractor_version": "fixture-v1",
+    "generated_at": "2024-04-02T08:00:00Z",
+    "mode": "source_grounded",
+    "validation_status": "unvalidated",
+    "coverage": "complete"
+  }
+}

@@ -1,0 +1,273 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.finlm.example/1.0.0-rc1-official.2/factor_definition.schema.json",
+  "title": "FinLM factor definition v1",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "enum": [
+        "1.0.0-rc1",
+        "1.0.0-rc1-official.1",
+        "1.0.0-rc1-official.2"
+      ]
+    },
+    "record_id": {
+      "$ref": "common.schema.json#/$defs/record_id"
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$"
+    },
+    "supersedes_record_id": {
+      "$ref": "common.schema.json#/$defs/record_id"
+    },
+    "factor_id": {
+      "$ref": "common.schema.json#/$defs/factor_id"
+    },
+    "registry_versions": {
+      "$ref": "common.schema.json#/$defs/registry_versions"
+    },
+    "factor_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "factor_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "family": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{1,95}$"
+    },
+    "factor_type": {
+      "enum": [
+        "traditional",
+        "event_semantic",
+        "event_information",
+        "learned_impact",
+        "market_context",
+        "latent_representation"
+      ]
+    },
+    "formula": {
+      "type": "object",
+      "properties": {
+        "language": {
+          "enum": [
+            "finlm_expression_v1",
+            "mathematical_text"
+          ]
+        },
+        "expression": {
+          "type": "string",
+          "minLength": 1
+        },
+        "implementation": {
+          "$ref": "common.schema.json#/$defs/artifact"
+        }
+      },
+      "required": [
+        "language",
+        "expression"
+      ],
+      "additionalProperties": false
+    },
+    "required_fields": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "namespace": {
+            "enum": [
+              "market_statistics",
+              "event",
+              "impact",
+              "market_context",
+              "representation"
+            ]
+          },
+          "field": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{1,95}$"
+          }
+        },
+        "required": [
+          "namespace",
+          "field"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "lookback": {
+      "type": "object",
+      "properties": {
+        "sessions": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "window_derived": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "sessions",
+        "window_derived"
+      ],
+      "additionalProperties": false
+    },
+    "interpretation": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unit": {
+      "$ref": "common.schema.json#/$defs/unit"
+    },
+    "missing_value_policy": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "enum": [
+            "preserve_missing",
+            "drop_row",
+            "causal_imputation"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fitted_artifact": {
+          "$ref": "common.schema.json#/$defs/artifact"
+        }
+      },
+      "required": [
+        "method",
+        "description"
+      ],
+      "additionalProperties": false
+    },
+    "normalization_policy": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "enum": [
+            "none",
+            "cross_sectional_rank",
+            "cross_sectional_zscore",
+            "training_fitted"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fitted_artifact": {
+          "$ref": "common.schema.json#/$defs/artifact"
+        },
+        "fit_cutoff": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$"
+        }
+      },
+      "required": [
+        "method",
+        "description"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "method": {
+                "const": "training_fitted"
+              }
+            },
+            "required": [
+              "method"
+            ]
+          },
+          "then": {
+            "required": [
+              "fitted_artifact",
+              "fit_cutoff"
+            ]
+          }
+        }
+      ]
+    },
+    "availability_rule": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "active",
+        "deprecated"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "record_id",
+    "recorded_at",
+    "factor_id",
+    "registry_versions",
+    "factor_version",
+    "factor_name",
+    "family",
+    "factor_type",
+    "formula",
+    "required_fields",
+    "lookback",
+    "interpretation",
+    "unit",
+    "missing_value_policy",
+    "normalization_policy",
+    "availability_rule",
+    "status"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "factor_type": {
+            "const": "traditional"
+          }
+        },
+        "required": [
+          "factor_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "required_fields": {
+            "items": {
+              "properties": {
+                "namespace": {
+                  "const": "market_statistics"
+                },
+                "field": {
+                  "enum": [
+                    "open",
+                    "high",
+                    "low",
+                    "close",
+                    "volume",
+                    "amount",
+                    "turnover"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

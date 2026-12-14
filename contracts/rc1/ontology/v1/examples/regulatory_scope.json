@@ -1,0 +1,359 @@
+{
+  "ontology_version": "1.0.0-rc1",
+  "case_id": "regulatory_scope",
+  "description": "SYNTHETIC / 监管关联必须匹配司法管辖和受影响业务",
+  "evidence": [
+    {
+      "record_id": "rec_evidence_gaming_rule",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "evidence_id": "evd_gaming_rule",
+      "document_id": "doc_gaming_rule",
+      "outlet_id": "synthetic_fixture",
+      "provenance_root_id": "root_gaming_rule",
+      "source_role": "supplied_document",
+      "source_version": "fixture-1",
+      "source_reference": "synthetic:gaming_rule",
+      "text": "中国境内网络游戏新增实名合规要求。",
+      "content_sha256": "59a6e4dba4acd233bbea1d82df3e05e00c3abfdd52155bc1454b4b267f4dc453"
+    },
+    {
+      "record_id": "rec_evidence_exposure_gaming_cn",
+      "known_from": "2024-03-20T08:00:00Z",
+      "available_at": "2024-03-20T08:00:00Z",
+      "evidence_id": "evd_exposure_gaming_cn",
+      "document_id": "doc_exposure_gaming_cn",
+      "outlet_id": "synthetic_fixture",
+      "provenance_root_id": "root_exposure_gaming_cn",
+      "source_role": "supplied_document",
+      "source_version": "fixture-1",
+      "source_reference": "synthetic:exposure_gaming_cn",
+      "text": "示例公司披露该驱动对应的业务暴露及适用区域。",
+      "content_sha256": "fb646a89ca04261975ab75b0c87e5531cb7bec0c114de202817d8504f8f75130"
+    }
+  ],
+  "entities": [
+    {
+      "record_id": "rec_entity_company",
+      "known_from": "2024-03-20T08:00:00Z",
+      "available_at": "2024-03-20T08:00:00Z",
+      "entity_id": "ent_company",
+      "name": "示例上市公司",
+      "entity_type": "listed_company",
+      "parent_entity_ids": [],
+      "industry_ids": [],
+      "security_ids": [
+        "sec_company"
+      ]
+    },
+    {
+      "record_id": "rec_entity_regulator",
+      "known_from": "2024-03-20T08:00:00Z",
+      "available_at": "2024-03-20T08:00:00Z",
+      "entity_id": "ent_regulator",
+      "name": "示例监管机构",
+      "entity_type": "regulator",
+      "parent_entity_ids": [],
+      "industry_ids": [],
+      "security_ids": []
+    },
+    {
+      "record_id": "rec_entity_gaming_industry",
+      "known_from": "2024-03-20T08:00:00Z",
+      "available_at": "2024-03-20T08:00:00Z",
+      "entity_id": "ent_gaming_industry",
+      "name": "示例游戏行业",
+      "entity_type": "industry",
+      "parent_entity_ids": [],
+      "industry_ids": [],
+      "security_ids": []
+    }
+  ],
+  "security_mappings": [
+    {
+      "record_id": "rec_security_company",
+      "known_from": "2024-03-20T08:00:00Z",
+      "available_at": "2024-03-20T08:00:00Z",
+      "security_id": "sec_company",
+      "entity_id": "ent_company",
+      "symbol": "COMPANY.FIXTURE",
+      "exchange_mic": "XSHG",
+      "currency": "CNY",
+      "valid_from": {
+        "precision": "year",
+        "value": "2020"
+      },
+      "valid_to": null
+    }
+  ],
+  "relationships": [],
+  "exposures": [
+    {
+      "record_id": "rec_exposure_gaming_cn",
+      "known_from": "2024-03-20T08:00:00Z",
+      "available_at": "2024-03-20T08:00:00Z",
+      "exposure_id": "exp_gaming_cn",
+      "entity_id": "ent_company",
+      "exposure_kind": "regulatory",
+      "driver_id": "online_gaming_cn",
+      "driver_channel_id": "regulatory_burden",
+      "target_channel_id": "regulatory_burden",
+      "sensitivity": "same_direction",
+      "scope": {
+        "entity_ids": [
+          "ent_company"
+        ],
+        "products": [
+          "online_gaming"
+        ],
+        "regions": [
+          "CN"
+        ],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "valid_from": {
+        "precision": "year",
+        "value": "2023"
+      },
+      "valid_to": null,
+      "provenance": {
+        "source_type": "observed",
+        "evidence_ids": [
+          "evd_exposure_gaming_cn"
+        ],
+        "assumptions": [],
+        "dependency_record_ids": []
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "snapshot_id": "snp_entity",
+      "version": "2024Q2-fixture-v1",
+      "kind": "entity",
+      "known_from": "2024-03-31T23:00:00Z",
+      "available_at": "2024-03-31T23:00:00Z",
+      "member_record_ids": [
+        "rec_entity_company",
+        "rec_entity_regulator",
+        "rec_entity_gaming_industry"
+      ]
+    },
+    {
+      "snapshot_id": "snp_relationship",
+      "version": "2024Q2-fixture-v1",
+      "kind": "relationship",
+      "known_from": "2024-03-31T23:00:00Z",
+      "available_at": "2024-03-31T23:00:00Z",
+      "member_record_ids": []
+    },
+    {
+      "snapshot_id": "snp_exposure",
+      "version": "2024Q2-fixture-v1",
+      "kind": "exposure",
+      "known_from": "2024-03-31T23:00:00Z",
+      "available_at": "2024-03-31T23:00:00Z",
+      "member_record_ids": [
+        "rec_exposure_gaming_cn"
+      ]
+    },
+    {
+      "snapshot_id": "snp_security_mapping",
+      "version": "2024Q2-fixture-v1",
+      "kind": "security_mapping",
+      "known_from": "2024-03-31T23:00:00Z",
+      "available_at": "2024-03-31T23:00:00Z",
+      "member_record_ids": [
+        "rec_security_company"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "record_id": "rec_event_gaming_rule",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_id": "evt_gaming_rule",
+      "document_id": "doc_gaming_rule",
+      "driver_ids": [
+        "online_gaming_cn"
+      ],
+      "industry_ids": [],
+      "related_entity_ids": [],
+      "taxonomy": {
+        "event_family": "legal_regulatory",
+        "event_type": "regulatory_action",
+        "event_subtype": "rule_adoption"
+      },
+      "actor_entity_ids": [
+        "ent_regulator"
+      ],
+      "object_entity_ids": [
+        "ent_gaming_industry"
+      ],
+      "scope": {
+        "entity_ids": [
+          "ent_gaming_industry"
+        ],
+        "products": [
+          "online_gaming"
+        ],
+        "regions": [
+          "CN"
+        ],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "statement": "中国境内网络游戏新增实名合规要求。",
+      "assertion_status": "reported_fact",
+      "lifecycle_stage": "formal_announcement",
+      "state": "actual",
+      "economic_action_id": "act_7d8b424172e794594b28af9c",
+      "measurements": [],
+      "evidence_ids": [
+        "evd_gaming_rule"
+      ]
+    }
+  ],
+  "effects": [
+    {
+      "record_id": "rec_effect_gaming_rule",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "effect_id": "eff_gaming_rule",
+      "event_id": "evt_gaming_rule",
+      "channel_id": "regulatory_burden",
+      "economic_direction": "increase",
+      "direction_basis": "explicit_change",
+      "direction_evidence_status": "supported",
+      "perspective": "source",
+      "entity_id": "ent_gaming_industry",
+      "scope": {
+        "entity_ids": [
+          "ent_gaming_industry"
+        ],
+        "products": [
+          "online_gaming"
+        ],
+        "regions": [
+          "CN"
+        ],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "state": "actual",
+      "measurement_refs": [],
+      "components": [],
+      "provenance": {
+        "source_type": "observed",
+        "evidence_ids": [
+          "evd_gaming_rule"
+        ],
+        "assumptions": [],
+        "dependency_record_ids": []
+      }
+    }
+  ],
+  "actions": [
+    {
+      "record_id": "rec_action_gaming_rule",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "economic_action_id": "act_7d8b424172e794594b28af9c",
+      "identity": {
+        "actor_entity_ids": [
+          "ent_regulator"
+        ],
+        "object_entity_ids": [
+          "ent_gaming_industry"
+        ],
+        "event_type": "regulatory_action",
+        "event_subtype": "rule_adoption",
+        "scope_key": "{\"business_units\": [], \"entity_ids\": [\"ent_gaming_industry\"], \"metric_basis\": \"stated source metric\", \"period\": \"2024 report period\", \"products\": [\"online_gaming\"], \"regions\": [\"CN\"], \"segments\": []}",
+        "occurrence_key": "source-action:gaming_rule"
+      },
+      "identity_fingerprint": "7d8b424172e794594b28af9cc5afc80a7a33b6d4d67d2cd205caf8552deeeceb",
+      "identity_status": "resolved",
+      "identity_evidence_ids": [
+        "evd_gaming_rule"
+      ],
+      "identity_explanation": "同一主体、动作、对象、范围与具名源动作锚点；数值和转载机构不参与身份计算",
+      "event_ids": [
+        "evt_gaming_rule"
+      ]
+    }
+  ],
+  "clusters": [
+    {
+      "record_id": "rec_cluster_0",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_cluster_id": "clu_action_0",
+      "economic_action_id": "act_7d8b424172e794594b28af9c",
+      "event_ids": [
+        "evt_gaming_rule"
+      ],
+      "report_evidence_ids": [
+        "evd_gaming_rule"
+      ],
+      "counts": {
+        "report_count": 1,
+        "unique_outlet_count": 1,
+        "provenance_root_count": 1,
+        "independent_action_count": 1
+      }
+    }
+  ],
+  "episodes": [],
+  "links": [
+    {
+      "record_id": "rec_link_gaming",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "link_id": "lnk_gaming",
+      "event_id": "evt_gaming_rule",
+      "target_entity_id": "ent_company",
+      "security_id": "sec_company",
+      "event_role": "regulatory",
+      "linkage_method": "regulatory_exposure",
+      "decision_cutoff": "2024-04-02T15:59:59.999999Z",
+      "availability_mode": "public_information_replay",
+      "snapshot_ids": [
+        "snp_entity",
+        "snp_relationship",
+        "snp_exposure",
+        "snp_security_mapping"
+      ],
+      "support_record_ids": [
+        "rec_entity_company",
+        "rec_security_company",
+        "rec_exposure_gaming_cn"
+      ],
+      "scope": {
+        "entity_ids": [
+          "ent_gaming_industry"
+        ],
+        "products": [
+          "online_gaming"
+        ],
+        "regions": [
+          "CN"
+        ],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "rule_id": "link_regulatory_exposure_v1",
+      "explanation": "按本体登记规则及所引用的时点证据纳入目标资产候选集；不自动判断经济效应或证券回报",
+      "driver_id": "online_gaming_cn"
+    }
+  ]
+}

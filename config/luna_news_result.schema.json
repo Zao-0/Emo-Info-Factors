@@ -1,0 +1,13 @@
+{
+  "type": "object",
+  "properties": {
+    "outcome": {"type": "string", "enum": ["completed", "partial", "blocked"]},
+    "summary": {"type": "string"},
+    "browser_status": {"type": "string"},
+    "schema_validation": {"type": "string"},
+    "records_saved": {"type": "integer", "minimum": 0},
+    "errors": {"type": "array", "items": {"type": "string"}}
+  },
+  "required": ["outcome", "summary", "browser_status", "schema_validation", "records_saved", "errors"],
+  "additionalProperties": false
+}

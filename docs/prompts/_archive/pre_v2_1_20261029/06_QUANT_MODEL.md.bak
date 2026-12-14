@@ -1,0 +1,56 @@
+# 06 — Quant Model Framework
+
+Read the RC1 Quant Dataset, Impact Output, Factor Definition, Market Context, and default experiment configuration.
+
+Implement a common Quant Model interface consuming point-in-time sequences constructed from combinations of:
+
+```text
+traditional factors
+event semantic measurements
+event information-state features
+optional learned impact features
+market context
+```
+
+Primary initial model:
+
+```text
+LSTM
+```
+
+Keep sequence length, hidden dimensions, layer count, dropout, loss, normalization, and input feature groups configurable.
+
+Reserve LightGBM and other baselines as optional/TODO model types; do not make them required dependencies.
+
+Support configured trading-session prediction horizons:
+
+```text
+1..20
+```
+
+The default configuration is:
+
+```text
+[1, 3, 5]
+```
+
+Target convention:
+
+```text
+entry = close[t+1]
+return[t,h] = close[t+1+h] / close[t+1] - 1
+```
+
+Use the versioned trading calendar.
+
+All preprocessing, normalization, feature selection, dimensionality reduction, and learned transformations must be fit only on historically available training data.
+
+Training/validation/test splits must be chronological.
+
+Residual-learning mode may be supported as an optional target configuration and requires OOF predictions from the referenced base model.
+
+The framework must preserve dataset/schema/model/config lineage for every run.
+
+Do not silently drop missing event information by converting it to numeric zero when zero and missing have different semantics.
+
+Provide reproducible training, inference, checkpointing, and bounded development tests. Do not assume large hyperparameter sweeps are part of this implementation task.

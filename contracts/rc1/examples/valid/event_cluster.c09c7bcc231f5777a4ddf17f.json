@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0.0-rc1",
+  "record_id": "rec_cluster_c09c7bcc231f5777a4ddf17f",
+  "recorded_at": "2024-04-02T08:00:00Z",
+  "event_cluster_id": "clu_c09c7bcc231f5777a4ddf17f",
+  "registry_versions": {
+    "vocabulary": "1.0.0-rc1",
+    "event_taxonomy": "1.0.0-rc1",
+    "sources": "1.0.0-rc1",
+    "semantic_channels": "1.0.0-rc1",
+    "economic_directions": "1.0.0-rc1",
+    "relationship_types": "1.0.0-rc1",
+    "linkage_methods": "1.0.0-rc1",
+    "taxonomy_channel_mappings": "1.0.0-rc1"
+  },
+  "cluster_kind": "same_action",
+  "canonical_event": {
+    "event_id": "evt_investigation_customer_c",
+    "record_id": "rec_extraction_supplier_esg"
+  },
+  "event_episode_id": "epi_supplier_esg",
+  "child_clusters": [],
+  "members": [
+    {
+      "event": {
+        "event_id": "evt_investigation_customer_c",
+        "record_id": "rec_extraction_supplier_esg"
+      },
+      "action_id": "act_c09c7bcc231f5777a4ddf17f"
+    }
+  ],
+  "reports": [
+    {
+      "report_id": "rpt_investigation_customer_c",
+      "document": {
+        "document_id": "doc_supplier_esg",
+        "record_id": "rec_raw_supplier_esg"
+      },
+      "outlet_id": "synthetic_fixture",
+      "provenance_root_id": "root_supplier_statement",
+      "event_ids": [
+        "evt_investigation_customer_c"
+      ],
+      "observed_at": "2024-04-02T08:00:00Z"
+    }
+  ],
+  "counts": {
+    "report_count": 1,
+    "unique_outlet_count": 1,
+    "provenance_root_count": 1,
+    "independent_action_count": 1
+  },
+  "first_observed_at": "2024-04-02T08:00:00Z",
+  "last_observed_at": "2024-04-02T08:00:00Z",
+  "availability": {
+    "known_from": "2024-04-02T08:00:00Z",
+    "available_at": "2024-04-02T08:00:00Z"
+  },
+  "status": "active",
+  "clustering_method_version": "fixture-v1",
+  "economic_action_id": "act_c09c7bcc231f5777a4ddf17f"
+}

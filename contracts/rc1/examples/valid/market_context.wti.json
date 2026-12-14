@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0.0-rc1",
+  "record_id": "rec_context_wti",
+  "recorded_at": "2024-03-20T08:00:00Z",
+  "context_id": "ctx_wti",
+  "registry_versions": {
+    "vocabulary": "1.0.0-rc1",
+    "event_taxonomy": "1.0.0-rc1",
+    "sources": "1.0.0-rc1",
+    "semantic_channels": "1.0.0-rc1",
+    "economic_directions": "1.0.0-rc1",
+    "relationship_types": "1.0.0-rc1",
+    "linkage_methods": "1.0.0-rc1",
+    "taxonomy_channel_mappings": "1.0.0-rc1"
+  },
+  "name": "Synthetic WTI continuous-return definition",
+  "instrument_type": "continuous_future",
+  "universe_role": "market_context",
+  "symbol": "WTI.CONT.FIXTURE",
+  "provider": "synthetic_database",
+  "provider_symbol": "WTI.CONT.FIXTURE",
+  "natural_currency": "USD",
+  "quote_unit": {
+    "code": "currency_per_unit",
+    "currency": "USD",
+    "denominator": "barrel"
+  },
+  "timezone": "America/New_York",
+  "calendar_id": "XCME",
+  "calendar_version": "fixture-calendar-v1",
+  "definition_version": "fixture-v1",
+  "temporal": {
+    "valid_from": {
+      "precision": "month",
+      "value": "2023-10"
+    },
+    "valid_to": null,
+    "known_from": "2024-03-20T08:00:00Z",
+    "available_at": "2024-03-20T08:00:00Z"
+  },
+  "data_contract": {
+    "uri": "urn:finlm:fixture:context-row-contract",
+    "sha256": "7c20a34c2c28bea2d151039ea5a55b62b6ee97a60e7f53fdfe5b784226616c75",
+    "version": "fixture-v1"
+  },
+  "continuous_futures": {
+    "roll_rule": "Roll five exchange sessions before expiry using prior session settlement; calculate returns within the active contract.",
+    "roll_method_version": "fixture-v1",
+    "adjustment": "unadjusted_returns",
+    "decision_lag_sessions": 1,
+    "historical_vintage_policy": "immutable_as_of",
+    "required_row_fields": [
+      "observed_at",
+      "available_at",
+      "active_contract_id",
+      "raw_contract_price",
+      "roll_event",
+      "continuous_return",
+      "vintage_id"
+    ],
+    "construction_documentation": {
+      "uri": "urn:finlm:fixture:roll-method",
+      "sha256": "07fe3137c33aaf77ad1463eae81c7607ae12165eb3d342e290967fe62dd2a858",
+      "version": "fixture-v1"
+    }
+  },
+  "provenance": {
+    "source_type": "enriched",
+    "external_sources": [
+      {
+        "source_id": "synthetic_database",
+        "reference": "Synthetic profile fixture, not a real assertion",
+        "source_version": "fixture-v1",
+        "known_from": "2024-03-20T08:00:00Z",
+        "retrieved_at": "2024-03-20T08:00:00Z"
+      }
+    ]
+  },
+  "evidence": []
+}

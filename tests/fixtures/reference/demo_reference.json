@@ -1,0 +1,88 @@
+{
+  "is_demo": true,
+  "description": "Entirely fictional securities, issuers and industries. Symbols are syntax-only test identifiers, not claims about real securities. No production data is included.",
+  "observed_at": "2026-11-06T10:00:00+08:00",
+  "source": "demo:reference-fixture-v1",
+  "instruments": [
+    {
+      "stock_id": "demo_sec_alpha",
+      "symbol": "699901.SH",
+      "name": "演示甲（虚构）",
+      "exchange": "SH",
+      "asset_type": "stock",
+      "list_date": "2023-03-01",
+      "delist_date": null,
+      "entity_id": "demo_entity_alpha",
+      "company_legal_name": "演示甲有限公司（虚构）",
+      "source": "demo:reference-fixture-v1",
+      "source_ref": "demo://reference/alpha",
+      "observed_at": "2026-11-06T09:00:00+08:00",
+      "is_demo": true
+    },
+    {
+      "stock_id": "demo_sec_beta",
+      "symbol": "009901.SZ",
+      "name": "ST演示乙（虚构）",
+      "exchange": "SZ",
+      "asset_type": "stock",
+      "list_date": "2025-01-15",
+      "delist_date": null,
+      "entity_id": "demo_entity_beta",
+      "company_legal_name": null,
+      "risk_warning": true,
+      "source": "demo:reference-fixture-v1",
+      "source_ref": "demo://reference/beta",
+      "observed_at": "2026-11-06T09:00:00+08:00",
+      "is_demo": true
+    },
+    {
+      "stock_id": "demo_sec_gamma",
+      "symbol": "929901.BJ",
+      "name": "演示丙（虚构）",
+      "exchange": "BJ",
+      "asset_type": "stock",
+      "list_date": "2026-06-15",
+      "delist_date": null,
+      "source": "demo:reference-fixture-v1",
+      "source_ref": "demo://reference/gamma",
+      "observed_at": "2026-11-06T09:00:00+08:00",
+      "is_demo": true
+    }
+  ],
+  "industry_members": [
+    {
+      "symbol": "699901.SH",
+      "classification_system": "sw",
+      "taxonomy_id": "sw:2021",
+      "l1_code": "990000",
+      "l1_name": "演示一级（虚构）",
+      "l2_code": "990100",
+      "l2_name": "演示二级甲（虚构）",
+      "l3_code": "990101",
+      "l3_name": "演示三级甲（虚构）",
+      "as_of_date": "2026-11-06",
+      "assignment_quality": "current_snapshot",
+      "source": "demo:reference-fixture-v1",
+      "source_ref": "demo://industry/alpha",
+      "observed_at": "2026-11-06T09:30:00+08:00",
+      "is_demo": true
+    },
+    {
+      "symbol": "009901.SZ",
+      "classification_system": "sw",
+      "taxonomy_id": "sw:2021",
+      "l1_code": "990000",
+      "l1_name": "演示一级（虚构）",
+      "l2_code": "990200",
+      "l2_name": "演示二级乙（虚构）",
+      "l3_code": "990201",
+      "l3_name": null,
+      "as_of_date": "2026-11-06",
+      "assignment_quality": "current_snapshot",
+      "source": "demo:reference-fixture-v1",
+      "source_ref": "demo://industry/beta",
+      "observed_at": "2026-11-06T09:30:00+08:00",
+      "is_demo": true
+    }
+  ]
+}

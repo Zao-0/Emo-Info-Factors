@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0.0-rc1",
+  "record_id": "rec_episode_supplier_esg",
+  "recorded_at": "2024-04-02T08:00:00Z",
+  "registry_versions": {
+    "vocabulary": "1.0.0-rc1",
+    "event_taxonomy": "1.0.0-rc1",
+    "sources": "1.0.0-rc1",
+    "semantic_channels": "1.0.0-rc1",
+    "economic_directions": "1.0.0-rc1",
+    "relationship_types": "1.0.0-rc1",
+    "linkage_methods": "1.0.0-rc1",
+    "taxonomy_channel_mappings": "1.0.0-rc1"
+  },
+  "event_episode_id": "epi_supplier_esg",
+  "title": "One allegation and three independent customer investigations",
+  "economic_action_ids": [
+    "act_9cd69d699a56d084e8e63bc6",
+    "act_3d5fd01f92ae349c3e1345b6",
+    "act_b632202c953b90d9623c7c02",
+    "act_c09c7bcc231f5777a4ddf17f"
+  ],
+  "independent_action_count": 4,
+  "transitions": [],
+  "availability": {
+    "known_from": "2024-04-02T08:00:00Z",
+    "available_at": "2024-04-02T08:00:00Z"
+  }
+}

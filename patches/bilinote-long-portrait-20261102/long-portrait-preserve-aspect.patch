@@ -1,0 +1,55 @@
+--- a/backend/app/utils/video_reader.py
++++ b/backend/app/utils/video_reader.py
+@@ -32,6 +32,9 @@
+         self.dedupe_enabled = dedupe_enabled
+         self.unit_width = unit_width
+         self.unit_height = unit_height
++        self.requested_unit_size = (unit_width, unit_height)
++        self.source_video_size = None
++        self.preserve_aspect_ratio = False
+         self.save_quality = save_quality
+         self.frame_dir = frame_dir or get_app_dir("output_frames")
+         self.grid_dir = grid_dir or get_app_dir("grid_output")
+@@ -82,7 +85,15 @@
+ 
+         try:
+             os.makedirs(self.frame_dir, exist_ok=True)
+-            duration = float(ffmpeg.probe(self.video_path)["format"]["duration"])
++            probe = ffmpeg.probe(self.video_path)
++            duration = float(probe["format"]["duration"])
++            stream = next((s for s in probe.get("streams", []) if s.get("codec_type") == "video"), {})
++            width, height = int(stream.get("width") or 0), int(stream.get("height") or 0)
++            self.source_video_size = [width, height] if width and height else None
++            self.unit_width, self.unit_height = self.requested_unit_size
++            self.preserve_aspect_ratio = bool(self.grid_window_seconds and height > width > 0)
++            if self.preserve_aspect_ratio and self.unit_width > self.unit_height:
++                self.unit_width, self.unit_height = self.unit_height, self.unit_width
+             if not math.isfinite(duration) or duration <= 0:
+                 raise ValueError("video duration must be positive and finite")
+             if not isinstance(self.frame_interval, int) or self.frame_interval <= 0:
+@@ -151,7 +162,15 @@
+         images = []
+ 
+         for path in image_paths:
+-            img = Image.open(path).convert("RGB").resize((self.unit_width, self.unit_height), Image.Resampling.LANCZOS)
++            img = Image.open(path).convert("RGB")
++            if self.preserve_aspect_ratio:
++                scale = min(self.unit_width / img.width, self.unit_height / img.height)
++                size = (max(1, round(img.width * scale)), max(1, round(img.height * scale)))
++                fitted = img.resize(size, Image.Resampling.LANCZOS)
++                img = Image.new("RGB", (self.unit_width, self.unit_height), (0, 0, 0))
++                img.paste(fitted, ((self.unit_width - size[0]) // 2, (self.unit_height - size[1]) // 2))
++            else:
++                img = img.resize((self.unit_width, self.unit_height), Image.Resampling.LANCZOS)
+             timestamp = re.search(r"frame_(\d+)_(\d{2})\.jpg", os.path.basename(path))
+             time_text = f"{timestamp.group(1)}:{timestamp.group(2)}" if timestamp else ""
+             draw = ImageDraw.Draw(img)
+@@ -225,6 +244,8 @@
+                            "grid_window_seconds": self.grid_window_seconds,
+                            "grid_size": list(self.grid_size),
+                            "unit_size": [self.unit_width, self.unit_height],
++                           "source_video_size": self.source_video_size,
++                           "aspect_ratio_preserved": self.preserve_aspect_ratio,
+                            "dedupe_enabled": self.dedupe_enabled,
+                            "sampling_timestamps": self.sampling_timestamps,
+                            "deduplicated_timestamps": self.deduplicated_timestamps,

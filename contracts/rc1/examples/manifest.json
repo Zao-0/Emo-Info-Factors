@@ -1,0 +1,312 @@
+{
+  "description": "All examples are synthetic. No real-world financial assertions or usable price data.",
+  "valid": [
+    {
+      "schema": "entity",
+      "path": "valid/entity.supplier.json"
+    },
+    {
+      "schema": "entity",
+      "path": "valid/entity.customer_a.json"
+    },
+    {
+      "schema": "entity",
+      "path": "valid/entity.customer_b.json"
+    },
+    {
+      "schema": "entity",
+      "path": "valid/entity.customer_c.json"
+    },
+    {
+      "schema": "entity",
+      "path": "valid/entity.central_bank.json"
+    },
+    {
+      "schema": "entity",
+      "path": "valid/entity.huawei.json"
+    },
+    {
+      "schema": "entity",
+      "path": "valid/entity.ascend.json"
+    },
+    {
+      "schema": "entity",
+      "path": "valid/entity.automotive.json"
+    },
+    {
+      "schema": "entity",
+      "path": "valid/entity.openai.json"
+    },
+    {
+      "schema": "entity",
+      "path": "valid/entity.anthropic.json"
+    },
+    {
+      "schema": "entity",
+      "path": "valid/entity.spacex.json"
+    },
+    {
+      "schema": "entity",
+      "path": "valid/entity.deepseek.json"
+    },
+    {
+      "schema": "relationship",
+      "path": "valid/relationship.supplier_customer_a.json"
+    },
+    {
+      "schema": "relationship",
+      "path": "valid/relationship.supplier_customer_b.json"
+    },
+    {
+      "schema": "relationship",
+      "path": "valid/relationship.supplier_customer_c.json"
+    },
+    {
+      "schema": "relationship",
+      "path": "valid/relationship.ascend_supplier.json"
+    },
+    {
+      "schema": "security_mapping",
+      "path": "valid/security_mapping.supplier.json"
+    },
+    {
+      "schema": "snapshot",
+      "path": "valid/snapshot.entity.json"
+    },
+    {
+      "schema": "snapshot",
+      "path": "valid/snapshot.relationship.json"
+    },
+    {
+      "schema": "snapshot",
+      "path": "valid/snapshot.security_mapping.json"
+    },
+    {
+      "schema": "raw_news",
+      "path": "valid/raw_news.interim.json"
+    },
+    {
+      "schema": "raw_news",
+      "path": "valid/raw_news.guidance.json"
+    },
+    {
+      "schema": "raw_news",
+      "path": "valid/raw_news.decision.json"
+    },
+    {
+      "schema": "raw_news",
+      "path": "valid/raw_news.supplier_esg.json"
+    },
+    {
+      "schema": "raw_news",
+      "path": "valid/raw_news.technology.json"
+    },
+    {
+      "schema": "raw_news",
+      "path": "valid/raw_news.repeat.json"
+    },
+    {
+      "schema": "structured_event",
+      "path": "valid/structured_event.interim.json"
+    },
+    {
+      "schema": "structured_event",
+      "path": "valid/structured_event.guidance.json"
+    },
+    {
+      "schema": "structured_event",
+      "path": "valid/structured_event.decision.json"
+    },
+    {
+      "schema": "structured_event",
+      "path": "valid/structured_event.supplier_esg.json"
+    },
+    {
+      "schema": "structured_event",
+      "path": "valid/structured_event.technology.json"
+    },
+    {
+      "schema": "structured_event",
+      "path": "valid/structured_event.repeat.json"
+    },
+    {
+      "schema": "event_asset",
+      "path": "valid/event_asset.technology.json"
+    },
+    {
+      "schema": "market_context",
+      "path": "valid/market_context.wti.json"
+    },
+    {
+      "schema": "factor_definition",
+      "path": "valid/factor_definition.intraday_return.json"
+    },
+    {
+      "schema": "factor_definition",
+      "path": "valid/factor_definition.capacity_change.json"
+    },
+    {
+      "schema": "factor_definition",
+      "path": "valid/factor_definition.independent_action_count.json"
+    },
+    {
+      "schema": "factor_definition",
+      "path": "valid/factor_definition.context_return.json"
+    },
+    {
+      "schema": "event_asset",
+      "path": "valid/event_asset.capacity.json"
+    },
+    {
+      "schema": "impact_output",
+      "path": "valid/impact_output.rule.json"
+    },
+    {
+      "schema": "impact_output",
+      "path": "valid/impact_output.linear.json"
+    },
+    {
+      "schema": "quant_dataset",
+      "path": "valid/quant_dataset.row.json"
+    },
+    {
+      "schema": "quant_dataset",
+      "path": "valid/quant_dataset.manifest.json"
+    },
+    {
+      "schema": "raw_news",
+      "path": "valid/raw_news.implementation.json"
+    },
+    {
+      "schema": "structured_event",
+      "path": "valid/structured_event.implementation.json"
+    },
+    {
+      "schema": "entity",
+      "path": "valid/entity.supplier_revision.json"
+    },
+    {
+      "schema": "raw_news",
+      "path": "valid/raw_news.metadata_only.json"
+    },
+    {
+      "schema": "economic_action",
+      "path": "valid/economic_action.act_f51506a53cc04f1171392f89.json"
+    },
+    {
+      "schema": "event_cluster",
+      "path": "valid/event_cluster.f51506a53cc04f1171392f89.json"
+    },
+    {
+      "schema": "economic_action",
+      "path": "valid/economic_action.act_8413afd11ca497fca3e88d50.json"
+    },
+    {
+      "schema": "event_cluster",
+      "path": "valid/event_cluster.8413afd11ca497fca3e88d50.json"
+    },
+    {
+      "schema": "economic_action",
+      "path": "valid/economic_action.act_b7f6501581961050561f2494.json"
+    },
+    {
+      "schema": "event_cluster",
+      "path": "valid/event_cluster.b7f6501581961050561f2494.json"
+    },
+    {
+      "schema": "economic_action",
+      "path": "valid/economic_action.act_45adf076ffdb55103e5d4e3a.json"
+    },
+    {
+      "schema": "event_cluster",
+      "path": "valid/event_cluster.45adf076ffdb55103e5d4e3a.json"
+    },
+    {
+      "schema": "economic_action",
+      "path": "valid/economic_action.act_57ea05ab24cec961a272d996.json"
+    },
+    {
+      "schema": "event_cluster",
+      "path": "valid/event_cluster.57ea05ab24cec961a272d996.json"
+    },
+    {
+      "schema": "economic_action",
+      "path": "valid/economic_action.act_9cd69d699a56d084e8e63bc6.json"
+    },
+    {
+      "schema": "event_cluster",
+      "path": "valid/event_cluster.supplier_esg.json"
+    },
+    {
+      "schema": "economic_action",
+      "path": "valid/economic_action.act_3d5fd01f92ae349c3e1345b6.json"
+    },
+    {
+      "schema": "event_cluster",
+      "path": "valid/event_cluster.3d5fd01f92ae349c3e1345b6.json"
+    },
+    {
+      "schema": "economic_action",
+      "path": "valid/economic_action.act_b632202c953b90d9623c7c02.json"
+    },
+    {
+      "schema": "event_cluster",
+      "path": "valid/event_cluster.b632202c953b90d9623c7c02.json"
+    },
+    {
+      "schema": "economic_action",
+      "path": "valid/economic_action.act_c09c7bcc231f5777a4ddf17f.json"
+    },
+    {
+      "schema": "event_cluster",
+      "path": "valid/event_cluster.c09c7bcc231f5777a4ddf17f.json"
+    },
+    {
+      "schema": "economic_action",
+      "path": "valid/economic_action.act_3c1dcf27532ed886d73af669.json"
+    },
+    {
+      "schema": "event_cluster",
+      "path": "valid/event_cluster.3c1dcf27532ed886d73af669.json"
+    },
+    {
+      "schema": "economic_action",
+      "path": "valid/economic_action.act_a7b83c411fc6180cfbf6a7e8.json"
+    },
+    {
+      "schema": "event_cluster",
+      "path": "valid/event_cluster.a7b83c411fc6180cfbf6a7e8.json"
+    },
+    {
+      "schema": "event_episode",
+      "path": "valid/event_episode.supplier_esg.json"
+    }
+  ],
+  "invalid": [
+    {
+      "schema": "structured_event",
+      "path": "invalid/missing_event_id.json",
+      "reason": "missing_event_id"
+    },
+    {
+      "schema": "raw_news",
+      "path": "invalid/invalid_timestamp.json",
+      "reason": "invalid_timestamp"
+    },
+    {
+      "schema": "structured_event",
+      "path": "invalid/future_lifecycle.json",
+      "reason": "future_lifecycle"
+    },
+    {
+      "schema": "structured_event",
+      "path": "invalid/ambiguous_measurement.json",
+      "reason": "ambiguous_measurement"
+    },
+    {
+      "schema": "event_asset",
+      "path": "invalid/invalid_reference.json",
+      "reason": "invalid_reference"
+    }
+  ]
+}

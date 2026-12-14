@@ -1,0 +1,782 @@
+{
+  "ontology_version": "1.0.0-rc1",
+  "case_id": "mixed_regional_demand",
+  "description": "SYNTHETIC / 重要相反内部发展优先mixed；总量稳定独立保留测量，新渠道不是虚构新增订单",
+  "evidence": [
+    {
+      "record_id": "rec_evidence_mixed_orders",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "evidence_id": "evd_mixed_orders",
+      "document_id": "doc_mixed_orders",
+      "outlet_id": "synthetic_fixture",
+      "provenance_root_id": "root_mixed_orders",
+      "source_role": "supplied_document",
+      "source_version": "fixture-1",
+      "source_reference": "synthetic:mixed_orders",
+      "text": "国内订单下降10%，美洲订单上升12%，尚无可比汇总订单量。",
+      "content_sha256": "1fb343feba797b91027b2c185dc6bc62c84615e341143881aaac9ab30378a6e8"
+    },
+    {
+      "record_id": "rec_evidence_stable_total",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "evidence_id": "evd_stable_total",
+      "document_id": "doc_stable_total",
+      "outlet_id": "synthetic_fixture",
+      "provenance_root_id": "root_stable_total",
+      "source_role": "supplied_document",
+      "source_version": "fixture-1",
+      "source_reference": "synthetic:stable_total",
+      "text": "国内和欧洲订单下滑，澳洲和美洲新设销售渠道，总订单大致稳定。",
+      "content_sha256": "f5156e8189351882f2cd035d9f9a221bc612c719947c39922b7f6cb7358cdec2"
+    },
+    {
+      "record_id": "rec_evidence_small_total",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "evidence_id": "evd_small_total",
+      "document_id": "doc_small_total",
+      "outlet_id": "synthetic_fixture",
+      "provenance_root_id": "root_small_total",
+      "source_role": "supplied_document",
+      "source_version": "fixture-1",
+      "source_reference": "synthetic:small_total",
+      "text": "欧洲订单下降18%，拉美与澳洲销售强劲增长，总出货同比仅增长1%。",
+      "content_sha256": "5c16603a77b71a372f233177e24ce7b4a24a97c4fbeb0380931573ea6483d6ae"
+    },
+    {
+      "record_id": "rec_evidence_genuine_stable",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "evidence_id": "evd_genuine_stable",
+      "document_id": "doc_genuine_stable",
+      "outlet_id": "synthetic_fixture",
+      "provenance_root_id": "root_genuine_stable",
+      "source_role": "supplied_document",
+      "source_version": "fixture-1",
+      "source_reference": "synthetic:genuine_stable",
+      "text": "总订单与各地区订单均大致稳定，无重要相反内部变化。",
+      "content_sha256": "5c30364418c113f807d79d9578170a2d0ddc3dfcc2a2dc04be992d1a5be4b9cc"
+    }
+  ],
+  "entities": [
+    {
+      "record_id": "rec_entity_company",
+      "known_from": "2024-03-20T08:00:00Z",
+      "available_at": "2024-03-20T08:00:00Z",
+      "entity_id": "ent_company",
+      "name": "示例上市公司",
+      "entity_type": "listed_company",
+      "parent_entity_ids": [],
+      "industry_ids": [],
+      "security_ids": [
+        "sec_company"
+      ]
+    }
+  ],
+  "security_mappings": [
+    {
+      "record_id": "rec_security_company",
+      "known_from": "2024-03-20T08:00:00Z",
+      "available_at": "2024-03-20T08:00:00Z",
+      "security_id": "sec_company",
+      "entity_id": "ent_company",
+      "symbol": "COMPANY.FIXTURE",
+      "exchange_mic": "XSHG",
+      "currency": "CNY",
+      "valid_from": {
+        "precision": "year",
+        "value": "2020"
+      },
+      "valid_to": null
+    }
+  ],
+  "relationships": [],
+  "exposures": [],
+  "snapshots": [],
+  "events": [
+    {
+      "record_id": "rec_event_mixed_orders",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_id": "evt_mixed_orders",
+      "document_id": "doc_mixed_orders",
+      "driver_ids": [],
+      "industry_ids": [],
+      "related_entity_ids": [],
+      "taxonomy": {
+        "event_family": "operations",
+        "event_type": "demand_update",
+        "event_subtype": "order_measurement"
+      },
+      "actor_entity_ids": [
+        "ent_company"
+      ],
+      "object_entity_ids": [],
+      "scope": {
+        "entity_ids": [
+          "ent_company"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "statement": "国内订单下降10%，美洲订单上升12%，尚无可比汇总订单量。",
+      "assertion_status": "reported_fact",
+      "lifecycle_stage": "formal_announcement",
+      "state": "actual",
+      "economic_action_id": "act_db728c071cf2014e1e180efe",
+      "measurements": [],
+      "evidence_ids": [
+        "evd_mixed_orders"
+      ]
+    },
+    {
+      "record_id": "rec_event_stable_total",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_id": "evt_stable_total",
+      "document_id": "doc_stable_total",
+      "driver_ids": [],
+      "industry_ids": [],
+      "related_entity_ids": [],
+      "taxonomy": {
+        "event_family": "operations",
+        "event_type": "demand_update",
+        "event_subtype": "order_measurement"
+      },
+      "actor_entity_ids": [
+        "ent_company"
+      ],
+      "object_entity_ids": [],
+      "scope": {
+        "entity_ids": [
+          "ent_company"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "total_orders",
+        "period": "2024 report period"
+      },
+      "statement": "国内和欧洲订单下滑，澳洲和美洲新设销售渠道，总订单大致稳定。",
+      "assertion_status": "reported_fact",
+      "lifecycle_stage": "formal_announcement",
+      "state": "actual",
+      "economic_action_id": "act_ed12dc35bea55fef9ca967cb",
+      "measurements": [
+        {
+          "measurement_id": "msr_stable_total",
+          "metric": "total_order_change",
+          "value": 0,
+          "unit": {
+            "code": "percent"
+          },
+          "value_type": "relative_change",
+          "scope": {
+            "entity_ids": [
+              "ent_company"
+            ],
+            "products": [],
+            "regions": [],
+            "business_units": [],
+            "segments": [],
+            "metric_basis": "total_orders",
+            "period": "2024 report period"
+          },
+          "period": {
+            "kind": "unspecified",
+            "label": "2024 report period"
+          },
+          "evidence_ids": [
+            "evd_stable_total"
+          ],
+          "provenance": {
+            "source_type": "observed",
+            "evidence_ids": [
+              "evd_stable_total"
+            ],
+            "assumptions": [],
+            "dependency_record_ids": []
+          }
+        }
+      ],
+      "evidence_ids": [
+        "evd_stable_total"
+      ]
+    },
+    {
+      "record_id": "rec_event_small_total",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_id": "evt_small_total",
+      "document_id": "doc_small_total",
+      "driver_ids": [],
+      "industry_ids": [],
+      "related_entity_ids": [],
+      "taxonomy": {
+        "event_family": "operations",
+        "event_type": "demand_update",
+        "event_subtype": "order_measurement"
+      },
+      "actor_entity_ids": [
+        "ent_company"
+      ],
+      "object_entity_ids": [],
+      "scope": {
+        "entity_ids": [
+          "ent_company"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "statement": "欧洲订单下降18%，拉美与澳洲销售强劲增长，总出货同比仅增长1%。",
+      "assertion_status": "reported_fact",
+      "lifecycle_stage": "formal_announcement",
+      "state": "actual",
+      "economic_action_id": "act_b3d7025977c033876496a03c",
+      "measurements": [
+        {
+          "measurement_id": "msr_small_total",
+          "metric": "shipment_change",
+          "value": 1,
+          "unit": {
+            "code": "percent"
+          },
+          "value_type": "relative_change",
+          "scope": {
+            "entity_ids": [
+              "ent_company"
+            ],
+            "products": [],
+            "regions": [],
+            "business_units": [],
+            "segments": [],
+            "metric_basis": "stated source metric",
+            "period": "2024 report period"
+          },
+          "period": {
+            "kind": "unspecified",
+            "label": "2024 report period"
+          },
+          "evidence_ids": [
+            "evd_small_total"
+          ],
+          "provenance": {
+            "source_type": "observed",
+            "evidence_ids": [
+              "evd_small_total"
+            ],
+            "assumptions": [],
+            "dependency_record_ids": []
+          }
+        }
+      ],
+      "evidence_ids": [
+        "evd_small_total"
+      ]
+    },
+    {
+      "record_id": "rec_event_genuine_stable",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_id": "evt_genuine_stable",
+      "document_id": "doc_genuine_stable",
+      "driver_ids": [],
+      "industry_ids": [],
+      "related_entity_ids": [],
+      "taxonomy": {
+        "event_family": "operations",
+        "event_type": "demand_update",
+        "event_subtype": "order_measurement"
+      },
+      "actor_entity_ids": [
+        "ent_company"
+      ],
+      "object_entity_ids": [],
+      "scope": {
+        "entity_ids": [
+          "ent_company"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "statement": "总订单与各地区订单均大致稳定，无重要相反内部变化。",
+      "assertion_status": "reported_fact",
+      "lifecycle_stage": "formal_announcement",
+      "state": "actual",
+      "economic_action_id": "act_354de7af17aa55dc935be2c2",
+      "measurements": [],
+      "evidence_ids": [
+        "evd_genuine_stable"
+      ]
+    }
+  ],
+  "effects": [
+    {
+      "record_id": "rec_effect_mixed_orders",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "effect_id": "eff_mixed_orders",
+      "event_id": "evt_mixed_orders",
+      "channel_id": "demand",
+      "economic_direction": "mixed",
+      "direction_basis": "opposing_components",
+      "direction_evidence_status": "supported",
+      "perspective": "source",
+      "entity_id": "ent_company",
+      "scope": {
+        "entity_ids": [
+          "ent_company"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "state": "actual",
+      "measurement_refs": [],
+      "components": [
+        {
+          "direction": "decrease",
+          "scope": {
+            "entity_ids": [
+              "ent_company"
+            ],
+            "products": [],
+            "regions": [
+              "CN"
+            ],
+            "business_units": [],
+            "segments": [],
+            "metric_basis": "stated source metric",
+            "period": "2024 report period"
+          },
+          "evidence_ids": [
+            "evd_mixed_orders"
+          ]
+        },
+        {
+          "direction": "increase",
+          "scope": {
+            "entity_ids": [
+              "ent_company"
+            ],
+            "products": [],
+            "regions": [
+              "Americas"
+            ],
+            "business_units": [],
+            "segments": [],
+            "metric_basis": "stated source metric",
+            "period": "2024 report period"
+          },
+          "evidence_ids": [
+            "evd_mixed_orders"
+          ]
+        }
+      ],
+      "provenance": {
+        "source_type": "observed",
+        "evidence_ids": [
+          "evd_mixed_orders"
+        ],
+        "assumptions": [],
+        "dependency_record_ids": []
+      }
+    },
+    {
+      "record_id": "rec_effect_stable_total",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "effect_id": "eff_stable_total",
+      "event_id": "evt_stable_total",
+      "channel_id": "demand",
+      "economic_direction": "mixed",
+      "direction_basis": "opposing_components",
+      "direction_evidence_status": "supported",
+      "perspective": "source",
+      "entity_id": "ent_company",
+      "scope": {
+        "entity_ids": [
+          "ent_company"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "total_orders",
+        "period": "2024 report period"
+      },
+      "state": "actual",
+      "measurement_refs": [
+        {
+          "measurement_id": "msr_stable_total",
+          "role": "context"
+        }
+      ],
+      "components": [
+        {
+          "direction": "decrease",
+          "scope": {
+            "entity_ids": [
+              "ent_company"
+            ],
+            "products": [],
+            "regions": [
+              "CN",
+              "Europe"
+            ],
+            "business_units": [],
+            "segments": [],
+            "metric_basis": "orders",
+            "period": "2024 report period"
+          },
+          "evidence_ids": [
+            "evd_stable_total"
+          ]
+        },
+        {
+          "direction": "increase",
+          "scope": {
+            "entity_ids": [
+              "ent_company"
+            ],
+            "products": [],
+            "regions": [
+              "Australia",
+              "Americas"
+            ],
+            "business_units": [],
+            "segments": [],
+            "metric_basis": "sales_channel_coverage; not realized orders",
+            "period": "2024 report period"
+          },
+          "evidence_ids": [
+            "evd_stable_total"
+          ]
+        }
+      ],
+      "provenance": {
+        "source_type": "observed",
+        "evidence_ids": [
+          "evd_stable_total"
+        ],
+        "assumptions": [],
+        "dependency_record_ids": []
+      }
+    },
+    {
+      "record_id": "rec_effect_small_total",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "effect_id": "eff_small_total",
+      "event_id": "evt_small_total",
+      "channel_id": "demand",
+      "economic_direction": "mixed",
+      "direction_basis": "opposing_components",
+      "direction_evidence_status": "supported",
+      "perspective": "source",
+      "entity_id": "ent_company",
+      "scope": {
+        "entity_ids": [
+          "ent_company"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "state": "actual",
+      "measurement_refs": [
+        {
+          "measurement_id": "msr_small_total",
+          "role": "context"
+        }
+      ],
+      "components": [
+        {
+          "direction": "decrease",
+          "scope": {
+            "entity_ids": [
+              "ent_company"
+            ],
+            "products": [],
+            "regions": [
+              "Europe"
+            ],
+            "business_units": [],
+            "segments": [],
+            "metric_basis": "orders",
+            "period": "2024 report period"
+          },
+          "evidence_ids": [
+            "evd_small_total"
+          ]
+        },
+        {
+          "direction": "increase",
+          "scope": {
+            "entity_ids": [
+              "ent_company"
+            ],
+            "products": [],
+            "regions": [
+              "Latin_America",
+              "Australia"
+            ],
+            "business_units": [],
+            "segments": [],
+            "metric_basis": "sales",
+            "period": "2024 report period"
+          },
+          "evidence_ids": [
+            "evd_small_total"
+          ]
+        }
+      ],
+      "provenance": {
+        "source_type": "observed",
+        "evidence_ids": [
+          "evd_small_total"
+        ],
+        "assumptions": [],
+        "dependency_record_ids": []
+      }
+    },
+    {
+      "record_id": "rec_effect_genuine_stable",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "effect_id": "eff_genuine_stable",
+      "event_id": "evt_genuine_stable",
+      "channel_id": "demand",
+      "economic_direction": "unchanged",
+      "direction_basis": "explicit_stability",
+      "direction_evidence_status": "supported",
+      "perspective": "source",
+      "entity_id": "ent_company",
+      "scope": {
+        "entity_ids": [
+          "ent_company"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "state": "actual",
+      "measurement_refs": [],
+      "components": [],
+      "provenance": {
+        "source_type": "observed",
+        "evidence_ids": [
+          "evd_genuine_stable"
+        ],
+        "assumptions": [],
+        "dependency_record_ids": []
+      }
+    }
+  ],
+  "actions": [
+    {
+      "record_id": "rec_action_mixed_orders",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "economic_action_id": "act_db728c071cf2014e1e180efe",
+      "identity": {
+        "actor_entity_ids": [
+          "ent_company"
+        ],
+        "object_entity_ids": [],
+        "event_type": "demand_update",
+        "event_subtype": "order_measurement",
+        "scope_key": "{\"business_units\": [], \"entity_ids\": [\"ent_company\"], \"metric_basis\": \"stated source metric\", \"period\": \"2024 report period\", \"products\": [], \"regions\": [], \"segments\": []}",
+        "occurrence_key": "source-action:mixed_orders"
+      },
+      "identity_fingerprint": "db728c071cf2014e1e180efed2086a44fc668cdd6694a31f52f6ab7ee4597eb8",
+      "identity_status": "resolved",
+      "identity_evidence_ids": [
+        "evd_mixed_orders"
+      ],
+      "identity_explanation": "同一主体、动作、对象、范围与具名源动作锚点；数值和转载机构不参与身份计算",
+      "event_ids": [
+        "evt_mixed_orders"
+      ]
+    },
+    {
+      "record_id": "rec_action_stable_total",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "economic_action_id": "act_ed12dc35bea55fef9ca967cb",
+      "identity": {
+        "actor_entity_ids": [
+          "ent_company"
+        ],
+        "object_entity_ids": [],
+        "event_type": "demand_update",
+        "event_subtype": "order_measurement",
+        "scope_key": "{\"business_units\": [], \"entity_ids\": [\"ent_company\"], \"metric_basis\": \"total_orders\", \"period\": \"2024 report period\", \"products\": [], \"regions\": [], \"segments\": []}",
+        "occurrence_key": "source-action:stable_total"
+      },
+      "identity_fingerprint": "ed12dc35bea55fef9ca967cbfe594a09d9ce6f28fde5fd62b3f99f0fe53bbc94",
+      "identity_status": "resolved",
+      "identity_evidence_ids": [
+        "evd_stable_total"
+      ],
+      "identity_explanation": "同一主体、动作、对象、范围与具名源动作锚点；数值和转载机构不参与身份计算",
+      "event_ids": [
+        "evt_stable_total"
+      ]
+    },
+    {
+      "record_id": "rec_action_small_total",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "economic_action_id": "act_b3d7025977c033876496a03c",
+      "identity": {
+        "actor_entity_ids": [
+          "ent_company"
+        ],
+        "object_entity_ids": [],
+        "event_type": "demand_update",
+        "event_subtype": "order_measurement",
+        "scope_key": "{\"business_units\": [], \"entity_ids\": [\"ent_company\"], \"metric_basis\": \"stated source metric\", \"period\": \"2024 report period\", \"products\": [], \"regions\": [], \"segments\": []}",
+        "occurrence_key": "source-action:small_total"
+      },
+      "identity_fingerprint": "b3d7025977c033876496a03cc0670a956e1a022f02c5e485d6bad92f2a5abb19",
+      "identity_status": "resolved",
+      "identity_evidence_ids": [
+        "evd_small_total"
+      ],
+      "identity_explanation": "同一主体、动作、对象、范围与具名源动作锚点；数值和转载机构不参与身份计算",
+      "event_ids": [
+        "evt_small_total"
+      ]
+    },
+    {
+      "record_id": "rec_action_genuine_stable",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "economic_action_id": "act_354de7af17aa55dc935be2c2",
+      "identity": {
+        "actor_entity_ids": [
+          "ent_company"
+        ],
+        "object_entity_ids": [],
+        "event_type": "demand_update",
+        "event_subtype": "order_measurement",
+        "scope_key": "{\"business_units\": [], \"entity_ids\": [\"ent_company\"], \"metric_basis\": \"stated source metric\", \"period\": \"2024 report period\", \"products\": [], \"regions\": [], \"segments\": []}",
+        "occurrence_key": "source-action:genuine_stable"
+      },
+      "identity_fingerprint": "354de7af17aa55dc935be2c29b6d9e4f858773545340d0eb536691bfc15a2411",
+      "identity_status": "resolved",
+      "identity_evidence_ids": [
+        "evd_genuine_stable"
+      ],
+      "identity_explanation": "同一主体、动作、对象、范围与具名源动作锚点；数值和转载机构不参与身份计算",
+      "event_ids": [
+        "evt_genuine_stable"
+      ]
+    }
+  ],
+  "clusters": [
+    {
+      "record_id": "rec_cluster_0",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_cluster_id": "clu_action_0",
+      "economic_action_id": "act_db728c071cf2014e1e180efe",
+      "event_ids": [
+        "evt_mixed_orders"
+      ],
+      "report_evidence_ids": [
+        "evd_mixed_orders"
+      ],
+      "counts": {
+        "report_count": 1,
+        "unique_outlet_count": 1,
+        "provenance_root_count": 1,
+        "independent_action_count": 1
+      }
+    },
+    {
+      "record_id": "rec_cluster_1",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_cluster_id": "clu_action_1",
+      "economic_action_id": "act_ed12dc35bea55fef9ca967cb",
+      "event_ids": [
+        "evt_stable_total"
+      ],
+      "report_evidence_ids": [
+        "evd_stable_total"
+      ],
+      "counts": {
+        "report_count": 1,
+        "unique_outlet_count": 1,
+        "provenance_root_count": 1,
+        "independent_action_count": 1
+      }
+    },
+    {
+      "record_id": "rec_cluster_2",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_cluster_id": "clu_action_2",
+      "economic_action_id": "act_b3d7025977c033876496a03c",
+      "event_ids": [
+        "evt_small_total"
+      ],
+      "report_evidence_ids": [
+        "evd_small_total"
+      ],
+      "counts": {
+        "report_count": 1,
+        "unique_outlet_count": 1,
+        "provenance_root_count": 1,
+        "independent_action_count": 1
+      }
+    },
+    {
+      "record_id": "rec_cluster_3",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_cluster_id": "clu_action_3",
+      "economic_action_id": "act_354de7af17aa55dc935be2c2",
+      "event_ids": [
+        "evt_genuine_stable"
+      ],
+      "report_evidence_ids": [
+        "evd_genuine_stable"
+      ],
+      "counts": {
+        "report_count": 1,
+        "unique_outlet_count": 1,
+        "provenance_root_count": 1,
+        "independent_action_count": 1
+      }
+    }
+  ],
+  "episodes": [],
+  "links": []
+}

@@ -1,0 +1,35 @@
+# 01B — Live News Collection Agent
+
+Read `00_PROJECT_SPEC.md`, the RC1 contract, and the implementation produced by `01A`.
+
+Implement a live financial-information collector using the same `raw_news.schema.json` contract and source registry as historical backfill.
+
+The live module is operationally separate from historical backfill but must emit compatible raw records.
+
+Support configurable periodic collection, initially approximately hourly where the source/access method permits.
+
+Preserve:
+
+```text
+published time
+received/retrieved time
+UTC
+America/New_York
+Asia/Shanghai
+revision lineage
+content hash
+collection-rule version
+source coverage state
+```
+
+Do not convert news to events in this module.
+
+Do not assign stock relevance, sentiment-based returns, event factors, or economic impact.
+
+Support source-specific adapters, restart-safe checkpoints, revision detection, duplicate suppression, coverage monitoring, and a clear handoff queue/directory for `01C_EVENT_EXTRACTOR`.
+
+The future transition from frozen history to live operation must preserve a gap-backfill mechanism from the end of the frozen historical set to live-agent start time.
+
+Do not bypass access restrictions.
+
+Implement tests on synthetic/replay inputs rather than depending on a continuously running external service during development.

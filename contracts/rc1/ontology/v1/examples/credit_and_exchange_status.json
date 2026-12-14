@@ -1,0 +1,2204 @@
+{
+  "ontology_version": "1.0.0-rc1",
+  "case_id": "credit_and_exchange_status",
+  "description": "SYNTHETIC / Formal credit and exchange designations are actions; category is not negative sentiment",
+  "evidence": [
+    {
+      "record_id": "rec_evidence_credit_rating_initial",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "evidence_id": "evd_credit_rating_initial",
+      "document_id": "doc_credit_rating_initial",
+      "outlet_id": "synthetic_fixture",
+      "provenance_root_id": "root_credit_rating_initial",
+      "source_role": "supplied_document",
+      "source_version": "fixture-1",
+      "source_reference": "synthetic:credit_rating_initial",
+      "text": "评级机构正式执行credit_rating_initial；按源评级刻度解释风险。",
+      "content_sha256": "859da92a2c69f4c60ca5176fd6d6785da6ed21dd69c385ff800801ab98751737"
+    },
+    {
+      "record_id": "rec_evidence_credit_rating_upgrade",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "evidence_id": "evd_credit_rating_upgrade",
+      "document_id": "doc_credit_rating_upgrade",
+      "outlet_id": "synthetic_fixture",
+      "provenance_root_id": "root_credit_rating_upgrade",
+      "source_role": "supplied_document",
+      "source_version": "fixture-1",
+      "source_reference": "synthetic:credit_rating_upgrade",
+      "text": "评级机构正式执行credit_rating_upgrade；按源评级刻度解释风险。",
+      "content_sha256": "12880b7bf2244e68e7060158101094be0e088a309cd242362d39557b36994e7b"
+    },
+    {
+      "record_id": "rec_evidence_credit_rating_downgrade",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "evidence_id": "evd_credit_rating_downgrade",
+      "document_id": "doc_credit_rating_downgrade",
+      "outlet_id": "synthetic_fixture",
+      "provenance_root_id": "root_credit_rating_downgrade",
+      "source_role": "supplied_document",
+      "source_version": "fixture-1",
+      "source_reference": "synthetic:credit_rating_downgrade",
+      "text": "评级机构正式执行credit_rating_downgrade；按源评级刻度解释风险。",
+      "content_sha256": "2106947765183b67cb5fcf6ec56fed41e108beaf14fc6c616b62d6c77314de78"
+    },
+    {
+      "record_id": "rec_evidence_credit_outlook_revision",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "evidence_id": "evd_credit_outlook_revision",
+      "document_id": "doc_credit_outlook_revision",
+      "outlet_id": "synthetic_fixture",
+      "provenance_root_id": "root_credit_outlook_revision",
+      "source_role": "supplied_document",
+      "source_version": "fixture-1",
+      "source_reference": "synthetic:credit_outlook_revision",
+      "text": "评级机构正式执行credit_outlook_revision；按源评级刻度解释风险。",
+      "content_sha256": "ad7c5a3bd6b6355e0961a0939b42124d78594ab01675651cef094bda61cffa1a"
+    },
+    {
+      "record_id": "rec_evidence_credit_watch_placement",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "evidence_id": "evd_credit_watch_placement",
+      "document_id": "doc_credit_watch_placement",
+      "outlet_id": "synthetic_fixture",
+      "provenance_root_id": "root_credit_watch_placement",
+      "source_role": "supplied_document",
+      "source_version": "fixture-1",
+      "source_reference": "synthetic:credit_watch_placement",
+      "text": "评级机构正式执行credit_watch_placement；按源评级刻度解释风险。",
+      "content_sha256": "11aa564c6809218904718f9727284dd944c964b408b4e0d5f9e18f484325014f"
+    },
+    {
+      "record_id": "rec_evidence_credit_watch_removal",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "evidence_id": "evd_credit_watch_removal",
+      "document_id": "doc_credit_watch_removal",
+      "outlet_id": "synthetic_fixture",
+      "provenance_root_id": "root_credit_watch_removal",
+      "source_role": "supplied_document",
+      "source_version": "fixture-1",
+      "source_reference": "synthetic:credit_watch_removal",
+      "text": "评级机构正式执行credit_watch_removal；按源评级刻度解释风险。",
+      "content_sha256": "ad454653582ba481e087182ca21e6481122a5565e511e0f39cbbb03c84146199"
+    },
+    {
+      "record_id": "rec_evidence_st_designation",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "evidence_id": "evd_st_designation",
+      "document_id": "doc_st_designation",
+      "outlet_id": "synthetic_fixture",
+      "provenance_root_id": "root_st_designation",
+      "source_role": "supplied_document",
+      "source_version": "fixture-1",
+      "source_reference": "synthetic:st_designation",
+      "text": "交易所正式执行证券风险警示类别变更：st_designation",
+      "content_sha256": "19279a413985f898711570eb10b19e0f1597dd0c7382fb270260a273b3dd12d7"
+    },
+    {
+      "record_id": "rec_evidence_st_removal",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "evidence_id": "evd_st_removal",
+      "document_id": "doc_st_removal",
+      "outlet_id": "synthetic_fixture",
+      "provenance_root_id": "root_st_removal",
+      "source_role": "supplied_document",
+      "source_version": "fixture-1",
+      "source_reference": "synthetic:st_removal",
+      "text": "交易所正式执行证券风险警示类别变更：st_removal",
+      "content_sha256": "cd8dc8f969fed7b20e3fa1590f4520ea7b8da19ee3fcfa4af924019e09d8c0ab"
+    },
+    {
+      "record_id": "rec_evidence_star_st_designation",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "evidence_id": "evd_star_st_designation",
+      "document_id": "doc_star_st_designation",
+      "outlet_id": "synthetic_fixture",
+      "provenance_root_id": "root_star_st_designation",
+      "source_role": "supplied_document",
+      "source_version": "fixture-1",
+      "source_reference": "synthetic:star_st_designation",
+      "text": "交易所正式执行证券风险警示类别变更：star_st_designation",
+      "content_sha256": "fcf8364e0893e1946e709d2d89056f34a90405f79f2a0b1f5ff5634294857441"
+    },
+    {
+      "record_id": "rec_evidence_star_st_removal",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "evidence_id": "evd_star_st_removal",
+      "document_id": "doc_star_st_removal",
+      "outlet_id": "synthetic_fixture",
+      "provenance_root_id": "root_star_st_removal",
+      "source_role": "supplied_document",
+      "source_version": "fixture-1",
+      "source_reference": "synthetic:star_st_removal",
+      "text": "交易所正式执行证券风险警示类别变更：star_st_removal",
+      "content_sha256": "ac32d856beb4ca4fb407bfe870febdd490e0adc9f815bcac7c14fee1af5e9e36"
+    },
+    {
+      "record_id": "rec_evidence_risk_warning_designation",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "evidence_id": "evd_risk_warning_designation",
+      "document_id": "doc_risk_warning_designation",
+      "outlet_id": "synthetic_fixture",
+      "provenance_root_id": "root_risk_warning_designation",
+      "source_role": "supplied_document",
+      "source_version": "fixture-1",
+      "source_reference": "synthetic:risk_warning_designation",
+      "text": "交易所正式执行证券风险警示类别变更：risk_warning_designation",
+      "content_sha256": "d573dc91d3a7c0e37577e46014e3cc47908cea95d8a5149fcc1c46c34f32e1de"
+    },
+    {
+      "record_id": "rec_evidence_risk_warning_removal",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "evidence_id": "evd_risk_warning_removal",
+      "document_id": "doc_risk_warning_removal",
+      "outlet_id": "synthetic_fixture",
+      "provenance_root_id": "root_risk_warning_removal",
+      "source_role": "supplied_document",
+      "source_version": "fixture-1",
+      "source_reference": "synthetic:risk_warning_removal",
+      "text": "交易所正式执行证券风险警示类别变更：risk_warning_removal",
+      "content_sha256": "d1476429f627e96822ac7add9342fcd51998dfce3f3ffb380f4fd6dc20c7ca47"
+    }
+  ],
+  "entities": [
+    {
+      "record_id": "rec_entity_company",
+      "known_from": "2024-03-20T08:00:00Z",
+      "available_at": "2024-03-20T08:00:00Z",
+      "entity_id": "ent_company",
+      "name": "示例上市公司",
+      "entity_type": "listed_company",
+      "parent_entity_ids": [],
+      "industry_ids": [],
+      "security_ids": [
+        "sec_company"
+      ]
+    },
+    {
+      "record_id": "rec_entity_rating_agency",
+      "known_from": "2024-03-20T08:00:00Z",
+      "available_at": "2024-03-20T08:00:00Z",
+      "entity_id": "ent_rating_agency",
+      "name": "示例评级机构",
+      "entity_type": "organization",
+      "parent_entity_ids": [],
+      "industry_ids": [],
+      "security_ids": []
+    },
+    {
+      "record_id": "rec_entity_exchange",
+      "known_from": "2024-03-20T08:00:00Z",
+      "available_at": "2024-03-20T08:00:00Z",
+      "entity_id": "ent_exchange",
+      "name": "示例交易所",
+      "entity_type": "organization",
+      "parent_entity_ids": [],
+      "industry_ids": [],
+      "security_ids": []
+    }
+  ],
+  "security_mappings": [
+    {
+      "record_id": "rec_security_company",
+      "known_from": "2024-03-20T08:00:00Z",
+      "available_at": "2024-03-20T08:00:00Z",
+      "security_id": "sec_company",
+      "entity_id": "ent_company",
+      "symbol": "COMPANY.FIXTURE",
+      "exchange_mic": "XSHG",
+      "currency": "CNY",
+      "valid_from": {
+        "precision": "year",
+        "value": "2020"
+      },
+      "valid_to": null
+    }
+  ],
+  "relationships": [],
+  "exposures": [],
+  "snapshots": [],
+  "events": [
+    {
+      "record_id": "rec_event_credit_rating_initial",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_id": "evt_credit_rating_initial",
+      "document_id": "doc_credit_rating_initial",
+      "driver_ids": [],
+      "industry_ids": [],
+      "related_entity_ids": [],
+      "taxonomy": {
+        "event_family": "research_ratings",
+        "event_type": "credit_rating_action",
+        "event_subtype": "credit_rating_initial"
+      },
+      "actor_entity_ids": [
+        "ent_rating_agency"
+      ],
+      "object_entity_ids": [
+        "ent_company"
+      ],
+      "scope": {
+        "entity_ids": [
+          "ent_rating_agency"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "statement": "评级机构正式执行credit_rating_initial；按源评级刻度解释风险。",
+      "assertion_status": "reported_fact",
+      "lifecycle_stage": "formal_announcement",
+      "state": "actual",
+      "economic_action_id": "act_339e2050afaff7a3fa189505",
+      "measurements": [
+        {
+          "measurement_id": "msr_credit_rating_initial",
+          "metric": "credit_rating",
+          "value": "credit_rating_initial",
+          "unit": {
+            "code": "category"
+          },
+          "value_type": "categorical",
+          "scope": {
+            "entity_ids": [
+              "ent_rating_agency"
+            ],
+            "products": [],
+            "regions": [],
+            "business_units": [],
+            "segments": [],
+            "metric_basis": "stated source metric",
+            "period": "2024 report period"
+          },
+          "period": {
+            "kind": "unspecified",
+            "label": "2024 report period"
+          },
+          "evidence_ids": [
+            "evd_credit_rating_initial"
+          ],
+          "provenance": {
+            "source_type": "observed",
+            "evidence_ids": [
+              "evd_credit_rating_initial"
+            ],
+            "assumptions": [],
+            "dependency_record_ids": []
+          }
+        }
+      ],
+      "evidence_ids": [
+        "evd_credit_rating_initial"
+      ]
+    },
+    {
+      "record_id": "rec_event_credit_rating_upgrade",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_id": "evt_credit_rating_upgrade",
+      "document_id": "doc_credit_rating_upgrade",
+      "driver_ids": [],
+      "industry_ids": [],
+      "related_entity_ids": [],
+      "taxonomy": {
+        "event_family": "research_ratings",
+        "event_type": "credit_rating_action",
+        "event_subtype": "credit_rating_upgrade"
+      },
+      "actor_entity_ids": [
+        "ent_rating_agency"
+      ],
+      "object_entity_ids": [
+        "ent_company"
+      ],
+      "scope": {
+        "entity_ids": [
+          "ent_rating_agency"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "statement": "评级机构正式执行credit_rating_upgrade；按源评级刻度解释风险。",
+      "assertion_status": "reported_fact",
+      "lifecycle_stage": "formal_announcement",
+      "state": "actual",
+      "economic_action_id": "act_633224dd836e8754b50df63c",
+      "measurements": [
+        {
+          "measurement_id": "msr_credit_rating_upgrade",
+          "metric": "credit_rating",
+          "value": "credit_rating_upgrade",
+          "unit": {
+            "code": "category"
+          },
+          "value_type": "categorical",
+          "scope": {
+            "entity_ids": [
+              "ent_rating_agency"
+            ],
+            "products": [],
+            "regions": [],
+            "business_units": [],
+            "segments": [],
+            "metric_basis": "stated source metric",
+            "period": "2024 report period"
+          },
+          "period": {
+            "kind": "unspecified",
+            "label": "2024 report period"
+          },
+          "evidence_ids": [
+            "evd_credit_rating_upgrade"
+          ],
+          "provenance": {
+            "source_type": "observed",
+            "evidence_ids": [
+              "evd_credit_rating_upgrade"
+            ],
+            "assumptions": [],
+            "dependency_record_ids": []
+          }
+        }
+      ],
+      "evidence_ids": [
+        "evd_credit_rating_upgrade"
+      ]
+    },
+    {
+      "record_id": "rec_event_credit_rating_downgrade",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_id": "evt_credit_rating_downgrade",
+      "document_id": "doc_credit_rating_downgrade",
+      "driver_ids": [],
+      "industry_ids": [],
+      "related_entity_ids": [],
+      "taxonomy": {
+        "event_family": "research_ratings",
+        "event_type": "credit_rating_action",
+        "event_subtype": "credit_rating_downgrade"
+      },
+      "actor_entity_ids": [
+        "ent_rating_agency"
+      ],
+      "object_entity_ids": [
+        "ent_company"
+      ],
+      "scope": {
+        "entity_ids": [
+          "ent_rating_agency"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "statement": "评级机构正式执行credit_rating_downgrade；按源评级刻度解释风险。",
+      "assertion_status": "reported_fact",
+      "lifecycle_stage": "formal_announcement",
+      "state": "actual",
+      "economic_action_id": "act_6b4a23deb9ec749ce0d0acbf",
+      "measurements": [
+        {
+          "measurement_id": "msr_credit_rating_downgrade",
+          "metric": "credit_rating",
+          "value": "credit_rating_downgrade",
+          "unit": {
+            "code": "category"
+          },
+          "value_type": "categorical",
+          "scope": {
+            "entity_ids": [
+              "ent_rating_agency"
+            ],
+            "products": [],
+            "regions": [],
+            "business_units": [],
+            "segments": [],
+            "metric_basis": "stated source metric",
+            "period": "2024 report period"
+          },
+          "period": {
+            "kind": "unspecified",
+            "label": "2024 report period"
+          },
+          "evidence_ids": [
+            "evd_credit_rating_downgrade"
+          ],
+          "provenance": {
+            "source_type": "observed",
+            "evidence_ids": [
+              "evd_credit_rating_downgrade"
+            ],
+            "assumptions": [],
+            "dependency_record_ids": []
+          }
+        }
+      ],
+      "evidence_ids": [
+        "evd_credit_rating_downgrade"
+      ]
+    },
+    {
+      "record_id": "rec_event_credit_outlook_revision",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_id": "evt_credit_outlook_revision",
+      "document_id": "doc_credit_outlook_revision",
+      "driver_ids": [],
+      "industry_ids": [],
+      "related_entity_ids": [],
+      "taxonomy": {
+        "event_family": "research_ratings",
+        "event_type": "credit_rating_action",
+        "event_subtype": "credit_outlook_revision"
+      },
+      "actor_entity_ids": [
+        "ent_rating_agency"
+      ],
+      "object_entity_ids": [
+        "ent_company"
+      ],
+      "scope": {
+        "entity_ids": [
+          "ent_rating_agency"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "statement": "评级机构正式执行credit_outlook_revision；按源评级刻度解释风险。",
+      "assertion_status": "reported_fact",
+      "lifecycle_stage": "formal_announcement",
+      "state": "actual",
+      "economic_action_id": "act_9aa0f6d12de81877d86ff197",
+      "measurements": [
+        {
+          "measurement_id": "msr_credit_outlook_revision",
+          "metric": "credit_rating",
+          "value": "credit_outlook_revision",
+          "unit": {
+            "code": "category"
+          },
+          "value_type": "categorical",
+          "scope": {
+            "entity_ids": [
+              "ent_rating_agency"
+            ],
+            "products": [],
+            "regions": [],
+            "business_units": [],
+            "segments": [],
+            "metric_basis": "stated source metric",
+            "period": "2024 report period"
+          },
+          "period": {
+            "kind": "unspecified",
+            "label": "2024 report period"
+          },
+          "evidence_ids": [
+            "evd_credit_outlook_revision"
+          ],
+          "provenance": {
+            "source_type": "observed",
+            "evidence_ids": [
+              "evd_credit_outlook_revision"
+            ],
+            "assumptions": [],
+            "dependency_record_ids": []
+          }
+        }
+      ],
+      "evidence_ids": [
+        "evd_credit_outlook_revision"
+      ]
+    },
+    {
+      "record_id": "rec_event_credit_watch_placement",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_id": "evt_credit_watch_placement",
+      "document_id": "doc_credit_watch_placement",
+      "driver_ids": [],
+      "industry_ids": [],
+      "related_entity_ids": [],
+      "taxonomy": {
+        "event_family": "research_ratings",
+        "event_type": "credit_rating_action",
+        "event_subtype": "credit_watch_placement"
+      },
+      "actor_entity_ids": [
+        "ent_rating_agency"
+      ],
+      "object_entity_ids": [
+        "ent_company"
+      ],
+      "scope": {
+        "entity_ids": [
+          "ent_rating_agency"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "statement": "评级机构正式执行credit_watch_placement；按源评级刻度解释风险。",
+      "assertion_status": "reported_fact",
+      "lifecycle_stage": "formal_announcement",
+      "state": "actual",
+      "economic_action_id": "act_66c7ee8a6ebde667b9f8d591",
+      "measurements": [
+        {
+          "measurement_id": "msr_credit_watch_placement",
+          "metric": "credit_rating",
+          "value": "credit_watch_placement",
+          "unit": {
+            "code": "category"
+          },
+          "value_type": "categorical",
+          "scope": {
+            "entity_ids": [
+              "ent_rating_agency"
+            ],
+            "products": [],
+            "regions": [],
+            "business_units": [],
+            "segments": [],
+            "metric_basis": "stated source metric",
+            "period": "2024 report period"
+          },
+          "period": {
+            "kind": "unspecified",
+            "label": "2024 report period"
+          },
+          "evidence_ids": [
+            "evd_credit_watch_placement"
+          ],
+          "provenance": {
+            "source_type": "observed",
+            "evidence_ids": [
+              "evd_credit_watch_placement"
+            ],
+            "assumptions": [],
+            "dependency_record_ids": []
+          }
+        }
+      ],
+      "evidence_ids": [
+        "evd_credit_watch_placement"
+      ]
+    },
+    {
+      "record_id": "rec_event_credit_watch_removal",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_id": "evt_credit_watch_removal",
+      "document_id": "doc_credit_watch_removal",
+      "driver_ids": [],
+      "industry_ids": [],
+      "related_entity_ids": [],
+      "taxonomy": {
+        "event_family": "research_ratings",
+        "event_type": "credit_rating_action",
+        "event_subtype": "credit_watch_removal"
+      },
+      "actor_entity_ids": [
+        "ent_rating_agency"
+      ],
+      "object_entity_ids": [
+        "ent_company"
+      ],
+      "scope": {
+        "entity_ids": [
+          "ent_rating_agency"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "statement": "评级机构正式执行credit_watch_removal；按源评级刻度解释风险。",
+      "assertion_status": "reported_fact",
+      "lifecycle_stage": "formal_announcement",
+      "state": "actual",
+      "economic_action_id": "act_10862b87f232a72f0a2b61c0",
+      "measurements": [
+        {
+          "measurement_id": "msr_credit_watch_removal",
+          "metric": "credit_rating",
+          "value": "credit_watch_removal",
+          "unit": {
+            "code": "category"
+          },
+          "value_type": "categorical",
+          "scope": {
+            "entity_ids": [
+              "ent_rating_agency"
+            ],
+            "products": [],
+            "regions": [],
+            "business_units": [],
+            "segments": [],
+            "metric_basis": "stated source metric",
+            "period": "2024 report period"
+          },
+          "period": {
+            "kind": "unspecified",
+            "label": "2024 report period"
+          },
+          "evidence_ids": [
+            "evd_credit_watch_removal"
+          ],
+          "provenance": {
+            "source_type": "observed",
+            "evidence_ids": [
+              "evd_credit_watch_removal"
+            ],
+            "assumptions": [],
+            "dependency_record_ids": []
+          }
+        }
+      ],
+      "evidence_ids": [
+        "evd_credit_watch_removal"
+      ]
+    },
+    {
+      "record_id": "rec_event_st_designation",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_id": "evt_st_designation",
+      "document_id": "doc_st_designation",
+      "driver_ids": [],
+      "industry_ids": [],
+      "related_entity_ids": [],
+      "taxonomy": {
+        "event_family": "narrative_market",
+        "event_type": "market_status_action",
+        "event_subtype": "st_designation"
+      },
+      "actor_entity_ids": [
+        "ent_exchange"
+      ],
+      "object_entity_ids": [
+        "ent_company"
+      ],
+      "scope": {
+        "entity_ids": [
+          "ent_exchange"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "statement": "交易所正式执行证券风险警示类别变更：st_designation",
+      "assertion_status": "reported_fact",
+      "lifecycle_stage": "formal_announcement",
+      "state": "actual",
+      "economic_action_id": "act_3769b016ca28110ccee39a25",
+      "measurements": [
+        {
+          "measurement_id": "msr_st_designation",
+          "metric": "exchange_risk_status",
+          "value": "st_designation",
+          "unit": {
+            "code": "category"
+          },
+          "value_type": "categorical",
+          "scope": {
+            "entity_ids": [
+              "ent_exchange"
+            ],
+            "products": [],
+            "regions": [],
+            "business_units": [],
+            "segments": [],
+            "metric_basis": "stated source metric",
+            "period": "2024 report period"
+          },
+          "period": {
+            "kind": "unspecified",
+            "label": "2024 report period"
+          },
+          "evidence_ids": [
+            "evd_st_designation"
+          ],
+          "provenance": {
+            "source_type": "observed",
+            "evidence_ids": [
+              "evd_st_designation"
+            ],
+            "assumptions": [],
+            "dependency_record_ids": []
+          }
+        }
+      ],
+      "evidence_ids": [
+        "evd_st_designation"
+      ]
+    },
+    {
+      "record_id": "rec_event_st_removal",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_id": "evt_st_removal",
+      "document_id": "doc_st_removal",
+      "driver_ids": [],
+      "industry_ids": [],
+      "related_entity_ids": [],
+      "taxonomy": {
+        "event_family": "narrative_market",
+        "event_type": "market_status_action",
+        "event_subtype": "st_removal"
+      },
+      "actor_entity_ids": [
+        "ent_exchange"
+      ],
+      "object_entity_ids": [
+        "ent_company"
+      ],
+      "scope": {
+        "entity_ids": [
+          "ent_exchange"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "statement": "交易所正式执行证券风险警示类别变更：st_removal",
+      "assertion_status": "reported_fact",
+      "lifecycle_stage": "formal_announcement",
+      "state": "actual",
+      "economic_action_id": "act_3ff4b5bff1c1fddecb4c244f",
+      "measurements": [
+        {
+          "measurement_id": "msr_st_removal",
+          "metric": "exchange_risk_status",
+          "value": "st_removal",
+          "unit": {
+            "code": "category"
+          },
+          "value_type": "categorical",
+          "scope": {
+            "entity_ids": [
+              "ent_exchange"
+            ],
+            "products": [],
+            "regions": [],
+            "business_units": [],
+            "segments": [],
+            "metric_basis": "stated source metric",
+            "period": "2024 report period"
+          },
+          "period": {
+            "kind": "unspecified",
+            "label": "2024 report period"
+          },
+          "evidence_ids": [
+            "evd_st_removal"
+          ],
+          "provenance": {
+            "source_type": "observed",
+            "evidence_ids": [
+              "evd_st_removal"
+            ],
+            "assumptions": [],
+            "dependency_record_ids": []
+          }
+        }
+      ],
+      "evidence_ids": [
+        "evd_st_removal"
+      ]
+    },
+    {
+      "record_id": "rec_event_star_st_designation",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_id": "evt_star_st_designation",
+      "document_id": "doc_star_st_designation",
+      "driver_ids": [],
+      "industry_ids": [],
+      "related_entity_ids": [],
+      "taxonomy": {
+        "event_family": "narrative_market",
+        "event_type": "market_status_action",
+        "event_subtype": "star_st_designation"
+      },
+      "actor_entity_ids": [
+        "ent_exchange"
+      ],
+      "object_entity_ids": [
+        "ent_company"
+      ],
+      "scope": {
+        "entity_ids": [
+          "ent_exchange"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "statement": "交易所正式执行证券风险警示类别变更：star_st_designation",
+      "assertion_status": "reported_fact",
+      "lifecycle_stage": "formal_announcement",
+      "state": "actual",
+      "economic_action_id": "act_7d809816977b117f4dea1100",
+      "measurements": [
+        {
+          "measurement_id": "msr_star_st_designation",
+          "metric": "exchange_risk_status",
+          "value": "star_st_designation",
+          "unit": {
+            "code": "category"
+          },
+          "value_type": "categorical",
+          "scope": {
+            "entity_ids": [
+              "ent_exchange"
+            ],
+            "products": [],
+            "regions": [],
+            "business_units": [],
+            "segments": [],
+            "metric_basis": "stated source metric",
+            "period": "2024 report period"
+          },
+          "period": {
+            "kind": "unspecified",
+            "label": "2024 report period"
+          },
+          "evidence_ids": [
+            "evd_star_st_designation"
+          ],
+          "provenance": {
+            "source_type": "observed",
+            "evidence_ids": [
+              "evd_star_st_designation"
+            ],
+            "assumptions": [],
+            "dependency_record_ids": []
+          }
+        }
+      ],
+      "evidence_ids": [
+        "evd_star_st_designation"
+      ]
+    },
+    {
+      "record_id": "rec_event_star_st_removal",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_id": "evt_star_st_removal",
+      "document_id": "doc_star_st_removal",
+      "driver_ids": [],
+      "industry_ids": [],
+      "related_entity_ids": [],
+      "taxonomy": {
+        "event_family": "narrative_market",
+        "event_type": "market_status_action",
+        "event_subtype": "star_st_removal"
+      },
+      "actor_entity_ids": [
+        "ent_exchange"
+      ],
+      "object_entity_ids": [
+        "ent_company"
+      ],
+      "scope": {
+        "entity_ids": [
+          "ent_exchange"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "statement": "交易所正式执行证券风险警示类别变更：star_st_removal",
+      "assertion_status": "reported_fact",
+      "lifecycle_stage": "formal_announcement",
+      "state": "actual",
+      "economic_action_id": "act_8c0705a7693ccb35aac67efe",
+      "measurements": [
+        {
+          "measurement_id": "msr_star_st_removal",
+          "metric": "exchange_risk_status",
+          "value": "star_st_removal",
+          "unit": {
+            "code": "category"
+          },
+          "value_type": "categorical",
+          "scope": {
+            "entity_ids": [
+              "ent_exchange"
+            ],
+            "products": [],
+            "regions": [],
+            "business_units": [],
+            "segments": [],
+            "metric_basis": "stated source metric",
+            "period": "2024 report period"
+          },
+          "period": {
+            "kind": "unspecified",
+            "label": "2024 report period"
+          },
+          "evidence_ids": [
+            "evd_star_st_removal"
+          ],
+          "provenance": {
+            "source_type": "observed",
+            "evidence_ids": [
+              "evd_star_st_removal"
+            ],
+            "assumptions": [],
+            "dependency_record_ids": []
+          }
+        }
+      ],
+      "evidence_ids": [
+        "evd_star_st_removal"
+      ]
+    },
+    {
+      "record_id": "rec_event_risk_warning_designation",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_id": "evt_risk_warning_designation",
+      "document_id": "doc_risk_warning_designation",
+      "driver_ids": [],
+      "industry_ids": [],
+      "related_entity_ids": [],
+      "taxonomy": {
+        "event_family": "narrative_market",
+        "event_type": "market_status_action",
+        "event_subtype": "risk_warning_designation"
+      },
+      "actor_entity_ids": [
+        "ent_exchange"
+      ],
+      "object_entity_ids": [
+        "ent_company"
+      ],
+      "scope": {
+        "entity_ids": [
+          "ent_exchange"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "statement": "交易所正式执行证券风险警示类别变更：risk_warning_designation",
+      "assertion_status": "reported_fact",
+      "lifecycle_stage": "formal_announcement",
+      "state": "actual",
+      "economic_action_id": "act_01200239d6eaf0dfd2b7464b",
+      "measurements": [
+        {
+          "measurement_id": "msr_risk_warning_designation",
+          "metric": "exchange_risk_status",
+          "value": "risk_warning_designation",
+          "unit": {
+            "code": "category"
+          },
+          "value_type": "categorical",
+          "scope": {
+            "entity_ids": [
+              "ent_exchange"
+            ],
+            "products": [],
+            "regions": [],
+            "business_units": [],
+            "segments": [],
+            "metric_basis": "stated source metric",
+            "period": "2024 report period"
+          },
+          "period": {
+            "kind": "unspecified",
+            "label": "2024 report period"
+          },
+          "evidence_ids": [
+            "evd_risk_warning_designation"
+          ],
+          "provenance": {
+            "source_type": "observed",
+            "evidence_ids": [
+              "evd_risk_warning_designation"
+            ],
+            "assumptions": [],
+            "dependency_record_ids": []
+          }
+        }
+      ],
+      "evidence_ids": [
+        "evd_risk_warning_designation"
+      ]
+    },
+    {
+      "record_id": "rec_event_risk_warning_removal",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_id": "evt_risk_warning_removal",
+      "document_id": "doc_risk_warning_removal",
+      "driver_ids": [],
+      "industry_ids": [],
+      "related_entity_ids": [],
+      "taxonomy": {
+        "event_family": "narrative_market",
+        "event_type": "market_status_action",
+        "event_subtype": "risk_warning_removal"
+      },
+      "actor_entity_ids": [
+        "ent_exchange"
+      ],
+      "object_entity_ids": [
+        "ent_company"
+      ],
+      "scope": {
+        "entity_ids": [
+          "ent_exchange"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "statement": "交易所正式执行证券风险警示类别变更：risk_warning_removal",
+      "assertion_status": "reported_fact",
+      "lifecycle_stage": "formal_announcement",
+      "state": "actual",
+      "economic_action_id": "act_ed296026eeb8b3d996df7ab6",
+      "measurements": [
+        {
+          "measurement_id": "msr_risk_warning_removal",
+          "metric": "exchange_risk_status",
+          "value": "risk_warning_removal",
+          "unit": {
+            "code": "category"
+          },
+          "value_type": "categorical",
+          "scope": {
+            "entity_ids": [
+              "ent_exchange"
+            ],
+            "products": [],
+            "regions": [],
+            "business_units": [],
+            "segments": [],
+            "metric_basis": "stated source metric",
+            "period": "2024 report period"
+          },
+          "period": {
+            "kind": "unspecified",
+            "label": "2024 report period"
+          },
+          "evidence_ids": [
+            "evd_risk_warning_removal"
+          ],
+          "provenance": {
+            "source_type": "observed",
+            "evidence_ids": [
+              "evd_risk_warning_removal"
+            ],
+            "assumptions": [],
+            "dependency_record_ids": []
+          }
+        }
+      ],
+      "evidence_ids": [
+        "evd_risk_warning_removal"
+      ]
+    }
+  ],
+  "effects": [
+    {
+      "record_id": "rec_effect_credit_rating_initial",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "effect_id": "eff_credit_rating_initial",
+      "event_id": "evt_credit_rating_initial",
+      "channel_id": "credit_risk",
+      "economic_direction": "unknown",
+      "direction_basis": "no_direction_evidence",
+      "direction_evidence_status": "insufficient",
+      "perspective": "source",
+      "entity_id": "ent_rating_agency",
+      "scope": {
+        "entity_ids": [
+          "ent_rating_agency"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "state": "actual",
+      "measurement_refs": [
+        {
+          "measurement_id": "msr_credit_rating_initial",
+          "role": "context"
+        }
+      ],
+      "components": [],
+      "provenance": {
+        "source_type": "observed",
+        "evidence_ids": [
+          "evd_credit_rating_initial"
+        ],
+        "assumptions": [],
+        "dependency_record_ids": []
+      }
+    },
+    {
+      "record_id": "rec_effect_credit_rating_upgrade_risk",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "effect_id": "eff_credit_rating_upgrade_risk",
+      "event_id": "evt_credit_rating_upgrade",
+      "channel_id": "credit_risk",
+      "economic_direction": "decrease",
+      "direction_basis": "rule_inference",
+      "direction_evidence_status": "supported",
+      "perspective": "source",
+      "entity_id": "ent_rating_agency",
+      "scope": {
+        "entity_ids": [
+          "ent_rating_agency"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "state": "actual",
+      "measurement_refs": [
+        {
+          "measurement_id": "msr_credit_rating_upgrade",
+          "role": "context"
+        }
+      ],
+      "components": [],
+      "provenance": {
+        "source_type": "inferred",
+        "evidence_ids": [
+          "evd_credit_rating_upgrade"
+        ],
+        "rule_id": "map_credit_rating_action__credit_risk",
+        "assumptions": [
+          "明确评级刻度：较高评级对应较低信用风险；不映射证券收益"
+        ],
+        "dependency_record_ids": []
+      }
+    },
+    {
+      "record_id": "rec_effect_credit_rating_downgrade_risk",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "effect_id": "eff_credit_rating_downgrade_risk",
+      "event_id": "evt_credit_rating_downgrade",
+      "channel_id": "credit_risk",
+      "economic_direction": "increase",
+      "direction_basis": "rule_inference",
+      "direction_evidence_status": "supported",
+      "perspective": "source",
+      "entity_id": "ent_rating_agency",
+      "scope": {
+        "entity_ids": [
+          "ent_rating_agency"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "state": "actual",
+      "measurement_refs": [
+        {
+          "measurement_id": "msr_credit_rating_downgrade",
+          "role": "context"
+        }
+      ],
+      "components": [],
+      "provenance": {
+        "source_type": "inferred",
+        "evidence_ids": [
+          "evd_credit_rating_downgrade"
+        ],
+        "rule_id": "map_credit_rating_action__credit_risk",
+        "assumptions": [
+          "明确评级刻度：较高评级对应较低信用风险；不映射证券收益"
+        ],
+        "dependency_record_ids": []
+      }
+    },
+    {
+      "record_id": "rec_effect_credit_outlook_revision",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "effect_id": "eff_credit_outlook_revision",
+      "event_id": "evt_credit_outlook_revision",
+      "channel_id": "credit_risk",
+      "economic_direction": "unknown",
+      "direction_basis": "no_direction_evidence",
+      "direction_evidence_status": "insufficient",
+      "perspective": "source",
+      "entity_id": "ent_rating_agency",
+      "scope": {
+        "entity_ids": [
+          "ent_rating_agency"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "state": "actual",
+      "measurement_refs": [
+        {
+          "measurement_id": "msr_credit_outlook_revision",
+          "role": "context"
+        }
+      ],
+      "components": [],
+      "provenance": {
+        "source_type": "observed",
+        "evidence_ids": [
+          "evd_credit_outlook_revision"
+        ],
+        "assumptions": [],
+        "dependency_record_ids": []
+      }
+    },
+    {
+      "record_id": "rec_effect_credit_watch_placement",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "effect_id": "eff_credit_watch_placement",
+      "event_id": "evt_credit_watch_placement",
+      "channel_id": "credit_risk",
+      "economic_direction": "unknown",
+      "direction_basis": "no_direction_evidence",
+      "direction_evidence_status": "insufficient",
+      "perspective": "source",
+      "entity_id": "ent_rating_agency",
+      "scope": {
+        "entity_ids": [
+          "ent_rating_agency"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "state": "actual",
+      "measurement_refs": [
+        {
+          "measurement_id": "msr_credit_watch_placement",
+          "role": "context"
+        }
+      ],
+      "components": [],
+      "provenance": {
+        "source_type": "observed",
+        "evidence_ids": [
+          "evd_credit_watch_placement"
+        ],
+        "assumptions": [],
+        "dependency_record_ids": []
+      }
+    },
+    {
+      "record_id": "rec_effect_credit_watch_removal",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "effect_id": "eff_credit_watch_removal",
+      "event_id": "evt_credit_watch_removal",
+      "channel_id": "credit_risk",
+      "economic_direction": "unknown",
+      "direction_basis": "no_direction_evidence",
+      "direction_evidence_status": "insufficient",
+      "perspective": "source",
+      "entity_id": "ent_rating_agency",
+      "scope": {
+        "entity_ids": [
+          "ent_rating_agency"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "state": "actual",
+      "measurement_refs": [
+        {
+          "measurement_id": "msr_credit_watch_removal",
+          "role": "context"
+        }
+      ],
+      "components": [],
+      "provenance": {
+        "source_type": "observed",
+        "evidence_ids": [
+          "evd_credit_watch_removal"
+        ],
+        "assumptions": [],
+        "dependency_record_ids": []
+      }
+    },
+    {
+      "record_id": "rec_effect_st_designation",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "effect_id": "eff_st_designation",
+      "event_id": "evt_st_designation",
+      "channel_id": "market_structure",
+      "economic_direction": "not_applicable",
+      "direction_basis": "categorical_transition",
+      "direction_evidence_status": "supported",
+      "perspective": "source",
+      "entity_id": "ent_exchange",
+      "scope": {
+        "entity_ids": [
+          "ent_exchange"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "state": "actual",
+      "measurement_refs": [
+        {
+          "measurement_id": "msr_st_designation",
+          "role": "context"
+        }
+      ],
+      "components": [],
+      "provenance": {
+        "source_type": "observed",
+        "evidence_ids": [
+          "evd_st_designation"
+        ],
+        "assumptions": [],
+        "dependency_record_ids": []
+      }
+    },
+    {
+      "record_id": "rec_effect_st_removal",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "effect_id": "eff_st_removal",
+      "event_id": "evt_st_removal",
+      "channel_id": "market_structure",
+      "economic_direction": "not_applicable",
+      "direction_basis": "categorical_transition",
+      "direction_evidence_status": "supported",
+      "perspective": "source",
+      "entity_id": "ent_exchange",
+      "scope": {
+        "entity_ids": [
+          "ent_exchange"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "state": "actual",
+      "measurement_refs": [
+        {
+          "measurement_id": "msr_st_removal",
+          "role": "context"
+        }
+      ],
+      "components": [],
+      "provenance": {
+        "source_type": "observed",
+        "evidence_ids": [
+          "evd_st_removal"
+        ],
+        "assumptions": [],
+        "dependency_record_ids": []
+      }
+    },
+    {
+      "record_id": "rec_effect_star_st_designation",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "effect_id": "eff_star_st_designation",
+      "event_id": "evt_star_st_designation",
+      "channel_id": "market_structure",
+      "economic_direction": "not_applicable",
+      "direction_basis": "categorical_transition",
+      "direction_evidence_status": "supported",
+      "perspective": "source",
+      "entity_id": "ent_exchange",
+      "scope": {
+        "entity_ids": [
+          "ent_exchange"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "state": "actual",
+      "measurement_refs": [
+        {
+          "measurement_id": "msr_star_st_designation",
+          "role": "context"
+        }
+      ],
+      "components": [],
+      "provenance": {
+        "source_type": "observed",
+        "evidence_ids": [
+          "evd_star_st_designation"
+        ],
+        "assumptions": [],
+        "dependency_record_ids": []
+      }
+    },
+    {
+      "record_id": "rec_effect_star_st_removal",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "effect_id": "eff_star_st_removal",
+      "event_id": "evt_star_st_removal",
+      "channel_id": "market_structure",
+      "economic_direction": "not_applicable",
+      "direction_basis": "categorical_transition",
+      "direction_evidence_status": "supported",
+      "perspective": "source",
+      "entity_id": "ent_exchange",
+      "scope": {
+        "entity_ids": [
+          "ent_exchange"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "state": "actual",
+      "measurement_refs": [
+        {
+          "measurement_id": "msr_star_st_removal",
+          "role": "context"
+        }
+      ],
+      "components": [],
+      "provenance": {
+        "source_type": "observed",
+        "evidence_ids": [
+          "evd_star_st_removal"
+        ],
+        "assumptions": [],
+        "dependency_record_ids": []
+      }
+    },
+    {
+      "record_id": "rec_effect_risk_warning_designation",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "effect_id": "eff_risk_warning_designation",
+      "event_id": "evt_risk_warning_designation",
+      "channel_id": "market_structure",
+      "economic_direction": "not_applicable",
+      "direction_basis": "categorical_transition",
+      "direction_evidence_status": "supported",
+      "perspective": "source",
+      "entity_id": "ent_exchange",
+      "scope": {
+        "entity_ids": [
+          "ent_exchange"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "state": "actual",
+      "measurement_refs": [
+        {
+          "measurement_id": "msr_risk_warning_designation",
+          "role": "context"
+        }
+      ],
+      "components": [],
+      "provenance": {
+        "source_type": "observed",
+        "evidence_ids": [
+          "evd_risk_warning_designation"
+        ],
+        "assumptions": [],
+        "dependency_record_ids": []
+      }
+    },
+    {
+      "record_id": "rec_effect_risk_warning_removal",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "effect_id": "eff_risk_warning_removal",
+      "event_id": "evt_risk_warning_removal",
+      "channel_id": "market_structure",
+      "economic_direction": "not_applicable",
+      "direction_basis": "categorical_transition",
+      "direction_evidence_status": "supported",
+      "perspective": "source",
+      "entity_id": "ent_exchange",
+      "scope": {
+        "entity_ids": [
+          "ent_exchange"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "state": "actual",
+      "measurement_refs": [
+        {
+          "measurement_id": "msr_risk_warning_removal",
+          "role": "context"
+        }
+      ],
+      "components": [],
+      "provenance": {
+        "source_type": "observed",
+        "evidence_ids": [
+          "evd_risk_warning_removal"
+        ],
+        "assumptions": [],
+        "dependency_record_ids": []
+      }
+    }
+  ],
+  "actions": [
+    {
+      "record_id": "rec_action_credit_rating_initial",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "economic_action_id": "act_339e2050afaff7a3fa189505",
+      "identity": {
+        "actor_entity_ids": [
+          "ent_rating_agency"
+        ],
+        "object_entity_ids": [
+          "ent_company"
+        ],
+        "event_type": "credit_rating_action",
+        "event_subtype": "credit_rating_initial",
+        "scope_key": "{\"business_units\": [], \"entity_ids\": [\"ent_rating_agency\"], \"metric_basis\": \"stated source metric\", \"period\": \"2024 report period\", \"products\": [], \"regions\": [], \"segments\": []}",
+        "occurrence_key": "source-action:credit_rating_initial"
+      },
+      "identity_fingerprint": "339e2050afaff7a3fa189505c083eebe42a124b0f9819a41de29e37d2fe374ea",
+      "identity_status": "resolved",
+      "identity_evidence_ids": [
+        "evd_credit_rating_initial"
+      ],
+      "identity_explanation": "同一主体、动作、对象、范围与具名源动作锚点；数值和转载机构不参与身份计算",
+      "event_ids": [
+        "evt_credit_rating_initial"
+      ]
+    },
+    {
+      "record_id": "rec_action_credit_rating_upgrade",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "economic_action_id": "act_633224dd836e8754b50df63c",
+      "identity": {
+        "actor_entity_ids": [
+          "ent_rating_agency"
+        ],
+        "object_entity_ids": [
+          "ent_company"
+        ],
+        "event_type": "credit_rating_action",
+        "event_subtype": "credit_rating_upgrade",
+        "scope_key": "{\"business_units\": [], \"entity_ids\": [\"ent_rating_agency\"], \"metric_basis\": \"stated source metric\", \"period\": \"2024 report period\", \"products\": [], \"regions\": [], \"segments\": []}",
+        "occurrence_key": "source-action:credit_rating_upgrade"
+      },
+      "identity_fingerprint": "633224dd836e8754b50df63cb2a2bbfd0e4d5260ecadef68c6ba1f7972111249",
+      "identity_status": "resolved",
+      "identity_evidence_ids": [
+        "evd_credit_rating_upgrade"
+      ],
+      "identity_explanation": "同一主体、动作、对象、范围与具名源动作锚点；数值和转载机构不参与身份计算",
+      "event_ids": [
+        "evt_credit_rating_upgrade"
+      ]
+    },
+    {
+      "record_id": "rec_action_credit_rating_downgrade",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "economic_action_id": "act_6b4a23deb9ec749ce0d0acbf",
+      "identity": {
+        "actor_entity_ids": [
+          "ent_rating_agency"
+        ],
+        "object_entity_ids": [
+          "ent_company"
+        ],
+        "event_type": "credit_rating_action",
+        "event_subtype": "credit_rating_downgrade",
+        "scope_key": "{\"business_units\": [], \"entity_ids\": [\"ent_rating_agency\"], \"metric_basis\": \"stated source metric\", \"period\": \"2024 report period\", \"products\": [], \"regions\": [], \"segments\": []}",
+        "occurrence_key": "source-action:credit_rating_downgrade"
+      },
+      "identity_fingerprint": "6b4a23deb9ec749ce0d0acbfb19570be13d3e491e4799c460374064a1be772ad",
+      "identity_status": "resolved",
+      "identity_evidence_ids": [
+        "evd_credit_rating_downgrade"
+      ],
+      "identity_explanation": "同一主体、动作、对象、范围与具名源动作锚点；数值和转载机构不参与身份计算",
+      "event_ids": [
+        "evt_credit_rating_downgrade"
+      ]
+    },
+    {
+      "record_id": "rec_action_credit_outlook_revision",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "economic_action_id": "act_9aa0f6d12de81877d86ff197",
+      "identity": {
+        "actor_entity_ids": [
+          "ent_rating_agency"
+        ],
+        "object_entity_ids": [
+          "ent_company"
+        ],
+        "event_type": "credit_rating_action",
+        "event_subtype": "credit_outlook_revision",
+        "scope_key": "{\"business_units\": [], \"entity_ids\": [\"ent_rating_agency\"], \"metric_basis\": \"stated source metric\", \"period\": \"2024 report period\", \"products\": [], \"regions\": [], \"segments\": []}",
+        "occurrence_key": "source-action:credit_outlook_revision"
+      },
+      "identity_fingerprint": "9aa0f6d12de81877d86ff19735b144405b22f5661ec5a284649b2a7b52e1b028",
+      "identity_status": "resolved",
+      "identity_evidence_ids": [
+        "evd_credit_outlook_revision"
+      ],
+      "identity_explanation": "同一主体、动作、对象、范围与具名源动作锚点；数值和转载机构不参与身份计算",
+      "event_ids": [
+        "evt_credit_outlook_revision"
+      ]
+    },
+    {
+      "record_id": "rec_action_credit_watch_placement",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "economic_action_id": "act_66c7ee8a6ebde667b9f8d591",
+      "identity": {
+        "actor_entity_ids": [
+          "ent_rating_agency"
+        ],
+        "object_entity_ids": [
+          "ent_company"
+        ],
+        "event_type": "credit_rating_action",
+        "event_subtype": "credit_watch_placement",
+        "scope_key": "{\"business_units\": [], \"entity_ids\": [\"ent_rating_agency\"], \"metric_basis\": \"stated source metric\", \"period\": \"2024 report period\", \"products\": [], \"regions\": [], \"segments\": []}",
+        "occurrence_key": "source-action:credit_watch_placement"
+      },
+      "identity_fingerprint": "66c7ee8a6ebde667b9f8d591d8db73857380a65035e7a8f0fd77b6cf4b4e4b88",
+      "identity_status": "resolved",
+      "identity_evidence_ids": [
+        "evd_credit_watch_placement"
+      ],
+      "identity_explanation": "同一主体、动作、对象、范围与具名源动作锚点；数值和转载机构不参与身份计算",
+      "event_ids": [
+        "evt_credit_watch_placement"
+      ]
+    },
+    {
+      "record_id": "rec_action_credit_watch_removal",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "economic_action_id": "act_10862b87f232a72f0a2b61c0",
+      "identity": {
+        "actor_entity_ids": [
+          "ent_rating_agency"
+        ],
+        "object_entity_ids": [
+          "ent_company"
+        ],
+        "event_type": "credit_rating_action",
+        "event_subtype": "credit_watch_removal",
+        "scope_key": "{\"business_units\": [], \"entity_ids\": [\"ent_rating_agency\"], \"metric_basis\": \"stated source metric\", \"period\": \"2024 report period\", \"products\": [], \"regions\": [], \"segments\": []}",
+        "occurrence_key": "source-action:credit_watch_removal"
+      },
+      "identity_fingerprint": "10862b87f232a72f0a2b61c0160e06430e97615b3f94554f80dbbbbc32cdabfe",
+      "identity_status": "resolved",
+      "identity_evidence_ids": [
+        "evd_credit_watch_removal"
+      ],
+      "identity_explanation": "同一主体、动作、对象、范围与具名源动作锚点；数值和转载机构不参与身份计算",
+      "event_ids": [
+        "evt_credit_watch_removal"
+      ]
+    },
+    {
+      "record_id": "rec_action_st_designation",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "economic_action_id": "act_3769b016ca28110ccee39a25",
+      "identity": {
+        "actor_entity_ids": [
+          "ent_exchange"
+        ],
+        "object_entity_ids": [
+          "ent_company"
+        ],
+        "event_type": "market_status_action",
+        "event_subtype": "st_designation",
+        "scope_key": "{\"business_units\": [], \"entity_ids\": [\"ent_exchange\"], \"metric_basis\": \"stated source metric\", \"period\": \"2024 report period\", \"products\": [], \"regions\": [], \"segments\": []}",
+        "occurrence_key": "source-action:st_designation"
+      },
+      "identity_fingerprint": "3769b016ca28110ccee39a25085465c4ebeb2445600463d9668e995abc380c88",
+      "identity_status": "resolved",
+      "identity_evidence_ids": [
+        "evd_st_designation"
+      ],
+      "identity_explanation": "同一主体、动作、对象、范围与具名源动作锚点；数值和转载机构不参与身份计算",
+      "event_ids": [
+        "evt_st_designation"
+      ]
+    },
+    {
+      "record_id": "rec_action_st_removal",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "economic_action_id": "act_3ff4b5bff1c1fddecb4c244f",
+      "identity": {
+        "actor_entity_ids": [
+          "ent_exchange"
+        ],
+        "object_entity_ids": [
+          "ent_company"
+        ],
+        "event_type": "market_status_action",
+        "event_subtype": "st_removal",
+        "scope_key": "{\"business_units\": [], \"entity_ids\": [\"ent_exchange\"], \"metric_basis\": \"stated source metric\", \"period\": \"2024 report period\", \"products\": [], \"regions\": [], \"segments\": []}",
+        "occurrence_key": "source-action:st_removal"
+      },
+      "identity_fingerprint": "3ff4b5bff1c1fddecb4c244f7a8ccba40990a8d1eccb8d26a877bb02b1cbb5b1",
+      "identity_status": "resolved",
+      "identity_evidence_ids": [
+        "evd_st_removal"
+      ],
+      "identity_explanation": "同一主体、动作、对象、范围与具名源动作锚点；数值和转载机构不参与身份计算",
+      "event_ids": [
+        "evt_st_removal"
+      ]
+    },
+    {
+      "record_id": "rec_action_star_st_designation",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "economic_action_id": "act_7d809816977b117f4dea1100",
+      "identity": {
+        "actor_entity_ids": [
+          "ent_exchange"
+        ],
+        "object_entity_ids": [
+          "ent_company"
+        ],
+        "event_type": "market_status_action",
+        "event_subtype": "star_st_designation",
+        "scope_key": "{\"business_units\": [], \"entity_ids\": [\"ent_exchange\"], \"metric_basis\": \"stated source metric\", \"period\": \"2024 report period\", \"products\": [], \"regions\": [], \"segments\": []}",
+        "occurrence_key": "source-action:star_st_designation"
+      },
+      "identity_fingerprint": "7d809816977b117f4dea110040e127ced3094c601bbfebad5ca6556205bae8fc",
+      "identity_status": "resolved",
+      "identity_evidence_ids": [
+        "evd_star_st_designation"
+      ],
+      "identity_explanation": "同一主体、动作、对象、范围与具名源动作锚点；数值和转载机构不参与身份计算",
+      "event_ids": [
+        "evt_star_st_designation"
+      ]
+    },
+    {
+      "record_id": "rec_action_star_st_removal",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "economic_action_id": "act_8c0705a7693ccb35aac67efe",
+      "identity": {
+        "actor_entity_ids": [
+          "ent_exchange"
+        ],
+        "object_entity_ids": [
+          "ent_company"
+        ],
+        "event_type": "market_status_action",
+        "event_subtype": "star_st_removal",
+        "scope_key": "{\"business_units\": [], \"entity_ids\": [\"ent_exchange\"], \"metric_basis\": \"stated source metric\", \"period\": \"2024 report period\", \"products\": [], \"regions\": [], \"segments\": []}",
+        "occurrence_key": "source-action:star_st_removal"
+      },
+      "identity_fingerprint": "8c0705a7693ccb35aac67efece8947df53dccdd3345e860e6a627609aeffcbb6",
+      "identity_status": "resolved",
+      "identity_evidence_ids": [
+        "evd_star_st_removal"
+      ],
+      "identity_explanation": "同一主体、动作、对象、范围与具名源动作锚点；数值和转载机构不参与身份计算",
+      "event_ids": [
+        "evt_star_st_removal"
+      ]
+    },
+    {
+      "record_id": "rec_action_risk_warning_designation",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "economic_action_id": "act_01200239d6eaf0dfd2b7464b",
+      "identity": {
+        "actor_entity_ids": [
+          "ent_exchange"
+        ],
+        "object_entity_ids": [
+          "ent_company"
+        ],
+        "event_type": "market_status_action",
+        "event_subtype": "risk_warning_designation",
+        "scope_key": "{\"business_units\": [], \"entity_ids\": [\"ent_exchange\"], \"metric_basis\": \"stated source metric\", \"period\": \"2024 report period\", \"products\": [], \"regions\": [], \"segments\": []}",
+        "occurrence_key": "source-action:risk_warning_designation"
+      },
+      "identity_fingerprint": "01200239d6eaf0dfd2b7464ba7e2c94f7e00c6fea3ed8abf470214650bee7596",
+      "identity_status": "resolved",
+      "identity_evidence_ids": [
+        "evd_risk_warning_designation"
+      ],
+      "identity_explanation": "同一主体、动作、对象、范围与具名源动作锚点；数值和转载机构不参与身份计算",
+      "event_ids": [
+        "evt_risk_warning_designation"
+      ]
+    },
+    {
+      "record_id": "rec_action_risk_warning_removal",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "economic_action_id": "act_ed296026eeb8b3d996df7ab6",
+      "identity": {
+        "actor_entity_ids": [
+          "ent_exchange"
+        ],
+        "object_entity_ids": [
+          "ent_company"
+        ],
+        "event_type": "market_status_action",
+        "event_subtype": "risk_warning_removal",
+        "scope_key": "{\"business_units\": [], \"entity_ids\": [\"ent_exchange\"], \"metric_basis\": \"stated source metric\", \"period\": \"2024 report period\", \"products\": [], \"regions\": [], \"segments\": []}",
+        "occurrence_key": "source-action:risk_warning_removal"
+      },
+      "identity_fingerprint": "ed296026eeb8b3d996df7ab6b04609a63224b5684b39eb0a1e26b1f0bbd77d36",
+      "identity_status": "resolved",
+      "identity_evidence_ids": [
+        "evd_risk_warning_removal"
+      ],
+      "identity_explanation": "同一主体、动作、对象、范围与具名源动作锚点；数值和转载机构不参与身份计算",
+      "event_ids": [
+        "evt_risk_warning_removal"
+      ]
+    }
+  ],
+  "clusters": [
+    {
+      "record_id": "rec_cluster_0",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_cluster_id": "clu_action_0",
+      "economic_action_id": "act_339e2050afaff7a3fa189505",
+      "event_ids": [
+        "evt_credit_rating_initial"
+      ],
+      "report_evidence_ids": [
+        "evd_credit_rating_initial"
+      ],
+      "counts": {
+        "report_count": 1,
+        "unique_outlet_count": 1,
+        "provenance_root_count": 1,
+        "independent_action_count": 1
+      }
+    },
+    {
+      "record_id": "rec_cluster_1",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_cluster_id": "clu_action_1",
+      "economic_action_id": "act_633224dd836e8754b50df63c",
+      "event_ids": [
+        "evt_credit_rating_upgrade"
+      ],
+      "report_evidence_ids": [
+        "evd_credit_rating_upgrade"
+      ],
+      "counts": {
+        "report_count": 1,
+        "unique_outlet_count": 1,
+        "provenance_root_count": 1,
+        "independent_action_count": 1
+      }
+    },
+    {
+      "record_id": "rec_cluster_2",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_cluster_id": "clu_action_2",
+      "economic_action_id": "act_6b4a23deb9ec749ce0d0acbf",
+      "event_ids": [
+        "evt_credit_rating_downgrade"
+      ],
+      "report_evidence_ids": [
+        "evd_credit_rating_downgrade"
+      ],
+      "counts": {
+        "report_count": 1,
+        "unique_outlet_count": 1,
+        "provenance_root_count": 1,
+        "independent_action_count": 1
+      }
+    },
+    {
+      "record_id": "rec_cluster_3",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_cluster_id": "clu_action_3",
+      "economic_action_id": "act_9aa0f6d12de81877d86ff197",
+      "event_ids": [
+        "evt_credit_outlook_revision"
+      ],
+      "report_evidence_ids": [
+        "evd_credit_outlook_revision"
+      ],
+      "counts": {
+        "report_count": 1,
+        "unique_outlet_count": 1,
+        "provenance_root_count": 1,
+        "independent_action_count": 1
+      }
+    },
+    {
+      "record_id": "rec_cluster_4",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_cluster_id": "clu_action_4",
+      "economic_action_id": "act_66c7ee8a6ebde667b9f8d591",
+      "event_ids": [
+        "evt_credit_watch_placement"
+      ],
+      "report_evidence_ids": [
+        "evd_credit_watch_placement"
+      ],
+      "counts": {
+        "report_count": 1,
+        "unique_outlet_count": 1,
+        "provenance_root_count": 1,
+        "independent_action_count": 1
+      }
+    },
+    {
+      "record_id": "rec_cluster_5",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_cluster_id": "clu_action_5",
+      "economic_action_id": "act_10862b87f232a72f0a2b61c0",
+      "event_ids": [
+        "evt_credit_watch_removal"
+      ],
+      "report_evidence_ids": [
+        "evd_credit_watch_removal"
+      ],
+      "counts": {
+        "report_count": 1,
+        "unique_outlet_count": 1,
+        "provenance_root_count": 1,
+        "independent_action_count": 1
+      }
+    },
+    {
+      "record_id": "rec_cluster_6",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_cluster_id": "clu_action_6",
+      "economic_action_id": "act_3769b016ca28110ccee39a25",
+      "event_ids": [
+        "evt_st_designation"
+      ],
+      "report_evidence_ids": [
+        "evd_st_designation"
+      ],
+      "counts": {
+        "report_count": 1,
+        "unique_outlet_count": 1,
+        "provenance_root_count": 1,
+        "independent_action_count": 1
+      }
+    },
+    {
+      "record_id": "rec_cluster_7",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_cluster_id": "clu_action_7",
+      "economic_action_id": "act_3ff4b5bff1c1fddecb4c244f",
+      "event_ids": [
+        "evt_st_removal"
+      ],
+      "report_evidence_ids": [
+        "evd_st_removal"
+      ],
+      "counts": {
+        "report_count": 1,
+        "unique_outlet_count": 1,
+        "provenance_root_count": 1,
+        "independent_action_count": 1
+      }
+    },
+    {
+      "record_id": "rec_cluster_8",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_cluster_id": "clu_action_8",
+      "economic_action_id": "act_7d809816977b117f4dea1100",
+      "event_ids": [
+        "evt_star_st_designation"
+      ],
+      "report_evidence_ids": [
+        "evd_star_st_designation"
+      ],
+      "counts": {
+        "report_count": 1,
+        "unique_outlet_count": 1,
+        "provenance_root_count": 1,
+        "independent_action_count": 1
+      }
+    },
+    {
+      "record_id": "rec_cluster_9",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_cluster_id": "clu_action_9",
+      "economic_action_id": "act_8c0705a7693ccb35aac67efe",
+      "event_ids": [
+        "evt_star_st_removal"
+      ],
+      "report_evidence_ids": [
+        "evd_star_st_removal"
+      ],
+      "counts": {
+        "report_count": 1,
+        "unique_outlet_count": 1,
+        "provenance_root_count": 1,
+        "independent_action_count": 1
+      }
+    },
+    {
+      "record_id": "rec_cluster_10",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_cluster_id": "clu_action_10",
+      "economic_action_id": "act_01200239d6eaf0dfd2b7464b",
+      "event_ids": [
+        "evt_risk_warning_designation"
+      ],
+      "report_evidence_ids": [
+        "evd_risk_warning_designation"
+      ],
+      "counts": {
+        "report_count": 1,
+        "unique_outlet_count": 1,
+        "provenance_root_count": 1,
+        "independent_action_count": 1
+      }
+    },
+    {
+      "record_id": "rec_cluster_11",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_cluster_id": "clu_action_11",
+      "economic_action_id": "act_ed296026eeb8b3d996df7ab6",
+      "event_ids": [
+        "evt_risk_warning_removal"
+      ],
+      "report_evidence_ids": [
+        "evd_risk_warning_removal"
+      ],
+      "counts": {
+        "report_count": 1,
+        "unique_outlet_count": 1,
+        "provenance_root_count": 1,
+        "independent_action_count": 1
+      }
+    }
+  ],
+  "episodes": [],
+  "links": []
+}

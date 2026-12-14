@@ -1,0 +1,126 @@
+[
+  {
+    "as_of_date": "2026-03-30",
+    "symbol": "688049.SH",
+    "security_name_zh": "炬芯科技",
+    "company_legal_name": "炬芯科技股份有限公司",
+    "source": "issuer_header_sse",
+    "first_seen_at": "2026-11-16T17:48:03+08:00",
+    "evidence": "https://star.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-03-30/688049_20260330_511N.pdf"
+  },
+  {
+    "as_of_date": "2026-09-15",
+    "symbol": "000612.SZ",
+    "security_name_zh": "焦作万方",
+    "company_legal_name": "焦作万方铝业股份有限公司",
+    "source": "issuer_header_china_securities_journal",
+    "first_seen_at": "2026-11-16T17:48:03+08:00",
+    "evidence": "https://epaper.cs.com.cn/zgzqb/html/2026-09/15/nw.D110000zgzqb_20260915_3-A11.htm"
+  },
+  {
+    "as_of_date": "2026-11-20",
+    "symbol": "688795.SH",
+    "security_name_zh": "摩尔线程",
+    "company_legal_name": "摩尔线程智能科技（北京）股份有限公司",
+    "valid_from": "2025-12-05",
+    "valid_to": "2026-11-21",
+    "validity_basis": "last_disclosed_listing_name",
+    "source": "sse_listing_decision",
+    "source_published_at": "2025-12-04",
+    "first_seen_at": "2026-11-20T06:21:31+00:00",
+    "evidence": "https://www.sse.com.cn/disclosure/announcement/listing/ipo/c/c_20251204_10800678.shtml | 上证公告（股票）[2025]35号明确2025-12-05上市、证券代码688795、简称摩尔线程；至审计日的名称延续为last_disclosed重建，未证明逐日名称观测"
+  },
+  {
+    "as_of_date": "2026-11-20",
+    "symbol": "688795.SH",
+    "security_name_zh": "摩尔线程",
+    "security_name_en": "MOORE THREADS",
+    "company_legal_name": "摩尔线程智能科技(北京)股份有限公司",
+    "source": "sse_company_profile",
+    "first_seen_at": "2026-11-20T06:21:31+00:00",
+    "evidence": "https://star.sse.com.cn/star/market/stocklist/info/company/index.shtml?COMPANY_CODE=688795 | 仅使用本次可见公司概况的名称观测"
+  },
+  {
+    "as_of_date": "2026-09-15",
+    "symbol": "600710.SH",
+    "security_name_zh": "苏美达",
+    "company_legal_name": "苏美达股份有限公司",
+    "source": "sseinfo_dated_issuer_roadshow",
+    "first_seen_at": "2026-11-20T06:21:31+00:00",
+    "evidence": "https://roadshow.sseinfo.com/stayTuned/40704 | 2026年半年度业绩说明会于2026-09-15举行，页面明确证券代码600710及苏美达股份有限公司"
+  },
+  {
+    "as_of_date": "2026-11-20",
+    "symbol": "688827.SH",
+    "security_name_zh": "钶锐锶",
+    "company_legal_name": "广东钶锐锶数控技术股份有限公司",
+    "source": "sse_listing_company_profile",
+    "first_seen_at": "2026-11-20T06:21:31+00:00",
+    "evidence": "https://www.sse.com.cn/aboutus/mediacenter/ceremony/flashback/details/index.shtml?companyId=688827 | 公司介绍及发行概况明确688827、钶锐锶和2026-11-10上市；名称仅按本次观察日使用"
+  },
+  {
+    "as_of_date": "2026-11-20",
+    "symbol": "688208.SH",
+    "security_name_zh": "道通科技",
+    "company_legal_name": "深圳市道通科技股份有限公司",
+    "valid_from": "2026-08-25",
+    "valid_to": "2026-11-21",
+    "validity_basis": "last_disclosed_issuer_name",
+    "source": "issuer_2026h1_name_declaration",
+    "source_published_at": "2026-08-25",
+    "first_seen_at": "2026-11-20T06:35:29+00:00",
+    "evidence": "https://static.cninfo.com.cn/finalpage/2026-08-25/1225498515.PDF | 历史报告明确名称与代码；自发布日起按last_disclosed重建，非每日观测；raw=data/reference_sources/issuer_names_20261120/688208_2026h1.pdf;sha256=d86ff0edc37bb4e4a06a55f881f8bf90e43273163040b9d815d8298d8f56c78d"
+  },
+  {
+    "as_of_date": "2026-11-20",
+    "symbol": "002413.SZ",
+    "security_name_zh": "雷科防务",
+    "company_legal_name": "北京雷科防务科技股份有限公司",
+    "valid_from": "2026-08-01",
+    "valid_to": "2026-11-21",
+    "validity_basis": "last_disclosed_issuer_name",
+    "source": "issuer_2026h1_name_declaration",
+    "source_published_at": "2026-08-01",
+    "first_seen_at": "2026-11-20T06:35:29+00:00",
+    "evidence": "https://disc.static.szse.cn/disc/disk03/finalpage/2026-08-01/23f9ad79-81a3-4b1d-a246-09dc1b8f7f43.PDF | 历史报告明确名称与代码；自发布日起按last_disclosed重建，非每日观测；raw=data/reference_sources/issuer_names_20261120/002413_2026h1.pdf;sha256=1a51a760cc61f0877c458bc098ea7a284c21250eaa70b2f64b3d4cd94eea3eba"
+  },
+  {
+    "as_of_date": "2026-11-20",
+    "symbol": "600609.SH",
+    "security_name_zh": "金杯汽车",
+    "company_legal_name": "金杯汽车股份有限公司",
+    "valid_from": "2026-08-27",
+    "valid_to": "2026-11-21",
+    "validity_basis": "last_disclosed_issuer_name",
+    "source": "issuer_2026h1_name_declaration",
+    "source_published_at": "2026-08-27",
+    "first_seen_at": "2026-11-20T06:35:29+00:00",
+    "evidence": "https://static.cninfo.com.cn/finalpage/2026-08-27/1225511501.PDF | 历史报告明确名称与代码；自发布日起按last_disclosed重建，非每日观测；raw=data/reference_sources/issuer_names_20261120/600609_2026h1.pdf;sha256=2c20986e186c07394040a62c8a461abe9b1eff1ed36dc8ec5e45eceb1f1e90b5"
+  },
+  {
+    "as_of_date": "2026-11-20",
+    "symbol": "600301.SH",
+    "security_name_zh": "华锡有色",
+    "company_legal_name": "广西华锡有色金属股份有限公司",
+    "valid_from": "2026-08-18",
+    "valid_to": "2026-11-21",
+    "validity_basis": "last_disclosed_issuer_name",
+    "source": "issuer_2026h1_name_declaration",
+    "source_published_at": "2026-08-18",
+    "first_seen_at": "2026-11-20T06:35:29+00:00",
+    "evidence": "https://static.cninfo.com.cn/finalpage/2026-08-18/1225477147.PDF | 历史报告明确名称与代码；自发布日起按last_disclosed重建，非每日观测；raw=data/reference_sources/issuer_names_20261120/600301_2026h1.pdf;sha256=34546633410939fa8f43c8c62e961ed9683fc1fb48e2d6049f084076c5f2b751"
+  },
+  {
+    "as_of_date": "2026-11-20",
+    "symbol": "688755.SH",
+    "security_name_zh": "汉邦科技",
+    "company_legal_name": "江苏汉邦科技股份有限公司",
+    "valid_from": "2026-08-20",
+    "valid_to": "2026-11-21",
+    "validity_basis": "last_disclosed_issuer_name",
+    "source": "issuer_2026h1_name_declaration",
+    "source_published_at": "2026-08-20",
+    "first_seen_at": "2026-11-20T06:35:29+00:00",
+    "evidence": "https://file.finance.sina.com.cn/211.154.219.97:9494/MRGG/CNSESH_STOCK/2026/2026-8/2026-08-20/12505833.PDF | 历史报告明确名称与代码；自发布日起按last_disclosed重建，非每日观测；raw=data/reference_sources/issuer_names_20261120/688755_2026h1.pdf;sha256=b0f897cefaf4b4b06215772e4a4b1cd6883e4f35792ef32ceed0266dfed38edf"
+  }
+]

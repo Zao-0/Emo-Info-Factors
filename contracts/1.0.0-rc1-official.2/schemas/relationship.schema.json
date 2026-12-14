@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.finlm.example/1.0.0-rc1-official.2/relationship.schema.json",
+  "title": "FinLM relationship v1",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "enum": [
+        "1.0.0-rc1",
+        "1.0.0-rc1-official.1",
+        "1.0.0-rc1-official.2"
+      ]
+    },
+    "record_id": {
+      "$ref": "common.schema.json#/$defs/record_id"
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$"
+    },
+    "supersedes_record_id": {
+      "$ref": "common.schema.json#/$defs/record_id"
+    },
+    "relationship_id": {
+      "$ref": "common.schema.json#/$defs/relationship_id"
+    },
+    "registry_versions": {
+      "$ref": "common.schema.json#/$defs/registry_versions"
+    },
+    "source_entity_id": {
+      "$ref": "common.schema.json#/$defs/entity_id"
+    },
+    "target_entity_id": {
+      "$ref": "common.schema.json#/$defs/entity_id"
+    },
+    "relationship_type": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{1,95}$"
+    },
+    "scope": {
+      "$ref": "common.schema.json#/$defs/scope"
+    },
+    "temporal": {
+      "$ref": "common.schema.json#/$defs/temporal"
+    },
+    "status": {
+      "enum": [
+        "active",
+        "inactive",
+        "disputed"
+      ]
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "snapshot_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "measurements": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/measurement"
+      },
+      "minItems": 0
+    },
+    "provenance": {
+      "$ref": "common.schema.json#/$defs/provenance"
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/evidence"
+      },
+      "minItems": 0
+    }
+  },
+  "required": [
+    "schema_version",
+    "record_id",
+    "recorded_at",
+    "relationship_id",
+    "registry_versions",
+    "source_entity_id",
+    "target_entity_id",
+    "relationship_type",
+    "scope",
+    "temporal",
+    "status",
+    "snapshot_version",
+    "provenance",
+    "evidence"
+  ],
+  "additionalProperties": false
+}

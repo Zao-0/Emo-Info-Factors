@@ -1,0 +1,1716 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.finlm.example/1.0.0-rc1/common.schema.json",
+  "title": "FinLM shared definitions v1",
+  "$defs": {
+    "record_id": {
+      "type": "string",
+      "pattern": "^rec_[a-z0-9][a-z0-9_-]{2,95}$"
+    },
+    "document_id": {
+      "type": "string",
+      "pattern": "^doc_[a-z0-9][a-z0-9_-]{2,95}$"
+    },
+    "event_id": {
+      "type": "string",
+      "pattern": "^evt_[a-z0-9][a-z0-9_-]{2,95}$"
+    },
+    "event_episode_id": {
+      "type": "string",
+      "pattern": "^epi_[a-z0-9][a-z0-9_-]{2,95}$"
+    },
+    "event_cluster_id": {
+      "type": "string",
+      "pattern": "^clu_[a-z0-9][a-z0-9_-]{2,95}$"
+    },
+    "entity_id": {
+      "type": "string",
+      "pattern": "^ent_[a-z0-9][a-z0-9_-]{2,95}$"
+    },
+    "relationship_id": {
+      "type": "string",
+      "pattern": "^rel_[a-z0-9][a-z0-9_-]{2,95}$"
+    },
+    "security_id": {
+      "type": "string",
+      "pattern": "^sec_[a-z0-9][a-z0-9_-]{2,95}$"
+    },
+    "factor_id": {
+      "type": "string",
+      "pattern": "^fac_[a-z0-9][a-z0-9_-]{2,95}$"
+    },
+    "snapshot_id": {
+      "type": "string",
+      "pattern": "^snp_[a-z0-9][a-z0-9_-]{2,95}$"
+    },
+    "evidence_id": {
+      "type": "string",
+      "pattern": "^evd_[a-z0-9][a-z0-9_-]{2,95}$"
+    },
+    "event_asset_id": {
+      "type": "string",
+      "pattern": "^lnk_[a-z0-9][a-z0-9_-]{2,95}$"
+    },
+    "impact_id": {
+      "type": "string",
+      "pattern": "^imp_[a-z0-9][a-z0-9_-]{2,95}$"
+    },
+    "dataset_id": {
+      "type": "string",
+      "pattern": "^ds_[a-z0-9][a-z0-9_-]{2,95}$"
+    },
+    "row_id": {
+      "type": "string",
+      "pattern": "^row_[a-z0-9][a-z0-9_-]{2,95}$"
+    },
+    "context_id": {
+      "type": "string",
+      "pattern": "^ctx_[a-z0-9][a-z0-9_-]{2,95}$"
+    },
+    "action_id": {
+      "type": "string",
+      "pattern": "^act_[a-z0-9][a-z0-9_-]{2,95}$"
+    },
+    "root_id": {
+      "type": "string",
+      "pattern": "^root_[a-z0-9][a-z0-9_-]{2,95}$"
+    },
+    "report_id": {
+      "type": "string",
+      "pattern": "^rpt_[a-z0-9][a-z0-9_-]{2,95}$"
+    },
+    "mapping_id": {
+      "type": "string",
+      "pattern": "^map_[a-z0-9][a-z0-9_-]{2,95}$"
+    },
+    "utc": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$"
+    },
+    "code": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{1,95}$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "document_ref": {
+      "type": "object",
+      "properties": {
+        "document_id": {
+          "$ref": "common.schema.json#/$defs/document_id"
+        },
+        "record_id": {
+          "$ref": "common.schema.json#/$defs/record_id"
+        }
+      },
+      "required": [
+        "document_id",
+        "record_id"
+      ],
+      "additionalProperties": false
+    },
+    "event_ref": {
+      "type": "object",
+      "properties": {
+        "event_id": {
+          "$ref": "common.schema.json#/$defs/event_id"
+        },
+        "record_id": {
+          "$ref": "common.schema.json#/$defs/record_id"
+        }
+      },
+      "required": [
+        "event_id",
+        "record_id"
+      ],
+      "additionalProperties": false
+    },
+    "event_cluster_ref": {
+      "type": "object",
+      "properties": {
+        "event_cluster_id": {
+          "$ref": "common.schema.json#/$defs/event_cluster_id"
+        },
+        "record_id": {
+          "$ref": "common.schema.json#/$defs/record_id"
+        }
+      },
+      "required": [
+        "event_cluster_id",
+        "record_id"
+      ],
+      "additionalProperties": false
+    },
+    "entity_ref": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "$ref": "common.schema.json#/$defs/entity_id"
+        },
+        "record_id": {
+          "$ref": "common.schema.json#/$defs/record_id"
+        }
+      },
+      "required": [
+        "entity_id",
+        "record_id"
+      ],
+      "additionalProperties": false
+    },
+    "relationship_ref": {
+      "type": "object",
+      "properties": {
+        "relationship_id": {
+          "$ref": "common.schema.json#/$defs/relationship_id"
+        },
+        "record_id": {
+          "$ref": "common.schema.json#/$defs/record_id"
+        }
+      },
+      "required": [
+        "relationship_id",
+        "record_id"
+      ],
+      "additionalProperties": false
+    },
+    "security_ref": {
+      "type": "object",
+      "properties": {
+        "security_id": {
+          "$ref": "common.schema.json#/$defs/security_id"
+        },
+        "record_id": {
+          "$ref": "common.schema.json#/$defs/record_id"
+        }
+      },
+      "required": [
+        "security_id",
+        "record_id"
+      ],
+      "additionalProperties": false
+    },
+    "factor_ref": {
+      "type": "object",
+      "properties": {
+        "factor_id": {
+          "$ref": "common.schema.json#/$defs/factor_id"
+        },
+        "record_id": {
+          "$ref": "common.schema.json#/$defs/record_id"
+        }
+      },
+      "required": [
+        "factor_id",
+        "record_id"
+      ],
+      "additionalProperties": false
+    },
+    "event_asset_ref": {
+      "type": "object",
+      "properties": {
+        "event_asset_id": {
+          "$ref": "common.schema.json#/$defs/event_asset_id"
+        },
+        "record_id": {
+          "$ref": "common.schema.json#/$defs/record_id"
+        }
+      },
+      "required": [
+        "event_asset_id",
+        "record_id"
+      ],
+      "additionalProperties": false
+    },
+    "impact_ref": {
+      "type": "object",
+      "properties": {
+        "impact_id": {
+          "$ref": "common.schema.json#/$defs/impact_id"
+        },
+        "record_id": {
+          "$ref": "common.schema.json#/$defs/record_id"
+        }
+      },
+      "required": [
+        "impact_id",
+        "record_id"
+      ],
+      "additionalProperties": false
+    },
+    "mapping_ref": {
+      "type": "object",
+      "properties": {
+        "mapping_id": {
+          "$ref": "common.schema.json#/$defs/mapping_id"
+        },
+        "record_id": {
+          "$ref": "common.schema.json#/$defs/record_id"
+        }
+      },
+      "required": [
+        "mapping_id",
+        "record_id"
+      ],
+      "additionalProperties": false
+    },
+    "context_ref": {
+      "type": "object",
+      "properties": {
+        "context_id": {
+          "$ref": "common.schema.json#/$defs/context_id"
+        },
+        "record_id": {
+          "$ref": "common.schema.json#/$defs/record_id"
+        }
+      },
+      "required": [
+        "context_id",
+        "record_id"
+      ],
+      "additionalProperties": false
+    },
+    "snapshot_ref": {
+      "type": "object",
+      "properties": {
+        "snapshot_id": {
+          "$ref": "common.schema.json#/$defs/snapshot_id"
+        },
+        "record_id": {
+          "$ref": "common.schema.json#/$defs/record_id"
+        },
+        "snapshot_version": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "snapshot_id",
+        "record_id",
+        "snapshot_version"
+      ],
+      "additionalProperties": false
+    },
+    "time_point": {
+      "type": "object",
+      "properties": {
+        "precision": {
+          "enum": [
+            "year",
+            "month",
+            "date",
+            "instant"
+          ]
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "precision",
+        "value"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "precision": {
+                "const": "year"
+              }
+            },
+            "required": [
+              "precision"
+            ]
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "pattern": "^\\d{4}$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "precision": {
+                "const": "month"
+              }
+            },
+            "required": [
+              "precision"
+            ]
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "precision": {
+                "const": "date"
+              }
+            },
+            "required": [
+              "precision"
+            ]
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "string",
+                "format": "date"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "precision": {
+                "const": "instant"
+              }
+            },
+            "required": [
+              "precision"
+            ]
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "temporal": {
+      "type": "object",
+      "properties": {
+        "valid_from": {
+          "oneOf": [
+            {
+              "$ref": "common.schema.json#/$defs/time_point"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "valid_to": {
+          "oneOf": [
+            {
+              "$ref": "common.schema.json#/$defs/time_point"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "known_from": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$"
+        },
+        "available_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$"
+        }
+      },
+      "required": [
+        "valid_from",
+        "valid_to",
+        "known_from",
+        "available_at"
+      ],
+      "additionalProperties": false,
+      "description": "Economic interval [valid_from, valid_to); null bounds mean unknown/unbounded, never unavailable knowledge time. Knowledge revisions append; supersession is derived as of cutoff."
+    },
+    "availability": {
+      "type": "object",
+      "properties": {
+        "known_from": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$"
+        },
+        "available_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$"
+        }
+      },
+      "required": [
+        "known_from",
+        "available_at"
+      ],
+      "additionalProperties": false
+    },
+    "scope": {
+      "type": "object",
+      "properties": {
+        "entity_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/entity_id"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "business_unit_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/entity_id"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "products": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "technologies": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "business_segments": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "geographies": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "description"
+      ],
+      "additionalProperties": false
+    },
+    "external_source": {
+      "type": "object",
+      "properties": {
+        "source_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{1,95}$"
+        },
+        "reference": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "known_from": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$"
+        },
+        "retrieved_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$"
+        }
+      },
+      "required": [
+        "source_id",
+        "reference",
+        "source_version",
+        "known_from",
+        "retrieved_at"
+      ],
+      "additionalProperties": false
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "source_type": {
+          "enum": [
+            "observed",
+            "inferred",
+            "enriched",
+            "derived"
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/evidence_id"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "external_sources": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/external_source"
+          },
+          "minItems": 1
+        },
+        "method": {
+          "type": "string",
+          "minLength": 1
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "derivation": {
+          "$ref": "common.schema.json#/$defs/derivation"
+        },
+        "rule_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{1,95}$"
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "dependency_record_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/record_id"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "source_type"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "source_type": {
+                "const": "observed"
+              }
+            },
+            "required": [
+              "source_type"
+            ]
+          },
+          "then": {
+            "required": [
+              "evidence_ids"
+            ],
+            "not": {
+              "required": [
+                "external_sources"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "source_type": {
+                "const": "inferred"
+              }
+            },
+            "required": [
+              "source_type"
+            ]
+          },
+          "then": {
+            "required": [
+              "evidence_ids",
+              "method"
+            ],
+            "not": {
+              "required": [
+                "external_sources"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "source_type": {
+                "const": "enriched"
+              }
+            },
+            "required": [
+              "source_type"
+            ]
+          },
+          "then": {
+            "required": [
+              "external_sources"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "source_type": {
+                "const": "derived"
+              }
+            },
+            "required": [
+              "source_type"
+            ]
+          },
+          "then": {
+            "required": [
+              "derivation"
+            ],
+            "not": {
+              "required": [
+                "method"
+              ]
+            }
+          },
+          "else": {
+            "not": {
+              "required": [
+                "derivation"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "evidence_id": {
+          "$ref": "common.schema.json#/$defs/evidence_id"
+        },
+        "document": {
+          "$ref": "common.schema.json#/$defs/document_ref"
+        },
+        "source_role": {
+          "enum": [
+            "supplied_document",
+            "external_document"
+          ]
+        },
+        "known_from": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$"
+        },
+        "locator": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "enum": [
+                "text_span",
+                "table_cell",
+                "page",
+                "document"
+              ]
+            },
+            "reference": {
+              "type": "string",
+              "minLength": 1
+            },
+            "start_char": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "end_char": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "kind",
+            "reference"
+          ],
+          "additionalProperties": false,
+          "dependentRequired": {
+            "start_char": [
+              "end_char"
+            ],
+            "end_char": [
+              "start_char"
+            ]
+          }
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 1
+        },
+        "content_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "evidence_id",
+        "document",
+        "source_role",
+        "known_from",
+        "locator",
+        "content_sha256"
+      ],
+      "additionalProperties": false
+    },
+    "unit": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{1,95}$"
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "denominator": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "code"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "code": {
+                "const": "currency"
+              }
+            },
+            "required": [
+              "code"
+            ]
+          },
+          "then": {
+            "required": [
+              "currency"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "code": {
+                "const": "currency_per_unit"
+              }
+            },
+            "required": [
+              "code"
+            ]
+          },
+          "then": {
+            "required": [
+              "currency",
+              "denominator"
+            ]
+          }
+        }
+      ]
+    },
+    "missing_reason": {
+      "enum": [
+        "not_reported",
+        "not_applicable",
+        "feed_missing",
+        "entity_link_failed",
+        "unit_ambiguous",
+        "no_event",
+        "insufficient_history",
+        "not_yet_observed",
+        "model_unavailable"
+      ]
+    },
+    "value_cell": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "present",
+            "missing"
+          ]
+        },
+        "value": {
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "reason": {
+          "enum": [
+            "not_reported",
+            "not_applicable",
+            "feed_missing",
+            "entity_link_failed",
+            "unit_ambiguous",
+            "no_event",
+            "insufficient_history",
+            "not_yet_observed",
+            "model_unavailable"
+          ]
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "present"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "value"
+            ],
+            "not": {
+              "required": [
+                "reason"
+              ]
+            }
+          },
+          "else": {
+            "required": [
+              "reason"
+            ],
+            "not": {
+              "required": [
+                "value"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "period": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "instant",
+            "interval",
+            "comparison",
+            "unspecified"
+          ]
+        },
+        "start": {
+          "$ref": "common.schema.json#/$defs/time_point"
+        },
+        "end": {
+          "$ref": "common.schema.json#/$defs/time_point"
+        },
+        "comparison": {
+          "enum": [
+            "yoy",
+            "qoq",
+            "mom",
+            "prior_period",
+            "baseline"
+          ]
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "interval"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "start",
+              "end"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "instant"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "start"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "comparison"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "comparison",
+              "label"
+            ]
+          }
+        }
+      ]
+    },
+    "measurement": {
+      "type": "object",
+      "properties": {
+        "metric": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{1,95}$"
+        },
+        "measurement": {
+          "$ref": "common.schema.json#/$defs/value_cell"
+        },
+        "unit": {
+          "$ref": "common.schema.json#/$defs/unit"
+        },
+        "value_type": {
+          "enum": [
+            "level",
+            "absolute_change",
+            "relative_change",
+            "share",
+            "count",
+            "ratio",
+            "categorical"
+          ]
+        },
+        "period": {
+          "$ref": "common.schema.json#/$defs/period"
+        },
+        "scope": {
+          "$ref": "common.schema.json#/$defs/scope"
+        },
+        "provenance": {
+          "$ref": "common.schema.json#/$defs/provenance"
+        },
+        "raw_value_text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "measurement_id": {
+          "$ref": "common.schema.json#/$defs/measurement_id"
+        },
+        "comparisons": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/comparison"
+          },
+          "minItems": 0
+        },
+        "reference_period_type": {
+          "enum": [
+            "prior_period",
+            "prior_year_same_period",
+            "previous_quarter",
+            "explicit_other_reference"
+          ]
+        }
+      },
+      "required": [
+        "metric",
+        "measurement",
+        "unit",
+        "value_type",
+        "period",
+        "scope",
+        "provenance",
+        "measurement_id"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "value_type": {
+                "const": "categorical"
+              }
+            },
+            "required": [
+              "value_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "measurement": {
+                "properties": {
+                  "value": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "unit": {
+                "properties": {
+                  "code": {
+                    "const": "category"
+                  }
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "measurement": {
+                "properties": {
+                  "value": {
+                    "type": "number"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "assertion": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "provenance": {
+          "$ref": "common.schema.json#/$defs/provenance"
+        }
+      },
+      "required": [
+        "text",
+        "provenance"
+      ],
+      "additionalProperties": false
+    },
+    "market_day_label": {
+      "type": "object",
+      "properties": {
+        "market": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{1,95}$"
+        },
+        "calendar_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "calendar_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "timezone": {
+          "type": "string",
+          "minLength": 1
+        },
+        "local_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "day_type": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{1,95}$"
+        },
+        "holiday_name": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "market",
+        "calendar_id",
+        "calendar_version",
+        "timezone",
+        "local_date",
+        "day_type"
+      ],
+      "additionalProperties": false,
+      "description": "Publication-date classification only; calendar and timezone require semantic validation."
+    },
+    "registry_versions": {
+      "type": "object",
+      "properties": {
+        "vocabulary": {
+          "const": "1.0.0-rc1"
+        },
+        "event_taxonomy": {
+          "const": "1.0.0-rc1"
+        },
+        "sources": {
+          "const": "1.0.0-rc1"
+        },
+        "semantic_channels": {
+          "const": "1.0.0-rc1"
+        },
+        "economic_directions": {
+          "const": "1.0.0-rc1"
+        },
+        "relationship_types": {
+          "const": "1.0.0-rc1"
+        },
+        "linkage_methods": {
+          "const": "1.0.0-rc1"
+        },
+        "taxonomy_channel_mappings": {
+          "const": "1.0.0-rc1"
+        }
+      },
+      "required": [
+        "vocabulary",
+        "event_taxonomy",
+        "sources",
+        "semantic_channels",
+        "economic_directions",
+        "relationship_types",
+        "linkage_methods",
+        "taxonomy_channel_mappings"
+      ],
+      "additionalProperties": false
+    },
+    "decision": {
+      "type": "object",
+      "properties": {
+        "security": {
+          "$ref": "common.schema.json#/$defs/security_ref"
+        },
+        "decision_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "decision_cutoff": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$"
+        },
+        "market": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{1,95}$"
+        },
+        "timezone": {
+          "type": "string",
+          "minLength": 1
+        },
+        "calendar_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "calendar_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "decision_cutoff_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "availability_mode": {
+          "enum": [
+            "public_information_replay",
+            "operational_replay"
+          ]
+        }
+      },
+      "required": [
+        "security",
+        "decision_date",
+        "decision_cutoff",
+        "market",
+        "timezone",
+        "calendar_id",
+        "calendar_version",
+        "decision_cutoff_version",
+        "availability_mode"
+      ],
+      "additionalProperties": false
+    },
+    "snapshots": {
+      "type": "object",
+      "properties": {
+        "entity": {
+          "$ref": "common.schema.json#/$defs/snapshot_ref"
+        },
+        "relationship": {
+          "$ref": "common.schema.json#/$defs/snapshot_ref"
+        },
+        "security_mapping": {
+          "$ref": "common.schema.json#/$defs/snapshot_ref"
+        },
+        "exposure": {
+          "$ref": "common.schema.json#/$defs/snapshot_ref"
+        }
+      },
+      "required": [
+        "entity",
+        "security_mapping"
+      ],
+      "additionalProperties": false
+    },
+    "artifact": {
+      "type": "object",
+      "properties": {
+        "uri": {
+          "type": "string",
+          "format": "uri"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "uri",
+        "sha256",
+        "version"
+      ],
+      "additionalProperties": false
+    },
+    "model": {
+      "type": "object",
+      "properties": {
+        "model_type": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{1,95}$"
+        },
+        "model_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "artifact": {
+          "$ref": "common.schema.json#/$defs/artifact"
+        },
+        "training_cutoff": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$"
+        },
+        "prediction_protocol": {
+          "enum": [
+            "out_of_sample",
+            "inference"
+          ]
+        },
+        "preprocessing_version": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "model_type",
+        "model_version",
+        "artifact"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "model_type": {
+                "const": "rule"
+              }
+            },
+            "required": [
+              "model_type"
+            ]
+          },
+          "then": {},
+          "else": {
+            "required": [
+              "training_cutoff",
+              "prediction_protocol",
+              "preprocessing_version"
+            ]
+          }
+        }
+      ]
+    },
+    "target": {
+      "type": "object",
+      "properties": {
+        "target_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{1,95}$"
+        },
+        "target_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mode": {
+          "enum": [
+            "raw_return",
+            "market_adjusted_return",
+            "industry_adjusted_return",
+            "quant_residual"
+          ]
+        },
+        "horizons": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "offset_unit": {
+          "const": "trading_session"
+        },
+        "entry_offset": {
+          "const": 1
+        },
+        "base_formula": {
+          "const": "close[t+1+h]/close[t+1]-1"
+        },
+        "price_convention": {
+          "enum": [
+            "total_return",
+            "adjusted_close"
+          ]
+        },
+        "adjustment_methodology": {
+          "type": "string",
+          "minLength": 1
+        },
+        "benchmark": {
+          "$ref": "common.schema.json#/$defs/artifact"
+        },
+        "residual_baseline": {
+          "$ref": "common.schema.json#/$defs/model"
+        }
+      },
+      "required": [
+        "target_id",
+        "target_version",
+        "mode",
+        "horizons",
+        "offset_unit",
+        "entry_offset",
+        "base_formula",
+        "price_convention",
+        "adjustment_methodology"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "const": "market_adjusted_return"
+              }
+            },
+            "required": [
+              "mode"
+            ]
+          },
+          "then": {
+            "required": [
+              "benchmark"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "const": "industry_adjusted_return"
+              }
+            },
+            "required": [
+              "mode"
+            ]
+          },
+          "then": {
+            "required": [
+              "benchmark"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "const": "quant_residual"
+              }
+            },
+            "required": [
+              "mode"
+            ]
+          },
+          "then": {
+            "required": [
+              "residual_baseline"
+            ],
+            "properties": {
+              "residual_baseline": {
+                "properties": {
+                  "prediction_protocol": {
+                    "const": "out_of_sample"
+                  },
+                  "model_type": {
+                    "not": {
+                      "const": "rule"
+                    }
+                  }
+                },
+                "required": [
+                  "prediction_protocol"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "measurement_id": {
+      "type": "string",
+      "pattern": "^msr_[a-z0-9][a-z0-9_-]{2,95}$"
+    },
+    "derivation": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "enum": [
+            "subtract",
+            "relative_change"
+          ]
+        },
+        "input_measurement_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/measurement_id"
+          },
+          "minItems": 2,
+          "uniqueItems": true,
+          "maxItems": 2
+        },
+        "method_version": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "operation",
+        "input_measurement_ids",
+        "method_version"
+      ],
+      "additionalProperties": false,
+      "description": "Ordered inputs [actual, reference]. subtract: actual-reference; relative_change: (actual/reference-1)*100. No semantic inference."
+    },
+    "comparison": {
+      "type": "object",
+      "properties": {
+        "comparison_type": {
+          "enum": [
+            "prior_period",
+            "prior_year_same_period",
+            "previous_quarter",
+            "consensus",
+            "company_guidance",
+            "analyst_estimate",
+            "policy_target",
+            "explicit_other_reference"
+          ]
+        },
+        "reference": {
+          "type": "object",
+          "properties": {
+            "measurement_id": {
+              "$ref": "common.schema.json#/$defs/measurement_id"
+            },
+            "value": {
+              "type": "number"
+            },
+            "unit": {
+              "$ref": "common.schema.json#/$defs/unit"
+            },
+            "period": {
+              "$ref": "common.schema.json#/$defs/period"
+            },
+            "provenance": {
+              "$ref": "common.schema.json#/$defs/provenance"
+            }
+          },
+          "required": [
+            "value",
+            "unit",
+            "period",
+            "provenance"
+          ],
+          "additionalProperties": false
+        },
+        "difference": {
+          "type": "object",
+          "properties": {
+            "measurement_id": {
+              "$ref": "common.schema.json#/$defs/measurement_id"
+            },
+            "value": {
+              "type": "number"
+            },
+            "unit": {
+              "$ref": "common.schema.json#/$defs/unit"
+            },
+            "difference_type": {
+              "enum": [
+                "absolute",
+                "relative"
+              ]
+            }
+          },
+          "required": [
+            "measurement_id",
+            "value",
+            "unit",
+            "difference_type"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "comparison_type",
+        "reference"
+      ],
+      "additionalProperties": false
+    },
+    "numeric_cell": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "present",
+            "missing"
+          ]
+        },
+        "value": {
+          "type": "number"
+        },
+        "reason": {
+          "enum": [
+            "not_reported",
+            "not_applicable",
+            "feed_missing",
+            "entity_link_failed",
+            "unit_ambiguous",
+            "no_event",
+            "insufficient_history",
+            "not_yet_observed",
+            "model_unavailable"
+          ]
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "present"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "value"
+            ],
+            "not": {
+              "required": [
+                "reason"
+              ]
+            }
+          },
+          "else": {
+            "required": [
+              "reason"
+            ],
+            "not": {
+              "required": [
+                "value"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

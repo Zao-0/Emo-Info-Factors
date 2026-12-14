@@ -1,0 +1,226 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.finlm.example/1.0.0-rc1/market_context.schema.json",
+  "title": "FinLM market context v1",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0-rc1"
+    },
+    "record_id": {
+      "$ref": "common.schema.json#/$defs/record_id"
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$"
+    },
+    "supersedes_record_id": {
+      "$ref": "common.schema.json#/$defs/record_id"
+    },
+    "context_id": {
+      "$ref": "common.schema.json#/$defs/context_id"
+    },
+    "registry_versions": {
+      "$ref": "common.schema.json#/$defs/registry_versions"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "instrument_type": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{1,95}$"
+    },
+    "universe_role": {
+      "const": "market_context"
+    },
+    "symbol": {
+      "type": "string",
+      "minLength": 1
+    },
+    "provider": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{1,95}$"
+    },
+    "provider_symbol": {
+      "type": "string",
+      "minLength": 1
+    },
+    "natural_currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "quote_unit": {
+      "$ref": "common.schema.json#/$defs/unit"
+    },
+    "timezone": {
+      "type": "string",
+      "minLength": 1
+    },
+    "calendar_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "calendar_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "definition_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "temporal": {
+      "$ref": "common.schema.json#/$defs/temporal"
+    },
+    "data_contract": {
+      "$ref": "common.schema.json#/$defs/artifact"
+    },
+    "fx_definition": {
+      "type": "object",
+      "properties": {
+        "base_currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "quote_currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        }
+      },
+      "required": [
+        "base_currency",
+        "quote_currency"
+      ],
+      "additionalProperties": false
+    },
+    "continuous_futures": {
+      "type": "object",
+      "properties": {
+        "roll_rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "roll_method_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "adjustment": {
+          "enum": [
+            "unadjusted_returns",
+            "ratio_adjusted",
+            "difference_adjusted"
+          ]
+        },
+        "decision_lag_sessions": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "historical_vintage_policy": {
+          "const": "immutable_as_of"
+        },
+        "required_row_fields": {
+          "const": [
+            "observed_at",
+            "available_at",
+            "active_contract_id",
+            "raw_contract_price",
+            "roll_event",
+            "continuous_return",
+            "vintage_id"
+          ]
+        },
+        "construction_documentation": {
+          "$ref": "common.schema.json#/$defs/artifact"
+        }
+      },
+      "required": [
+        "roll_rule",
+        "roll_method_version",
+        "adjustment",
+        "decision_lag_sessions",
+        "historical_vintage_policy",
+        "required_row_fields",
+        "construction_documentation"
+      ],
+      "additionalProperties": false
+    },
+    "provenance": {
+      "$ref": "common.schema.json#/$defs/provenance"
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/evidence"
+      },
+      "minItems": 0
+    }
+  },
+  "required": [
+    "schema_version",
+    "record_id",
+    "recorded_at",
+    "context_id",
+    "registry_versions",
+    "name",
+    "instrument_type",
+    "universe_role",
+    "symbol",
+    "provider",
+    "provider_symbol",
+    "natural_currency",
+    "quote_unit",
+    "timezone",
+    "calendar_id",
+    "calendar_version",
+    "definition_version",
+    "temporal",
+    "data_contract",
+    "provenance",
+    "evidence"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "instrument_type": {
+            "const": "continuous_future"
+          }
+        },
+        "required": [
+          "instrument_type"
+        ]
+      },
+      "then": {
+        "required": [
+          "continuous_futures"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "continuous_futures"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "instrument_type": {
+            "const": "fx_pair"
+          }
+        },
+        "required": [
+          "instrument_type"
+        ]
+      },
+      "then": {
+        "required": [
+          "fx_definition"
+        ]
+      }
+    }
+  ]
+}

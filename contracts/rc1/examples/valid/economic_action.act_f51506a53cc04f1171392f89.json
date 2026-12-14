@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0.0-rc1",
+  "record_id": "rec_action_capacity",
+  "recorded_at": "2024-04-02T08:00:00Z",
+  "registry_versions": {
+    "vocabulary": "1.0.0-rc1",
+    "event_taxonomy": "1.0.0-rc1",
+    "sources": "1.0.0-rc1",
+    "semantic_channels": "1.0.0-rc1",
+    "economic_directions": "1.0.0-rc1",
+    "relationship_types": "1.0.0-rc1",
+    "linkage_methods": "1.0.0-rc1",
+    "taxonomy_channel_mappings": "1.0.0-rc1"
+  },
+  "economic_action_id": "act_f51506a53cc04f1171392f89",
+  "identity": {
+    "actor_entity_ids": [
+      "ent_supplier"
+    ],
+    "object_entity_ids": [],
+    "event_type": "capacity_update",
+    "event_subtype": "capacity_measurement",
+    "scope_key": "0fb4f5c4794037337ca507ec5a856308ec98038e66a7e33a281295c59d4c37f0",
+    "occurrence_key": "source_action:evt_capacity"
+  },
+  "identity_fingerprint": "f51506a53cc04f1171392f891880aab260eaa9a377aa57bb2f8ec169f65b7318",
+  "identity_status": "resolved",
+  "identity_explanation": "Resolved source action anchor, actors, objects, mechanism and scope; amounts/outlets excluded.",
+  "events": [
+    {
+      "event_id": "evt_capacity",
+      "record_id": "rec_extraction_interim"
+    }
+  ],
+  "availability": {
+    "known_from": "2024-04-02T08:00:00Z",
+    "available_at": "2024-04-02T08:00:00Z"
+  }
+}

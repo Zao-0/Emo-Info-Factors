@@ -1,0 +1,67 @@
+# 本地凭证和环境变量
+/cnOpenDataAPI.txt
+.env
+.env.*
+!.env.example
+!.env.template
+
+# Python 环境、开发工具和缓存
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+/.tools/
+/.venv*/
+/.luna-news/
+/external/
+
+# 原始采集、加工数据、运行产物和临时文件
+/data/
+/outputs/
+/note_results/
+/logs/
+/.tmp/
+/TEMP/
+*.log
+
+# 文档和工具目录中带有新闻标题或原文的复核数据
+/docs/reviews/audit_metrics.json
+/tools/jin10_20260916_v3_user_calibration.json
+
+# 散落的本地数据库和根目录导出文件，保留 config 和 tests 中的样例
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.sqlite*-wal
+*.sqlite*-shm
+*.sqlite*-journal
+*.duckdb
+/*.csv
+/*.tsv
+/*.xlsx
+/*.jsonl
+/*.jsonl.gz
+/*.parquet
+/*.zip
+
+# 历史交付包仅保留合同验证和发布脚本依赖的快照
+/archive/*
+!/archive/releases/
+/archive/releases/*
+!/archive/releases/pre_rc1_contracts.zip
+
+# 报告可能包含新闻原文、人工复核样本和行情，保留脚本及使用说明
+/reports/**
+!/reports/**/
+!/reports/**/*.py
+!/reports/**/README.md
+!/reports/*/reader_prompt*.txt
+!/reports/*/input/rubric.txt
+
+# 补丁运行记录和渲染前的数据副本
+/patches/*/*.json
+/patches/*/before_final_render/

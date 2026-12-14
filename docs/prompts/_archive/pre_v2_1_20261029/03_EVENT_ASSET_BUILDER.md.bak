@@ -1,0 +1,65 @@
+# 03 — Event–Asset Dataset Builder
+
+Read the full RC1 contract, especially:
+
+```text
+schemas/event_asset.schema.json
+schemas/exposure.schema.json
+schemas/snapshot.schema.json
+registries/linkage_methods_v1.json
+registries/relationship_types_v1.json
+```
+
+Implement deterministic point-in-time linking from Structured Events/Economic Actions to target tradable securities.
+
+Use only registered linkage methods:
+
+```text
+direct_entity
+entity_hierarchy
+relationship_graph
+profile_exposure
+industry_scope
+macro_exposure
+regulatory_exposure
+```
+
+Each method must satisfy its own evidence requirements.
+
+Examples:
+
+```text
+company earnings → its stock
+= direct_entity
+
+supplier disruption → customer
+= relationship_graph
+
+cereal price → livestock company
+= profile_exposure
+
+industry inventory report → industry member
+= industry_scope
+
+central-bank rate event → rate-exposed asset
+= macro_exposure
+
+gaming regulation → gaming company
+= regulatory_exposure
+```
+
+Do not create fake graph edges for exposure relationships.
+
+`direct_entity` applies when a resolved event participant directly corresponds to the target issuer/underlying entity, regardless of whether that entity is grammatical subject, object, or another explicit participant.
+
+Default graph propagation should remain one hop unless configured otherwise. Do not silently increase graph distance.
+
+Retain all point-in-time entity/relationship/exposure/security snapshots and the evidence explaining why the link exists.
+
+A deterministic link establishes eligibility, not return causality.
+
+Do not emit arbitrary learned `relevance_score` values.
+
+Do not automatically copy source-event magnitudes into target-company measurements. For example, a 0.36% cereal-price decline may support a target cost-pressure proxy, but it does not mean total company costs declined 0.36%.
+
+Output schema-valid Event–Asset records and grouped stock-day Event Sets suitable for the Impact Framework.

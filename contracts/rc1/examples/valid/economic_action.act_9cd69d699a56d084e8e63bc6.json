@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0.0-rc1",
+  "record_id": "rec_action_esg_allegation",
+  "recorded_at": "2024-04-02T08:00:00Z",
+  "registry_versions": {
+    "vocabulary": "1.0.0-rc1",
+    "event_taxonomy": "1.0.0-rc1",
+    "sources": "1.0.0-rc1",
+    "semantic_channels": "1.0.0-rc1",
+    "economic_directions": "1.0.0-rc1",
+    "relationship_types": "1.0.0-rc1",
+    "linkage_methods": "1.0.0-rc1",
+    "taxonomy_channel_mappings": "1.0.0-rc1"
+  },
+  "economic_action_id": "act_9cd69d699a56d084e8e63bc6",
+  "identity": {
+    "actor_entity_ids": [
+      "ent_supplier"
+    ],
+    "object_entity_ids": [],
+    "event_type": "controversy_action",
+    "event_subtype": "environmental_allegation",
+    "scope_key": "0fb4f5c4794037337ca507ec5a856308ec98038e66a7e33a281295c59d4c37f0",
+    "occurrence_key": "supplier_allegation_2024_04_02"
+  },
+  "identity_fingerprint": "9cd69d699a56d084e8e63bc641ea1edc1a4e86bc80449d9eb6c9392c55a6a111",
+  "identity_status": "resolved",
+  "identity_explanation": "Resolved source action anchor, actors, objects, mechanism and scope; amounts/outlets excluded.",
+  "events": [
+    {
+      "event_id": "evt_esg_allegation",
+      "record_id": "rec_extraction_supplier_esg"
+    },
+    {
+      "event_id": "evt_esg_repeat",
+      "record_id": "rec_extraction_repeat"
+    }
+  ],
+  "availability": {
+    "known_from": "2024-04-02T08:00:00Z",
+    "available_at": "2024-04-02T08:00:00Z"
+  }
+}

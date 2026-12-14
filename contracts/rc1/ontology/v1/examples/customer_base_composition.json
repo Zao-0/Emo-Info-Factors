@@ -1,0 +1,436 @@
+{
+  "ontology_version": "1.0.0-rc1",
+  "case_id": "customer_base_composition",
+  "description": "SYNTHETIC / 客户数量扩展与客户结构改变分别表示",
+  "evidence": [
+    {
+      "record_id": "rec_evidence_customer_expansion",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "evidence_id": "evd_customer_expansion",
+      "document_id": "doc_customer_expansion",
+      "outlet_id": "synthetic_fixture",
+      "provenance_root_id": "root_customer_expansion",
+      "source_role": "supplied_document",
+      "source_version": "fixture-1",
+      "source_reference": "synthetic:customer_expansion",
+      "text": "女性品牌成功进入男性品类并获得1000名新增男性客户。原有女性客户规模不变。",
+      "content_sha256": "877d2855332eacd6d2f64973763d368e2bfe3797b63cc570edfcf736153c9371"
+    },
+    {
+      "record_id": "rec_evidence_d2c",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "evidence_id": "evd_d2c",
+      "document_id": "doc_d2c",
+      "outlet_id": "synthetic_fixture",
+      "provenance_root_id": "root_d2c",
+      "source_role": "supplied_document",
+      "source_version": "fixture-1",
+      "source_reference": "synthetic:d2c",
+      "text": "公司从仅B2B进入D2C，未披露客户数量变化。",
+      "content_sha256": "0b4cb3d67250e9dced7a1e5d0151fe84e5eb08bbf65cfa34fbeeb36d85e0d507"
+    }
+  ],
+  "entities": [
+    {
+      "record_id": "rec_entity_company",
+      "known_from": "2024-03-20T08:00:00Z",
+      "available_at": "2024-03-20T08:00:00Z",
+      "entity_id": "ent_company",
+      "name": "示例上市公司",
+      "entity_type": "listed_company",
+      "parent_entity_ids": [],
+      "industry_ids": [],
+      "security_ids": [
+        "sec_company"
+      ]
+    }
+  ],
+  "security_mappings": [
+    {
+      "record_id": "rec_security_company",
+      "known_from": "2024-03-20T08:00:00Z",
+      "available_at": "2024-03-20T08:00:00Z",
+      "security_id": "sec_company",
+      "entity_id": "ent_company",
+      "symbol": "COMPANY.FIXTURE",
+      "exchange_mic": "XSHG",
+      "currency": "CNY",
+      "valid_from": {
+        "precision": "year",
+        "value": "2020"
+      },
+      "valid_to": null
+    }
+  ],
+  "relationships": [],
+  "exposures": [],
+  "snapshots": [],
+  "events": [
+    {
+      "record_id": "rec_event_customer_expansion",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_id": "evt_customer_expansion",
+      "document_id": "doc_customer_expansion",
+      "driver_ids": [],
+      "industry_ids": [],
+      "related_entity_ids": [],
+      "taxonomy": {
+        "event_family": "commercial",
+        "event_type": "customer_composition_update",
+        "event_subtype": "customer_segment_entry"
+      },
+      "actor_entity_ids": [
+        "ent_company"
+      ],
+      "object_entity_ids": [],
+      "scope": {
+        "entity_ids": [
+          "ent_company"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "new_male_customers",
+        "period": "2024 report period"
+      },
+      "statement": "女性品牌成功进入男性品类并获得1000名新增男性客户。原有女性客户规模不变。",
+      "assertion_status": "reported_fact",
+      "lifecycle_stage": "formal_announcement",
+      "state": "actual",
+      "economic_action_id": "act_8c5f3510bd29bb06e9cb8358",
+      "measurements": [
+        {
+          "measurement_id": "msr_customer_count",
+          "metric": "customer_count",
+          "value": 1000,
+          "unit": {
+            "code": "count"
+          },
+          "value_type": "absolute_change",
+          "scope": {
+            "entity_ids": [
+              "ent_company"
+            ],
+            "products": [],
+            "regions": [],
+            "business_units": [],
+            "segments": [],
+            "metric_basis": "new_male_customers",
+            "period": "2024 report period"
+          },
+          "period": {
+            "kind": "unspecified",
+            "label": "2024 report period"
+          },
+          "evidence_ids": [
+            "evd_customer_expansion"
+          ],
+          "provenance": {
+            "source_type": "observed",
+            "evidence_ids": [
+              "evd_customer_expansion"
+            ],
+            "assumptions": [],
+            "dependency_record_ids": []
+          }
+        }
+      ],
+      "evidence_ids": [
+        "evd_customer_expansion"
+      ]
+    },
+    {
+      "record_id": "rec_event_d2c",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_id": "evt_d2c",
+      "document_id": "doc_d2c",
+      "driver_ids": [],
+      "industry_ids": [],
+      "related_entity_ids": [],
+      "taxonomy": {
+        "event_family": "commercial",
+        "event_type": "customer_composition_update",
+        "event_subtype": "channel_model_transition"
+      },
+      "actor_entity_ids": [
+        "ent_company"
+      ],
+      "object_entity_ids": [],
+      "scope": {
+        "entity_ids": [
+          "ent_company"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "statement": "公司从仅B2B进入D2C，未披露客户数量变化。",
+      "assertion_status": "reported_fact",
+      "lifecycle_stage": "formal_announcement",
+      "state": "actual",
+      "economic_action_id": "act_dea5e07417745b02210dda52",
+      "measurements": [],
+      "evidence_ids": [
+        "evd_d2c"
+      ]
+    }
+  ],
+  "effects": [
+    {
+      "record_id": "rec_effect_customer_base",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "effect_id": "eff_customer_base",
+      "event_id": "evt_customer_expansion",
+      "channel_id": "customer_base",
+      "economic_direction": "increase",
+      "direction_basis": "explicit_change",
+      "direction_evidence_status": "supported",
+      "perspective": "source",
+      "entity_id": "ent_company",
+      "scope": {
+        "entity_ids": [
+          "ent_company"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "new_male_customers",
+        "period": "2024 report period"
+      },
+      "state": "actual",
+      "measurement_refs": [
+        {
+          "measurement_id": "msr_customer_count",
+          "role": "direct"
+        }
+      ],
+      "components": [],
+      "provenance": {
+        "source_type": "observed",
+        "evidence_ids": [
+          "evd_customer_expansion"
+        ],
+        "assumptions": [],
+        "dependency_record_ids": []
+      },
+      "unsigned_change": {
+        "value": 1000,
+        "measurement_id": "msr_customer_count"
+      }
+    },
+    {
+      "record_id": "rec_effect_composition",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "effect_id": "eff_composition",
+      "event_id": "evt_customer_expansion",
+      "channel_id": "customer_composition",
+      "economic_direction": "not_applicable",
+      "direction_basis": "categorical_transition",
+      "direction_evidence_status": "supported",
+      "perspective": "source",
+      "entity_id": "ent_company",
+      "scope": {
+        "entity_ids": [
+          "ent_company"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "new_male_customers",
+        "period": "2024 report period"
+      },
+      "state": "actual",
+      "measurement_refs": [
+        {
+          "measurement_id": "msr_customer_count",
+          "role": "context"
+        }
+      ],
+      "components": [],
+      "provenance": {
+        "source_type": "observed",
+        "evidence_ids": [
+          "evd_customer_expansion"
+        ],
+        "assumptions": [],
+        "dependency_record_ids": []
+      }
+    },
+    {
+      "record_id": "rec_effect_d2c",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "effect_id": "eff_d2c",
+      "event_id": "evt_d2c",
+      "channel_id": "customer_composition",
+      "economic_direction": "not_applicable",
+      "direction_basis": "categorical_transition",
+      "direction_evidence_status": "supported",
+      "perspective": "source",
+      "entity_id": "ent_company",
+      "scope": {
+        "entity_ids": [
+          "ent_company"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "state": "actual",
+      "measurement_refs": [],
+      "components": [],
+      "provenance": {
+        "source_type": "observed",
+        "evidence_ids": [
+          "evd_d2c"
+        ],
+        "assumptions": [],
+        "dependency_record_ids": []
+      }
+    },
+    {
+      "record_id": "rec_effect_d2c_count",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "effect_id": "eff_d2c_count",
+      "event_id": "evt_d2c",
+      "channel_id": "customer_base",
+      "economic_direction": "unknown",
+      "direction_basis": "no_direction_evidence",
+      "direction_evidence_status": "insufficient",
+      "perspective": "source",
+      "entity_id": "ent_company",
+      "scope": {
+        "entity_ids": [
+          "ent_company"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "state": "actual",
+      "measurement_refs": [],
+      "components": [],
+      "provenance": {
+        "source_type": "observed",
+        "evidence_ids": [
+          "evd_d2c"
+        ],
+        "assumptions": [],
+        "dependency_record_ids": []
+      }
+    }
+  ],
+  "actions": [
+    {
+      "record_id": "rec_action_customer_expansion",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "economic_action_id": "act_8c5f3510bd29bb06e9cb8358",
+      "identity": {
+        "actor_entity_ids": [
+          "ent_company"
+        ],
+        "object_entity_ids": [],
+        "event_type": "customer_composition_update",
+        "event_subtype": "customer_segment_entry",
+        "scope_key": "{\"business_units\": [], \"entity_ids\": [\"ent_company\"], \"metric_basis\": \"new_male_customers\", \"period\": \"2024 report period\", \"products\": [], \"regions\": [], \"segments\": []}",
+        "occurrence_key": "source-action:customer_expansion"
+      },
+      "identity_fingerprint": "8c5f3510bd29bb06e9cb83582a4560574935807d04bb1f1b191568eb656392a8",
+      "identity_status": "resolved",
+      "identity_evidence_ids": [
+        "evd_customer_expansion"
+      ],
+      "identity_explanation": "同一主体、动作、对象、范围与具名源动作锚点；数值和转载机构不参与身份计算",
+      "event_ids": [
+        "evt_customer_expansion"
+      ]
+    },
+    {
+      "record_id": "rec_action_d2c",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "economic_action_id": "act_dea5e07417745b02210dda52",
+      "identity": {
+        "actor_entity_ids": [
+          "ent_company"
+        ],
+        "object_entity_ids": [],
+        "event_type": "customer_composition_update",
+        "event_subtype": "channel_model_transition",
+        "scope_key": "{\"business_units\": [], \"entity_ids\": [\"ent_company\"], \"metric_basis\": \"stated source metric\", \"period\": \"2024 report period\", \"products\": [], \"regions\": [], \"segments\": []}",
+        "occurrence_key": "source-action:d2c"
+      },
+      "identity_fingerprint": "dea5e07417745b02210dda523a035e99ecb73e3d5e95ce6a32ccb1429e2d164b",
+      "identity_status": "resolved",
+      "identity_evidence_ids": [
+        "evd_d2c"
+      ],
+      "identity_explanation": "同一主体、动作、对象、范围与具名源动作锚点；数值和转载机构不参与身份计算",
+      "event_ids": [
+        "evt_d2c"
+      ]
+    }
+  ],
+  "clusters": [
+    {
+      "record_id": "rec_cluster_0",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_cluster_id": "clu_action_0",
+      "economic_action_id": "act_8c5f3510bd29bb06e9cb8358",
+      "event_ids": [
+        "evt_customer_expansion"
+      ],
+      "report_evidence_ids": [
+        "evd_customer_expansion"
+      ],
+      "counts": {
+        "report_count": 1,
+        "unique_outlet_count": 1,
+        "provenance_root_count": 1,
+        "independent_action_count": 1
+      }
+    },
+    {
+      "record_id": "rec_cluster_1",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_cluster_id": "clu_action_1",
+      "economic_action_id": "act_dea5e07417745b02210dda52",
+      "event_ids": [
+        "evt_d2c"
+      ],
+      "report_evidence_ids": [
+        "evd_d2c"
+      ],
+      "counts": {
+        "report_count": 1,
+        "unique_outlet_count": 1,
+        "provenance_root_count": 1,
+        "independent_action_count": 1
+      }
+    }
+  ],
+  "episodes": [],
+  "links": []
+}

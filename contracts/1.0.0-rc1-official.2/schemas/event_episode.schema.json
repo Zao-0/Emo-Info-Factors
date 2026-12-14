@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.finlm.example/1.0.0-rc1-official.2/event_episode.schema.json",
+  "title": "FinLM event episode v1",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "enum": [
+        "1.0.0-rc1",
+        "1.0.0-rc1-official.1",
+        "1.0.0-rc1-official.2"
+      ]
+    },
+    "record_id": {
+      "$ref": "common.schema.json#/$defs/record_id"
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$"
+    },
+    "supersedes_record_id": {
+      "$ref": "common.schema.json#/$defs/record_id"
+    },
+    "event_episode_id": {
+      "$ref": "common.schema.json#/$defs/event_episode_id"
+    },
+    "registry_versions": {
+      "$ref": "common.schema.json#/$defs/registry_versions"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "economic_action_ids": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/action_id"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "independent_action_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "transitions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "from_action_id": {
+            "$ref": "common.schema.json#/$defs/action_id"
+          },
+          "to_action_id": {
+            "$ref": "common.schema.json#/$defs/action_id"
+          },
+          "relation": {
+            "enum": [
+              "responds_to",
+              "decides_after",
+              "implements",
+              "revises",
+              "cancels",
+              "resolves",
+              "related_to"
+            ]
+          },
+          "known_from": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/$defs/event_ref"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "from_action_id",
+          "to_action_id",
+          "relation",
+          "known_from",
+          "evidence"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "availability": {
+      "$ref": "common.schema.json#/$defs/availability"
+    }
+  },
+  "required": [
+    "schema_version",
+    "record_id",
+    "recorded_at",
+    "event_episode_id",
+    "registry_versions",
+    "title",
+    "economic_action_ids",
+    "independent_action_count",
+    "transitions",
+    "availability"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,71 @@
+{
+  "schema_version": "finml.bilibili_kol_registry/0.1.0",
+  "version": "2026-11-02",
+  "authorization": "User explicitly supplied these seven UIDs and requested seven-day backfill and monitoring in the current conversation.",
+  "accounts": [
+    {
+      "uid": "322005137",
+      "name": "史诗级韭菜",
+      "url": "https://space.bilibili.com/322005137",
+      "charged_video_access_claimed": false
+    },
+    {
+      "uid": "476737284",
+      "name": "只做核心的道士",
+      "url": "https://space.bilibili.com/476737284",
+      "charged_video_access_claimed": false,
+      "identity_status": "verified_source_match",
+      "identity_evidence": "data/raw_kol/bilibili/476737284/runs/seven_20261102_7d/responses/feed_01.json"
+    },
+    {
+      "uid": "1039025435",
+      "name": "战国时代-姜汁汽水",
+      "url": "https://space.bilibili.com/1039025435",
+      "charged_video_access_claimed": true
+    },
+    {
+      "uid": "2233213",
+      "name": "星话大白",
+      "url": "https://space.bilibili.com/2233213",
+      "charged_video_access_claimed": false
+    },
+    {
+      "uid": "2137589551",
+      "name": "李大霄",
+      "url": "https://space.bilibili.com/2137589551",
+      "charged_video_access_claimed": false
+    },
+    {
+      "uid": "1372241958",
+      "name": "趋势天哥",
+      "url": "https://space.bilibili.com/1372241958",
+      "charged_video_access_claimed": false
+    },
+    {
+      "uid": "731771",
+      "name": "点金小侯",
+      "url": "https://space.bilibili.com/731771",
+      "charged_video_access_claimed": true
+    }
+  ],
+  "identity_events": [
+    {
+      "event": "wrong_uid_corrected_by_user",
+      "recorded_at": "2026-11-02T12:53:38+08:00",
+      "old_uid": "76737284",
+      "old_observed_nickname": "镀翰惜728",
+      "corrected_uid": "476737284",
+      "expected_nickname": "只做核心的道士",
+      "evidence": "data/raw_kol/bilibili/76737284/runs/seven_20261102_7d/responses/profile_card.json",
+      "authorization": "User explicitly corrected UID in current conversation; parent agent forwarded instruction."
+    },
+    {
+      "event": "corrected_uid_verified_from_source",
+      "recorded_at": "2026-11-02T12:54:18+08:00",
+      "uid": "476737284",
+      "observed_nickname": "只做核心的道士",
+      "verification": "All 13 in-window dynamic authors match UID and exact expected nickname",
+      "evidence": "data/raw_kol/bilibili/476737284/runs/seven_20261102_7d/responses/feed_01.json"
+    }
+  ]
+}

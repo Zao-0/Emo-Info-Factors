@@ -1,0 +1,255 @@
+{
+  "description": "独立于原65篇的定向真实验收样本。保留原文哈希、来源键和审核的事实身份；回放已审核抽取，用于验证确定性处理，不估计盲抽准确率。",
+  "company_disclosure_check": {
+    "issuer": "成都华微（688709.SH）",
+    "period_end": "2025-12-31",
+    "forecast_disclosure_date": "2026-01-20",
+    "preliminary_results_disclosure_date": "2026-02-28",
+    "correction_disclosure_date": "2026-04-13",
+    "annual_report_disclosure_date": "2026-04-30",
+    "correction_source": "https://static.cninfo.com.cn/finalpage/2026-04-13/1225097026.PDF",
+    "annual_report_source": "https://static.cninfo.com.cn/finalpage/2026-04-30/1225257434.PDF",
+    "audit_only": "年报归母净利润153605481.59元、同比25.73%。这两份公告仅供事后核对，此处的公告发现与日期不参与新闻当时的评分或证据时钟。"
+  },
+  "documents": [
+    {
+      "source_file": "data/raw_news/cls/tele_20260119.json",
+      "news_id": "doc_cls_detail_2262354",
+      "body_sha256": "8dfc828c12f72baabb12d7863c2c8a4cc2a863c3984a0e94b414be3778c0c020"
+    },
+    {
+      "source_file": "data/raw_news/cls/tele_20260412.json",
+      "news_id": "doc_cls_detail_2341543",
+      "body_sha256": "c79380b11ec78cc5e564f4e7f70ef1da3eb5b8a26efcea40a37e965a2a542599"
+    },
+    {
+      "source_file": "data/raw_news/cls/tele_20261114.json",
+      "news_id": "doc_cls_detail_2534440",
+      "body_sha256": "7231de474ee729a54ffafc4677ca25c5679ff7291bb52672ba0dbf4aad3fb2b0"
+    },
+    {
+      "source_file": "data/raw_news/jin10/flash_20261114.json",
+      "news_id": "doc_jin10_20261114132940650800",
+      "body_sha256": "db25f31548668c900aa2cdd49a5894da9a07d5d95cec745547f7ca5d5f59eb1a"
+    },
+    {
+      "source_file": "data/raw_news/jin10/flash_20260915.json",
+      "news_id": "doc_jin10_20260915153700986800",
+      "body_sha256": "35ada305c1917aef1358900e5970b95c3e305e837ca673a5c1935d24b9cd74cd"
+    },
+    {
+      "source_file": "data/raw_news/cls/tele_20261116.json",
+      "news_id": "doc_cls_detail_2535726",
+      "body_sha256": "f8d56cddee78bc8ae56ed83a7d358985b01675667f128daee91d278931ad6c68"
+    }
+  ],
+  "facts": [
+    {
+      "event_key": "成都华微2025预告",
+      "fact_key": "jan-projection",
+      "canonical_event_key": "成都华微/2025年度/归母净利润披露",
+      "canonical_fact_key": "一月披露的年度预告",
+      "issuer_expectation": {
+        "asserted_by": "issuer", "issuer": "成都华微", "expectation_type": "earnings_guidance",
+        "metric": "归母净利润", "period": "2025全年", "actual_dimension": "PROFITABILITY",
+        "expected_level": {"lower": 213000000, "upper": 255000000, "unit": "CNY"},
+        "comparison_basis": {"kind": "year_over_year", "period": "2024全年", "direction": "up", "evidence_refs": [0]},
+        "evidence_refs": [0], "prior_guidance": null, "revision_direction": "not_established"
+      },
+      "summary": "成都华微预计 2025 年归母净利润为 2.13 亿至 2.55 亿元。",
+      "level_hint": "stock",
+      "target_labels": [
+        "688709.SH"
+      ],
+      "spans": [
+        {
+          "news_id": "doc_cls_detail_2262354",
+          "field": "full_text",
+          "quote": "成都华微(688709.SH)公告称，预计2025年归属于母公司所有者的净利润为2.13亿元至2.55亿元，同比增加74.35%至108.73%。"
+        }
+      ],
+      "dimensions": {
+        "PROFITABILITY": null
+      },
+      "assertion_type": "forecast",
+      "reason": "公司披露上一完整会计年度的初步预告，尚未取得实际利润确认。",
+      "confidence": 1,
+      "status": "confirmed"
+    },
+    {
+      "event_key": "成都华微年度快报更正",
+      "fact_key": "apr-revised",
+      "canonical_event_key": "成都华微/2025年度/归母净利润披露",
+      "canonical_fact_key": "四月更正的年度快报",
+      "issuer_expectation": {
+        "asserted_by": "issuer", "issuer": "成都华微", "expectation_type": "earnings_guidance_revision",
+        "metric": "归母净利润", "period": "2025全年", "actual_dimension": "PROFITABILITY",
+        "expected_level": {"lower": 154000000, "upper": 154000000, "unit": "CNY"},
+        "comparison_basis": {"kind": "prior_guidance", "period": "2025全年", "evidence_refs": [0,1]},
+        "evidence_refs": [0], "prior_guidance": {"fact_key": "jan-projection", "metric": "归母净利润", "period": "2025全年",
+          "expected_level": {"lower": 213000000, "upper": 255000000, "unit": "CNY"}, "evidence_refs": [1]},
+        "revision_direction": "down"
+      },
+      "summary": "成都华微更正年度业绩快报及业绩预告，修正后 2025 年归母净利润为 1.54 亿元，修正值仍同比增长 25.73%。",
+      "level_hint": "stock",
+      "target_labels": [
+        "688709.SH"
+      ],
+      "spans": [
+        {
+          "news_id": "doc_cls_detail_2341543",
+          "field": "full_text",
+          "quote": "成都华微(688709.SH)发布2025年度业绩快报暨业绩预告更正公告，修正后的归母净利润为1.54亿元，比修正前业绩快报披露数据减少8170.69万元，减幅为34.72%；修正后归母净利润同比增长25.73%。"
+        },
+        {
+          "news_id": "doc_cls_detail_2262354", "field": "full_text", "relation": "partial_support",
+          "quote": "成都华微(688709.SH)公告称，预计2025年归属于母公司所有者的净利润为2.13亿元至2.55亿元，同比增加74.35%至108.73%。"
+        }
+      ],
+      "dimensions": {
+        "PROFITABILITY": null
+      },
+      "assertion_type": "company_statement",
+      "confirmation_status": "preliminary_unaudited",
+      "reason": "相对同年度前次公司预告下修，同时仍预计同比增长。下修计入公司预期管理方向，快报未经终审，实际盈利维度留空。正式年报仅供事后核对。",
+      "confidence": 1,
+      "status": "confirmed",
+      "correction_status": "correction",
+      "supersedes_canonical_fact_key": "一月披露的年度预告"
+    },
+    {
+      "event_key": "金十比亚迪澄清",
+      "fact_key": "recalled-rumor",
+      "canonical_event_key": "比亚迪/数字能源出售传闻/2026-11-14",
+      "canonical_fact_key": "被声明回述的原传闻",
+      "summary": "金十在转述辟谣时回述了“比亚迪可能接盘华为数字能源”的先前传言。",
+      "level_hint": "stock",
+      "target_labels": [
+        "比亚迪"
+      ],
+      "spans": [
+        {
+          "news_id": "doc_jin10_20261114132940650800",
+          "field": "full_text",
+          "quote": "此前有传言称，逆变器龙头华为数字能源再度推进出售计划，接盘方之一是比亚迪，12月底之前完成彻底切割。"
+        }
+      ],
+      "dimensions": {
+        "CAPITAL_ALLOCATION": null
+      },
+      "assertion_type": "rumor",
+      "reason": "传言仅由同一篇澄清稿回述，找不到更早采集记录。",
+      "confidence": 1,
+      "status": "rumor"
+    },
+    {
+      "event_key": "金十比亚迪澄清",
+      "fact_key": "jin10-refuted",
+      "canonical_event_key": "比亚迪/数字能源出售传闻/2026-11-14",
+      "canonical_fact_key": "举报中心声明否认出售",
+      "summary": "比亚迪网络举报中心声明，网传某数字能源出售给比亚迪的消息没有事实依据。",
+      "level_hint": "stock",
+      "target_labels": [
+        "比亚迪"
+      ],
+      "spans": [
+        {
+          "news_id": "doc_jin10_20261114132940650800",
+          "field": "full_text",
+          "quote": "比亚迪网络举报中心今日发布声明称，针对网络流传“某数字能源出售给比亚迪”相关信息，经核实：该消息无任何事实依据，属于虚假信息，请广大网友切勿轻信、转发。"
+        }
+      ],
+      "dimensions": {},
+      "reason": "公司否认特定交易传闻，未发生可据此评分的收购。",
+      "confidence": 1,
+      "status": "refuted",
+      "correction_status": "refutation",
+      "supersedes_canonical_fact_key": "被声明回述的原传闻"
+    },
+    {
+      "event_key": "财联社数字能源出售传闻",
+      "fact_key": "cls-denial",
+      "canonical_event_key": "比亚迪/数字能源出售传闻/2026-11-14",
+      "canonical_fact_key": "举报中心声明否认出售",
+      "summary": "比亚迪称“某数字能源出售给比亚迪”是虚假信息。",
+      "level_hint": "stock",
+      "target_labels": [
+        "比亚迪"
+      ],
+      "spans": [
+        {
+          "news_id": "doc_cls_detail_2534440",
+          "field": "full_text",
+          "quote": "比亚迪网络举报中心发文称，针对网络流传“某数字能源出售给比亚迪”相关信息，经核实：该消息无任何事实依据，属于虚假信息，请广大网友切勿轻信、转发。"
+        }
+      ],
+      "dimensions": {},
+      "reason": "两个来源使用不同文字转述同一机构、日期、对象和否认动作。",
+      "confidence": 1,
+      "status": "refuted",
+      "correction_status": "refutation",
+      "supersedes_canonical_fact_key": "被声明回述的原传闻"
+    },
+    {
+      "event_key": "华润新能源月度经营数据",
+      "fact_key": "oct-sales",
+      "canonical_event_key": "华润新能源/2026年10月售电公告",
+      "canonical_fact_key": "十月单月售电量同比",
+      "summary": "华润新能源公告，2026 年 10 月售电量为 63.71 亿千瓦时，同比增加 31.96%。",
+      "level_hint": "stock",
+      "target_labels": [
+        "001248.SZ"
+      ],
+      "spans": [
+        {
+          "news_id": "doc_cls_detail_2535726",
+          "field": "full_text",
+          "quote": "华润新能源(001248.SZ)公告称，公司2026年10月售电量为63.71亿千瓦时，同比增加31.96%。"
+        }
+      ],
+      "dimensions": {
+        "BUSINESS_GROWTH": 1
+      },
+      "reason": "已发生的单月销量增长，未取得利润或现金流方向证据。",
+      "confidence": 1,
+      "status": "confirmed"
+    },
+    {
+      "event_key": "华润新能源月度经营数据",
+      "fact_key": "ytd-sales",
+      "canonical_event_key": "华润新能源/2026年10月售电公告",
+      "canonical_fact_key": "一至十月累计售电量同比",
+      "summary": "华润新能源披露 2026 年 1 至 10 月累计售电量 593.44 亿千瓦时，同比增加 9.49%。",
+      "level_hint": "stock",
+      "target_labels": [
+        "001248.SZ"
+      ],
+      "spans": [
+        {
+          "news_id": "doc_cls_detail_2535726",
+          "field": "full_text",
+          "quote": "2026年1-10月累计售电量593.44亿千瓦时，同比增加9.49%。"
+        },
+        {
+          "news_id": "doc_cls_detail_2535726",
+          "field": "full_text",
+          "quote": "华润新能源(001248.SZ)",
+          "relation": "primary"
+        }
+      ],
+      "dimensions": {
+        "BUSINESS_GROWTH": 1
+      },
+      "reason": "累计销量增长的统计期间区别于单月。",
+      "confidence": 1,
+      "status": "confirmed"
+    }
+  ],
+  "without_facts": [
+    {
+      "news_id": "doc_jin10_20260915153700986800",
+      "disposition": "boring",
+      "reason": "只有 APP 数据图表更新和点击提示，正文没有基差数值、方向、交易动作或新经济事实。"
+    }
+  ]
+}

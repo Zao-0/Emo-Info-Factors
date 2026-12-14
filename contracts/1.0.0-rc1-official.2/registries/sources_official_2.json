@@ -1,0 +1,133 @@
+{
+  "registry_version": "1.0.0-rc1-official.2",
+  "sources": {
+    "ths": {
+      "name": "同花顺",
+      "production": true
+    },
+    "cls": {
+      "name": "财联社",
+      "production": true
+    },
+    "jin10": {
+      "name": "金十数据",
+      "production": true
+    },
+    "gelonghui": {
+      "name": "格隆汇",
+      "production": true
+    },
+    "reuters": {
+      "name": "Reuters",
+      "production": true
+    },
+    "bloomberg": {
+      "name": "Bloomberg",
+      "production": true
+    },
+    "nytimes": {
+      "name": "The New York Times",
+      "production": true
+    },
+    "synthetic_fixture": {
+      "name": "Synthetic test publisher",
+      "production": false
+    },
+    "synthetic_database": {
+      "name": "Synthetic profile database",
+      "production": false
+    },
+    "sec_edgar": {
+      "name": "US Securities and Exchange Commission EDGAR",
+      "production": true
+    },
+    "sse_disclosure": {
+      "name": "Shanghai Stock Exchange official disclosures",
+      "production": true
+    },
+    "szse_disclosure": {
+      "name": "Shenzhen Stock Exchange official disclosures",
+      "production": true
+    },
+    "cninfo_disclosure": {
+      "name": "CNINFO issuer disclosure platform",
+      "production": true
+    },
+    "hkex_disclosure": {
+      "name": "Hong Kong Exchanges and Clearing disclosures",
+      "production": true
+    },
+    "asx_disclosure": {
+      "name": "Australian Securities Exchange disclosures",
+      "production": true
+    },
+    "gleif": {
+      "name": "Global Legal Entity Identifier Foundation",
+      "production": true
+    },
+    "issuer_disclosure": {
+      "name": "Dated issuer-hosted official disclosures; publisher identifies issuer",
+      "production": true
+    },
+    "fund_disclosure": {
+      "name": "Dated fund-manager official reports; publisher identifies manager",
+      "production": true
+    },
+    "csi_index": {
+      "name": "China Securities Index official publications",
+      "production": true
+    },
+    "hsi_index": {
+      "name": "Hang Seng Indexes official publications",
+      "production": true
+    },
+    "sp_index": {
+      "name": "S&P Dow Jones Indices official publications",
+      "production": true
+    },
+    "nasdaq_official": {
+      "name": "Nasdaq official listing and index publications",
+      "production": true
+    },
+    "fec": {
+      "name": "US Federal Election Commission",
+      "production": true
+    },
+    "lda": {
+      "name": "US Lobbying Disclosure Act public filings",
+      "production": true
+    },
+    "imf": {
+      "name": "International Monetary Fund",
+      "production": true
+    },
+    "un_comtrade": {
+      "name": "United Nations Comtrade",
+      "production": true
+    },
+    "wto": {
+      "name": "World Trade Organization",
+      "production": true
+    },
+    "bis_export_control": {
+      "name": "US Bureau of Industry and Security",
+      "production": true
+    },
+    "ofac": {
+      "name": "US Treasury Office of Foreign Assets Control",
+      "production": true
+    },
+    "eu_official": {
+      "name": "European Union official institutions and legal publications",
+      "production": true
+    },
+    "government_official": {
+      "name": "Official government/central-bank publications; publisher identifies institution",
+      "production": true
+    },
+    "acfic_official": {
+      "name": "All-China Federation of Industry and Commerce official publications; federation/chamber, not a government-ownership assertion",
+      "production": true
+    }
+  }
+}

@@ -1,0 +1,1728 @@
+{
+  "registry_namespace": "finlm.ontology",
+  "registry_id": "semantic_channels",
+  "registry_version": "1.0.0-rc1",
+  "entries": [
+    {
+      "channel_id": "revenue",
+      "name": "收入",
+      "definition": "同一收入定义、币种、期间和业务范围的收入更高",
+      "positive_axis_definition": "同一收入定义、币种、期间和业务范围的收入更高",
+      "direction_mode": "scalar",
+      "whether_direction_is_applicable": true,
+      "allowed_directions": [
+        "increase",
+        "decrease",
+        "unchanged",
+        "mixed",
+        "unknown"
+      ],
+      "typical_measurements": [
+        "revenue"
+      ],
+      "measurement_policy": "optional_direct_or_proxy",
+      "examples": [
+        "同口径收入指标明确高于上期"
+      ],
+      "counterexamples": [
+        "销量增长不能单独证明收入增长"
+      ],
+      "related_channels": [
+        "demand",
+        "pricing"
+      ],
+      "typical_event_mappings": [
+        "map_performance_report__revenue",
+        "map_revenue_update__revenue",
+        "map_demand_update__revenue",
+        "map_analyst_estimate_action__revenue"
+      ]
+    },
+    {
+      "channel_id": "profitability",
+      "name": "盈利水平或比率",
+      "definition": "所声明利润或利润率指标更高；两者不可直接合并",
+      "positive_axis_definition": "所声明利润或利润率指标更高；两者不可直接合并",
+      "direction_mode": "scalar",
+      "whether_direction_is_applicable": true,
+      "allowed_directions": [
+        "increase",
+        "decrease",
+        "unchanged",
+        "mixed",
+        "unknown"
+      ],
+      "typical_measurements": [
+        "profit_margin",
+        "earnings_estimate"
+      ],
+      "measurement_policy": "optional_direct_or_proxy",
+      "examples": [
+        "同口径盈利水平或比率指标明确高于上期"
+      ],
+      "counterexamples": [
+        "负利润水平不能据此判断变化方向"
+      ],
+      "related_channels": [
+        "revenue",
+        "cost"
+      ],
+      "typical_event_mappings": [
+        "map_performance_report__profitability",
+        "map_profit_update__profitability",
+        "map_cost_update__profitability",
+        "map_analyst_estimate_action__profitability"
+      ]
+    },
+    {
+      "channel_id": "cash_flow",
+      "name": "现金流",
+      "definition": "所声明现金流净额更大；经营与投资现金流分开",
+      "positive_axis_definition": "所声明现金流净额更大；经营与投资现金流分开",
+      "direction_mode": "scalar",
+      "whether_direction_is_applicable": true,
+      "allowed_directions": [
+        "increase",
+        "decrease",
+        "unchanged",
+        "mixed",
+        "unknown"
+      ],
+      "typical_measurements": [
+        "operating_cash_flow"
+      ],
+      "measurement_policy": "optional_direct_or_proxy",
+      "examples": [
+        "同口径现金流指标明确高于上期"
+      ],
+      "counterexamples": [
+        "利润不等于现金流"
+      ],
+      "related_channels": [
+        "liquidity",
+        "profitability"
+      ],
+      "typical_event_mappings": [
+        "map_performance_report__cash_flow",
+        "map_cash_update__cash_flow"
+      ]
+    },
+    {
+      "channel_id": "liquidity",
+      "name": "资金流动性",
+      "definition": "可支配现金和短期融资余量更大",
+      "positive_axis_definition": "可支配现金和短期融资余量更大",
+      "direction_mode": "scalar",
+      "whether_direction_is_applicable": true,
+      "allowed_directions": [
+        "increase",
+        "decrease",
+        "unchanged",
+        "mixed",
+        "unknown"
+      ],
+      "typical_measurements": [
+        "cash_balance"
+      ],
+      "measurement_policy": "optional_direct_or_proxy",
+      "examples": [
+        "同口径资金流动性指标明确高于上期"
+      ],
+      "counterexamples": [
+        "市值不是可支配现金"
+      ],
+      "related_channels": [
+        "cash_flow",
+        "debt"
+      ],
+      "typical_event_mappings": [
+        "map_cash_update__liquidity",
+        "map_ma_action__liquidity",
+        "map_financing_action__liquidity",
+        "map_capital_allocation__liquidity",
+        "map_distress_action__liquidity",
+        "map_balance_sheet_action__liquidity"
+      ]
+    },
+    {
+      "channel_id": "debt",
+      "name": "债务负担",
+      "definition": "所声明有息债务余额或杠杆指标更大",
+      "positive_axis_definition": "所声明有息债务余额或杠杆指标更大",
+      "direction_mode": "scalar",
+      "whether_direction_is_applicable": true,
+      "allowed_directions": [
+        "increase",
+        "decrease",
+        "unchanged",
+        "mixed",
+        "unknown"
+      ],
+      "typical_measurements": [
+        "debt_balance"
+      ],
+      "measurement_policy": "optional_direct_or_proxy",
+      "examples": [
+        "同口径债务负担指标明确高于上期"
+      ],
+      "counterexamples": [
+        "发债所得不等于净债务增加"
+      ],
+      "related_channels": [
+        "liquidity",
+        "cost"
+      ],
+      "typical_event_mappings": [
+        "map_financing_action__debt",
+        "map_capital_allocation__debt",
+        "map_distress_action__debt"
+      ]
+    },
+    {
+      "channel_id": "capital_expenditure",
+      "name": "资本投入",
+      "definition": "可比期间或计划下的资本开支金额更大",
+      "positive_axis_definition": "可比期间或计划下的资本开支金额更大",
+      "direction_mode": "scalar",
+      "whether_direction_is_applicable": true,
+      "allowed_directions": [
+        "increase",
+        "decrease",
+        "unchanged",
+        "mixed",
+        "unknown"
+      ],
+      "typical_measurements": [
+        "capex"
+      ],
+      "measurement_policy": "optional_direct_or_proxy",
+      "examples": [
+        "同口径资本投入指标明确高于上期"
+      ],
+      "counterexamples": [
+        "新计划总额没有基准时方向unknown；不是当期经营费用"
+      ],
+      "related_channels": [
+        "capacity",
+        "research_resources"
+      ],
+      "typical_event_mappings": [
+        "map_capacity_update__capital_expenditure",
+        "map_research_action__capital_expenditure",
+        "map_capital_allocation__capital_expenditure",
+        "map_sustainability_update__capital_expenditure"
+      ]
+    },
+    {
+      "channel_id": "capital_distribution",
+      "name": "资本分配给出资人",
+      "definition": "现金股利或回购所声明支出更大",
+      "positive_axis_definition": "现金股利或回购所声明支出更大",
+      "direction_mode": "scalar",
+      "whether_direction_is_applicable": true,
+      "allowed_directions": [
+        "increase",
+        "decrease",
+        "unchanged",
+        "mixed",
+        "unknown"
+      ],
+      "typical_measurements": [
+        "distribution_amount"
+      ],
+      "measurement_policy": "optional_direct_or_proxy",
+      "examples": [
+        "同口径资本分配给出资人指标明确高于上期"
+      ],
+      "counterexamples": [
+        "宣布回购额度不等于已经实施"
+      ],
+      "related_channels": [
+        "equity_share_count",
+        "liquidity"
+      ],
+      "typical_event_mappings": [
+        "map_capital_allocation__capital_distribution"
+      ]
+    },
+    {
+      "channel_id": "equity_share_count",
+      "name": "权益份额数量",
+      "definition": "同类已发行或流通股份数量更大",
+      "positive_axis_definition": "同类已发行或流通股份数量更大",
+      "direction_mode": "scalar",
+      "whether_direction_is_applicable": true,
+      "allowed_directions": [
+        "increase",
+        "decrease",
+        "unchanged",
+        "mixed",
+        "unknown"
+      ],
+      "typical_measurements": [
+        "share_count"
+      ],
+      "measurement_policy": "optional_direct_or_proxy",
+      "examples": [
+        "同口径权益份额数量指标明确高于上期"
+      ],
+      "counterexamples": [
+        "股价改变不是份额改变"
+      ],
+      "related_channels": [
+        "capital_distribution",
+        "market_structure"
+      ],
+      "typical_event_mappings": [
+        "map_financing_action__equity_share_count",
+        "map_market_status_action__equity_share_count"
+      ]
+    },
+    {
+      "channel_id": "demand",
+      "name": "需求和订单",
+      "definition": "同一订单、销量或购买意愿口径的需求更大",
+      "positive_axis_definition": "同一订单、销量或购买意愿口径的需求更大",
+      "direction_mode": "scalar",
+      "whether_direction_is_applicable": true,
+      "allowed_directions": [
+        "increase",
+        "decrease",
+        "unchanged",
+        "mixed",
+        "unknown"
+      ],
+      "typical_measurements": [
+        "order_volume"
+      ],
+      "measurement_policy": "optional_direct_or_proxy",
+      "examples": [
+        "同口径需求和订单指标明确高于上期"
+      ],
+      "counterexamples": [
+        "新增销售渠道不直接证明订单增加"
+      ],
+      "related_channels": [
+        "customer_base",
+        "revenue"
+      ],
+      "typical_event_mappings": [
+        "map_revenue_update__demand",
+        "map_demand_update__demand",
+        "map_customer_action__demand",
+        "map_customer_risk_update__demand",
+        "map_industry_update__demand"
+      ]
+    },
+    {
+      "channel_id": "production",
+      "name": "实际产出",
+      "definition": "同一期间实际生产的产品或服务数量更大",
+      "positive_axis_definition": "同一期间实际生产的产品或服务数量更大",
+      "direction_mode": "scalar",
+      "whether_direction_is_applicable": true,
+      "allowed_directions": [
+        "increase",
+        "decrease",
+        "unchanged",
+        "mixed",
+        "unknown"
+      ],
+      "typical_measurements": [
+        "production_volume"
+      ],
+      "measurement_policy": "optional_direct_or_proxy",
+      "examples": [
+        "同口径实际产出指标明确高于上期"
+      ],
+      "counterexamples": [
+        "建设新厂不等于当期产出增加"
+      ],
+      "related_channels": [
+        "capacity",
+        "supply_availability"
+      ],
+      "typical_event_mappings": [
+        "map_production_update__production",
+        "map_facility_action__production",
+        "map_disaster_action__production"
+      ]
+    },
+    {
+      "channel_id": "capacity",
+      "name": "生产服务能力",
+      "definition": "指定设施或系统可实现的生产服务能力更大",
+      "positive_axis_definition": "指定设施或系统可实现的生产服务能力更大",
+      "direction_mode": "scalar",
+      "whether_direction_is_applicable": true,
+      "allowed_directions": [
+        "increase",
+        "decrease",
+        "unchanged",
+        "mixed",
+        "unknown"
+      ],
+      "typical_measurements": [
+        "capacity_change"
+      ],
+      "measurement_policy": "optional_direct_or_proxy",
+      "examples": [
+        "同口径生产服务能力指标明确高于上期"
+      ],
+      "counterexamples": [
+        "潜在产能不能当作已投产产量"
+      ],
+      "related_channels": [
+        "production",
+        "capacity_utilization"
+      ],
+      "typical_event_mappings": [
+        "map_capacity_update__capacity",
+        "map_facility_action__capacity",
+        "map_industry_update__capacity"
+      ]
+    },
+    {
+      "channel_id": "capacity_utilization",
+      "name": "产能利用率",
+      "definition": "同一产能基准下已使用比例更高",
+      "positive_axis_definition": "同一产能基准下已使用比例更高",
+      "direction_mode": "scalar",
+      "whether_direction_is_applicable": true,
+      "allowed_directions": [
+        "increase",
+        "decrease",
+        "unchanged",
+        "mixed",
+        "unknown"
+      ],
+      "typical_measurements": [
+        "utilization_rate"
+      ],
+      "measurement_policy": "optional_direct_or_proxy",
+      "examples": [
+        "同口径产能利用率指标明确高于上期"
+      ],
+      "counterexamples": [
+        "产能扩张本身不决定利用率"
+      ],
+      "related_channels": [
+        "capacity",
+        "production"
+      ],
+      "typical_event_mappings": [
+        "map_utilization_update__capacity_utilization"
+      ]
+    },
+    {
+      "channel_id": "inventory",
+      "name": "存货",
+      "definition": "同一品类和计量口径的存货量或账面金额更大",
+      "positive_axis_definition": "同一品类和计量口径的存货量或账面金额更大",
+      "direction_mode": "scalar",
+      "whether_direction_is_applicable": true,
+      "allowed_directions": [
+        "increase",
+        "decrease",
+        "unchanged",
+        "mixed",
+        "unknown"
+      ],
+      "typical_measurements": [
+        "inventory_level"
+      ],
+      "measurement_policy": "optional_direct_or_proxy",
+      "examples": [
+        "同口径存货指标明确高于上期"
+      ],
+      "counterexamples": [
+        "存货量和存货价格应区分"
+      ],
+      "related_channels": [
+        "demand",
+        "production"
+      ],
+      "typical_event_mappings": [
+        "map_inventory_update__inventory",
+        "map_commodity_update__inventory",
+        "map_industry_update__inventory"
+      ]
+    },
+    {
+      "channel_id": "pricing",
+      "name": "产品服务价格",
+      "definition": "同一产品条款、币种和基准的售价或报价更高",
+      "positive_axis_definition": "同一产品条款、币种和基准的售价或报价更高",
+      "direction_mode": "scalar",
+      "whether_direction_is_applicable": true,
+      "allowed_directions": [
+        "increase",
+        "decrease",
+        "unchanged",
+        "mixed",
+        "unknown"
+      ],
+      "typical_measurements": [
+        "price_change"
+      ],
+      "measurement_policy": "optional_direct_or_proxy",
+      "examples": [
+        "同口径产品服务价格指标明确高于上期"
+      ],
+      "counterexamples": [
+        "收入增长不直接证明提价"
+      ],
+      "related_channels": [
+        "revenue",
+        "customer_base"
+      ],
+      "typical_event_mappings": [
+        "map_revenue_update__pricing",
+        "map_price_update__pricing"
+      ]
+    },
+    {
+      "channel_id": "cost",
+      "name": "经济成本",
+      "definition": "指定成本组成、总成本或单位成本口径更高",
+      "positive_axis_definition": "指定成本组成、总成本或单位成本口径更高",
+      "direction_mode": "scalar",
+      "whether_direction_is_applicable": true,
+      "allowed_directions": [
+        "increase",
+        "decrease",
+        "unchanged",
+        "mixed",
+        "unknown"
+      ],
+      "typical_measurements": [
+        "cost_change"
+      ],
+      "measurement_policy": "optional_direct_or_proxy",
+      "examples": [
+        "同口径经济成本指标明确高于上期"
+      ],
+      "counterexamples": [
+        "原料现货价格变化不能直接等同全公司成本变化"
+      ],
+      "related_channels": [
+        "commodity_pricing",
+        "profitability"
+      ],
+      "typical_event_mappings": [
+        "map_profit_update__cost",
+        "map_inventory_update__cost",
+        "map_cost_update__cost",
+        "map_supply_chain_update__cost",
+        "map_workforce_action__cost",
+        "map_legal_action__cost",
+        "map_tax_action__cost",
+        "map_trade_action__cost"
+      ]
+    },
+    {
+      "channel_id": "supply_availability",
+      "name": "供给可获得性",
+      "definition": "指定产品投入的可用数量或交付能力更大",
+      "positive_axis_definition": "指定产品投入的可用数量或交付能力更大",
+      "direction_mode": "scalar",
+      "whether_direction_is_applicable": true,
+      "allowed_directions": [
+        "increase",
+        "decrease",
+        "unchanged",
+        "mixed",
+        "unknown"
+      ],
+      "typical_measurements": [
+        "supply_volume"
+      ],
+      "measurement_policy": "optional_direct_or_proxy",
+      "examples": [
+        "同口径供给可获得性指标明确高于上期"
+      ],
+      "counterexamples": [
+        "供应商股价下跌不是供给减少"
+      ],
+      "related_channels": [
+        "supplier_risk",
+        "production"
+      ],
+      "typical_event_mappings": [
+        "map_production_update__supply_availability",
+        "map_supplier_action__supply_availability",
+        "map_supply_chain_update__supply_availability",
+        "map_commodity_update__supply_availability",
+        "map_geopolitical_action__supply_availability",
+        "map_disaster_action__supply_availability"
+      ]
+    },
+    {
+      "channel_id": "customer_base",
+      "name": "客户覆盖规模",
+      "definition": "已获取客户数量或有证据支持的可服务客户覆盖扩大",
+      "positive_axis_definition": "已获取客户数量或有证据支持的可服务客户覆盖扩大",
+      "direction_mode": "scalar",
+      "whether_direction_is_applicable": true,
+      "allowed_directions": [
+        "increase",
+        "decrease",
+        "unchanged",
+        "mixed",
+        "unknown"
+      ],
+      "typical_measurements": [
+        "customer_count"
+      ],
+      "measurement_policy": "optional_direct_or_proxy",
+      "examples": [
+        "同口径客户覆盖规模指标明确高于上期"
+      ],
+      "counterexamples": [
+        "产品面向新群体但尚无渠道或需求证据不证明已获客户"
+      ],
+      "related_channels": [
+        "customer_composition",
+        "demand"
+      ],
+      "typical_event_mappings": [
+        "map_customer_action__customer_base",
+        "map_customer_composition_update__customer_base",
+        "map_business_expansion__customer_base"
+      ]
+    },
+    {
+      "channel_id": "customer_risk",
+      "name": "客户经济风险",
+      "definition": "既有客户购买、付款、留存或集中依赖风险更高",
+      "positive_axis_definition": "既有客户购买、付款、留存或集中依赖风险更高",
+      "direction_mode": "ordinal",
+      "whether_direction_is_applicable": true,
+      "allowed_directions": [
+        "increase",
+        "decrease",
+        "unchanged",
+        "mixed",
+        "unknown"
+      ],
+      "typical_measurements": [
+        "customer_concentration"
+      ],
+      "measurement_policy": "optional_direct_or_proxy",
+      "examples": [
+        "同口径客户经济风险指标明确高于上期"
+      ],
+      "counterexamples": [
+        "客户数变多不等于风险变高；集中度是风险代理"
+      ],
+      "related_channels": [
+        "customer_base",
+        "liquidity"
+      ],
+      "typical_event_mappings": [
+        "map_customer_action__customer_risk",
+        "map_customer_risk_update__customer_risk",
+        "map_investigation_action__customer_risk"
+      ]
+    },
+    {
+      "channel_id": "supplier_risk",
+      "name": "供应商经济风险",
+      "definition": "投入供应中断、合规、质量或依赖风险更高",
+      "positive_axis_definition": "投入供应中断、合规、质量或依赖风险更高",
+      "direction_mode": "ordinal",
+      "whether_direction_is_applicable": true,
+      "allowed_directions": [
+        "increase",
+        "decrease",
+        "unchanged",
+        "mixed",
+        "unknown"
+      ],
+      "typical_measurements": [
+        "supplier_concentration"
+      ],
+      "measurement_policy": "optional_direct_or_proxy",
+      "examples": [
+        "同口径供应商经济风险指标明确高于上期"
+      ],
+      "counterexamples": [
+        "供应商扩产不是自动降低风险"
+      ],
+      "related_channels": [
+        "supply_availability",
+        "operational_risk"
+      ],
+      "typical_event_mappings": [
+        "map_supplier_action__supplier_risk",
+        "map_supply_chain_update__supplier_risk",
+        "map_investigation_action__supplier_risk"
+      ]
+    },
+    {
+      "channel_id": "workforce",
+      "name": "员工和人才数量",
+      "definition": "指定职能、技能和用工口径的人数更大",
+      "positive_axis_definition": "指定职能、技能和用工口径的人数更大",
+      "direction_mode": "scalar",
+      "whether_direction_is_applicable": true,
+      "allowed_directions": [
+        "increase",
+        "decrease",
+        "unchanged",
+        "mixed",
+        "unknown"
+      ],
+      "typical_measurements": [
+        "headcount_change"
+      ],
+      "measurement_policy": "optional_direct_or_proxy",
+      "examples": [
+        "同口径员工和人才数量指标明确高于上期"
+      ],
+      "counterexamples": [
+        "成立研究所不证明已经增员"
+      ],
+      "related_channels": [
+        "research_resources",
+        "organizational_structure"
+      ],
+      "typical_event_mappings": [
+        "map_workforce_action__workforce"
+      ]
+    },
+    {
+      "channel_id": "research_resources",
+      "name": "研发资源",
+      "definition": "所声明研发投入、设施或资源数量更大",
+      "positive_axis_definition": "所声明研发投入、设施或资源数量更大",
+      "direction_mode": "scalar",
+      "whether_direction_is_applicable": true,
+      "allowed_directions": [
+        "increase",
+        "decrease",
+        "unchanged",
+        "mixed",
+        "unknown"
+      ],
+      "typical_measurements": [
+        "research_spending"
+      ],
+      "measurement_policy": "optional_direct_or_proxy",
+      "examples": [
+        "同口径研发资源指标明确高于上期"
+      ],
+      "counterexamples": [
+        "研发支出不等于技术成功"
+      ],
+      "related_channels": [
+        "workforce",
+        "technology_capability"
+      ],
+      "typical_event_mappings": [
+        "map_research_action__research_resources"
+      ]
+    },
+    {
+      "channel_id": "technology_capability",
+      "name": "技术能力",
+      "definition": "针对明确性能、成熟度或可行性的技术能力更强",
+      "positive_axis_definition": "针对明确性能、成熟度或可行性的技术能力更强",
+      "direction_mode": "ordinal",
+      "whether_direction_is_applicable": true,
+      "allowed_directions": [
+        "increase",
+        "decrease",
+        "unchanged",
+        "mixed",
+        "unknown"
+      ],
+      "typical_measurements": [
+        "benchmark_performance"
+      ],
+      "measurement_policy": "optional_direct_or_proxy",
+      "examples": [
+        "同口径技术能力指标明确高于上期"
+      ],
+      "counterexamples": [
+        "发布产品或增加研发不能无证据升级技术能力"
+      ],
+      "related_channels": [
+        "research_resources",
+        "product_portfolio"
+      ],
+      "typical_event_mappings": [
+        "map_product_action__technology_capability",
+        "map_technology_update__technology_capability",
+        "map_intellectual_property_action__technology_capability"
+      ]
+    },
+    {
+      "channel_id": "market_access",
+      "name": "市场准入与覆盖",
+      "definition": "合法或运营上可进入的市场范围更广",
+      "positive_axis_definition": "合法或运营上可进入的市场范围更广",
+      "direction_mode": "ordinal",
+      "whether_direction_is_applicable": true,
+      "allowed_directions": [
+        "increase",
+        "decrease",
+        "unchanged",
+        "mixed",
+        "unknown"
+      ],
+      "typical_measurements": [
+        "accessible_markets"
+      ],
+      "measurement_policy": "optional_direct_or_proxy",
+      "examples": [
+        "同口径市场准入与覆盖指标明确高于上期"
+      ],
+      "counterexamples": [
+        "可进入市场不等于已实现销售"
+      ],
+      "related_channels": [
+        "customer_base",
+        "trade_barriers"
+      ],
+      "typical_event_mappings": [
+        "map_business_expansion__market_access",
+        "map_regulatory_action__market_access",
+        "map_trade_action__market_access"
+      ]
+    },
+    {
+      "channel_id": "regulatory_burden",
+      "name": "合规要求负担",
+      "definition": "指定主体所需遵守的义务、限制或合规负担更高",
+      "positive_axis_definition": "指定主体所需遵守的义务、限制或合规负担更高",
+      "direction_mode": "ordinal",
+      "whether_direction_is_applicable": true,
+      "allowed_directions": [
+        "increase",
+        "decrease",
+        "unchanged",
+        "mixed",
+        "unknown"
+      ],
+      "typical_measurements": [
+        "compliance_cost"
+      ],
+      "measurement_policy": "optional_direct_or_proxy",
+      "examples": [
+        "同口径合规要求负担指标明确高于上期"
+      ],
+      "counterexamples": [
+        "获批新产品本身不意味着合规负担减少"
+      ],
+      "related_channels": [
+        "market_access",
+        "legal_risk"
+      ],
+      "typical_event_mappings": [
+        "map_regulatory_action__regulatory_burden"
+      ]
+    },
+    {
+      "channel_id": "legal_risk",
+      "name": "法律风险",
+      "definition": "诉讼、执法或责任暴露的风险更高",
+      "positive_axis_definition": "诉讼、执法或责任暴露的风险更高",
+      "direction_mode": "ordinal",
+      "whether_direction_is_applicable": true,
+      "allowed_directions": [
+        "increase",
+        "decrease",
+        "unchanged",
+        "mixed",
+        "unknown"
+      ],
+      "typical_measurements": [
+        "claim_amount"
+      ],
+      "measurement_policy": "optional_direct_or_proxy",
+      "examples": [
+        "同口径法律风险指标明确高于上期"
+      ],
+      "counterexamples": [
+        "索赔金额不是确定赔偿金额"
+      ],
+      "related_channels": [
+        "regulatory_burden",
+        "operational_risk"
+      ],
+      "typical_event_mappings": [
+        "map_intellectual_property_action__legal_risk",
+        "map_distress_action__legal_risk",
+        "map_legal_action__legal_risk",
+        "map_regulatory_action__legal_risk",
+        "map_controversy_action__legal_risk",
+        "map_investigation_action__legal_risk",
+        "map_remediation_action__legal_risk"
+      ]
+    },
+    {
+      "channel_id": "environmental_impact",
+      "name": "环境影响",
+      "definition": "指定排放、资源消耗或环境负荷指标更高",
+      "positive_axis_definition": "指定排放、资源消耗或环境负荷指标更高",
+      "direction_mode": "scalar",
+      "whether_direction_is_applicable": true,
+      "allowed_directions": [
+        "increase",
+        "decrease",
+        "unchanged",
+        "mixed",
+        "unknown"
+      ],
+      "typical_measurements": [
+        "emissions"
+      ],
+      "measurement_policy": "optional_direct_or_proxy",
+      "examples": [
+        "同口径环境影响指标明确高于上期"
+      ],
+      "counterexamples": [
+        "降低排放不等于提高盈利；不同污染物不可相加"
+      ],
+      "related_channels": [
+        "regulatory_burden",
+        "operational_risk"
+      ],
+      "typical_event_mappings": [
+        "map_controversy_action__environmental_impact",
+        "map_remediation_action__environmental_impact",
+        "map_sustainability_update__environmental_impact"
+      ]
+    },
+    {
+      "channel_id": "operational_risk",
+      "name": "运营中断风险",
+      "definition": "安全、网络、设施或运营连续性风险更高",
+      "positive_axis_definition": "安全、网络、设施或运营连续性风险更高",
+      "direction_mode": "ordinal",
+      "whether_direction_is_applicable": true,
+      "allowed_directions": [
+        "increase",
+        "decrease",
+        "unchanged",
+        "mixed",
+        "unknown"
+      ],
+      "typical_measurements": [
+        "outage_duration"
+      ],
+      "measurement_policy": "optional_direct_or_proxy",
+      "examples": [
+        "同口径运营中断风险指标明确高于上期"
+      ],
+      "counterexamples": [
+        "计划维护不自动代表风险上升"
+      ],
+      "related_channels": [
+        "supplier_risk",
+        "production"
+      ],
+      "typical_event_mappings": [
+        "map_facility_action__operational_risk",
+        "map_product_action__operational_risk",
+        "map_workforce_action__operational_risk",
+        "map_controversy_action__operational_risk",
+        "map_remediation_action__operational_risk",
+        "map_geopolitical_action__operational_risk",
+        "map_disaster_action__operational_risk"
+      ]
+    },
+    {
+      "channel_id": "policy_rate",
+      "name": "政策利率",
+      "definition": "同一政策工具的利率数值更高",
+      "positive_axis_definition": "同一政策工具的利率数值更高",
+      "direction_mode": "scalar",
+      "whether_direction_is_applicable": true,
+      "allowed_directions": [
+        "increase",
+        "decrease",
+        "unchanged",
+        "mixed",
+        "unknown"
+      ],
+      "typical_measurements": [
+        "policy_rate_change"
+      ],
+      "measurement_policy": "optional_direct_or_proxy",
+      "examples": [
+        "同口径政策利率指标明确高于上期"
+      ],
+      "counterexamples": [
+        "货币收紧指引未必表示加息"
+      ],
+      "related_channels": [
+        "monetary_stance",
+        "cost"
+      ],
+      "typical_event_mappings": [
+        "map_policy_communication__policy_rate",
+        "map_rate_action__policy_rate"
+      ]
+    },
+    {
+      "channel_id": "monetary_stance",
+      "name": "货币约束程度",
+      "definition": "相对基准的货币条件或政策立场更紧",
+      "positive_axis_definition": "相对基准的货币条件或政策立场更紧",
+      "direction_mode": "ordinal",
+      "whether_direction_is_applicable": true,
+      "allowed_directions": [
+        "increase",
+        "decrease",
+        "unchanged",
+        "mixed",
+        "unknown"
+      ],
+      "typical_measurements": [
+        "reserve_requirement_change"
+      ],
+      "measurement_policy": "optional_direct_or_proxy",
+      "examples": [
+        "同口径货币约束程度指标明确高于上期"
+      ],
+      "counterexamples": [
+        "加息不能自动确定银行收益方向"
+      ],
+      "related_channels": [
+        "policy_rate",
+        "liquidity"
+      ],
+      "typical_event_mappings": [
+        "map_policy_communication__monetary_stance",
+        "map_rate_action__monetary_stance",
+        "map_balance_sheet_action__monetary_stance",
+        "map_fx_update__monetary_stance"
+      ]
+    },
+    {
+      "channel_id": "fiscal_spending",
+      "name": "财政支出",
+      "definition": "同一预算、执行或计划口径下的公共支出更大",
+      "positive_axis_definition": "同一预算、执行或计划口径下的公共支出更大",
+      "direction_mode": "scalar",
+      "whether_direction_is_applicable": true,
+      "allowed_directions": [
+        "increase",
+        "decrease",
+        "unchanged",
+        "mixed",
+        "unknown"
+      ],
+      "typical_measurements": [
+        "fiscal_spending_change"
+      ],
+      "measurement_policy": "optional_direct_or_proxy",
+      "examples": [
+        "同口径财政支出指标明确高于上期"
+      ],
+      "counterexamples": [
+        "预算批准不等于现金已经支出"
+      ],
+      "related_channels": [
+        "macro_activity",
+        "tax_burden"
+      ],
+      "typical_event_mappings": [
+        "map_fiscal_action__fiscal_spending"
+      ]
+    },
+    {
+      "channel_id": "tax_burden",
+      "name": "税负",
+      "definition": "同一税种与税基口径的法定税率或税款更高",
+      "positive_axis_definition": "同一税种与税基口径的法定税率或税款更高",
+      "direction_mode": "scalar",
+      "whether_direction_is_applicable": true,
+      "allowed_directions": [
+        "increase",
+        "decrease",
+        "unchanged",
+        "mixed",
+        "unknown"
+      ],
+      "typical_measurements": [
+        "tax_rate_change"
+      ],
+      "measurement_policy": "optional_direct_or_proxy",
+      "examples": [
+        "同口径税负指标明确高于上期"
+      ],
+      "counterexamples": [
+        "税收收入增长不直接等于税率提高"
+      ],
+      "related_channels": [
+        "cost",
+        "fiscal_spending"
+      ],
+      "typical_event_mappings": [
+        "map_fiscal_action__tax_burden",
+        "map_tax_action__tax_burden"
+      ]
+    },
+    {
+      "channel_id": "trade_barriers",
+      "name": "跨境贸易限制",
+      "definition": "关税、配额、许可或禁止条件更严",
+      "positive_axis_definition": "关税、配额、许可或禁止条件更严",
+      "direction_mode": "ordinal",
+      "whether_direction_is_applicable": true,
+      "allowed_directions": [
+        "increase",
+        "decrease",
+        "unchanged",
+        "mixed",
+        "unknown"
+      ],
+      "typical_measurements": [
+        "tariff_change"
+      ],
+      "measurement_policy": "optional_direct_or_proxy",
+      "examples": [
+        "同口径跨境贸易限制指标明确高于上期"
+      ],
+      "counterexamples": [
+        "签署合作声明不自动降低实际壁垒"
+      ],
+      "related_channels": [
+        "market_access",
+        "cost"
+      ],
+      "typical_event_mappings": [
+        "map_trade_action__trade_barriers",
+        "map_geopolitical_action__trade_barriers"
+      ]
+    },
+    {
+      "channel_id": "macro_activity",
+      "name": "宏观经济活动",
+      "definition": "明确实际GDP、投资或活动量指标更高",
+      "positive_axis_definition": "明确实际GDP、投资或活动量指标更高",
+      "direction_mode": "scalar",
+      "whether_direction_is_applicable": true,
+      "allowed_directions": [
+        "increase",
+        "decrease",
+        "unchanged",
+        "mixed",
+        "unknown"
+      ],
+      "typical_measurements": [
+        "gdp_growth"
+      ],
+      "measurement_policy": "optional_direct_or_proxy",
+      "examples": [
+        "同口径宏观经济活动指标明确高于上期"
+      ],
+      "counterexamples": [
+        "GDP增长率放缓不等于GDP水平下降"
+      ],
+      "related_channels": [
+        "employment",
+        "demand"
+      ],
+      "typical_event_mappings": [
+        "map_macro_release__macro_activity"
+      ]
+    },
+    {
+      "channel_id": "inflation",
+      "name": "通胀速度",
+      "definition": "同一价格指数的通胀率更高",
+      "positive_axis_definition": "同一价格指数的通胀率更高",
+      "direction_mode": "scalar",
+      "whether_direction_is_applicable": true,
+      "allowed_directions": [
+        "increase",
+        "decrease",
+        "unchanged",
+        "mixed",
+        "unknown"
+      ],
+      "typical_measurements": [
+        "inflation_rate_change"
+      ],
+      "measurement_policy": "optional_direct_or_proxy",
+      "examples": [
+        "同口径通胀速度指标明确高于上期"
+      ],
+      "counterexamples": [
+        "通胀下降仍可能伴随价格水平上涨"
+      ],
+      "related_channels": [
+        "commodity_pricing",
+        "policy_rate"
+      ],
+      "typical_event_mappings": [
+        "map_macro_release__inflation"
+      ]
+    },
+    {
+      "channel_id": "employment",
+      "name": "宏观就业",
+      "definition": "就业人数或就业率更高；失业率需显式反向换轴",
+      "positive_axis_definition": "就业人数或就业率更高；失业率需显式反向换轴",
+      "direction_mode": "scalar",
+      "whether_direction_is_applicable": true,
+      "allowed_directions": [
+        "increase",
+        "decrease",
+        "unchanged",
+        "mixed",
+        "unknown"
+      ],
+      "typical_measurements": [
+        "employment_change"
+      ],
+      "measurement_policy": "optional_direct_or_proxy",
+      "examples": [
+        "同口径宏观就业指标明确高于上期"
+      ],
+      "counterexamples": [
+        "失业率上升不能标就业increase"
+      ],
+      "related_channels": [
+        "workforce",
+        "macro_activity"
+      ],
+      "typical_event_mappings": [
+        "map_macro_release__employment"
+      ]
+    },
+    {
+      "channel_id": "fx_rate",
+      "name": "汇率报价",
+      "definition": "指定基础货币和报价货币的一单位基础货币报价更高",
+      "positive_axis_definition": "指定基础货币和报价货币的一单位基础货币报价更高",
+      "direction_mode": "scalar",
+      "whether_direction_is_applicable": true,
+      "allowed_directions": [
+        "increase",
+        "decrease",
+        "unchanged",
+        "mixed",
+        "unknown"
+      ],
+      "typical_measurements": [
+        "fx_quote_change"
+      ],
+      "measurement_policy": "optional_direct_or_proxy",
+      "examples": [
+        "同口径汇率报价指标明确高于上期"
+      ],
+      "counterexamples": [
+        "未声明货币对不得描述本币升贬值"
+      ],
+      "related_channels": [
+        "cost",
+        "pricing"
+      ],
+      "typical_event_mappings": [
+        "map_fx_update__fx_rate"
+      ]
+    },
+    {
+      "channel_id": "commodity_pricing",
+      "name": "大宗商品价格",
+      "definition": "同一品种、等级、交割、币种及现货或期货基准价格更高",
+      "positive_axis_definition": "同一品种、等级、交割、币种及现货或期货基准价格更高",
+      "direction_mode": "scalar",
+      "whether_direction_is_applicable": true,
+      "allowed_directions": [
+        "increase",
+        "decrease",
+        "unchanged",
+        "mixed",
+        "unknown"
+      ],
+      "typical_measurements": [
+        "commodity_price_change"
+      ],
+      "measurement_policy": "optional_direct_or_proxy",
+      "examples": [
+        "同口径大宗商品价格指标明确高于上期"
+      ],
+      "counterexamples": [
+        "期货换月价差不能当作经济价格变化"
+      ],
+      "related_channels": [
+        "cost",
+        "pricing"
+      ],
+      "typical_event_mappings": [
+        "map_commodity_update__commodity_pricing"
+      ]
+    },
+    {
+      "channel_id": "market_liquidity",
+      "name": "市场交易流动性",
+      "definition": "按明确深度、成交便利度等口径的交易流动性更好",
+      "positive_axis_definition": "按明确深度、成交便利度等口径的交易流动性更好",
+      "direction_mode": "ordinal",
+      "whether_direction_is_applicable": true,
+      "allowed_directions": [
+        "increase",
+        "decrease",
+        "unchanged",
+        "mixed",
+        "unknown"
+      ],
+      "typical_measurements": [
+        "market_depth"
+      ],
+      "measurement_policy": "optional_direct_or_proxy",
+      "examples": [
+        "同口径市场交易流动性指标明确高于上期"
+      ],
+      "counterexamples": [
+        "价差升高不是流动性increase"
+      ],
+      "related_channels": [
+        "market_volatility",
+        "market_structure"
+      ],
+      "typical_event_mappings": [
+        "map_market_condition_update__market_liquidity"
+      ]
+    },
+    {
+      "channel_id": "market_volatility",
+      "name": "市场波动",
+      "definition": "同一资产、窗口及估计方法的波动幅度更高",
+      "positive_axis_definition": "同一资产、窗口及估计方法的波动幅度更高",
+      "direction_mode": "scalar",
+      "whether_direction_is_applicable": true,
+      "allowed_directions": [
+        "increase",
+        "decrease",
+        "unchanged",
+        "mixed",
+        "unknown"
+      ],
+      "typical_measurements": [
+        "volatility_change"
+      ],
+      "measurement_policy": "optional_direct_or_proxy",
+      "examples": [
+        "同口径市场波动指标明确高于上期"
+      ],
+      "counterexamples": [
+        "单次上涨不是波动率增加"
+      ],
+      "related_channels": [
+        "market_liquidity",
+        "narrative_intensity"
+      ],
+      "typical_event_mappings": [
+        "map_market_condition_update__market_volatility"
+      ]
+    },
+    {
+      "channel_id": "narrative_sentiment",
+      "name": "叙事语气",
+      "definition": "对指定经济主体或主题的语气更乐观、更有利；不表示证券收益方向",
+      "positive_axis_definition": "对指定经济主体或主题的语气更乐观、更有利；不表示证券收益方向",
+      "direction_mode": "ordinal",
+      "whether_direction_is_applicable": true,
+      "allowed_directions": [
+        "increase",
+        "decrease",
+        "unchanged",
+        "mixed",
+        "unknown"
+      ],
+      "typical_measurements": [
+        "sentiment_score"
+      ],
+      "measurement_policy": "optional_direct_or_proxy",
+      "examples": [
+        "同口径叙事语气指标明确高于上期"
+      ],
+      "counterexamples": [
+        "报道数量增加不代表语气更乐观；正式评级另存动作"
+      ],
+      "related_channels": [
+        "narrative_intensity"
+      ],
+      "typical_event_mappings": [
+        "map_narrative_update__narrative_sentiment",
+        "map_research_publication__narrative_sentiment"
+      ]
+    },
+    {
+      "channel_id": "research_rating",
+      "name": "正式研究评级",
+      "definition": "同一机构、评级体系和覆盖对象下正式研究评价更有利；表示发布者意见而非本系统收益判断",
+      "positive_axis_definition": "同一机构、评级体系和覆盖对象下正式研究评价更有利；表示发布者意见而非本系统收益判断",
+      "direction_mode": "ordinal",
+      "whether_direction_is_applicable": true,
+      "allowed_directions": [
+        "increase",
+        "decrease",
+        "unchanged",
+        "mixed",
+        "unknown"
+      ],
+      "typical_measurements": [
+        "research_rating_score"
+      ],
+      "measurement_policy": "optional_direct_or_proxy",
+      "examples": [
+        "同口径正式研究评级指标明确高于上期"
+      ],
+      "counterexamples": [
+        "评级初次覆盖无前值时unknown；语气更乐观不等于评级上调"
+      ],
+      "related_channels": [
+        "narrative_sentiment",
+        "valuation"
+      ],
+      "typical_event_mappings": [
+        "map_analyst_rating_action__research_rating"
+      ]
+    },
+    {
+      "channel_id": "valuation",
+      "name": "估值评估",
+      "definition": "同一证券或经济资产、币种、模型和期限下的目标估值或估值倍数更高",
+      "positive_axis_definition": "同一证券或经济资产、币种、模型和期限下的目标估值或估值倍数更高",
+      "direction_mode": "scalar",
+      "whether_direction_is_applicable": true,
+      "allowed_directions": [
+        "increase",
+        "decrease",
+        "unchanged",
+        "mixed",
+        "unknown"
+      ],
+      "typical_measurements": [
+        "target_price_change"
+      ],
+      "measurement_policy": "optional_direct_or_proxy",
+      "examples": [
+        "同口径估值评估指标明确高于上期"
+      ],
+      "counterexamples": [
+        "分析师目标价不等于企业产品售价或已实现证券回报"
+      ],
+      "related_channels": [
+        "research_rating",
+        "pricing"
+      ],
+      "typical_event_mappings": [
+        "map_analyst_estimate_action__valuation"
+      ]
+    },
+    {
+      "channel_id": "credit_risk",
+      "name": "信用风险",
+      "definition": "明确债务主体或债项的违约或信用损失风险更高",
+      "positive_axis_definition": "明确债务主体或债项的违约或信用损失风险更高",
+      "direction_mode": "ordinal",
+      "whether_direction_is_applicable": true,
+      "allowed_directions": [
+        "increase",
+        "decrease",
+        "unchanged",
+        "mixed",
+        "unknown"
+      ],
+      "typical_measurements": [
+        "credit_spread"
+      ],
+      "measurement_policy": "optional_direct_or_proxy",
+      "examples": [
+        "同口径信用风险指标明确高于上期"
+      ],
+      "counterexamples": [
+        "评级调升需按评级刻度反向映射风险；ST标记本身为类别状态"
+      ],
+      "related_channels": [
+        "legal_risk",
+        "liquidity"
+      ],
+      "typical_event_mappings": [
+        "map_credit_rating_action__credit_risk"
+      ]
+    },
+    {
+      "channel_id": "governance_risk",
+      "name": "治理风险",
+      "definition": "有证据的治理失效、控制缺陷或诚信风险更高",
+      "positive_axis_definition": "有证据的治理失效、控制缺陷或诚信风险更高",
+      "direction_mode": "ordinal",
+      "whether_direction_is_applicable": true,
+      "allowed_directions": [
+        "increase",
+        "decrease",
+        "unchanged",
+        "mixed",
+        "unknown"
+      ],
+      "typical_measurements": [
+        "governance_risk_score"
+      ],
+      "measurement_policy": "optional_direct_or_proxy",
+      "examples": [
+        "同口径治理风险指标明确高于上期"
+      ],
+      "counterexamples": [
+        "治理成员更替不自动提高治理风险"
+      ],
+      "related_channels": [
+        "governance_structure",
+        "legal_risk"
+      ],
+      "typical_event_mappings": [
+        "map_controversy_action__governance_risk"
+      ]
+    },
+    {
+      "channel_id": "narrative_intensity",
+      "name": "叙事关注度",
+      "definition": "指定主题的有去重和覆盖说明的讨论或关注强度更高",
+      "positive_axis_definition": "指定主题的有去重和覆盖说明的讨论或关注强度更高",
+      "direction_mode": "scalar",
+      "whether_direction_is_applicable": true,
+      "allowed_directions": [
+        "increase",
+        "decrease",
+        "unchanged",
+        "mixed",
+        "unknown"
+      ],
+      "typical_measurements": [
+        "mention_count"
+      ],
+      "measurement_policy": "optional_direct_or_proxy",
+      "examples": [
+        "同口径叙事关注度指标明确高于上期"
+      ],
+      "counterexamples": [
+        "新闻语气不代表实际事件数量或价格预测"
+      ],
+      "related_channels": [
+        "demand",
+        "market_volatility"
+      ],
+      "typical_event_mappings": [
+        "map_narrative_update__narrative_intensity"
+      ]
+    },
+    {
+      "channel_id": "governance_structure",
+      "name": "治理结构",
+      "definition": "治理结构的类别、构成、组织安排或状态发生变化",
+      "positive_axis_definition": null,
+      "direction_mode": "structural",
+      "whether_direction_is_applicable": false,
+      "allowed_directions": [
+        "not_applicable"
+      ],
+      "typical_measurements": [
+        "board_member_count"
+      ],
+      "measurement_policy": "optional_explanatory",
+      "examples": [
+        "治理结构发生明确结构变更"
+      ],
+      "counterexamples": [
+        "CEO更替不能标治理increase"
+      ],
+      "related_channels": [
+        "organizational_structure",
+        "legal_risk"
+      ],
+      "typical_event_mappings": [
+        "map_management_action__governance_structure",
+        "map_governance_action__governance_structure"
+      ]
+    },
+    {
+      "channel_id": "organizational_structure",
+      "name": "组织结构",
+      "definition": "组织结构的类别、构成、组织安排或状态发生变化",
+      "positive_axis_definition": null,
+      "direction_mode": "structural",
+      "whether_direction_is_applicable": false,
+      "allowed_directions": [
+        "not_applicable"
+      ],
+      "typical_measurements": [
+        "new_brand_count"
+      ],
+      "measurement_policy": "optional_explanatory",
+      "examples": [
+        "组织结构发生明确结构变更"
+      ],
+      "counterexamples": [
+        "新增两个品牌不能代表组织质量或方向"
+      ],
+      "related_channels": [
+        "governance_structure",
+        "workforce"
+      ],
+      "typical_event_mappings": [
+        "map_organization_action__organizational_structure",
+        "map_ma_action__organizational_structure",
+        "map_industry_update__organizational_structure"
+      ]
+    },
+    {
+      "channel_id": "customer_composition",
+      "name": "客户构成",
+      "definition": "客户构成的类别、构成、组织安排或状态发生变化",
+      "positive_axis_definition": null,
+      "direction_mode": "structural",
+      "whether_direction_is_applicable": false,
+      "allowed_directions": [
+        "not_applicable"
+      ],
+      "typical_measurements": [
+        "segment_share"
+      ],
+      "measurement_policy": "optional_explanatory",
+      "examples": [
+        "客户构成发生明确结构变更"
+      ],
+      "counterexamples": [
+        "B2B转D2C不是客户数量自动增加"
+      ],
+      "related_channels": [
+        "customer_base",
+        "business_model"
+      ],
+      "typical_event_mappings": [
+        "map_customer_composition_update__customer_composition"
+      ]
+    },
+    {
+      "channel_id": "business_model",
+      "name": "商业模式",
+      "definition": "商业模式的类别、构成、组织安排或状态发生变化",
+      "positive_axis_definition": null,
+      "direction_mode": "structural",
+      "whether_direction_is_applicable": false,
+      "allowed_directions": [
+        "not_applicable"
+      ],
+      "typical_measurements": [
+        "subscription_share"
+      ],
+      "measurement_policy": "optional_explanatory",
+      "examples": [
+        "商业模式发生明确结构变更"
+      ],
+      "counterexamples": [
+        "转订阅制不自动等于收入提高"
+      ],
+      "related_channels": [
+        "customer_composition",
+        "pricing"
+      ],
+      "typical_event_mappings": [
+        "map_customer_composition_update__business_model"
+      ]
+    },
+    {
+      "channel_id": "product_portfolio",
+      "name": "产品组合",
+      "definition": "产品组合的类别、构成、组织安排或状态发生变化",
+      "positive_axis_definition": null,
+      "direction_mode": "structural",
+      "whether_direction_is_applicable": false,
+      "allowed_directions": [
+        "not_applicable"
+      ],
+      "typical_measurements": [
+        "product_count"
+      ],
+      "measurement_policy": "optional_explanatory",
+      "examples": [
+        "产品组合发生明确结构变更"
+      ],
+      "counterexamples": [
+        "发布新产品不自动等于技术性能提高"
+      ],
+      "related_channels": [
+        "technology_capability",
+        "customer_base"
+      ],
+      "typical_event_mappings": [
+        "map_product_action__product_portfolio"
+      ]
+    },
+    {
+      "channel_id": "strategic_relationship",
+      "name": "战略合作状态",
+      "definition": "战略合作状态的类别、构成、组织安排或状态发生变化",
+      "positive_axis_definition": null,
+      "direction_mode": "structural",
+      "whether_direction_is_applicable": false,
+      "allowed_directions": [
+        "not_applicable"
+      ],
+      "typical_measurements": [
+        "partner_count"
+      ],
+      "measurement_policy": "optional_explanatory",
+      "examples": [
+        "战略合作状态发生明确结构变更"
+      ],
+      "counterexamples": [
+        "合作签约不等于供应已发生"
+      ],
+      "related_channels": [
+        "supplier_risk",
+        "organizational_structure"
+      ],
+      "typical_event_mappings": [
+        "map_supplier_action__strategic_relationship",
+        "map_intellectual_property_action__strategic_relationship",
+        "map_ma_action__strategic_relationship",
+        "map_partnership_action__strategic_relationship",
+        "map_investigation_action__strategic_relationship"
+      ]
+    },
+    {
+      "channel_id": "market_structure",
+      "name": "市场制度和证券状态",
+      "definition": "市场制度和证券状态的类别、构成、组织安排或状态发生变化",
+      "positive_axis_definition": null,
+      "direction_mode": "structural",
+      "whether_direction_is_applicable": false,
+      "allowed_directions": [
+        "not_applicable"
+      ],
+      "typical_measurements": [
+        "lot_size"
+      ],
+      "measurement_policy": "optional_explanatory",
+      "examples": [
+        "市场制度和证券状态发生明确结构变更"
+      ],
+      "counterexamples": [
+        "停牌、上市、指数调整不预设收益方向"
+      ],
+      "related_channels": [
+        "market_liquidity",
+        "equity_share_count"
+      ],
+      "typical_event_mappings": [
+        "map_market_status_action__market_structure"
+      ]
+    }
+  ],
+  "scope_rules": {
+    "new_channel": "只有不同经济轴且可跨实体复用时新增",
+    "scope_split": "对象、指标、时间或正式披露口径不同且下游需要分开解释时拆effect，仍共用channel_id",
+    "mixed": "重要相反内部发展优先mixed，包括总体稳定或微增；组件保留scope和证据",
+    "aggregate": "总体稳定或微增单独保留measurement，不覆盖mixed；仅无重要相反发展时unchanged；禁止总体和子项重复求和"
+  }
+}

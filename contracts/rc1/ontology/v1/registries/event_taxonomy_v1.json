@@ -1,0 +1,1612 @@
+{
+  "registry_namespace": "finlm.ontology",
+  "registry_id": "event_taxonomy",
+  "registry_version": "1.0.0-rc1",
+  "entries": [
+    {
+      "event_family": "financial_performance",
+      "event_type": "performance_report",
+      "definition": "财务经营指标披露",
+      "subtypes": [
+        {
+          "event_subtype": "periodic_results",
+          "name": "periodic results",
+          "definition": "财务经营指标披露：periodic results",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "earnings_guidance",
+          "name": "earnings guidance",
+          "definition": "财务经营指标披露：earnings guidance",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "results_restatement",
+          "name": "results restatement",
+          "definition": "财务经营指标披露：results restatement",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        }
+      ],
+      "scope_policy": "企业/业务单元/产品/地区/行业/时间作为scope，不创建同义类型",
+      "lifecycle_policy": "指导、公告、决定、实施、修订和撤销保留在lifecycle，不自动生成新子类"
+    },
+    {
+      "event_family": "financial_performance",
+      "event_type": "revenue_update",
+      "definition": "收入和销售指标更新",
+      "subtypes": [
+        {
+          "event_subtype": "revenue_measurement",
+          "name": "revenue measurement",
+          "definition": "收入和销售指标更新：revenue measurement",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "sales_measurement",
+          "name": "sales measurement",
+          "definition": "收入和销售指标更新：sales measurement",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        }
+      ],
+      "scope_policy": "企业/业务单元/产品/地区/行业/时间作为scope，不创建同义类型",
+      "lifecycle_policy": "指导、公告、决定、实施、修订和撤销保留在lifecycle，不自动生成新子类"
+    },
+    {
+      "event_family": "financial_performance",
+      "event_type": "profit_update",
+      "definition": "利润和利润率更新",
+      "subtypes": [
+        {
+          "event_subtype": "profit_measurement",
+          "name": "profit measurement",
+          "definition": "利润和利润率更新：profit measurement",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "margin_measurement",
+          "name": "margin measurement",
+          "definition": "利润和利润率更新：margin measurement",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "impairment",
+          "name": "impairment",
+          "definition": "利润和利润率更新：impairment",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        }
+      ],
+      "scope_policy": "企业/业务单元/产品/地区/行业/时间作为scope，不创建同义类型",
+      "lifecycle_policy": "指导、公告、决定、实施、修订和撤销保留在lifecycle，不自动生成新子类"
+    },
+    {
+      "event_family": "financial_performance",
+      "event_type": "cash_update",
+      "definition": "现金流与营运资金更新",
+      "subtypes": [
+        {
+          "event_subtype": "cash_flow_measurement",
+          "name": "cash flow measurement",
+          "definition": "现金流与营运资金更新：cash flow measurement",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "working_capital_update",
+          "name": "working capital update",
+          "definition": "现金流与营运资金更新：working capital update",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        }
+      ],
+      "scope_policy": "企业/业务单元/产品/地区/行业/时间作为scope，不创建同义类型",
+      "lifecycle_policy": "指导、公告、决定、实施、修订和撤销保留在lifecycle，不自动生成新子类"
+    },
+    {
+      "event_family": "operations",
+      "event_type": "demand_update",
+      "definition": "订单与需求信息",
+      "subtypes": [
+        {
+          "event_subtype": "order_measurement",
+          "name": "order measurement",
+          "definition": "订单与需求信息：order measurement",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "order_contract",
+          "name": "order contract",
+          "definition": "订单与需求信息：order contract",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "demand_guidance",
+          "name": "demand guidance",
+          "definition": "订单与需求信息：demand guidance",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        }
+      ],
+      "scope_policy": "企业/业务单元/产品/地区/行业/时间作为scope，不创建同义类型",
+      "lifecycle_policy": "指导、公告、决定、实施、修订和撤销保留在lifecycle，不自动生成新子类"
+    },
+    {
+      "event_family": "operations",
+      "event_type": "production_update",
+      "definition": "产出量与生产计划",
+      "subtypes": [
+        {
+          "event_subtype": "production_measurement",
+          "name": "production measurement",
+          "definition": "产出量与生产计划：production measurement",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "production_plan",
+          "name": "production plan",
+          "definition": "产出量与生产计划：production plan",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        }
+      ],
+      "scope_policy": "企业/业务单元/产品/地区/行业/时间作为scope，不创建同义类型",
+      "lifecycle_policy": "指导、公告、决定、实施、修订和撤销保留在lifecycle，不自动生成新子类"
+    },
+    {
+      "event_family": "operations",
+      "event_type": "capacity_update",
+      "definition": "能力变化或能力指引",
+      "subtypes": [
+        {
+          "event_subtype": "capacity_measurement",
+          "name": "capacity measurement",
+          "definition": "能力变化或能力指引：capacity measurement",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "capacity_plan",
+          "name": "capacity plan",
+          "definition": "能力变化或能力指引：capacity plan",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "capacity_guidance",
+          "name": "capacity guidance",
+          "definition": "能力变化或能力指引：capacity guidance",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        }
+      ],
+      "scope_policy": "企业/业务单元/产品/地区/行业/时间作为scope，不创建同义类型",
+      "lifecycle_policy": "指导、公告、决定、实施、修订和撤销保留在lifecycle，不自动生成新子类"
+    },
+    {
+      "event_family": "operations",
+      "event_type": "facility_action",
+      "definition": "设施运行行为",
+      "subtypes": [
+        {
+          "event_subtype": "factory_opening",
+          "name": "factory opening",
+          "definition": "设施运行行为：factory opening",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "factory_closure",
+          "name": "factory closure",
+          "definition": "设施运行行为：factory closure",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "facility_suspension",
+          "name": "facility suspension",
+          "definition": "设施运行行为：facility suspension",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "facility_restart",
+          "name": "facility restart",
+          "definition": "设施运行行为：facility restart",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        }
+      ],
+      "scope_policy": "企业/业务单元/产品/地区/行业/时间作为scope，不创建同义类型",
+      "lifecycle_policy": "指导、公告、决定、实施、修订和撤销保留在lifecycle，不自动生成新子类"
+    },
+    {
+      "event_family": "operations",
+      "event_type": "inventory_update",
+      "definition": "存货信息",
+      "subtypes": [
+        {
+          "event_subtype": "inventory_measurement",
+          "name": "inventory measurement",
+          "definition": "存货信息：inventory measurement",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "inventory_writeoff",
+          "name": "inventory writeoff",
+          "definition": "存货信息：inventory writeoff",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        }
+      ],
+      "scope_policy": "企业/业务单元/产品/地区/行业/时间作为scope，不创建同义类型",
+      "lifecycle_policy": "指导、公告、决定、实施、修订和撤销保留在lifecycle，不自动生成新子类"
+    },
+    {
+      "event_family": "operations",
+      "event_type": "price_update",
+      "definition": "企业报价或定价安排",
+      "subtypes": [
+        {
+          "event_subtype": "price_measurement",
+          "name": "price measurement",
+          "definition": "企业报价或定价安排：price measurement",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "pricing_review",
+          "name": "pricing review",
+          "definition": "企业报价或定价安排：pricing review",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "price_contract",
+          "name": "price contract",
+          "definition": "企业报价或定价安排：price contract",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        }
+      ],
+      "scope_policy": "企业/业务单元/产品/地区/行业/时间作为scope，不创建同义类型",
+      "lifecycle_policy": "指导、公告、决定、实施、修订和撤销保留在lifecycle，不自动生成新子类"
+    },
+    {
+      "event_family": "operations",
+      "event_type": "cost_update",
+      "definition": "成本变动或安排",
+      "subtypes": [
+        {
+          "event_subtype": "cost_measurement",
+          "name": "cost measurement",
+          "definition": "成本变动或安排：cost measurement",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "cost_guidance",
+          "name": "cost guidance",
+          "definition": "成本变动或安排：cost guidance",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        }
+      ],
+      "scope_policy": "企业/业务单元/产品/地区/行业/时间作为scope，不创建同义类型",
+      "lifecycle_policy": "指导、公告、决定、实施、修订和撤销保留在lifecycle，不自动生成新子类"
+    },
+    {
+      "event_family": "operations",
+      "event_type": "utilization_update",
+      "definition": "能力利用状态",
+      "subtypes": [
+        {
+          "event_subtype": "utilization_measurement",
+          "name": "utilization measurement",
+          "definition": "能力利用状态：utilization measurement",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        }
+      ],
+      "scope_policy": "企业/业务单元/产品/地区/行业/时间作为scope，不创建同义类型",
+      "lifecycle_policy": "指导、公告、决定、实施、修订和撤销保留在lifecycle，不自动生成新子类"
+    },
+    {
+      "event_family": "commercial",
+      "event_type": "customer_action",
+      "definition": "客户获取或终止关系",
+      "subtypes": [
+        {
+          "event_subtype": "customer_acquisition",
+          "name": "customer acquisition",
+          "definition": "客户获取或终止关系：customer acquisition",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "customer_loss",
+          "name": "customer loss",
+          "definition": "客户获取或终止关系：customer loss",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "customer_contract",
+          "name": "customer contract",
+          "definition": "客户获取或终止关系：customer contract",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        }
+      ],
+      "scope_policy": "企业/业务单元/产品/地区/行业/时间作为scope，不创建同义类型",
+      "lifecycle_policy": "指导、公告、决定、实施、修订和撤销保留在lifecycle，不自动生成新子类"
+    },
+    {
+      "event_family": "commercial",
+      "event_type": "customer_composition_update",
+      "definition": "客户群构成改变",
+      "subtypes": [
+        {
+          "event_subtype": "customer_segment_entry",
+          "name": "customer segment entry",
+          "definition": "客户群构成改变：customer segment entry",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "channel_model_transition",
+          "name": "channel model transition",
+          "definition": "客户群构成改变：channel model transition",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        }
+      ],
+      "scope_policy": "企业/业务单元/产品/地区/行业/时间作为scope，不创建同义类型",
+      "lifecycle_policy": "指导、公告、决定、实施、修订和撤销保留在lifecycle，不自动生成新子类"
+    },
+    {
+      "event_family": "commercial",
+      "event_type": "customer_risk_update",
+      "definition": "客户付款留存或集中风险",
+      "subtypes": [
+        {
+          "event_subtype": "payment_deterioration",
+          "name": "payment deterioration",
+          "definition": "客户付款留存或集中风险：payment deterioration",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "concentration_update",
+          "name": "concentration update",
+          "definition": "客户付款留存或集中风险：concentration update",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "purchase_review",
+          "name": "purchase review",
+          "definition": "客户付款留存或集中风险：purchase review",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        }
+      ],
+      "scope_policy": "企业/业务单元/产品/地区/行业/时间作为scope，不创建同义类型",
+      "lifecycle_policy": "指导、公告、决定、实施、修订和撤销保留在lifecycle，不自动生成新子类"
+    },
+    {
+      "event_family": "commercial",
+      "event_type": "supplier_action",
+      "definition": "供应安排改变",
+      "subtypes": [
+        {
+          "event_subtype": "supplier_onboarding",
+          "name": "supplier onboarding",
+          "definition": "供应安排改变：supplier onboarding",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "supplier_termination",
+          "name": "supplier termination",
+          "definition": "供应安排改变：supplier termination",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "supply_contract",
+          "name": "supply contract",
+          "definition": "供应安排改变：supply contract",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        }
+      ],
+      "scope_policy": "企业/业务单元/产品/地区/行业/时间作为scope，不创建同义类型",
+      "lifecycle_policy": "指导、公告、决定、实施、修订和撤销保留在lifecycle，不自动生成新子类"
+    },
+    {
+      "event_family": "commercial",
+      "event_type": "supply_chain_update",
+      "definition": "供应物流状态",
+      "subtypes": [
+        {
+          "event_subtype": "supply_disruption",
+          "name": "supply disruption",
+          "definition": "供应物流状态：supply disruption",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "logistics_disruption",
+          "name": "logistics disruption",
+          "definition": "供应物流状态：logistics disruption",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "supply_restoration",
+          "name": "supply restoration",
+          "definition": "供应物流状态：supply restoration",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        }
+      ],
+      "scope_policy": "企业/业务单元/产品/地区/行业/时间作为scope，不创建同义类型",
+      "lifecycle_policy": "指导、公告、决定、实施、修订和撤销保留在lifecycle，不自动生成新子类"
+    },
+    {
+      "event_family": "commercial",
+      "event_type": "business_expansion",
+      "definition": "市场渠道拓展",
+      "subtypes": [
+        {
+          "event_subtype": "market_entry",
+          "name": "market entry",
+          "definition": "市场渠道拓展：market entry",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "distribution_channel_launch",
+          "name": "distribution channel launch",
+          "definition": "市场渠道拓展：distribution channel launch",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "market_exit",
+          "name": "market exit",
+          "definition": "市场渠道拓展：market exit",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        }
+      ],
+      "scope_policy": "企业/业务单元/产品/地区/行业/时间作为scope，不创建同义类型",
+      "lifecycle_policy": "指导、公告、决定、实施、修订和撤销保留在lifecycle，不自动生成新子类"
+    },
+    {
+      "event_family": "innovation",
+      "event_type": "product_action",
+      "definition": "产品组合行为",
+      "subtypes": [
+        {
+          "event_subtype": "product_launch",
+          "name": "product launch",
+          "definition": "产品组合行为：product launch",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "product_discontinuation",
+          "name": "product discontinuation",
+          "definition": "产品组合行为：product discontinuation",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "product_recall",
+          "name": "product recall",
+          "definition": "产品组合行为：product recall",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        }
+      ],
+      "scope_policy": "企业/业务单元/产品/地区/行业/时间作为scope，不创建同义类型",
+      "lifecycle_policy": "指导、公告、决定、实施、修订和撤销保留在lifecycle，不自动生成新子类"
+    },
+    {
+      "event_family": "innovation",
+      "event_type": "technology_update",
+      "definition": "技术性能或成熟度变化",
+      "subtypes": [
+        {
+          "event_subtype": "performance_demonstration",
+          "name": "performance demonstration",
+          "definition": "技术性能或成熟度变化：performance demonstration",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "technology_milestone",
+          "name": "technology milestone",
+          "definition": "技术性能或成熟度变化：technology milestone",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "technology_failure",
+          "name": "technology failure",
+          "definition": "技术性能或成熟度变化：technology failure",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        }
+      ],
+      "scope_policy": "企业/业务单元/产品/地区/行业/时间作为scope，不创建同义类型",
+      "lifecycle_policy": "指导、公告、决定、实施、修订和撤销保留在lifecycle，不自动生成新子类"
+    },
+    {
+      "event_family": "innovation",
+      "event_type": "research_action",
+      "definition": "研发设施或项目行为",
+      "subtypes": [
+        {
+          "event_subtype": "research_facility_creation",
+          "name": "research facility creation",
+          "definition": "研发设施或项目行为：research facility creation",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "research_program",
+          "name": "research program",
+          "definition": "研发设施或项目行为：research program",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "research_spending_update",
+          "name": "research spending update",
+          "definition": "研发设施或项目行为：research spending update",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        }
+      ],
+      "scope_policy": "企业/业务单元/产品/地区/行业/时间作为scope，不创建同义类型",
+      "lifecycle_policy": "指导、公告、决定、实施、修订和撤销保留在lifecycle，不自动生成新子类"
+    },
+    {
+      "event_family": "innovation",
+      "event_type": "intellectual_property_action",
+      "definition": "知识产权安排",
+      "subtypes": [
+        {
+          "event_subtype": "patent_grant",
+          "name": "patent grant",
+          "definition": "知识产权安排：patent grant",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "license_agreement",
+          "name": "license agreement",
+          "definition": "知识产权安排：license agreement",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "license_termination",
+          "name": "license termination",
+          "definition": "知识产权安排：license termination",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        }
+      ],
+      "scope_policy": "企业/业务单元/产品/地区/行业/时间作为scope，不创建同义类型",
+      "lifecycle_policy": "指导、公告、决定、实施、修订和撤销保留在lifecycle，不自动生成新子类"
+    },
+    {
+      "event_family": "people_organization",
+      "event_type": "workforce_action",
+      "definition": "人员聘用离职或数量变化",
+      "subtypes": [
+        {
+          "event_subtype": "hiring",
+          "name": "hiring",
+          "definition": "人员聘用离职或数量变化：hiring",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "layoffs",
+          "name": "layoffs",
+          "definition": "人员聘用离职或数量变化：layoffs",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "headcount_measurement",
+          "name": "headcount measurement",
+          "definition": "人员聘用离职或数量变化：headcount measurement",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "labour_dispute",
+          "name": "labour dispute",
+          "definition": "人员聘用离职或数量变化：labour dispute",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        }
+      ],
+      "scope_policy": "企业/业务单元/产品/地区/行业/时间作为scope，不创建同义类型",
+      "lifecycle_policy": "指导、公告、决定、实施、修订和撤销保留在lifecycle，不自动生成新子类"
+    },
+    {
+      "event_family": "people_organization",
+      "event_type": "organization_action",
+      "definition": "组织单元创建重组",
+      "subtypes": [
+        {
+          "event_subtype": "brand_creation",
+          "name": "brand creation",
+          "definition": "组织单元创建重组：brand creation",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "unit_creation",
+          "name": "unit creation",
+          "definition": "组织单元创建重组：unit creation",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "unit_reorganization",
+          "name": "unit reorganization",
+          "definition": "组织单元创建重组：unit reorganization",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "unit_dissolution",
+          "name": "unit dissolution",
+          "definition": "组织单元创建重组：unit dissolution",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        }
+      ],
+      "scope_policy": "企业/业务单元/产品/地区/行业/时间作为scope，不创建同义类型",
+      "lifecycle_policy": "指导、公告、决定、实施、修订和撤销保留在lifecycle，不自动生成新子类"
+    },
+    {
+      "event_family": "people_organization",
+      "event_type": "management_action",
+      "definition": "管理职位人员更替",
+      "subtypes": [
+        {
+          "event_subtype": "executive_appointment",
+          "name": "executive appointment",
+          "definition": "管理职位人员更替：executive appointment",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "executive_departure",
+          "name": "executive departure",
+          "definition": "管理职位人员更替：executive departure",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "executive_replacement",
+          "name": "executive replacement",
+          "definition": "管理职位人员更替：executive replacement",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        }
+      ],
+      "scope_policy": "企业/业务单元/产品/地区/行业/时间作为scope，不创建同义类型",
+      "lifecycle_policy": "指导、公告、决定、实施、修订和撤销保留在lifecycle，不自动生成新子类"
+    },
+    {
+      "event_family": "people_organization",
+      "event_type": "governance_action",
+      "definition": "治理制度改变",
+      "subtypes": [
+        {
+          "event_subtype": "board_reconstitution",
+          "name": "board reconstitution",
+          "definition": "治理制度改变：board reconstitution",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "control_rights_change",
+          "name": "control rights change",
+          "definition": "治理制度改变：control rights change",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "governance_policy",
+          "name": "governance policy",
+          "definition": "治理制度改变：governance policy",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        }
+      ],
+      "scope_policy": "企业/业务单元/产品/地区/行业/时间作为scope，不创建同义类型",
+      "lifecycle_policy": "指导、公告、决定、实施、修订和撤销保留在lifecycle，不自动生成新子类"
+    },
+    {
+      "event_family": "corporate_transactions",
+      "event_type": "ma_action",
+      "definition": "合并收购及资产处置",
+      "subtypes": [
+        {
+          "event_subtype": "acquisition",
+          "name": "acquisition",
+          "definition": "合并收购及资产处置：acquisition",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "merger",
+          "name": "merger",
+          "definition": "合并收购及资产处置：merger",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "divestiture",
+          "name": "divestiture",
+          "definition": "合并收购及资产处置：divestiture",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "spin_off",
+          "name": "spin off",
+          "definition": "合并收购及资产处置：spin off",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        }
+      ],
+      "scope_policy": "企业/业务单元/产品/地区/行业/时间作为scope，不创建同义类型",
+      "lifecycle_policy": "指导、公告、决定、实施、修订和撤销保留在lifecycle，不自动生成新子类"
+    },
+    {
+      "event_family": "corporate_transactions",
+      "event_type": "partnership_action",
+      "definition": "合作协议与合资",
+      "subtypes": [
+        {
+          "event_subtype": "partnership_agreement",
+          "name": "partnership agreement",
+          "definition": "合作协议与合资：partnership agreement",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "partnership_termination",
+          "name": "partnership termination",
+          "definition": "合作协议与合资：partnership termination",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "joint_venture_formation",
+          "name": "joint venture formation",
+          "definition": "合作协议与合资：joint venture formation",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        }
+      ],
+      "scope_policy": "企业/业务单元/产品/地区/行业/时间作为scope，不创建同义类型",
+      "lifecycle_policy": "指导、公告、决定、实施、修订和撤销保留在lifecycle，不自动生成新子类"
+    },
+    {
+      "event_family": "financing_capital",
+      "event_type": "financing_action",
+      "definition": "取得或重组融资",
+      "subtypes": [
+        {
+          "event_subtype": "debt_issuance",
+          "name": "debt issuance",
+          "definition": "取得或重组融资：debt issuance",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "credit_facility",
+          "name": "credit facility",
+          "definition": "取得或重组融资：credit facility",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "debt_refinancing",
+          "name": "debt refinancing",
+          "definition": "取得或重组融资：debt refinancing",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "equity_issuance",
+          "name": "equity issuance",
+          "definition": "取得或重组融资：equity issuance",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        }
+      ],
+      "scope_policy": "企业/业务单元/产品/地区/行业/时间作为scope，不创建同义类型",
+      "lifecycle_policy": "指导、公告、决定、实施、修订和撤销保留在lifecycle，不自动生成新子类"
+    },
+    {
+      "event_family": "financing_capital",
+      "event_type": "capital_allocation",
+      "definition": "资金使用或返还",
+      "subtypes": [
+        {
+          "event_subtype": "share_buyback",
+          "name": "share buyback",
+          "definition": "资金使用或返还：share buyback",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "dividend",
+          "name": "dividend",
+          "definition": "资金使用或返还：dividend",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "investment_program",
+          "name": "investment program",
+          "definition": "资金使用或返还：investment program",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "debt_repayment",
+          "name": "debt repayment",
+          "definition": "资金使用或返还：debt repayment",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        }
+      ],
+      "scope_policy": "企业/业务单元/产品/地区/行业/时间作为scope，不创建同义类型",
+      "lifecycle_policy": "指导、公告、决定、实施、修订和撤销保留在lifecycle，不自动生成新子类"
+    },
+    {
+      "event_family": "financing_capital",
+      "event_type": "distress_action",
+      "definition": "财务困境程序",
+      "subtypes": [
+        {
+          "event_subtype": "payment_default",
+          "name": "payment default",
+          "definition": "财务困境程序：payment default",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "bankruptcy_filing",
+          "name": "bankruptcy filing",
+          "definition": "财务困境程序：bankruptcy filing",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "restructuring_agreement",
+          "name": "restructuring agreement",
+          "definition": "财务困境程序：restructuring agreement",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        }
+      ],
+      "scope_policy": "企业/业务单元/产品/地区/行业/时间作为scope，不创建同义类型",
+      "lifecycle_policy": "指导、公告、决定、实施、修订和撤销保留在lifecycle，不自动生成新子类"
+    },
+    {
+      "event_family": "legal_regulatory",
+      "event_type": "legal_action",
+      "definition": "法律程序事件",
+      "subtypes": [
+        {
+          "event_subtype": "lawsuit_filing",
+          "name": "lawsuit filing",
+          "definition": "法律程序事件：lawsuit filing",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "legal_judgment",
+          "name": "legal judgment",
+          "definition": "法律程序事件：legal judgment",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "legal_settlement",
+          "name": "legal settlement",
+          "definition": "法律程序事件：legal settlement",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        }
+      ],
+      "scope_policy": "企业/业务单元/产品/地区/行业/时间作为scope，不创建同义类型",
+      "lifecycle_policy": "指导、公告、决定、实施、修订和撤销保留在lifecycle，不自动生成新子类"
+    },
+    {
+      "event_family": "legal_regulatory",
+      "event_type": "regulatory_action",
+      "definition": "监管义务许可或执法",
+      "subtypes": [
+        {
+          "event_subtype": "rule_adoption",
+          "name": "rule adoption",
+          "definition": "监管义务许可或执法：rule adoption",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "rule_repeal",
+          "name": "rule repeal",
+          "definition": "监管义务许可或执法：rule repeal",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "permit_grant",
+          "name": "permit grant",
+          "definition": "监管义务许可或执法：permit grant",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "permit_revocation",
+          "name": "permit revocation",
+          "definition": "监管义务许可或执法：permit revocation",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "enforcement_investigation",
+          "name": "enforcement investigation",
+          "definition": "监管义务许可或执法：enforcement investigation",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        }
+      ],
+      "scope_policy": "企业/业务单元/产品/地区/行业/时间作为scope，不创建同义类型",
+      "lifecycle_policy": "指导、公告、决定、实施、修订和撤销保留在lifecycle，不自动生成新子类"
+    },
+    {
+      "event_family": "esg",
+      "event_type": "controversy_action",
+      "definition": "被指称的环境社会治理事件",
+      "subtypes": [
+        {
+          "event_subtype": "environmental_allegation",
+          "name": "environmental allegation",
+          "definition": "被指称的环境社会治理事件：environmental allegation",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "social_allegation",
+          "name": "social allegation",
+          "definition": "被指称的环境社会治理事件：social allegation",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "governance_allegation",
+          "name": "governance allegation",
+          "definition": "被指称的环境社会治理事件：governance allegation",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        }
+      ],
+      "scope_policy": "企业/业务单元/产品/地区/行业/时间作为scope，不创建同义类型",
+      "lifecycle_policy": "指导、公告、决定、实施、修订和撤销保留在lifecycle，不自动生成新子类"
+    },
+    {
+      "event_family": "esg",
+      "event_type": "investigation_action",
+      "definition": "独立主体开展核查",
+      "subtypes": [
+        {
+          "event_subtype": "customer_investigation",
+          "name": "customer investigation",
+          "definition": "独立主体开展核查：customer investigation",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "regulatory_investigation",
+          "name": "regulatory investigation",
+          "definition": "独立主体开展核查：regulatory investigation",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "internal_investigation",
+          "name": "internal investigation",
+          "definition": "独立主体开展核查：internal investigation",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "routine_supplier_review",
+          "name": "routine supplier review",
+          "definition": "独立主体开展核查：routine supplier review",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "allegation_triggered_investigation",
+          "name": "allegation triggered investigation",
+          "definition": "独立主体开展核查：allegation triggered investigation",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "confirmed_supplier_violation",
+          "name": "confirmed supplier violation",
+          "definition": "独立主体开展核查：confirmed supplier violation",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        }
+      ],
+      "scope_policy": "企业/业务单元/产品/地区/行业/时间作为scope，不创建同义类型",
+      "lifecycle_policy": "指导、公告、决定、实施、修订和撤销保留在lifecycle，不自动生成新子类"
+    },
+    {
+      "event_family": "esg",
+      "event_type": "remediation_action",
+      "definition": "针对争议的纠正与解决",
+      "subtypes": [
+        {
+          "event_subtype": "remediation_program",
+          "name": "remediation program",
+          "definition": "针对争议的纠正与解决：remediation program",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "remediation_completion",
+          "name": "remediation completion",
+          "definition": "针对争议的纠正与解决：remediation completion",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "controversy_resolution",
+          "name": "controversy resolution",
+          "definition": "针对争议的纠正与解决：controversy resolution",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        }
+      ],
+      "scope_policy": "企业/业务单元/产品/地区/行业/时间作为scope，不创建同义类型",
+      "lifecycle_policy": "指导、公告、决定、实施、修订和撤销保留在lifecycle，不自动生成新子类"
+    },
+    {
+      "event_family": "esg",
+      "event_type": "sustainability_update",
+      "definition": "环境社会指标及承诺",
+      "subtypes": [
+        {
+          "event_subtype": "emissions_measurement",
+          "name": "emissions measurement",
+          "definition": "环境社会指标及承诺：emissions measurement",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "sustainability_commitment",
+          "name": "sustainability commitment",
+          "definition": "环境社会指标及承诺：sustainability commitment",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        }
+      ],
+      "scope_policy": "企业/业务单元/产品/地区/行业/时间作为scope，不创建同义类型",
+      "lifecycle_policy": "指导、公告、决定、实施、修订和撤销保留在lifecycle，不自动生成新子类"
+    },
+    {
+      "event_family": "monetary_policy",
+      "event_type": "policy_communication",
+      "definition": "央行政策沟通",
+      "subtypes": [
+        {
+          "event_subtype": "forward_guidance",
+          "name": "forward guidance",
+          "definition": "央行政策沟通：forward guidance",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "policy_assessment",
+          "name": "policy assessment",
+          "definition": "央行政策沟通：policy assessment",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        }
+      ],
+      "scope_policy": "企业/业务单元/产品/地区/行业/时间作为scope，不创建同义类型",
+      "lifecycle_policy": "指导、公告、决定、实施、修订和撤销保留在lifecycle，不自动生成新子类"
+    },
+    {
+      "event_family": "monetary_policy",
+      "event_type": "rate_action",
+      "definition": "政策利率设定",
+      "subtypes": [
+        {
+          "event_subtype": "policy_rate_setting",
+          "name": "policy rate setting",
+          "definition": "政策利率设定：policy rate setting",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        }
+      ],
+      "scope_policy": "企业/业务单元/产品/地区/行业/时间作为scope，不创建同义类型",
+      "lifecycle_policy": "指导、公告、决定、实施、修订和撤销保留在lifecycle，不自动生成新子类"
+    },
+    {
+      "event_family": "monetary_policy",
+      "event_type": "balance_sheet_action",
+      "definition": "政策资产负债表与准备金工具",
+      "subtypes": [
+        {
+          "event_subtype": "asset_purchase_program",
+          "name": "asset purchase program",
+          "definition": "政策资产负债表与准备金工具：asset purchase program",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "asset_runoff_program",
+          "name": "asset runoff program",
+          "definition": "政策资产负债表与准备金工具：asset runoff program",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "reserve_requirement_setting",
+          "name": "reserve requirement setting",
+          "definition": "政策资产负债表与准备金工具：reserve requirement setting",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "liquidity_operation",
+          "name": "liquidity operation",
+          "definition": "政策资产负债表与准备金工具：liquidity operation",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        }
+      ],
+      "scope_policy": "企业/业务单元/产品/地区/行业/时间作为scope，不创建同义类型",
+      "lifecycle_policy": "指导、公告、决定、实施、修订和撤销保留在lifecycle，不自动生成新子类"
+    },
+    {
+      "event_family": "fiscal_trade",
+      "event_type": "fiscal_action",
+      "definition": "财政预算与支出",
+      "subtypes": [
+        {
+          "event_subtype": "budget_adoption",
+          "name": "budget adoption",
+          "definition": "财政预算与支出：budget adoption",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "spending_program",
+          "name": "spending program",
+          "definition": "财政预算与支出：spending program",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "subsidy_program",
+          "name": "subsidy program",
+          "definition": "财政预算与支出：subsidy program",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        }
+      ],
+      "scope_policy": "企业/业务单元/产品/地区/行业/时间作为scope，不创建同义类型",
+      "lifecycle_policy": "指导、公告、决定、实施、修订和撤销保留在lifecycle，不自动生成新子类"
+    },
+    {
+      "event_family": "fiscal_trade",
+      "event_type": "tax_action",
+      "definition": "税收制度或税率变更",
+      "subtypes": [
+        {
+          "event_subtype": "tax_rate_setting",
+          "name": "tax rate setting",
+          "definition": "税收制度或税率变更：tax rate setting",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "tax_base_revision",
+          "name": "tax base revision",
+          "definition": "税收制度或税率变更：tax base revision",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        }
+      ],
+      "scope_policy": "企业/业务单元/产品/地区/行业/时间作为scope，不创建同义类型",
+      "lifecycle_policy": "指导、公告、决定、实施、修订和撤销保留在lifecycle，不自动生成新子类"
+    },
+    {
+      "event_family": "fiscal_trade",
+      "event_type": "trade_action",
+      "definition": "贸易限制或协定",
+      "subtypes": [
+        {
+          "event_subtype": "tariff_setting",
+          "name": "tariff setting",
+          "definition": "贸易限制或协定：tariff setting",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "quota_setting",
+          "name": "quota setting",
+          "definition": "贸易限制或协定：quota setting",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "sanction_imposition",
+          "name": "sanction imposition",
+          "definition": "贸易限制或协定：sanction imposition",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "sanction_removal",
+          "name": "sanction removal",
+          "definition": "贸易限制或协定：sanction removal",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "trade_agreement",
+          "name": "trade agreement",
+          "definition": "贸易限制或协定：trade agreement",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        }
+      ],
+      "scope_policy": "企业/业务单元/产品/地区/行业/时间作为scope，不创建同义类型",
+      "lifecycle_policy": "指导、公告、决定、实施、修订和撤销保留在lifecycle，不自动生成新子类"
+    },
+    {
+      "event_family": "macro_commodity",
+      "event_type": "macro_release",
+      "definition": "宏观统计发布",
+      "subtypes": [
+        {
+          "event_subtype": "activity_release",
+          "name": "activity release",
+          "definition": "宏观统计发布：activity release",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "inflation_release",
+          "name": "inflation release",
+          "definition": "宏观统计发布：inflation release",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "employment_release",
+          "name": "employment release",
+          "definition": "宏观统计发布：employment release",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        }
+      ],
+      "scope_policy": "企业/业务单元/产品/地区/行业/时间作为scope，不创建同义类型",
+      "lifecycle_policy": "指导、公告、决定、实施、修订和撤销保留在lifecycle，不自动生成新子类"
+    },
+    {
+      "event_family": "macro_commodity",
+      "event_type": "commodity_update",
+      "definition": "商品价格与供需",
+      "subtypes": [
+        {
+          "event_subtype": "commodity_price_measurement",
+          "name": "commodity price measurement",
+          "definition": "商品价格与供需：commodity price measurement",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "commodity_supply_update",
+          "name": "commodity supply update",
+          "definition": "商品价格与供需：commodity supply update",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "commodity_inventory_update",
+          "name": "commodity inventory update",
+          "definition": "商品价格与供需：commodity inventory update",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        }
+      ],
+      "scope_policy": "企业/业务单元/产品/地区/行业/时间作为scope，不创建同义类型",
+      "lifecycle_policy": "指导、公告、决定、实施、修订和撤销保留在lifecycle，不自动生成新子类"
+    },
+    {
+      "event_family": "macro_commodity",
+      "event_type": "fx_update",
+      "definition": "汇率报价信息",
+      "subtypes": [
+        {
+          "event_subtype": "fx_measurement",
+          "name": "fx measurement",
+          "definition": "汇率报价信息：fx measurement",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "fx_policy_action",
+          "name": "fx policy action",
+          "definition": "汇率报价信息：fx policy action",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        }
+      ],
+      "scope_policy": "企业/业务单元/产品/地区/行业/时间作为scope，不创建同义类型",
+      "lifecycle_policy": "指导、公告、决定、实施、修订和撤销保留在lifecycle，不自动生成新子类"
+    },
+    {
+      "event_family": "industry_geopolitics",
+      "event_type": "industry_update",
+      "definition": "行业需求产能存货及结构",
+      "subtypes": [
+        {
+          "event_subtype": "industry_demand_update",
+          "name": "industry demand update",
+          "definition": "行业需求产能存货及结构：industry demand update",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "industry_capacity_update",
+          "name": "industry capacity update",
+          "definition": "行业需求产能存货及结构：industry capacity update",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "industry_inventory_update",
+          "name": "industry inventory update",
+          "definition": "行业需求产能存货及结构：industry inventory update",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "industry_consolidation",
+          "name": "industry consolidation",
+          "definition": "行业需求产能存货及结构：industry consolidation",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        }
+      ],
+      "scope_policy": "企业/业务单元/产品/地区/行业/时间作为scope，不创建同义类型",
+      "lifecycle_policy": "指导、公告、决定、实施、修订和撤销保留在lifecycle，不自动生成新子类"
+    },
+    {
+      "event_family": "industry_geopolitics",
+      "event_type": "geopolitical_action",
+      "definition": "地缘冲突和外交事件",
+      "subtypes": [
+        {
+          "event_subtype": "conflict_outbreak",
+          "name": "conflict outbreak",
+          "definition": "地缘冲突和外交事件：conflict outbreak",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "ceasefire_agreement",
+          "name": "ceasefire agreement",
+          "definition": "地缘冲突和外交事件：ceasefire agreement",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "diplomatic_agreement",
+          "name": "diplomatic agreement",
+          "definition": "地缘冲突和外交事件：diplomatic agreement",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "transport_restriction",
+          "name": "transport restriction",
+          "definition": "地缘冲突和外交事件：transport restriction",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        }
+      ],
+      "scope_policy": "企业/业务单元/产品/地区/行业/时间作为scope，不创建同义类型",
+      "lifecycle_policy": "指导、公告、决定、实施、修订和撤销保留在lifecycle，不自动生成新子类"
+    },
+    {
+      "event_family": "industry_geopolitics",
+      "event_type": "disaster_action",
+      "definition": "自然灾害与经济中断",
+      "subtypes": [
+        {
+          "event_subtype": "natural_disaster",
+          "name": "natural disaster",
+          "definition": "自然灾害与经济中断：natural disaster",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "public_health_emergency",
+          "name": "public health emergency",
+          "definition": "自然灾害与经济中断：public health emergency",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        }
+      ],
+      "scope_policy": "企业/业务单元/产品/地区/行业/时间作为scope，不创建同义类型",
+      "lifecycle_policy": "指导、公告、决定、实施、修订和撤销保留在lifecycle，不自动生成新子类"
+    },
+    {
+      "event_family": "narrative_market",
+      "event_type": "narrative_update",
+      "definition": "可追溯的市场叙事与关注",
+      "subtypes": [
+        {
+          "event_subtype": "narrative_emergence",
+          "name": "narrative emergence",
+          "definition": "可追溯的市场叙事与关注：narrative emergence",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "coverage_update",
+          "name": "coverage update",
+          "definition": "可追溯的市场叙事与关注：coverage update",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "sentiment_report",
+          "name": "sentiment report",
+          "definition": "可追溯的市场叙事与关注：sentiment report",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        }
+      ],
+      "scope_policy": "企业/业务单元/产品/地区/行业/时间作为scope，不创建同义类型",
+      "lifecycle_policy": "指导、公告、决定、实施、修订和撤销保留在lifecycle，不自动生成新子类"
+    },
+    {
+      "event_family": "narrative_market",
+      "event_type": "market_status_action",
+      "definition": "市场或证券交易状态",
+      "subtypes": [
+        {
+          "event_subtype": "listing",
+          "name": "listing",
+          "definition": "市场或证券交易状态：listing",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "delisting",
+          "name": "delisting",
+          "definition": "市场或证券交易状态：delisting",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "trading_halt",
+          "name": "trading halt",
+          "definition": "市场或证券交易状态：trading halt",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "trading_resumption",
+          "name": "trading resumption",
+          "definition": "市场或证券交易状态：trading resumption",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "index_rebalance",
+          "name": "index rebalance",
+          "definition": "市场或证券交易状态：index rebalance",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "stock_split",
+          "name": "stock split",
+          "definition": "市场或证券交易状态：stock split",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "st_designation",
+          "name": "st designation",
+          "definition": "市场或证券交易状态：st designation",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "st_removal",
+          "name": "st removal",
+          "definition": "市场或证券交易状态：st removal",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "star_st_designation",
+          "name": "star st designation",
+          "definition": "市场或证券交易状态：star st designation",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "star_st_removal",
+          "name": "star st removal",
+          "definition": "市场或证券交易状态：star st removal",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "risk_warning_designation",
+          "name": "risk warning designation",
+          "definition": "市场或证券交易状态：risk warning designation",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "risk_warning_removal",
+          "name": "risk warning removal",
+          "definition": "市场或证券交易状态：risk warning removal",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        }
+      ],
+      "scope_policy": "企业/业务单元/产品/地区/行业/时间作为scope，不创建同义类型",
+      "lifecycle_policy": "指导、公告、决定、实施、修订和撤销保留在lifecycle，不自动生成新子类"
+    },
+    {
+      "event_family": "narrative_market",
+      "event_type": "market_condition_update",
+      "definition": "市场交易条件指标",
+      "subtypes": [
+        {
+          "event_subtype": "liquidity_measurement",
+          "name": "liquidity measurement",
+          "definition": "市场交易条件指标：liquidity measurement",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "volatility_measurement",
+          "name": "volatility measurement",
+          "definition": "市场交易条件指标：volatility measurement",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        }
+      ],
+      "scope_policy": "企业/业务单元/产品/地区/行业/时间作为scope，不创建同义类型",
+      "lifecycle_policy": "指导、公告、决定、实施、修订和撤销保留在lifecycle，不自动生成新子类"
+    },
+    {
+      "event_family": "research_ratings",
+      "event_type": "analyst_rating_action",
+      "definition": "正式证券研究评级行为",
+      "subtypes": [
+        {
+          "event_subtype": "rating_initiation",
+          "name": "rating initiation",
+          "definition": "正式证券研究评级行为：rating initiation",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "rating_upgrade",
+          "name": "rating upgrade",
+          "definition": "正式证券研究评级行为：rating upgrade",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "rating_downgrade",
+          "name": "rating downgrade",
+          "definition": "正式证券研究评级行为：rating downgrade",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        }
+      ],
+      "scope_policy": "企业/业务单元/产品/地区/行业/时间作为scope，不创建同义类型",
+      "lifecycle_policy": "指导、公告、决定、实施、修订和撤销保留在lifecycle，不自动生成新子类"
+    },
+    {
+      "event_family": "research_ratings",
+      "event_type": "analyst_estimate_action",
+      "definition": "研究估值与预测修订",
+      "subtypes": [
+        {
+          "event_subtype": "target_price_revision",
+          "name": "target price revision",
+          "definition": "研究估值与预测修订：target price revision",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "earnings_estimate_revision",
+          "name": "earnings estimate revision",
+          "definition": "研究估值与预测修订：earnings estimate revision",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "revenue_estimate_revision",
+          "name": "revenue estimate revision",
+          "definition": "研究估值与预测修订：revenue estimate revision",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        }
+      ],
+      "scope_policy": "企业/业务单元/产品/地区/行业/时间作为scope，不创建同义类型",
+      "lifecycle_policy": "指导、公告、决定、实施、修订和撤销保留在lifecycle，不自动生成新子类"
+    },
+    {
+      "event_family": "research_ratings",
+      "event_type": "research_publication",
+      "definition": "研究建议或行业展望发布",
+      "subtypes": [
+        {
+          "event_subtype": "industry_outlook_revision",
+          "name": "industry outlook revision",
+          "definition": "研究建议或行业展望发布：industry outlook revision",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "recommendation_publication",
+          "name": "recommendation publication",
+          "definition": "研究建议或行业展望发布：recommendation publication",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        }
+      ],
+      "scope_policy": "企业/业务单元/产品/地区/行业/时间作为scope，不创建同义类型",
+      "lifecycle_policy": "指导、公告、决定、实施、修订和撤销保留在lifecycle，不自动生成新子类"
+    },
+    {
+      "event_family": "research_ratings",
+      "event_type": "credit_rating_action",
+      "definition": "正式主体或债项信用评级行为",
+      "subtypes": [
+        {
+          "event_subtype": "credit_rating_initial",
+          "name": "credit rating initial",
+          "definition": "正式主体或债项信用评级行为：credit rating initial",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "credit_rating_upgrade",
+          "name": "credit rating upgrade",
+          "definition": "正式主体或债项信用评级行为：credit rating upgrade",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "credit_rating_downgrade",
+          "name": "credit rating downgrade",
+          "definition": "正式主体或债项信用评级行为：credit rating downgrade",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "credit_outlook_revision",
+          "name": "credit outlook revision",
+          "definition": "正式主体或债项信用评级行为：credit outlook revision",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "credit_watch_placement",
+          "name": "credit watch placement",
+          "definition": "正式主体或债项信用评级行为：credit watch placement",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        },
+        {
+          "event_subtype": "credit_watch_removal",
+          "name": "credit watch removal",
+          "definition": "正式主体或债项信用评级行为：credit watch removal",
+          "excludes": "数值的上升下降、行业、地域、时间阶段和消息来源由独立字段表达"
+        }
+      ],
+      "scope_policy": "企业/业务单元/产品/地区/行业/时间作为scope，不创建同义类型",
+      "lifecycle_policy": "指导、公告、决定、实施、修订和撤销保留在lifecycle，不自动生成新子类"
+    }
+  ],
+  "family_ids": [
+    "commercial",
+    "corporate_transactions",
+    "esg",
+    "financial_performance",
+    "financing_capital",
+    "fiscal_trade",
+    "industry_geopolitics",
+    "innovation",
+    "legal_regulatory",
+    "macro_commodity",
+    "monetary_policy",
+    "narrative_market",
+    "operations",
+    "people_organization",
+    "research_ratings"
+  ],
+  "design_rule": "混合式：纯指标变动用无方向类型，实质不同的行为保留不同子类",
+  "pair_decisions": {
+    "factory_opening/factory_closure": "保留；运行与终止是不同动作",
+    "hiring/layoffs": "保留；人员进入和集体解除用工的动作不同",
+    "customer_acquisition/customer_loss": "保留；关系创建与终止不同",
+    "rate_hike/rate_cut": "合并为policy_rate_setting，方向分开",
+    "sanction_imposition/sanction_removal": "保留；法律限制的设立与解除不同",
+    "product_launch/product_discontinuation": "保留；产品生命周期动作不同",
+    "share_buyback/equity_issuance": "保留；资金流和权益交易机制不同"
+  }
+}

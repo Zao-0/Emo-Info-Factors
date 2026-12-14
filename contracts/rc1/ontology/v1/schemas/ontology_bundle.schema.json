@@ -1,0 +1,1827 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.finlm.example/ontology/1.0.0-rc1/ontology_bundle.schema.json",
+  "title": "FinLM ontology interchange bundle 1.0.0-rc1",
+  "type": "object",
+  "properties": {
+    "ontology_version": {
+      "const": "1.0.0-rc1"
+    },
+    "case_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]+$"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "ontology_bundle.schema.json#/$defs/evidence"
+      },
+      "minItems": 0
+    },
+    "entities": {
+      "type": "array",
+      "items": {
+        "$ref": "ontology_bundle.schema.json#/$defs/entity"
+      },
+      "minItems": 0
+    },
+    "security_mappings": {
+      "type": "array",
+      "items": {
+        "$ref": "ontology_bundle.schema.json#/$defs/security_mapping"
+      },
+      "minItems": 0
+    },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "$ref": "ontology_bundle.schema.json#/$defs/relationship"
+      },
+      "minItems": 0
+    },
+    "exposures": {
+      "type": "array",
+      "items": {
+        "$ref": "ontology_bundle.schema.json#/$defs/exposure"
+      },
+      "minItems": 0
+    },
+    "snapshots": {
+      "type": "array",
+      "items": {
+        "$ref": "ontology_bundle.schema.json#/$defs/snapshot"
+      },
+      "minItems": 0
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "$ref": "ontology_bundle.schema.json#/$defs/event"
+      },
+      "minItems": 0
+    },
+    "effects": {
+      "type": "array",
+      "items": {
+        "$ref": "ontology_bundle.schema.json#/$defs/effect"
+      },
+      "minItems": 0
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "$ref": "ontology_bundle.schema.json#/$defs/action"
+      },
+      "minItems": 0
+    },
+    "clusters": {
+      "type": "array",
+      "items": {
+        "$ref": "ontology_bundle.schema.json#/$defs/cluster"
+      },
+      "minItems": 0
+    },
+    "episodes": {
+      "type": "array",
+      "items": {
+        "$ref": "ontology_bundle.schema.json#/$defs/episode"
+      },
+      "minItems": 0
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "$ref": "ontology_bundle.schema.json#/$defs/link"
+      },
+      "minItems": 0
+    }
+  },
+  "required": [
+    "ontology_version",
+    "case_id",
+    "description",
+    "evidence",
+    "entities",
+    "security_mappings",
+    "relationships",
+    "exposures",
+    "snapshots",
+    "events",
+    "effects",
+    "actions",
+    "clusters",
+    "episodes",
+    "links"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "scope": {
+      "type": "object",
+      "properties": {
+        "entity_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^ent_[a-z0-9][a-z0-9_-]{2,95}$"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "products": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "regions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "business_units": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^ent_[a-z0-9][a-z0-9_-]{2,95}$"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "segments": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "metric_basis": {
+          "type": "string",
+          "minLength": 1
+        },
+        "period": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "entity_ids",
+        "products",
+        "regions",
+        "business_units",
+        "segments",
+        "metric_basis",
+        "period"
+      ],
+      "additionalProperties": false
+    },
+    "taxonomy": {
+      "type": "object",
+      "properties": {
+        "event_family": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]+$"
+        },
+        "event_type": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]+$"
+        },
+        "event_subtype": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]+$"
+        }
+      },
+      "required": [
+        "event_family",
+        "event_type",
+        "event_subtype"
+      ],
+      "additionalProperties": false
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "source_type": {
+          "enum": [
+            "observed",
+            "inferred",
+            "enriched",
+            "derived"
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^evd_[a-z0-9][a-z0-9_-]{2,95}$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "derivation": {
+          "$ref": "https://schemas.finlm.example/1.0.0-rc1/common.schema.json#/$defs/derivation"
+        },
+        "rule_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]+$"
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "dependency_record_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^rec_[a-z0-9][a-z0-9_-]{2,95}$"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "source_type",
+        "evidence_ids",
+        "assumptions",
+        "dependency_record_ids"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "source_type": {
+                "const": "inferred"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "rule_id"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "source_type": {
+                "const": "derived"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "derivation"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "derivation"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "record_id": {
+          "type": "string",
+          "pattern": "^rec_[a-z0-9][a-z0-9_-]{2,95}$"
+        },
+        "known_from": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "available_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "evidence_id": {
+          "type": "string",
+          "pattern": "^evd_[a-z0-9][a-z0-9_-]{2,95}$"
+        },
+        "document_id": {
+          "type": "string",
+          "pattern": "^doc_[a-z0-9][a-z0-9_-]{2,95}$"
+        },
+        "outlet_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]+$"
+        },
+        "provenance_root_id": {
+          "type": "string",
+          "pattern": "^root_[a-z0-9][a-z0-9_-]{2,95}$"
+        },
+        "source_role": {
+          "enum": [
+            "supplied_document",
+            "external_source"
+          ]
+        },
+        "source_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_reference": {
+          "type": "string",
+          "minLength": 1
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "content_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "record_id",
+        "known_from",
+        "available_at",
+        "evidence_id",
+        "document_id",
+        "outlet_id",
+        "provenance_root_id",
+        "source_role",
+        "source_version",
+        "source_reference",
+        "text",
+        "content_sha256"
+      ],
+      "additionalProperties": false
+    },
+    "measurement": {
+      "type": "object",
+      "properties": {
+        "measurement_id": {
+          "type": "string",
+          "pattern": "^msr_[a-z0-9][a-z0-9_-]{2,95}$"
+        },
+        "metric": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]+$"
+        },
+        "value": {
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "unit": {
+          "$ref": "https://schemas.finlm.example/1.0.0-rc1/common.schema.json#/$defs/unit"
+        },
+        "value_type": {
+          "enum": [
+            "level",
+            "absolute_change",
+            "relative_change",
+            "share",
+            "count",
+            "ratio",
+            "categorical"
+          ]
+        },
+        "scope": {
+          "$ref": "ontology_bundle.schema.json#/$defs/scope"
+        },
+        "period": {
+          "$ref": "https://schemas.finlm.example/1.0.0-rc1/common.schema.json#/$defs/period"
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^evd_[a-z0-9][a-z0-9_-]{2,95}$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "provenance": {
+          "$ref": "ontology_bundle.schema.json#/$defs/provenance"
+        },
+        "comparisons": {
+          "type": "array",
+          "items": {
+            "$ref": "ontology_bundle.schema.json#/$defs/comparison"
+          },
+          "minItems": 0
+        },
+        "reference_period_type": {
+          "enum": [
+            "prior_period",
+            "prior_year_same_period",
+            "previous_quarter",
+            "explicit_other_reference"
+          ]
+        }
+      },
+      "required": [
+        "measurement_id",
+        "metric",
+        "value",
+        "unit",
+        "value_type",
+        "scope",
+        "period",
+        "evidence_ids",
+        "provenance"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "value_type": {
+                "const": "categorical"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "value": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "comparison": {
+      "type": "object",
+      "properties": {
+        "comparison_type": {
+          "enum": [
+            "prior_period",
+            "prior_year_same_period",
+            "previous_quarter",
+            "consensus",
+            "company_guidance",
+            "analyst_estimate",
+            "policy_target",
+            "explicit_other_reference"
+          ]
+        },
+        "reference": {
+          "type": "object",
+          "properties": {
+            "measurement_id": {
+              "type": "string",
+              "pattern": "^msr_[a-z0-9][a-z0-9_-]{2,95}$"
+            },
+            "value": {
+              "type": "number"
+            },
+            "unit": {
+              "$ref": "https://schemas.finlm.example/1.0.0-rc1/common.schema.json#/$defs/unit"
+            },
+            "period": {
+              "$ref": "https://schemas.finlm.example/1.0.0-rc1/common.schema.json#/$defs/period"
+            },
+            "provenance": {
+              "$ref": "ontology_bundle.schema.json#/$defs/provenance"
+            }
+          },
+          "required": [
+            "value",
+            "unit",
+            "period",
+            "provenance"
+          ],
+          "additionalProperties": false
+        },
+        "difference": {
+          "type": "object",
+          "properties": {
+            "measurement_id": {
+              "type": "string",
+              "pattern": "^msr_[a-z0-9][a-z0-9_-]{2,95}$"
+            },
+            "value": {
+              "type": "number"
+            },
+            "unit": {
+              "$ref": "https://schemas.finlm.example/1.0.0-rc1/common.schema.json#/$defs/unit"
+            },
+            "difference_type": {
+              "enum": [
+                "absolute",
+                "relative"
+              ]
+            }
+          },
+          "required": [
+            "measurement_id",
+            "value",
+            "unit",
+            "difference_type"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "comparison_type",
+        "reference"
+      ],
+      "additionalProperties": false
+    },
+    "event": {
+      "type": "object",
+      "properties": {
+        "record_id": {
+          "type": "string",
+          "pattern": "^rec_[a-z0-9][a-z0-9_-]{2,95}$"
+        },
+        "known_from": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "available_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "event_id": {
+          "type": "string",
+          "pattern": "^evt_[a-z0-9][a-z0-9_-]{2,95}$"
+        },
+        "document_id": {
+          "type": "string",
+          "pattern": "^doc_[a-z0-9][a-z0-9_-]{2,95}$"
+        },
+        "taxonomy": {
+          "$ref": "ontology_bundle.schema.json#/$defs/taxonomy"
+        },
+        "related_entity_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^ent_[a-z0-9][a-z0-9_-]{2,95}$"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "review_trigger": {
+          "enum": [
+            "routine_policy",
+            "concrete_allegation",
+            "confirmed_violation",
+            "remediation",
+            "resolution"
+          ]
+        },
+        "driver_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "industry_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]+$"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "actor_entity_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^ent_[a-z0-9][a-z0-9_-]{2,95}$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "object_entity_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^ent_[a-z0-9][a-z0-9_-]{2,95}$"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "scope": {
+          "$ref": "ontology_bundle.schema.json#/$defs/scope"
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 1
+        },
+        "assertion_status": {
+          "enum": [
+            "reported_fact",
+            "allegation",
+            "expectation",
+            "denial"
+          ]
+        },
+        "lifecycle_stage": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]+$"
+        },
+        "state": {
+          "enum": [
+            "actual",
+            "planned",
+            "conditional",
+            "expected"
+          ]
+        },
+        "economic_action_id": {
+          "type": "string",
+          "pattern": "^act_[a-z0-9][a-z0-9_-]{2,95}$"
+        },
+        "measurements": {
+          "type": "array",
+          "items": {
+            "$ref": "ontology_bundle.schema.json#/$defs/measurement"
+          },
+          "minItems": 0
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^evd_[a-z0-9][a-z0-9_-]{2,95}$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "record_id",
+        "known_from",
+        "available_at",
+        "event_id",
+        "document_id",
+        "taxonomy",
+        "related_entity_ids",
+        "driver_ids",
+        "industry_ids",
+        "actor_entity_ids",
+        "object_entity_ids",
+        "scope",
+        "statement",
+        "assertion_status",
+        "lifecycle_stage",
+        "state",
+        "economic_action_id",
+        "measurements",
+        "evidence_ids"
+      ],
+      "additionalProperties": false
+    },
+    "effect": {
+      "type": "object",
+      "properties": {
+        "record_id": {
+          "type": "string",
+          "pattern": "^rec_[a-z0-9][a-z0-9_-]{2,95}$"
+        },
+        "known_from": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "available_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "effect_id": {
+          "type": "string",
+          "pattern": "^eff_[a-z0-9][a-z0-9_-]{2,95}$"
+        },
+        "event_id": {
+          "type": "string",
+          "pattern": "^evt_[a-z0-9][a-z0-9_-]{2,95}$"
+        },
+        "channel_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]+$"
+        },
+        "economic_direction": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]+$"
+        },
+        "direction_basis": {
+          "enum": [
+            "explicit_change",
+            "explicit_stability",
+            "opposing_components",
+            "no_direction_evidence",
+            "categorical_transition",
+            "rule_inference"
+          ]
+        },
+        "direction_evidence_status": {
+          "enum": [
+            "supported",
+            "insufficient",
+            "conflicting_sources"
+          ]
+        },
+        "perspective": {
+          "enum": [
+            "source",
+            "target"
+          ]
+        },
+        "entity_id": {
+          "type": "string",
+          "pattern": "^ent_[a-z0-9][a-z0-9_-]{2,95}$"
+        },
+        "scope": {
+          "$ref": "ontology_bundle.schema.json#/$defs/scope"
+        },
+        "state": {
+          "enum": [
+            "actual",
+            "planned",
+            "conditional",
+            "expected"
+          ]
+        },
+        "measurement_refs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "measurement_id": {
+                "type": "string",
+                "pattern": "^msr_[a-z0-9][a-z0-9_-]{2,95}$"
+              },
+              "role": {
+                "enum": [
+                  "direct",
+                  "proxy",
+                  "context"
+                ]
+              }
+            },
+            "required": [
+              "measurement_id",
+              "role"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0
+        },
+        "unsigned_change": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "number",
+              "minimum": 0
+            },
+            "measurement_id": {
+              "type": "string",
+              "pattern": "^msr_[a-z0-9][a-z0-9_-]{2,95}$"
+            }
+          },
+          "required": [
+            "value",
+            "measurement_id"
+          ],
+          "additionalProperties": false
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "direction": {
+                "enum": [
+                  "increase",
+                  "decrease",
+                  "unchanged"
+                ]
+              },
+              "scope": {
+                "$ref": "ontology_bundle.schema.json#/$defs/scope"
+              },
+              "evidence_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^evd_[a-z0-9][a-z0-9_-]{2,95}$"
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "direction",
+              "scope",
+              "evidence_ids"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0
+        },
+        "provenance": {
+          "$ref": "ontology_bundle.schema.json#/$defs/provenance"
+        },
+        "link_id": {
+          "type": "string",
+          "pattern": "^lnk_[a-z0-9][a-z0-9_-]{2,95}$"
+        }
+      },
+      "required": [
+        "record_id",
+        "known_from",
+        "available_at",
+        "effect_id",
+        "event_id",
+        "channel_id",
+        "economic_direction",
+        "direction_basis",
+        "direction_evidence_status",
+        "perspective",
+        "entity_id",
+        "scope",
+        "state",
+        "measurement_refs",
+        "components",
+        "provenance"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "perspective": {
+                "const": "target"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "link_id"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "economic_direction": {
+                "const": "mixed"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "components": {
+                "minItems": 2
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "economic_direction": {
+                "enum": [
+                  "mixed",
+                  "unknown",
+                  "not_applicable"
+                ]
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "required": [
+                "unsigned_change"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "action_identity": {
+      "type": "object",
+      "properties": {
+        "actor_entity_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^ent_[a-z0-9][a-z0-9_-]{2,95}$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "object_entity_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^ent_[a-z0-9][a-z0-9_-]{2,95}$"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "event_type": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]+$"
+        },
+        "event_subtype": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]+$"
+        },
+        "scope_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "occurrence_key": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "actor_entity_ids",
+        "object_entity_ids",
+        "event_type",
+        "event_subtype",
+        "scope_key",
+        "occurrence_key"
+      ],
+      "additionalProperties": false
+    },
+    "action": {
+      "type": "object",
+      "properties": {
+        "record_id": {
+          "type": "string",
+          "pattern": "^rec_[a-z0-9][a-z0-9_-]{2,95}$"
+        },
+        "known_from": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "available_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "economic_action_id": {
+          "type": "string",
+          "pattern": "^act_[a-z0-9][a-z0-9_-]{2,95}$"
+        },
+        "identity": {
+          "$ref": "ontology_bundle.schema.json#/$defs/action_identity"
+        },
+        "identity_fingerprint": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "identity_status": {
+          "enum": [
+            "resolved",
+            "provisional"
+          ]
+        },
+        "identity_evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^evd_[a-z0-9][a-z0-9_-]{2,95}$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "identity_explanation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "event_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^evt_[a-z0-9][a-z0-9_-]{2,95}$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "record_id",
+        "known_from",
+        "available_at",
+        "economic_action_id",
+        "identity",
+        "identity_fingerprint",
+        "identity_status",
+        "identity_evidence_ids",
+        "identity_explanation",
+        "event_ids"
+      ],
+      "additionalProperties": false
+    },
+    "cluster": {
+      "type": "object",
+      "properties": {
+        "record_id": {
+          "type": "string",
+          "pattern": "^rec_[a-z0-9][a-z0-9_-]{2,95}$"
+        },
+        "known_from": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "available_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "event_cluster_id": {
+          "type": "string",
+          "pattern": "^clu_[a-z0-9][a-z0-9_-]{2,95}$"
+        },
+        "economic_action_id": {
+          "type": "string",
+          "pattern": "^act_[a-z0-9][a-z0-9_-]{2,95}$"
+        },
+        "event_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^evt_[a-z0-9][a-z0-9_-]{2,95}$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "report_evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^evd_[a-z0-9][a-z0-9_-]{2,95}$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "counts": {
+          "type": "object",
+          "properties": {
+            "report_count": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "unique_outlet_count": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "provenance_root_count": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "independent_action_count": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "required": [
+            "report_count",
+            "unique_outlet_count",
+            "provenance_root_count",
+            "independent_action_count"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "record_id",
+        "known_from",
+        "available_at",
+        "event_cluster_id",
+        "economic_action_id",
+        "event_ids",
+        "report_evidence_ids",
+        "counts"
+      ],
+      "additionalProperties": false
+    },
+    "episode": {
+      "type": "object",
+      "properties": {
+        "record_id": {
+          "type": "string",
+          "pattern": "^rec_[a-z0-9][a-z0-9_-]{2,95}$"
+        },
+        "known_from": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "available_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "event_episode_id": {
+          "type": "string",
+          "pattern": "^epi_[a-z0-9][a-z0-9_-]{2,95}$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "economic_action_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^act_[a-z0-9][a-z0-9_-]{2,95}$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "transitions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "from_action_id": {
+                "type": "string",
+                "pattern": "^act_[a-z0-9][a-z0-9_-]{2,95}$"
+              },
+              "to_action_id": {
+                "type": "string",
+                "pattern": "^act_[a-z0-9][a-z0-9_-]{2,95}$"
+              },
+              "relation": {
+                "enum": [
+                  "responds_to",
+                  "decides_after",
+                  "implements",
+                  "revises",
+                  "cancels",
+                  "resolves",
+                  "related_to"
+                ]
+              },
+              "known_from": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "Z$"
+              },
+              "evidence_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^evd_[a-z0-9][a-z0-9_-]{2,95}$"
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "from_action_id",
+              "to_action_id",
+              "relation",
+              "known_from",
+              "evidence_ids"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0
+        },
+        "independent_action_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "supersedes_record_id": {
+          "type": "string",
+          "pattern": "^rec_[a-z0-9][a-z0-9_-]{2,95}$"
+        }
+      },
+      "required": [
+        "record_id",
+        "known_from",
+        "available_at",
+        "event_episode_id",
+        "title",
+        "economic_action_ids",
+        "transitions",
+        "independent_action_count"
+      ],
+      "additionalProperties": false
+    },
+    "entity": {
+      "type": "object",
+      "properties": {
+        "record_id": {
+          "type": "string",
+          "pattern": "^rec_[a-z0-9][a-z0-9_-]{2,95}$"
+        },
+        "known_from": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "available_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "entity_id": {
+          "type": "string",
+          "pattern": "^ent_[a-z0-9][a-z0-9_-]{2,95}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "entity_type": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]+$"
+        },
+        "parent_entity_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^ent_[a-z0-9][a-z0-9_-]{2,95}$"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "industry_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]+$"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "security_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^sec_[a-z0-9][a-z0-9_-]{2,95}$"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "record_id",
+        "known_from",
+        "available_at",
+        "entity_id",
+        "name",
+        "entity_type",
+        "parent_entity_ids",
+        "industry_ids",
+        "security_ids"
+      ],
+      "additionalProperties": false
+    },
+    "relationship": {
+      "type": "object",
+      "properties": {
+        "record_id": {
+          "type": "string",
+          "pattern": "^rec_[a-z0-9][a-z0-9_-]{2,95}$"
+        },
+        "known_from": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "available_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "relationship_id": {
+          "type": "string",
+          "pattern": "^rel_[a-z0-9][a-z0-9_-]{2,95}$"
+        },
+        "source_entity_id": {
+          "type": "string",
+          "pattern": "^ent_[a-z0-9][a-z0-9_-]{2,95}$"
+        },
+        "target_entity_id": {
+          "type": "string",
+          "pattern": "^ent_[a-z0-9][a-z0-9_-]{2,95}$"
+        },
+        "relationship_type": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]+$"
+        },
+        "scope": {
+          "$ref": "ontology_bundle.schema.json#/$defs/scope"
+        },
+        "valid_from": {
+          "$ref": "https://schemas.finlm.example/1.0.0-rc1/common.schema.json#/$defs/time_point"
+        },
+        "valid_to": {
+          "oneOf": [
+            {
+              "$ref": "https://schemas.finlm.example/1.0.0-rc1/common.schema.json#/$defs/time_point"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "enum": [
+            "active",
+            "inactive"
+          ]
+        },
+        "provenance": {
+          "$ref": "ontology_bundle.schema.json#/$defs/provenance"
+        }
+      },
+      "required": [
+        "record_id",
+        "known_from",
+        "available_at",
+        "relationship_id",
+        "source_entity_id",
+        "target_entity_id",
+        "relationship_type",
+        "scope",
+        "valid_from",
+        "valid_to",
+        "status",
+        "provenance"
+      ],
+      "additionalProperties": false
+    },
+    "exposure": {
+      "type": "object",
+      "properties": {
+        "record_id": {
+          "type": "string",
+          "pattern": "^rec_[a-z0-9][a-z0-9_-]{2,95}$"
+        },
+        "known_from": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "available_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "exposure_id": {
+          "type": "string",
+          "pattern": "^exp_[a-z0-9][a-z0-9_-]{2,95}$"
+        },
+        "entity_id": {
+          "type": "string",
+          "pattern": "^ent_[a-z0-9][a-z0-9_-]{2,95}$"
+        },
+        "exposure_kind": {
+          "enum": [
+            "input_commodity",
+            "revenue_driver",
+            "macro",
+            "regulatory",
+            "industry"
+          ]
+        },
+        "driver_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "driver_channel_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]+$"
+        },
+        "target_channel_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]+$"
+        },
+        "sensitivity": {
+          "enum": [
+            "same_direction",
+            "opposite_direction",
+            "unknown",
+            "structural"
+          ]
+        },
+        "scope": {
+          "$ref": "ontology_bundle.schema.json#/$defs/scope"
+        },
+        "valid_from": {
+          "$ref": "https://schemas.finlm.example/1.0.0-rc1/common.schema.json#/$defs/time_point"
+        },
+        "valid_to": {
+          "oneOf": [
+            {
+              "$ref": "https://schemas.finlm.example/1.0.0-rc1/common.schema.json#/$defs/time_point"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "provenance": {
+          "$ref": "ontology_bundle.schema.json#/$defs/provenance"
+        }
+      },
+      "required": [
+        "record_id",
+        "known_from",
+        "available_at",
+        "exposure_id",
+        "entity_id",
+        "exposure_kind",
+        "driver_id",
+        "driver_channel_id",
+        "target_channel_id",
+        "sensitivity",
+        "scope",
+        "valid_from",
+        "valid_to",
+        "provenance"
+      ],
+      "additionalProperties": false
+    },
+    "snapshot": {
+      "type": "object",
+      "properties": {
+        "snapshot_id": {
+          "type": "string",
+          "pattern": "^snp_[a-z0-9][a-z0-9_-]{2,95}$"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "entity",
+            "relationship",
+            "exposure",
+            "security_mapping"
+          ]
+        },
+        "known_from": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "available_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "member_record_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^rec_[a-z0-9][a-z0-9_-]{2,95}$"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "snapshot_id",
+        "version",
+        "kind",
+        "known_from",
+        "available_at",
+        "member_record_ids"
+      ],
+      "additionalProperties": false
+    },
+    "security_mapping": {
+      "type": "object",
+      "properties": {
+        "record_id": {
+          "type": "string",
+          "pattern": "^rec_[a-z0-9][a-z0-9_-]{2,95}$"
+        },
+        "known_from": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "available_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "security_id": {
+          "type": "string",
+          "pattern": "^sec_[a-z0-9][a-z0-9_-]{2,95}$"
+        },
+        "entity_id": {
+          "type": "string",
+          "pattern": "^ent_[a-z0-9][a-z0-9_-]{2,95}$"
+        },
+        "symbol": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exchange_mic": {
+          "type": "string",
+          "minLength": 1
+        },
+        "currency": {
+          "$ref": "https://schemas.finlm.example/1.0.0-rc1/common.schema.json#/$defs/currency"
+        },
+        "valid_from": {
+          "$ref": "https://schemas.finlm.example/1.0.0-rc1/common.schema.json#/$defs/time_point"
+        },
+        "valid_to": {
+          "oneOf": [
+            {
+              "$ref": "https://schemas.finlm.example/1.0.0-rc1/common.schema.json#/$defs/time_point"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "record_id",
+        "known_from",
+        "available_at",
+        "security_id",
+        "entity_id",
+        "symbol",
+        "exchange_mic",
+        "currency",
+        "valid_from",
+        "valid_to"
+      ],
+      "additionalProperties": false
+    },
+    "link": {
+      "type": "object",
+      "properties": {
+        "record_id": {
+          "type": "string",
+          "pattern": "^rec_[a-z0-9][a-z0-9_-]{2,95}$"
+        },
+        "known_from": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "available_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "link_id": {
+          "type": "string",
+          "pattern": "^lnk_[a-z0-9][a-z0-9_-]{2,95}$"
+        },
+        "event_id": {
+          "type": "string",
+          "pattern": "^evt_[a-z0-9][a-z0-9_-]{2,95}$"
+        },
+        "target_entity_id": {
+          "type": "string",
+          "pattern": "^ent_[a-z0-9][a-z0-9_-]{2,95}$"
+        },
+        "security_id": {
+          "type": "string",
+          "pattern": "^sec_[a-z0-9][a-z0-9_-]{2,95}$"
+        },
+        "event_role": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]+$"
+        },
+        "linkage_method": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]+$"
+        },
+        "decision_cutoff": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "availability_mode": {
+          "enum": [
+            "public_information_replay",
+            "operational_replay"
+          ]
+        },
+        "snapshot_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^snp_[a-z0-9][a-z0-9_-]{2,95}$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "support_record_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^rec_[a-z0-9][a-z0-9_-]{2,95}$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "path": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "relationship_id": {
+                "type": "string",
+                "pattern": "^rel_[a-z0-9][a-z0-9_-]{2,95}$"
+              },
+              "from_entity_id": {
+                "type": "string",
+                "pattern": "^ent_[a-z0-9][a-z0-9_-]{2,95}$"
+              },
+              "to_entity_id": {
+                "type": "string",
+                "pattern": "^ent_[a-z0-9][a-z0-9_-]{2,95}$"
+              }
+            },
+            "required": [
+              "relationship_id",
+              "from_entity_id",
+              "to_entity_id"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0
+        },
+        "hierarchy_path": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^ent_[a-z0-9][a-z0-9_-]{2,95}$"
+          },
+          "minItems": 0
+        },
+        "driver_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "industry_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]+$"
+        },
+        "scope": {
+          "$ref": "ontology_bundle.schema.json#/$defs/scope"
+        },
+        "rule_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]+$"
+        },
+        "explanation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "max_graph_hops": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "graph_override_reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "record_id",
+        "known_from",
+        "available_at",
+        "link_id",
+        "event_id",
+        "target_entity_id",
+        "security_id",
+        "event_role",
+        "linkage_method",
+        "decision_cutoff",
+        "availability_mode",
+        "snapshot_ids",
+        "support_record_ids",
+        "scope",
+        "rule_id",
+        "explanation"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "max_graph_hops"
+            ],
+            "properties": {
+              "max_graph_hops": {
+                "minimum": 2
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "graph_override_reason"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "linkage_method": {
+                "const": "relationship_graph"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "path",
+              "max_graph_hops"
+            ],
+            "properties": {
+              "path": {
+                "minItems": 1
+              }
+            }
+          },
+          "else": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "path"
+                  ]
+                },
+                {
+                  "required": [
+                    "max_graph_hops"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "linkage_method": {
+                "const": "entity_hierarchy"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "hierarchy_path"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "hierarchy_path"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

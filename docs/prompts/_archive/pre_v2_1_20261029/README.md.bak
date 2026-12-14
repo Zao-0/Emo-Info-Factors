@@ -1,0 +1,35 @@
+# FinLM RC1-aligned Prompt Pack
+
+This archive contains the revised `00–07` implementation prompts aligned to:
+
+- Ontology v1.0.0-rc1
+- Schema v1.0.0-rc1
+
+Files:
+
+```text
+00_PROJECT_SPEC.md
+01A_HISTORICAL_NEWS.md
+01B_LIVE_NEWS_AGENT.md
+01C_EVENT_EXTRACTOR.md
+02A_ENTITY_GRAPH_HISTORY.md
+02B_ENTITY_GRAPH_UPDATE.md
+03_EVENT_ASSET_BUILDER.md
+04_IMPACT_FRAMEWORK.md
+05_MARKET_FACTOR_ENGINE.md
+06_QUANT_MODEL.md
+07_EVALUATION.md
+```
+
+The prompts assume the RC1 release package is available in the implementation repository, including:
+
+```text
+FINALIZATION.md
+SCHEMA_DESIGN_NOTES.md
+config/default_experiment.json
+schemas/
+registries/
+ontology/
+```
+
+The root-level `schemas/` and `registries/` directories should be treated as the canonical runtime contract.

@@ -1,0 +1,515 @@
+{
+  "schema_version": "1.0.0-rc1",
+  "record_id": "rec_extraction_supplier_esg",
+  "recorded_at": "2024-04-02T08:00:00Z",
+  "document_id": "doc_supplier_esg",
+  "source_document": {
+    "document_id": "doc_supplier_esg",
+    "record_id": "rec_raw_supplier_esg"
+  },
+  "registry_versions": {
+    "vocabulary": "1.0.0-rc1",
+    "event_taxonomy": "1.0.0-rc1",
+    "sources": "1.0.0-rc1",
+    "semantic_channels": "1.0.0-rc1",
+    "economic_directions": "1.0.0-rc1",
+    "relationship_types": "1.0.0-rc1",
+    "linkage_methods": "1.0.0-rc1",
+    "taxonomy_channel_mappings": "1.0.0-rc1"
+  },
+  "document_meta": {
+    "published_at": "2024-04-02T08:00:00Z",
+    "source": "synthetic_fixture",
+    "source_type": "primary_document",
+    "language": "en",
+    "document_type": "news",
+    "title": "SYNTHETIC: supplier_esg",
+    "market_day_labels": [
+      {
+        "market": "cn",
+        "calendar_id": "XSHG",
+        "calendar_version": "fixture-calendar-v1",
+        "timezone": "Asia/Shanghai",
+        "local_date": "2024-04-02",
+        "day_type": "trading_day"
+      },
+      {
+        "market": "us",
+        "calendar_id": "XNYS",
+        "calendar_version": "fixture-calendar-v1",
+        "timezone": "America/New_York",
+        "local_date": "2024-04-02",
+        "day_type": "trading_day"
+      }
+    ]
+  },
+  "document_scope": {
+    "primary_entities": [],
+    "mentioned_entities": [],
+    "industries": [],
+    "regions": [],
+    "topics": []
+  },
+  "availability": {
+    "known_from": "2024-04-02T08:00:00Z",
+    "available_at": "2024-04-02T08:00:00Z"
+  },
+  "events": [
+    {
+      "event_id": "evt_esg_allegation",
+      "event_episode_id": "epi_supplier_esg",
+      "taxonomy": {
+        "event_family": "esg",
+        "event_type": "controversy_action",
+        "event_subtype": "environmental_allegation",
+        "provenance": {
+          "source_type": "inferred",
+          "evidence_ids": [
+            "evd_esg_allegation"
+          ],
+          "method": "Source-only semantic classification"
+        }
+      },
+      "participants": [
+        {
+          "role": "subject",
+          "mention": "Example Supplier",
+          "resolution_status": "resolved",
+          "entity_id": "ent_supplier",
+          "provenance": {
+            "source_type": "observed",
+            "evidence_ids": [
+              "evd_esg_allegation"
+            ]
+          }
+        }
+      ],
+      "action": {
+        "verb": "reports",
+        "description": "An allegation of environmental violations concerns Example Supplier. Customers A, B and C each independently announce a supplier investigation.",
+        "provenance": {
+          "source_type": "observed",
+          "evidence_ids": [
+            "evd_esg_allegation"
+          ]
+        }
+      },
+      "event_status": {
+        "assertion_type": "allegation",
+        "status": "reported",
+        "certainty": "uncertain",
+        "conditional": false,
+        "provenance": {
+          "source_type": "observed",
+          "evidence_ids": [
+            "evd_esg_allegation"
+          ]
+        }
+      },
+      "time": {
+        "valid_from": {
+          "precision": "date",
+          "value": "2024-04-02"
+        },
+        "valid_to": null,
+        "known_from": "2024-04-02T08:00:00Z",
+        "available_at": "2024-04-02T08:00:00Z"
+      },
+      "lifecycle": {
+        "stage": "formal_announcement",
+        "status": "active",
+        "provenance": {
+          "source_type": "observed",
+          "evidence_ids": [
+            "evd_esg_allegation"
+          ]
+        }
+      },
+      "quantitative_evidence": [],
+      "conditions": [],
+      "semantic_channels": [],
+      "interpretations": [],
+      "evidence": [
+        {
+          "evidence_id": "evd_esg_allegation",
+          "document": {
+            "document_id": "doc_supplier_esg",
+            "record_id": "rec_raw_supplier_esg"
+          },
+          "source_role": "supplied_document",
+          "known_from": "2024-04-02T08:00:00Z",
+          "locator": {
+            "kind": "document",
+            "reference": "Body"
+          },
+          "quote": "An allegation of environmental violations concerns Example Supplier. Customers A, B and C each independently announce a supplier investigation.",
+          "content_sha256": "3edb31dd39856dd3239c0cf749340902540c5a8e00624bb0be29c08e465114f1"
+        }
+      ],
+      "scope": {
+        "description": "Source economic action scope",
+        "entity_ids": [
+          "ent_supplier"
+        ]
+      },
+      "driver_ids": [],
+      "industry_ids": [],
+      "economic_action_id": "act_9cd69d699a56d084e8e63bc6"
+    },
+    {
+      "event_id": "evt_investigation_customer_a",
+      "event_episode_id": "epi_supplier_esg",
+      "taxonomy": {
+        "event_family": "esg",
+        "event_type": "investigation_action",
+        "event_subtype": "customer_investigation",
+        "provenance": {
+          "source_type": "inferred",
+          "evidence_ids": [
+            "evd_investigation_customer_a"
+          ],
+          "method": "Source-only semantic classification"
+        }
+      },
+      "participants": [
+        {
+          "role": "subject",
+          "mention": "Example Customer A",
+          "resolution_status": "resolved",
+          "entity_id": "ent_customer_a",
+          "provenance": {
+            "source_type": "observed",
+            "evidence_ids": [
+              "evd_investigation_customer_a"
+            ]
+          }
+        },
+        {
+          "role": "object",
+          "mention": "Example Supplier",
+          "resolution_status": "resolved",
+          "entity_id": "ent_supplier",
+          "provenance": {
+            "source_type": "observed",
+            "evidence_ids": [
+              "evd_investigation_customer_a"
+            ]
+          }
+        }
+      ],
+      "action": {
+        "verb": "reports",
+        "description": "An allegation of environmental violations concerns Example Supplier. Customers A, B and C each independently announce a supplier investigation.",
+        "provenance": {
+          "source_type": "observed",
+          "evidence_ids": [
+            "evd_investigation_customer_a"
+          ]
+        }
+      },
+      "event_status": {
+        "assertion_type": "statement",
+        "status": "reported",
+        "certainty": "confirmed",
+        "conditional": false,
+        "provenance": {
+          "source_type": "observed",
+          "evidence_ids": [
+            "evd_investigation_customer_a"
+          ]
+        }
+      },
+      "time": {
+        "valid_from": {
+          "precision": "date",
+          "value": "2024-04-02"
+        },
+        "valid_to": null,
+        "known_from": "2024-04-02T08:00:00Z",
+        "available_at": "2024-04-02T08:00:00Z"
+      },
+      "lifecycle": {
+        "stage": "formal_announcement",
+        "status": "active",
+        "provenance": {
+          "source_type": "observed",
+          "evidence_ids": [
+            "evd_investigation_customer_a"
+          ]
+        }
+      },
+      "quantitative_evidence": [],
+      "conditions": [],
+      "semantic_channels": [],
+      "interpretations": [],
+      "evidence": [
+        {
+          "evidence_id": "evd_investigation_customer_a",
+          "document": {
+            "document_id": "doc_supplier_esg",
+            "record_id": "rec_raw_supplier_esg"
+          },
+          "source_role": "supplied_document",
+          "known_from": "2024-04-02T08:00:00Z",
+          "locator": {
+            "kind": "document",
+            "reference": "Body"
+          },
+          "quote": "An allegation of environmental violations concerns Example Supplier. Customers A, B and C each independently announce a supplier investigation.",
+          "content_sha256": "3edb31dd39856dd3239c0cf749340902540c5a8e00624bb0be29c08e465114f1"
+        }
+      ],
+      "scope": {
+        "description": "Source economic action scope",
+        "entity_ids": [
+          "ent_customer_a",
+          "ent_supplier"
+        ]
+      },
+      "driver_ids": [],
+      "industry_ids": [],
+      "review_trigger": "concrete_allegation",
+      "economic_action_id": "act_3d5fd01f92ae349c3e1345b6"
+    },
+    {
+      "event_id": "evt_investigation_customer_b",
+      "event_episode_id": "epi_supplier_esg",
+      "taxonomy": {
+        "event_family": "esg",
+        "event_type": "investigation_action",
+        "event_subtype": "customer_investigation",
+        "provenance": {
+          "source_type": "inferred",
+          "evidence_ids": [
+            "evd_investigation_customer_b"
+          ],
+          "method": "Source-only semantic classification"
+        }
+      },
+      "participants": [
+        {
+          "role": "subject",
+          "mention": "Example Customer B",
+          "resolution_status": "resolved",
+          "entity_id": "ent_customer_b",
+          "provenance": {
+            "source_type": "observed",
+            "evidence_ids": [
+              "evd_investigation_customer_b"
+            ]
+          }
+        },
+        {
+          "role": "object",
+          "mention": "Example Supplier",
+          "resolution_status": "resolved",
+          "entity_id": "ent_supplier",
+          "provenance": {
+            "source_type": "observed",
+            "evidence_ids": [
+              "evd_investigation_customer_b"
+            ]
+          }
+        }
+      ],
+      "action": {
+        "verb": "reports",
+        "description": "An allegation of environmental violations concerns Example Supplier. Customers A, B and C each independently announce a supplier investigation.",
+        "provenance": {
+          "source_type": "observed",
+          "evidence_ids": [
+            "evd_investigation_customer_b"
+          ]
+        }
+      },
+      "event_status": {
+        "assertion_type": "statement",
+        "status": "reported",
+        "certainty": "confirmed",
+        "conditional": false,
+        "provenance": {
+          "source_type": "observed",
+          "evidence_ids": [
+            "evd_investigation_customer_b"
+          ]
+        }
+      },
+      "time": {
+        "valid_from": {
+          "precision": "date",
+          "value": "2024-04-02"
+        },
+        "valid_to": null,
+        "known_from": "2024-04-02T08:00:00Z",
+        "available_at": "2024-04-02T08:00:00Z"
+      },
+      "lifecycle": {
+        "stage": "formal_announcement",
+        "status": "active",
+        "provenance": {
+          "source_type": "observed",
+          "evidence_ids": [
+            "evd_investigation_customer_b"
+          ]
+        }
+      },
+      "quantitative_evidence": [],
+      "conditions": [],
+      "semantic_channels": [],
+      "interpretations": [],
+      "evidence": [
+        {
+          "evidence_id": "evd_investigation_customer_b",
+          "document": {
+            "document_id": "doc_supplier_esg",
+            "record_id": "rec_raw_supplier_esg"
+          },
+          "source_role": "supplied_document",
+          "known_from": "2024-04-02T08:00:00Z",
+          "locator": {
+            "kind": "document",
+            "reference": "Body"
+          },
+          "quote": "An allegation of environmental violations concerns Example Supplier. Customers A, B and C each independently announce a supplier investigation.",
+          "content_sha256": "3edb31dd39856dd3239c0cf749340902540c5a8e00624bb0be29c08e465114f1"
+        }
+      ],
+      "scope": {
+        "description": "Source economic action scope",
+        "entity_ids": [
+          "ent_customer_b",
+          "ent_supplier"
+        ]
+      },
+      "driver_ids": [],
+      "industry_ids": [],
+      "review_trigger": "concrete_allegation",
+      "economic_action_id": "act_b632202c953b90d9623c7c02"
+    },
+    {
+      "event_id": "evt_investigation_customer_c",
+      "event_episode_id": "epi_supplier_esg",
+      "taxonomy": {
+        "event_family": "esg",
+        "event_type": "investigation_action",
+        "event_subtype": "customer_investigation",
+        "provenance": {
+          "source_type": "inferred",
+          "evidence_ids": [
+            "evd_investigation_customer_c"
+          ],
+          "method": "Source-only semantic classification"
+        }
+      },
+      "participants": [
+        {
+          "role": "subject",
+          "mention": "Example Customer C",
+          "resolution_status": "resolved",
+          "entity_id": "ent_customer_c",
+          "provenance": {
+            "source_type": "observed",
+            "evidence_ids": [
+              "evd_investigation_customer_c"
+            ]
+          }
+        },
+        {
+          "role": "object",
+          "mention": "Example Supplier",
+          "resolution_status": "resolved",
+          "entity_id": "ent_supplier",
+          "provenance": {
+            "source_type": "observed",
+            "evidence_ids": [
+              "evd_investigation_customer_c"
+            ]
+          }
+        }
+      ],
+      "action": {
+        "verb": "reports",
+        "description": "An allegation of environmental violations concerns Example Supplier. Customers A, B and C each independently announce a supplier investigation.",
+        "provenance": {
+          "source_type": "observed",
+          "evidence_ids": [
+            "evd_investigation_customer_c"
+          ]
+        }
+      },
+      "event_status": {
+        "assertion_type": "statement",
+        "status": "reported",
+        "certainty": "confirmed",
+        "conditional": false,
+        "provenance": {
+          "source_type": "observed",
+          "evidence_ids": [
+            "evd_investigation_customer_c"
+          ]
+        }
+      },
+      "time": {
+        "valid_from": {
+          "precision": "date",
+          "value": "2024-04-02"
+        },
+        "valid_to": null,
+        "known_from": "2024-04-02T08:00:00Z",
+        "available_at": "2024-04-02T08:00:00Z"
+      },
+      "lifecycle": {
+        "stage": "formal_announcement",
+        "status": "active",
+        "provenance": {
+          "source_type": "observed",
+          "evidence_ids": [
+            "evd_investigation_customer_c"
+          ]
+        }
+      },
+      "quantitative_evidence": [],
+      "conditions": [],
+      "semantic_channels": [],
+      "interpretations": [],
+      "evidence": [
+        {
+          "evidence_id": "evd_investigation_customer_c",
+          "document": {
+            "document_id": "doc_supplier_esg",
+            "record_id": "rec_raw_supplier_esg"
+          },
+          "source_role": "supplied_document",
+          "known_from": "2024-04-02T08:00:00Z",
+          "locator": {
+            "kind": "document",
+            "reference": "Body"
+          },
+          "quote": "An allegation of environmental violations concerns Example Supplier. Customers A, B and C each independently announce a supplier investigation.",
+          "content_sha256": "3edb31dd39856dd3239c0cf749340902540c5a8e00624bb0be29c08e465114f1"
+        }
+      ],
+      "scope": {
+        "description": "Source economic action scope",
+        "entity_ids": [
+          "ent_customer_c",
+          "ent_supplier"
+        ]
+      },
+      "driver_ids": [],
+      "industry_ids": [],
+      "review_trigger": "concrete_allegation",
+      "economic_action_id": "act_c09c7bcc231f5777a4ddf17f"
+    }
+  ],
+  "extraction_meta": {
+    "model": "synthetic_fixture",
+    "model_version": "fixture-v1",
+    "prompt_version": "fixture-v1",
+    "extractor_version": "fixture-v1",
+    "generated_at": "2024-04-02T08:00:00Z",
+    "mode": "source_grounded",
+    "validation_status": "unvalidated",
+    "coverage": "complete"
+  }
+}

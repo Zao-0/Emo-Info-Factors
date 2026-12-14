@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.finlm.example/1.0.0-rc1/exposure.schema.json",
+  "title": "FinLM exposure v1",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0-rc1"
+    },
+    "record_id": {
+      "$ref": "common.schema.json#/$defs/record_id"
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$"
+    },
+    "supersedes_record_id": {
+      "$ref": "common.schema.json#/$defs/record_id"
+    },
+    "exposure_id": {
+      "type": "string",
+      "pattern": "^exp_[a-z0-9][a-z0-9_-]{2,95}$"
+    },
+    "entity_id": {
+      "type": "string",
+      "pattern": "^ent_[a-z0-9][a-z0-9_-]{2,95}$"
+    },
+    "exposure_kind": {
+      "enum": [
+        "input_commodity",
+        "revenue_driver",
+        "macro",
+        "regulatory",
+        "industry"
+      ]
+    },
+    "driver_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "driver_channel_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]+$"
+    },
+    "target_channel_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]+$"
+    },
+    "sensitivity": {
+      "enum": [
+        "same_direction",
+        "opposite_direction",
+        "unknown",
+        "structural"
+      ]
+    },
+    "scope": {
+      "$ref": "common.schema.json#/$defs/scope"
+    },
+    "temporal": {
+      "$ref": "common.schema.json#/$defs/temporal"
+    },
+    "provenance": {
+      "$ref": "common.schema.json#/$defs/provenance"
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/evidence"
+      },
+      "minItems": 0
+    },
+    "registry_versions": {
+      "$ref": "common.schema.json#/$defs/registry_versions"
+    }
+  },
+  "required": [
+    "schema_version",
+    "record_id",
+    "recorded_at",
+    "exposure_id",
+    "entity_id",
+    "exposure_kind",
+    "driver_id",
+    "driver_channel_id",
+    "target_channel_id",
+    "sensitivity",
+    "scope",
+    "temporal",
+    "provenance",
+    "evidence",
+    "registry_versions"
+  ],
+  "additionalProperties": false
+}

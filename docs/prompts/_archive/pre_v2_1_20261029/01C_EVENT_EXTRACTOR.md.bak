@@ -1,0 +1,364 @@
+# 01C — Structured Event Extractor
+
+## 2026-10-13 Jin10 revision: controlling execution requirements
+
+For the already-delivered Jin10 windows, apply `Web_GPT_REVIEW/金十Structured_Events修订与完善方案.md` together with this section. These requirements supersede conflicting legacy publisher-fallback and annotation-script practices below. They do not release a new main RC1 schema or authorize changes to CLS or unfinished delivery windows.
+
+- Read the complete source and directly author revised JSON/JSONL data. Existing tools may locate records, preserve snapshots, assemble explicitly supplied data, calculate IDs/hashes/arithmetic, and validate references. Do not create per-source/batch/day Python annotation scripts or classify semantics through keyword rules. Inspect the final assembled consumer records; candidate or sidecar corrections alone are insufficient.
+- Distinguish publisher, quoted source, speaker/claimant, affected economic entity, and instrument for every event. RC1 roles remain `subject/object/related`; finer roles belong to the versioned information sidecar. A reporting wrapper is not a justification for substituting Jin10 for the actor in the underlying claim. Jin10 can be an economic subject when the source actually describes Jin10's own business. Unresolved people or instruments remain explicit; do not type an index as a product solely to satisfy the assembler.
+- Securities, indices and futures observations are not enterprise `pricing`. Turnover does not itself establish market depth, tighter spreads or liquidity improvement. Preserve observations and their real instruments; if no faithful registered type/identity is available, retain complete controlled-gap candidates and disclose the contract change needed. Do not silently certify a `coverage_update` placeholder as a correct economic classification.
+- Commodity spot or futures price facts can use a defensible commodity participant and the existing commodity taxonomy/`commodity_pricing` channel. An unspecified contract or missing exact price does not alone require quarantining the event. Preserve the stated benchmark and observation scope without inventing a contract. This exception does not turn stocks, stock indices or bonds into commodities or products.
+- Link a supported effect to its specific supporting measurements. Preserve actual/reported expectation/prior roles, units, periods, baseline, sign, approximation and bounds. Comparisons require compatible axes; index-point differences are neither percentages nor percentage-point differences. News-reported expectations are not automatically verified pre-release consensus. A known direction may remain without a magnitude. Unsupported continuous quantities require an explicit numeric extension/gap, not a categorical string presented as fully normalized data.
+- Validate the final emitted effect, not only its candidate: `entity_id` identifies the affected economy, business or instrument, not the reporting association or analyst unless that entity itself is affected. An explicitly supported forecast may carry an `expected` effect; “not yet implemented” alone is not a reason to reject every prospective channel. Use `direct` only for a registered eligible metric with the matching axis and scope; retain a faithful noneligible metric as relevant `context` and disclose the restriction rather than renaming housing sales to GDP, for example. A terminal rate or price level is context, not the size of its change. After assembly, verify the actual `measurement_refs` values because candidate indices and successful schema validation do not prove that the intended binding survived.
+- A measurement does not require a nonempty effect. Preserve source-supported quantities in main `quantitative_evidence` when RC1 can represent them, including currency totals, unemployment-rate levels and discrete counts. Sidecars are for genuine representation gaps and additional audit detail, not a reason to omit supported main numbers. An unsupported physical-volume unit does not prevent preserving its separately reported percent change. Reuse the eligible metric when its meaning truly matches: a reported commodity-price return is `commodity_price_change`, and a relative production-volume change can use `production_volume`; retain period, product and comparison scope. Do not invent a new metric name merely to demote an otherwise direct binding to context.
+- Distinguish negative levels from adverse changes: a forecast loss amount without a comparable earlier value does not prove profitability decreased. Likewise, an unemployment-rate level alone does not establish a change in employment; any inversion to the employment axis requires an explicit compatible comparison and explanation.
+- A bound, range or unregistered physical unit need not quarantine an otherwise representable event. Preserve the qualified fact in its main description/evidence and the structured quantity in the versioned numeric sidecar; omit an RC1 point measurement that would falsify it. Do not treat dates or forecast horizons as numeric category measurements. A falling inventory-to-use ratio does not independently prove lower absolute inventory; restored output does not by itself prove lower total supplier risk.
+- Recheck the registered definition before declaring a type gap. `recommendation_publication` supports attributed investment advice; `cost_guidance` supports a company's future savings target; planned stages do not require completed outcomes. `policy_assessment` is in the monetary-policy communication family: it can preserve attributed assessments of central-bank policy, but is not a universal substitute for fiscal, industrial or diplomatic statements. When changing a subtype, re-author and validate its eligible channel decisions; stale decisions from the old subtype must not survive.
+- A concrete draft rule may use `rule_adoption` with planned/preannouncement status, explicit pending approval, and no invented implementation effects. A specific investment project under discussion or reported forecast may use `investment_program` with the appropriate uncertain/planned state. Missing an amount or one counterparty does not itself block a clearly attributed event with a defensible known actor. By contrast, an isolated strike in an ongoing war is not evidence of `conflict_outbreak`; preserve a controlled military-action gap unless an independently supported registered proposition is present.
+- A reported forecast of a specific macroeconomic indicator may use its existing release subtype with `expectation` and an appropriate prospective stage; preserve the forecaster, period and range, and never relabel it as an actual official reading. Likewise, explicit capacity targets in an industrial development plan may use the existing capacity taxonomy with planned state. A published guidance document is not automatically a binding legal obligation. Concrete future partnership plans with a known actor may use planned `partnership_agreement`; this does not establish that an agreement has already been signed. These cases require source-grounded classification, not automatic quarantine merely because the outcome is prospective.
+- Use a separately versioned information-review format for evidence-backed communication functions, detailed roles, and tri-state `scheduled`, `forward_looking`, `primary_source_support`, `quantified`, and `rumor` attributes. A quoted identifiable primary claim is distinct from possessing its original document. Dates, tickers and model numbers alone do not establish relevant quantification. Analyst predictions are not automatically rumors. Unknown is not false. Version any additional sidecar labels; do not inject them into the frozen main contract.
+- Execute historical retrieval before assigning information state. Filter historical texts to the current public-information cutoff before showing them to the semantic reviewer, then read the relevant earlier originals. Record search coverage, queries, actual predecessors, supporting quotations, before/after and changed dimensions at event level. `NEW` means local first observation within the stated search; `UPDATED` requires a substantive change; `CARRIED` preserves a repeated active claim. `context_missing` requires a specific limitation and is not a default substitute for retrieval. Do not equate a new action ID with NEW or require every UPDATED to reuse the old action ID.
+- State the comparison granularity. A new oil-production target can be a NEW proposition within an UPDATED oil-and-gas project story; it is not a numerical revision of a previously reported gas target. When a report combines a repeated attendance fact with a newly reported speech, preserve the separate CARRIED/NEW components rather than assigning one copied history label to every proposition.
+- Keep historical time and actual processing availability separate. Preserve existing PIT quarantine and uncertainty about rolling body revisions. Record any reviewer-context exposure limitation; cutoff-filtered tool output alone does not prove an inherited session never saw future text. Do not provide later prices as semantic labels.
+- Keep frozen deliveries unchanged, write a new revision, preserve old/new record and event mappings, and report source review, contract validation, semantic reread, history review and quarantine separately. Initial 50–100-source development samples and story-disjoint checks precede full expansion; a sample is not a completed full-scope revision or a gold accuracy estimate. A factual short statement, meaningful opinion, or anonymous but explicit claim may be retained without an amount or nonempty effect.
+- For mixed sources, assess representable events individually before holding the entire source. A partial main record is permitted only when its required RC1 `missing_reason` truthfully describes the remaining gap, with candidate-level details in `extraction_gap`; source-text completeness is separate. Genuine unresolved instrument/person identity may use `entity_link_failed`, and genuine unit ambiguity may use `unit_ambiguous`. Do not label intact text `not_reported`/`feed_missing`, or relabel an unsupported taxonomy as `model_unavailable`, merely to pass validation. RC1 currently has no dedicated taxonomy-gap missing reason: when that is the sole obstruction and no honest existing reason applies, retain all reviewed candidates in the controlled hold and record the specific contract limitation. Do not silently change the schema or call the source a true no-event.
+
+The revision's main completion criterion is faithful facts, roles and auditable historical differences, not more events, more nonempty channels or fewer unknowns.
+
+Read the complete RC1 ontology/schema package before implementation, especially:
+
+```text
+FINALIZATION.md
+ontology/v1/INTEGRATION.md
+schemas/structured_event.schema.json
+schemas/economic_action.schema.json
+schemas/event_cluster.schema.json
+schemas/event_episode.schema.json
+schemas/common.schema.json
+
+registries/event_taxonomy_v1.json
+registries/semantic_channels_v1.json
+registries/economic_directions_v1.json
+registries/taxonomy_channel_mappings_v1.json
+```
+
+Implement the pipeline that transforms validated Raw News records into validated Structured Event records.
+
+Do NOT ask the LLM to directly fabricate a finished persistent schema record.
+
+Use the staged design:
+
+```text
+Raw News
+→ LLM extraction candidate
+→ deterministic normalization
+→ entity resolution
+→ economic-action identity/resolution
+→ persistent schema assembly
+→ RC1 validation
+```
+
+The LLM should primarily extract:
+
+```text
+document scope
+atomic events
+taxonomy candidates
+participants and roles
+action description
+event status/assertion/certainty
+lifecycle stage
+event time
+typed measurements
+comparisons
+conditions
+source-perspective semantic channels
+economic direction
+component/scope evidence
+evidence spans/references
+```
+
+It must use only registered taxonomy/channel/direction values.
+
+Taxonomy→channel mappings are candidate eligibility only. They do not automatically emit semantic effects.
+
+Follow the RC1 meaning of:
+
+```text
+increase
+decrease
+unchanged
+mixed
+unknown
+not_applicable
+```
+
+In particular, materially opposing internal developments must remain `mixed` even when aggregate demand or shipment growth is near zero.
+
+Do not create redundant regional semantic channels solely to avoid `mixed`; retain regional detail in scope/components/measurements/evidence.
+
+Preserve:
+
+```text
+observed
+inferred
+enriched
+derived
+```
+
+provenance exactly.
+
+Never invent consensus, previous values, analyst estimates, policy targets, magnitudes, dates, or relationship facts.
+
+If a comparison reference comes from an external dataset, it must be `enriched`; mathematical differences must follow the RC1 derived-measurement contract.
+
+Initial extraction should use source-perspective semantics. Do not target-condition an event for individual stocks during raw extraction.
+
+Entity resolution may return unresolved mentions. Never invent an entity ID to satisfy the schema.
+
+The LLM must not invent deterministic record IDs, hashes, schema versions, registry versions, canonical action fingerprints, or `economic_action_id`.
+
+Economic-action identity is assigned by deterministic/action-resolution code following the RC1 identity contract. Use provisional identity when cross-document equivalence is not yet defensible.
+
+Implement cluster/action/episode handling according to:
+
+```text
+same real-world action → same cluster
+different actions in one evolving development → same episode, different clusters/actions
+```
+
+Routine ESG compliance review must not automatically imply increased supplier risk. Concrete allegations, confirmed violations, remediation, and resolution must remain distinguishable.
+
+Before any large historical production run, implement a 100–300 real-document smoke-test workflow covering diverse news categories. Generate a quality report including schema-valid rate, event splitting, taxonomy coverage, measurement accuracy, direction accuracy, hallucinated-number rate, unsupported inference, unresolved entities, provisional actions, and ontology-gap frequency.
+
+Do not run unrestricted historical extraction until that smoke test is reviewed.
+
+## Corrective extraction standard (20260915 smoke test v2)
+
+Optimize for source-grounded economic completeness together with RC1 validity. Passing the schema/semantic validator is necessary, but does not establish extraction accuracy, complete coverage, or a gold training label. The fixed-day annotation scripts are review artifacts, not a general production extractor.
+
+Use this order within each document:
+
+```text
+read all supplied content
+→ enumerate material atomic economic facts/actions
+→ identify all participants and their roles
+→ identify the actual economic action
+→ select taxonomy
+→ evaluate every eligible semantic channel against this event's evidence
+→ determine direction, scope, comparison basis and conditionality
+→ type all material measurements
+→ assign content-driven status/lifecycle
+→ attach exact source evidence
+→ resolve entities and action identity
+→ consolidate the document revision
+→ validate the closed RC1 bundle and audit completeness
+```
+
+One source-document revision produces one final Structured Event record containing its `events[]`. A macro release's production, retail, investment and employment figures are separate quantities; proximity is not a reason to merge them. Opposing components of the *same* dimension may be `mixed`, with scopes and evidence. Different time bases (MoM, YoY, prior release and consensus) must remain distinguishable.
+
+Read every paragraph and numbered digest item. Handle both `1. text` and `1、text`, including no space after the numbering delimiter. Do not let a final numbered item absorb an unrelated schedule/footer. Record uncovered material, missing tables and unresolved candidates in QA. A matched sentence, a length threshold or one extracted event cannot establish `coverage=complete`. When RC1 requires `no_events` for an empty events array, distinguish true negatives from extraction failures/ontology gaps in a mandatory sidecar; never train on that flag alone. If RC1's missing-reason vocabulary has no exact extraction-incompleteness value, document the fit limitation rather than implying the raw source omitted the fact.
+
+Use real verbs such as `borrows`, `launches`, `enters`, `declines`, `files`, `extends` and `revises` where supported. Preserve named partners, products, counterparties and speakers. Do not substitute a country for an unsupported named person. Source-local entity identity is distinct from verified security/master mapping. Resolve only reviewed entities/types, preserve unresolved mentions, and audit literal matching ambiguities. If the required resolved Economic Action actor cannot be supported, quarantine the candidate with its evidence instead of fabricating an ID or silently labelling it a negative.
+
+For each event, log every eligible channel as emitted or rejected with its evidence/reason. A known economic dimension with no defensible movement uses `unknown`; structural dimensions use `not_applicable` as required. An empty channel list requires an explicit rejection audit. Sentiment and attention intensity are separate. Do not infer net debt, net liquidity, demand or stock returns solely from a loan, product launch, order, quote or investment budget.
+
+Type quantities by economic meaning, not merely by their numeric syntax. Preserve all amounts, units, scales, actual/prior/consensus/guidance roles, ranges, bounds, approximations and reference periods. A price per share/Gb/barrel is not an undenominated currency amount; ownership percentage is not growth. Dates, product versions and analogies are not automatically economic measurements. Keep range endpoints separate and label them as endpoints; do not treat a lower bound as an exact observation. Observed values require exact source spans, interpretations require inferred provenance, and differences require the RC1 ordered-input derivation. Never invent an absent comparison.
+
+Metric codes must satisfy RC1 and use the most specific defensible meaning; absence from a channel's `typical_measurements` does not permit mislabelling the metric merely to obtain a direct reference. Report generic `reported_*`, `source_*` and other fallback use separately. Use `context` only for genuinely relevant supporting quantities, not to hide an inconsistent measurement or attach unrelated quantities. Where RC1 lacks a known physical unit, preserve the original quantity losslessly as allowed categorical evidence and retain the normalized numeric candidate and actual unit in a gap sidecar. Do not disguise tonnes/barrels as `count`, or label a known unit ambiguous. Such a fallback is not suitable for numeric-factor consumption until resolved.
+
+Status/lifecycle must describe the underlying claim. Requests, proposals, explorations and conditional willingness do not establish adopted regulation, committed investment, a concluded agreement or fulfilled guidance. Split an actual permit/review milestone from a conditional future project or trial. Keep analyst forecasts separate from central-bank decisions and guidance. Report lifecycle/schema fit issues for measurement events when the allowed vocabulary is only approximate.
+
+For publicly timestamped, source-grounded news, `known_from` is the earliest defensible public time; `available_at` is actual structured-output availability. Preserve ingestion timestamps. Do not overwrite original raw envelopes or backdate the processing system. Any public-reconstruction branch must have its own immutable IDs, an original-to-view mapping, unchanged source content/hashes and an explicit explanation. This branch is not a claim of historical operational availability.
+
+Historical rolling-page check (CLS calibration, 20260927): an old publication timestamp does not prove that the saved body existed at that time. If a page under a January 5 envelope contains updates through January 30, exclude the later sections from January 5 extraction and record the missing historical revision as a source-content gap. A section labelled January 5 is still not proof of a January 5 frozen revision. Keep the original envelope and content hash unchanged; list the document explicitly in the delivery's temporal-source-risk / PIT-exclusion audit. Until an immutable contemporaneous revision is available, exclude this source from point-in-time replay, even when its readable historical section is retained for source review. Do not cure temporal contamination merely by marking the document complete or by copying the old publication timestamp to all assertions.
+
+For repeated or split flashes, retain each source assertion and arrival time. Review actor/object, quantity, scope, period and real-world action identity before assigning the same Economic Action/Cluster. Shared topic, similar time or a common speaker alone is insufficient. A later enriched view cannot be available before the latest required evidence. Keep the earlier source view; reconstruct closed action/cluster snapshots separately at each cutoff. Conflicting statements remain distinct actions and may share an episode. Public-information replay and operational replay (also requiring `available_at <= cutoff`) are different queries.
+
+Before expanding a smoke test, run the unchanged RC1 schema/semantic/registry gates, the actual full dependency bundle, negative fixtures and source-specific regressions. Include the corrective prompt's A–L cases and incremental Waymo replay at 00:00, 00:01, 01:00 and 02:00 Beijing time. The EUR level-only test must use a reduced-evidence fixture if the real source also supplies a prior value; do not remove valid comparisons from real output to fit the test.
+
+Deliver QA and same-sample before/after reports covering document/event counts, coverage and omissions, channels and rejection reasons, verbs, participants, taxonomy, measurements and generic fallbacks, entity resolution, timestamps, action identity, ontology/schema gaps and validation. Report concrete corrections and remaining errors. Count increases are not accuracy evidence. Larger runs require a review decision based on these diagnostics; passing a contract alone does not authorize unrestricted historical extraction.
+
+## Human calibration: incremental information and extraction priority
+
+The user's review of the six saved-source cases A–F establishes the following curation standard. These are human review labels, not new RC1 taxonomy/channel values. Store priority, retention decisions and reviewer interpretations in a QA sidecar unless the contract already supports them. Do not add arbitrary fields to persistent Structured Event records.
+
+Before allocating extraction detail, assess separately:
+
+1. **Source completeness**: is the supplied text complete, or is material content unavailable?
+2. **Incremental information**: what changed relative to a defensible earlier information state? Preserve that reference and its public time. Missing history means novelty is uncertain, not proven absent.
+3. **Market importance**: does the information concern an economically significant price, supply/demand condition, business milestone, financial constraint, policy expectation or influential assessment?
+4. **Evidence and realization status**: who says it, how directly, and is it observed, reported, proposed, forecast or conditional?
+5. **Extraction completeness**: have all material facts and relevant context in the available source been represented?
+
+Unconfirmed information may be highly important. A forecast revision can be important even if the forecast ultimately proves wrong. A formal joint statement can contain little useful incremental information. Speaker prominence, institutional influence and the speaker's business incentives matter, but do not automatically establish novelty or an economic consequence. Resolve missing business/attention context from defensible point-in-time evidence; do not invent it. External context remains enrichment with its own availability, not retroactive source evidence.
+
+Use the following reviewed examples as calibration, not universal keyword rules:
+
+| Case / source_index | Human priority and retention | Required handling |
+| --- | --- | --- |
+| A / 225: CrowdStrike CEO on AI risks | Low; retain a brief statement, conditional on context | Preserve speaker, institution, view and topic. If business relevance is established, consider promotional/self-interested framing; if an unusually influential speaker is involved, reassess importance. Do not assume the company's exact AI-security exposure or market attention from this sentence. No new vulnerability, incident or quantified business change is established. |
+| B / 50: TotalEnergies–Iraq investment discussions | Very low; omit from the material-event shortlist for this reviewed source | The source announces discussion, without amount, schedule, binding commitment or a concrete project change. Preserve the raw source and the low-information exclusion reason. Later contract, funding or implementation news must be reconsidered as a new development. This label does not assert that every preliminary negotiation is unimportant. |
+| C / 65: Ukrainian conditional energy ceasefire willingness | Low; retain briefly | Preserve Ukraine's unilateral willingness, Russia's required agreement and the absence of a concluded ceasefire. The user's potential bearish oil/gas interpretation is a conditional market-impact hypothesis, not an observed energy-price fall or restored supply. Importance can change if the other party accepts or implementation begins. |
+| D / 404: Apple accepts Samsung memory quotations | High; retain detailed facts despite lack of Apple response | Preserve the reported supplier/buyer relationship, DRAM near USD 2.0/Gb, NAND near USD 0.33/Gb, 2027Q1 period and 30–40% rise against 2026Q3. Keep source attribution and confirmation status separate from importance. Later denial/correction is a separate timed assertion linked to this claim, not a reason to erase the earlier information state. A denial's intent or market effect requires evidence; do not automatically call it reassurance. |
+| E / 638: Zotye progress amid funding pressure and intense trading | High; retain multiple material facts together | Preserve five-day/four-limit-up trading context, progress toward restarting production, the A0 model entering batch trial production, no sales yet, certification/channel/demand uncertainty and continuing financing pressure. Split progress, commercialization and funding risks where economically distinct. Do not cancel them into one net positive/negative score or an unjustified mixed channel. Market-confidence and valuation-expectation interpretations belong to the impact/reviewer layer. |
+| F / 669: Goldman revises its BoE forecast | High; retain the forecast revision and context | Preserve forecaster, previous no-hike forecast, revised November +25bp forecast, rationale, September hold expectation at 3.75%, later rate-path assumptions and the separately attributed LSEG market pricing. Institutional assessment is information even without a known market-return response. This is not a BoE policy decision. |
+
+For this calibration set the ordering is **D/E/F high, A/C low, B very low/exclude from the material shortlist**. Retention determines the amount of extraction effort, not whether the source is true. Keep an explicit distinction between low-information exclusion, unsupported ontology representation, absent article content and a genuinely empty event set; none should silently become a gold negative.
+
+Statements of support for an already-supported industry may add very little. The user's earlier Trump/AI example is such a low-increment case under the background supplied by the user. Do not generalize that label to all presidential statements: a changed position, specific budget, rule, authorization or commitment could materially change the judgment.
+
+Trading context may materially affect interpretation of an announcement. For E, preserve the source's “5天4板” context even though it is not itself proof of operating progress or a future stock return. Where RC1 cannot represent a contextual fact appropriately, retain it in a linked sidecar and disclose the gap instead of silently discarding it or forcing a semantic channel.
+
+The user confirmed that the Dema buyback article (source_index=630) is complete. Do not treat its `partial` extraction flag as missing source text. Completeness of the article, coverage of structured facts and economic importance must have separate review reasons.
+
+### Calibration implementation checks
+
+When applying a reviewed exclusion, retain the document and its raw evidence; use a distinct `low_information_excluded` audit disposition. This is a curation decision, not a failed entity resolution and not automatically a gold negative. Include source-publication time, output availability and links to the actual output events in curation/context sidecars.
+
+Certify `complete` only after source-specific review, not from document length or a successful quote match. Lossless categorical preservation of a known unsupported unit may satisfy information coverage when its exact value, unit, qualifier and relevant anchor are retained in the linked gap audit; it does not make that quantity ready for numeric-factor use. In particular, six calendar months must not be silently converted into 180 days.
+
+Check parallel clauses and table cells, not only the first match per line. Treat ranges such as `4%-5%` as two positive endpoints; keep a true negative change negative. Distinguish a narrowing negative growth rate from a larger contraction. Currency strings such as `11.5亿人民币` are monetary values, not counts of people. Retain separate metrics for prices, sales volumes, stock quotations and investment commitments even when they occur in the same paragraph.
+
+For repeated announcements in a digest, verify the source-local paragraph independently. Reuse an annotation only for facts present in that paragraph, bind evidence and public time to that document, and link an explicitly reviewed identical action without importing details from a fuller flash. Within one document, a short recap fully contained in a longer account of the same action may be consolidated; preserve conflicting assertions rather than deduplicating them away.
+
+Operating tables require entity, product, period and reference roles: separate Pudong from Hongqiao, August from year-to-date, actual harvest progress from consensus, and revised prior observations from their original releases. A daily pipeline supply loss is not an SPR inventory change. A group's assets under management is not its new trade size. Shareholding proportions and acquisition stakes are levels, not growth rates; secondary transfers do not create issuer shares.
+
+Read long-form institutional research for distinct conditional forecasts and opposing assessments. Do not manufacture a net market direction from disagreement. Retain historical examples and market context separately with review reasons; a historical return is not a current forecast. When headline and body amounts conflict, retain the conflict and the basis of any selected structured value.
+
+Delivery must keep the current JSON, its coverage report and displayed examples synchronized. A reviewed source with quarantined material candidates remains `partial` when it has representable events; the remaining-coverage audit must distinguish a representation limit from an unread or truncated source. Contract validation, targeted regressions and independent gold accuracy are separate claims.
+
+### Additional human calibration and correction checks (20260921)
+
+The user approved the following two source-specific decisions for the 20260916 sample:
+
+- Source 185: an unnamed Bank of Korea board member saying geopolitical risk still exists, with no new measure, number or changed assessment, is low-information background and may be excluded from the material-event shortlist.
+- Source 167: preserve the reported start of PCB requoting and the anonymous analysts' expected improvement in prices, utilization and order mix. Do not turn requoting into a confirmed price increase, or an improved order mix into increased order volume. Preserve attribution and trading context separately.
+
+An attribution prefix such as “市场消息”, “数据显示”, “据媒体” or a report title is not automatically the economic actor. Conversely, a named government or presidential office is not a person merely because its name contains a president's name or the word “总统”. Explicitly review entity names and types; a permissive regex is not entity resolution.
+
+Check units before recognizing an FX event: EUR/MWh electricity prices and GBP government budgets are not exchange rates. For FX quotes, fix the numerical base/quote pair before assigning direction; currency depreciation can coincide with an increase in the inverse quote. Bind every value and direction to the relevant clause and statistical period, rather than all numbers or direction words in an article.
+
+An IPO fundraising plan is not a credit facility; an application to amend existing loan terms is not receipt of a new loan. A denied investment amount must not be emitted as an affirmed investment. A draft-budget assumption is not realized macro data; an analyst forecast, market-implied probability or individual policymaker opinion is not a central-bank decision. Preserve schema-fit limitations when no subtype names the exact proposal or commentary stage.
+
+Quarantine must distinguish a semantically reviewed event blocked by entity/schema representation from an unreviewed heuristic candidate that may itself be erroneous. Correct or discard false candidates with an audit trail; do not present every quarantined item as a genuine economic event. Neither candidate counts nor fewer quarantines establish accuracy. Only an explicit source-level review can certify complete coverage.
+
+### Second A–F human calibration (20260916 sources; reviewed 20260921)
+
+Store the user's importance judgments and market interpretations in the linked curation audit, separately from source facts. The following source-specific decisions are approved:
+
+| Case / source_index | Human judgment | Extraction requirement |
+| --- | --- | --- |
+| A / 892 | Dario's enterprise-AI remarks are promotional | Retain briefly with speaker and commercial context. The 5–10% figure is the speaker's estimate, not a verified industry statistic. Do not apply the promotional label automatically to distinct facts elsewhere in the article. |
+| B / 194 | Weak management of future hike expectations | Preserve one BoK member's conditional rate view, tied to inflation and energy-supply recovery. Do not turn it into a committee decision, a definite hike, or a source-confirmed decision to hold rates now. |
+| C / 19 | Sovereign USD issuance after a long absence needs macro context | Retain consideration of issuance and reported historical context. Flag proceeds use, refinancing versus new borrowing, fiscal needs, debt/GDP, currency structure and reserve treatment for later point-in-time analysis. Do not infer a desire to increase leverage or an increase in official FX reserves from this flash. |
+| D / 143 | Limited reference value | Briefly retain proposed project counts and the mixed contract/investment aggregate. Preserve planned status and subset relationships; do not double-count it as both realized orders and investment. |
+| E / 787 | Policy communication and self-defence; actual outcomes carry more weight than claims of success | Preserve Treasury buybacks, the attributed official success claim, auction assessment and reported continued yield rise separately. The user's policy-determination/short-seller-counterparty interpretation belongs to the reviewer/impact layer. Yield rises alone do not establish net selling, short positions, or the counterfactual outcome without intervention. |
+| F / 1117 | High-priority financial risk, with exposure near annual profit | Preserve CNY 26.95m involved, the headline's qualitative annual-profit comparison, police case opening, ongoing recovery, uncertain recoverability and conditional third-party accountability. Retain observed trading context without claiming causality. The user's priority is market/dividend risk, then controls and accountability. Do not equate involved funds with recognized net loss, infer an exact prior-year profit, or invent a dividend cut. |
+
+A market-impact interpretation can be valuable without being an observed event. Preserve the reviewer's conditional reasoning rather than silently discarding it or promoting it into source-grounded measurements. Where no registered subtype/channel fits a victim's fraud exposure or a non-monetary policy communication, retain the material facts with an explicit fit gap; do not manufacture impairment recognition or a policy-rate action to obtain a risk channel.
+
+### Third calibration: short complete facts and unresolved speakers (20260921)
+
+Extraction coverage is independent of text length, information density, importance and future uncertainty. A one-sentence target-price revision can be both important and complete. Preserve the research institution, covered company/security mention, old and new target, currency, direction and any accompanying investment-rating change. The revision is reported as having occurred; the target price remains an analyst estimate, not a realized market price. Do not label the revision itself as merely planned because the price target is forward-looking.
+
+For source 48, retain McDonald's USD350→325 target revision; for source 33, retain Lilly's USD1220→1400 target revision and Hold→Buy rating upgrade separately. Source 99 in the presented sample is a UK claimant release, not a target-price change: retain current +27800, revised prior -11800 and original prior -11000 with explicit roles. Do not conflate signed changes with nonnegative population levels or compare the current figure against the obsolete prior value.
+
+Source 63 is a complete, relatively low-information operational-risk notice: a seismic incident caused a fatal accident at Mponeng, work in the affected area was suspended, and investigation results are awaited. Extract these facts without requiring an unreported loss amount, outage duration or further explanation. Do not turn a localized work suspension into a whole-mine shutdown. Missing data that the source never claims to provide is not, by itself, an extraction omission.
+
+Source 1046 really was incompletely extracted when only its three FX quotations were structured. Preserve the additional federal-funds-futures-implied approximately 92% probability of a 25bp hike as a market expectation, not an actual Fed decision. The article's later LSEG attribution applies to FX observations; do not invent a probability data vendor. Keep the conditional historical comparison and scheduled press conference as linked context.
+
+For source 1087, the nickname “美联储传声筒” may remain unresolved while the clear attributed view is retained. This also applies to anonymous officials, insiders and similar attribution labels. Distinguish (a) identity resolution, (b) the fact that a source reports the view, (c) the view's substantive claim, and (d) verification of that claim. An unresolved name alone does not make the text or its extracted view incomplete. Do not invent a person, attribute the opinion to the Fed as an official position, or assert that the source represents internal consensus.
+
+Where RC1 requires a resolved action actor, an explicitly evidenced publisher may be the actor of a genuinely framed reporting/narrative event (`coverage_update`). Anchor the publisher to the article's masthead/dateline, retain the original anonymous speaker as an unresolved participant, keep the policy institution as the topic rather than speaker, and bind the view to its own clause. This is a report about a view, not a substitution of the publisher for the speaker or policy actor. Do not globally replace unresolved actors with publishers or change contracts to hide missing identities. Certify coverage only after checking every material clause; if no faithful representation exists, disclose the remaining gap.
+
+For saved raw envelopes, an explicit immutable `publisher` field is also admissible evidence of the reporting organization, even when the body omits a dateline. Cite that field with its exact value and field locator; do not claim the publisher name appeared in the body. This requires a source-specific reviewed reporting event, not a default replacement for missing actors. The substantive opinion, number and action still need their own body/headline evidence; the publisher must not become the person speaking, the authority deciding policy or the company performing the underlying transaction.
+
+The literal F claim supports a September hike expectation and a reported belief that a *single 25bp hike* is insufficient to suppress inflation. It does not itself establish that markets have already tightened conditions and the Fed merely ratifies them, nor that every rate action is ineffective. Preserve the user's broader readings and possible market-influence intent as reviewer hypotheses with these boundaries; do not erase useful interpretation or upgrade it into source fact.
+
+### Full partial-cohort review procedure (20260921)
+
+Freeze the incoming partial-document IDs before reviewing them. Read every supplied source and record one source-pinned review result with its content hash, output record/event IDs, source time, output availability, decision and concrete remaining omissions. Do not sample a few documents and describe the entire cohort as reviewed. Keep `whole_source_read` separate from extraction coverage: a reviewed document can still be partial because a multi-speaker argument, numeric table or separate economic action is not fully represented.
+
+Apply prior human decisions autonomously to matching cases. Questions about whether an executive will leave and denials of a departure are not departures. A list of absent undisclosed actions does not establish a buyback or acquisition. A cancelled presentation about an investment is not cancellation of the investment itself. Source-attributed market expectations are not actual macro releases or policy decisions. Preserve regional, product, date, actual/forecast and original/revised-reference distinctions. A proposed cancellation of repurchased shares is separate from shares already repurchased.
+
+Source ambiguity is not permission to repair the news: retain an inverted quoted guidance range, an unspecified currency/unit, contradictory year-on-year versus month-on-month descriptions, or a conflicting digest date explicitly. If the supplied statement refers to an unidentified earlier action (e.g. “这一做法”), identify the missing referent instead of inventing it. Readable text and resolved participants alone do not certify complete extraction. Keep low-information exclusions auditable and separate from gold negatives.
+
+When adding reviewed entities, check for unrelated legacy candidates that become newly representable. Review those candidates before publishing them as newly extracted events; do not let an entity-catalogue change silently certify previously quarantined material. Preserve previously correct atomic annotations while improving a digest. A broad narrative fallback must not silently replace already correct quantities, source attribution or action links.
+
+### Directed v3 completion requirements (20260916 rerun)
+
+Run an explicit economic-content gate before every empty event array. Check for source-grounded actions, state changes, measurements, expectations, policy changes, operational developments and financial developments. Lack of numbers, listed securities, immediate tradability or a bullish/bearish interpretation is not a rejection reason. Check the full supplied text for operating facts embedded in market recaps and promotional surroundings. Do not inherit an unreviewed short-comment rejection from an older run.
+
+Keep a QA sidecar for each no-events document with document ID, headline, considered candidates and evidence, reason category, final rejection reason, source hash and current record pin. Separate reviewed non-events from unresolved representation and unreviewed legacy candidates. The schema's mandatory empty-array/no_events combination does not make these latter records certified negatives. Use a small reason vocabulary; report uncertain residuals explicitly rather than calling them insufficient content by default.
+
+Run semantic completion as a mandatory pass for every emitted atomic event. Look up all eligible taxonomy mappings, evaluate each against its source clause and scope, and record emit/reject decisions, evidence and reasons in a sidecar. Existing annotated effects may be retained only with their original source support and state. Candidate eligibility never establishes evidence. A known economic dimension with no comparable directional evidence uses unknown; structural channels use not_applicable; opposing material components in the same dimension use mixed with components, preserving the aggregate measurement. A document containing different dimensions needs atomic splitting, not an overall mixed label.
+
+Use a specific normalized economic action when supported, including within digests. Source format is not action identity. Restrict reports_reviewed_development to genuine narrative/review cases. Preserve planned, uncertain, attributed and denied status when normalizing verbs; never turn a company response into the action it denies. Do not label a non-executive researcher departure as an executive departure.
+
+Canonicalize genuinely synonymous metric names without deleting raw values, units, periods, comparisons, derivations or participant details. RC1 scopes do not permit an arbitrary tenor field: carry such distinctions in supported scope fields or scope.description and retain an auditable old-to-canonical mapping. Do not collapse original/revised priors, different periods, stock/flow, amount/valuation, inequalities or different commodities. Unsupported physical units and numeric bounds remain explicit fit gaps; do not change contracts to force a numeric representation.
+
+Release a new version with the same frozen raw documents, current real available_at/recorded_at and unchanged public known_from. Keep the prior version and mapping. Required QA covers event-gate recall, every-event semantic completion, verb specificity, metric vocabulary, ontology gaps and direct before/after statistics and examples. Record the sampling frame and random seed; a sample used for fixes is not an independent final accuracy estimate. Do not import a regression example from a different time window into the production day's input. Run the actual complete dependency bundle and full RC1 gate without loosening validators, schemas or registries.
+
+### User adjudication: news completeness and F–J selection (20260922)
+
+The user explicitly instructed that all 142 currently partial documents in the released 20260916 v3 be marked complete, because their supplied news/flash content is complete. Apply this decision to the frozen current cohort, with source hashes and prior decisions retained in QA. For this cohort, the complete label follows the user's news-content completeness criterion. It does not certify that every number, relationship or atomic action has already been separately typed. Track field-level extraction improvements independently instead of using partial for those documents. Do not alter the RC1 schema/validator or silently apply this cohort decision to future unread sources. This explicit user adjudication takes precedence over the earlier coverage instructions for the specified cohort.
+
+Keep all five reviewed examples F–J as no_events for this task, with explicit user judgments: F/source876 (JPMorgan trading activity remains strong) has no information; G/source613 (Novo Nordisk needs broader business scope) and H/source775 (continuing US–Japan intervention dialogue) have weak information; I/source915 (AI executives invited to the White House and broad audit/transparency suggestions) has no clear information increment; J/source1048 (IDR quotation at 17740) is genuine FX information but the user considers its international-capital-market significance negligible for this task. Do not present J as factually devoid of economic content. Record task-materiality exclusion separately from candidate detection. These cases override earlier assistant recommendations and the broad recall gate for these specific examples; they are not a blanket exclusion of all meetings, policy communication or non-major currencies. Do not infer target-asset effects from this relevance judgment.
+
+### Follow-up adjudication: join related flashes before excluding (20260922)
+
+In the next A–H sample, the user retained D/source417 (no NATO consultation plan), F/source744 (Treasury Secretary reaffirms the USD5000 proposal), and H/source190 (FAW to become GAC's second-largest shareholder). The other five sources465/225/461/246/1003 may be ignored for insufficient information increment under this task's materiality standard. Do not confuse the reused sample letters with the previous F–J calibration.
+
+Review all remaining pending no-events sources, not merely the displayed examples. Read the supplied text and search neighboring and same-topic saved flashes when a sentence refers to an earlier action, proposal, asset or incident. Proximity is a retrieval clue, not proof of identity. Combine related source-grounded assertions in a time-aware episode/dossier while retaining atomic source events and their evidence. Use separate actions for the incident, response, proposal, review, authorization and implementation. Keep source times unchanged; the assembled view must not be available before the latest evidence it includes. Preserve contradictions and unresolved referents, including differing incident dates. Do not mechanically join opposite-direction equity transactions because they involve the same companies.
+
+A material fact repeated in a digest remains a source assertion of that digest. “Already reported in an earlier flash” is not by itself a reason to omit it or label the later document `no_events`. Reconcile the shared economic action after extracting the important facts of each source, retaining different precision, periods, forecasts and later additions. Ordinary low-information quotations and generic publicity may still be excluded on their own merits; distinguish that judgment from duplicate detection.
+
+The USD5000 proposal is supported by saved sources126/424/800: conditional on Republicans retaining both chambers, for adult citizens, with funding and authorization still unresolved. The user's interpretation that the cabinet seeks monetary easing is retained as a reviewer hypothesis; fiscal transfers alone do not establish central-bank easing, money creation or completed payments. A strong equity-transaction assertion remains informative without a disclosed price or percentage. Low-increment routine quotes, generic reassurance, broad principles and meeting schedules can be excluded after context review. Preserve the distinction between task-specific low relevance and absence of any economic fact.
+
+### Five-day CLS review calibration (20260929)
+
+For the CLS 20260101–20260105 revision and subsequent extraction using this standard, separate factual extraction from downstream materiality selection. This supersedes the generic low-information exclusion language above where it would discard an explicit market measurement, attributable economic/policy communication, repeated report, or historical economic fact merely because its magnitude, novelty or expected market effect is small. Earlier Jinshi source-specific human adjudications remain historical cohort decisions; do not silently rewrite them.
+
+Re-read all sources in a designated negative-review cohort. Preserve actual, consensus and prior values even when close together. A company's promotional positioning or a policy reiteration can be an attributable event without establishing an order, implemented policy, realized cash flow or price impact. True ceremonies and content without relevant assertions may remain excluded. Missing or corrupted source content is a separate reason and must not become a certified negative. Short intact flashes can be complete; completeness, taxonomy fit, information function and downstream selection are separate assessments.
+
+Use an independent versioned information_review sidecar for supported communication functions (fact_update, expectation_guidance, reiteration, denial_clarification, promotion_positioning, ceremonial, historical_context, or public_statement when finer intent is unestablished), source attribution and exact evidence. Distinguish speaker, described subject and publisher. Mark unknown incrementality context_missing; local first-seen is not global first disclosure. Historical comparators must be source-pinned and publicly available no later than the source under review. Clearly label deterministic projections of earlier annotations; they are not a new full semantic review. Do not invent importance scores, expected returns or probabilities.
+
+Prefer a fitting existing taxonomy before coverage_update. A central bank's planned stance can be forward_guidance without a rate number. Split named companies' buyback plans/progress; do not infer executed purchases from the word progress alone. Do not make a reporter the buyer, policy maker or dividend payer. Each mapped channel still requires an evidence-based decision, with no non-empty quota. New communication facts may coexist with explicit taxonomy gaps.
+
+Keep original numbers, unit scales, bounds, approximation, periods and actual/prior/consensus roles in a lossless audit. Normalize into already registered units only when the quantity and denominator are explicit and dimensionally compatible. Unsupported physical units require a separately versioned contract proposal and migration tests; never silently install them in frozen RC1, turn them into counts or let categorical values enter arithmetic. Qualified quantities retain their qualifications and are not automatically exact numeric factors.
+
+Preserve tele/article origin: tele maps to the existing flash_news document type, article to news; retain the original channel in the sidecar. Known later rolling-body contamination must be physically separated from default consumption and rejected by a manifest-bound consumer, with source revision and reason in a mandatory PIT exclusion policy. Publication-time reconstruction does not prove that the collected body existed at publication. Retain original timestamps and default daily next_close targets.
+
+Workers deliver pure candidate JSON/JSONL. Shared deterministic tools assemble IDs, normalize permitted units, reconcile explicit action links and validate closed dependency bundles. Preserve each report and its precision without backfilling earlier sources. Publish a new, self-contained data/support/audit/tools release, keep old releases and raw inputs unchanged, and report which semantic cohorts were actually reread. Structural checks and development tests are not independent gold accuracy certification.
+
+
+### 2026-10-19 用户最新覆盖要求：原文忠实的轻量编辑
+
+本节按用户最新指令，覆盖本轮与之冲突的高强度复核程序。处理范围扩展到本地已经保存的最新金十原文；不额外获取或补齐新闻数据。
+
+- 以原文为唯一事实依据。只修正主体、动作、数值、单位、原文明示期间、实际/预期/前值、计划/发生/否认及引述归属错误。原文没有提到的信息不补，不扩写背景、原因、市场影响或缺失数值。
+- 已正确的已有提取直接复用；不为格式丰富而重建。没有新增问题，不重复语义复核与组装。
+- 取消强制逐条检索历史、历史增量认证、五属性逐条说明、全渠道枚举及多轮复核。仅在相邻快讯确属同一事件且有必要时拼接或关联，保留各源发布时间与出处；无法确认就保持分开。
+- 完整的一句话新闻可为complete；缺少原文未提供的信息不构成partial。无实质信息的内容可no_events；类型契约不支持与无信息分开。
+- 数字与限定词忠实保存：约数/范围/上下界不伪造为精确值，原文未明同比/环比不得补。报告中的观点保留归属，不改成已证实事实；不生成收益或利多利空推断。
+- 保持现有RC1输出兼容；必要的合同缺口仅简明列出，不为其扩建复杂辅助体系。原始输入和已交付旧版不覆盖。结构、证据、来源覆盖检查通过后即可交付。
+- 多个子代理配置为gpt-6.1-sol、high，按互不重叠范围并行；不再要求主代理逐条重复阅读子代理已经阅读的全部材料。主代理聚焦合并、来源覆盖、明显异常及必要抽查。
+
+### 2026-10-19 补充：连续快讯优先整合成事件稿
+
+对明确属于同一事项、同次发布的连续快讯，优先联合阅读并整理成一篇可追溯的事件稿，再统一梳理结构化事实；不把每次补充细节默认当成一个全新的经济事件。原始快讯和出处作为支持材料保留。事项不同、仅时间接近或关联无法确认时不强行合并。
+
+已有提取可以复用已确认的action/cluster关联生成合并阅读视图，无需为改换呈现方式重做所有历史提取。合并时保留不同说法、条件、数值口径及各自来源，不自行补全或消解矛盾。整篇合并稿的可知时间不得早于所用来源的最晚发布时间，原始来源的时间不改。
+
+### 2026-10-20 审查修订：精简包装，保留明确经济信息
+
+继续采用上述轻量、原文忠实口径，不补抓、不扩展 ontology、不恢复全渠道枚举或全量历史重审。冻结 RC1 保留为归档/兼容层；派生消费视图单独版本化，说明与 RC1 的差异，不叠加计数。
+
+- 原文明示的关键数字、单位、期间、同比/环比、实际值、报道预期、原前值和修正后前值应尽量结构化；保留原句绑定。不自动补原文未明的年份、基期或外部预期。比较应有数值引用及推导标识；百分比之差用百分点。
+- 明示的重要交易对手、发言者、被描述对象和审批机构要保留角色。不能把金十等发布者默认当作经济主体；未具名群体、内部人士等可保持未解析，保留可归属的陈述。
+- 证券行情不是企业产品定价，成交额不是已观测的市场流动性。原合同不适配时用明确的未定类型观察或候选表达，不能借错误经济轴凑映射。
+- 已确认错误定向修补；机械修补一个字段不认证整条旧记录。未重审的继承内容标记 legacy_unreviewed，并保留实际检查范围。
+- 默认消费入口必须同时暴露来源处置和未解决候选。来源残缺、身份/类型缺口、长汇总未完成表示与历史排除分开；pending=0 不等于全部来源都进入事件稿。
+- 同次事项的重复报道可合并为唯一事实和重要差异，逐项连接来源；保留条件、不同意见和最晚来源时间。“本条未给幅度”等提取审计说明放 notes，不混入经济事实。保留有依据的既有 channels，不设置非空配额。
+- complete 与完整数值因子层认证分开；最新合并阅读稿不得冒充历史 as-of 状态。结构、引用和来源检查通过，只证明相应检查通过，不证明全量语义正确。

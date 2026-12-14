@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0.0-rc1",
+  "record_id": "rec_cluster_a7b83c411fc6180cfbf6a7e8",
+  "recorded_at": "2024-04-04T08:00:00Z",
+  "event_cluster_id": "clu_a7b83c411fc6180cfbf6a7e8",
+  "registry_versions": {
+    "vocabulary": "1.0.0-rc1",
+    "event_taxonomy": "1.0.0-rc1",
+    "sources": "1.0.0-rc1",
+    "semantic_channels": "1.0.0-rc1",
+    "economic_directions": "1.0.0-rc1",
+    "relationship_types": "1.0.0-rc1",
+    "linkage_methods": "1.0.0-rc1",
+    "taxonomy_channel_mappings": "1.0.0-rc1"
+  },
+  "cluster_kind": "same_action",
+  "canonical_event": {
+    "event_id": "evt_rate_implementation",
+    "record_id": "rec_extraction_implementation"
+  },
+  "child_clusters": [],
+  "members": [
+    {
+      "event": {
+        "event_id": "evt_rate_implementation",
+        "record_id": "rec_extraction_implementation"
+      },
+      "action_id": "act_a7b83c411fc6180cfbf6a7e8"
+    }
+  ],
+  "reports": [
+    {
+      "report_id": "rpt_rate_implementation",
+      "document": {
+        "document_id": "doc_implementation",
+        "record_id": "rec_raw_implementation"
+      },
+      "outlet_id": "synthetic_fixture",
+      "provenance_root_id": "root_implementation",
+      "event_ids": [
+        "evt_rate_implementation"
+      ],
+      "observed_at": "2024-04-04T08:00:00Z"
+    }
+  ],
+  "counts": {
+    "report_count": 1,
+    "unique_outlet_count": 1,
+    "provenance_root_count": 1,
+    "independent_action_count": 1
+  },
+  "first_observed_at": "2024-04-04T08:00:00Z",
+  "last_observed_at": "2024-04-04T08:00:00Z",
+  "availability": {
+    "known_from": "2024-04-04T08:00:00Z",
+    "available_at": "2024-04-04T08:00:00Z"
+  },
+  "status": "active",
+  "clustering_method_version": "fixture-v1",
+  "economic_action_id": "act_a7b83c411fc6180cfbf6a7e8"
+}

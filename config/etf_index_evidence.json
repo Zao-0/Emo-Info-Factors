@@ -1,0 +1,45 @@
+{
+  "observed_on": "2026-11-16",
+  "crosswalk_reviewed_at": "2026-11-16T17:53:38+08:00",
+  "crosswalk_review_dates": {
+    "H30183": "2026-11-20T06:21:31+00:00",
+    "930697": "2026-11-20T06:21:31+00:00",
+    "931935": "2026-11-20T06:21:31+00:00",
+    "931936": "2026-11-20T06:21:31+00:00",
+    "H30182": "2026-11-20T06:21:31+00:00",
+    "H30186": "2026-11-20T06:21:31+00:00"
+  },
+  "current_crosswalk": {
+    "000807": [["340000"], "verified", "编制方案明确指定申万食品饮料行业", "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/20231208175410-000807_Index_Methodology_cn.pdf"],
+    "000819": [["240000","220900"], "verified", "选样明确包含申万有色金属及非金属材料行业，两者均保留", "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/20231208175400-000819_Index_Methodology_cn.pdf"],
+    "399975": [["490100"], "derived", "中证全指证券公司行业与申万证券Ⅱ的业务范围对照", "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/H30199_Index_Methodology_cn.pdf"],
+    "H30199": [["410100"], "derived", "中证电力公用事业与申万电力对照", "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/H30199_Index_Methodology_cn.pdf"],
+    "H30217": [["370500"], "derived", "中证全指医疗器械行业与申万医疗器械业务对照", "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/H30217factsheet.pdf"],
+    "932094": [["710400"], "derived", "中证全指软件开发与申万软件开发对照", "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/H30199_Index_Methodology_cn.pdf"],
+    "H30183": [["270000"], "derived", "中证全指电子与申万电子的业务范围对照，分类边界可能不同", "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/H30199_Index_Methodology_cn.pdf"],
+    "930697": [["330000"], "derived", "中证全指家用电器与申万家用电器的业务范围对照", "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/H30199_Index_Methodology_cn.pdf"],
+    "931935": [["230000"], "derived", "中证全指钢铁与申万钢铁的业务范围对照", "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/H30199_Index_Methodology_cn.pdf"],
+    "931936": [["240000"], "derived", "中证全指有色金属与申万有色金属的业务范围对照", "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/H30199_Index_Methodology_cn.pdf"],
+    "H30182": [["710000"], "derived", "中证全指计算机与申万计算机的业务范围对照", "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/H30199_Index_Methodology_cn.pdf"],
+    "H30186": [["490200"], "derived", "中证全指保险与申万保险Ⅱ的业务范围对照", "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/H30199_Index_Methodology_cn.pdf"]
+  },
+  "indexes": {
+    "399986": ["中证银行指数", "industry", ["480000"], "https://etf.sse.com.cn/fundtrends/c/5473763.shtml", "以中证全指样本中的银行股为选样范围"],
+    "H30184": ["中证全指半导体产品与设备指数", "thematic", ["270100"], "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/H30184_Index_Methodology_cn.pdf", "中证目录列为主题；选样主营半导体产品及设备，与申万半导体有交集"],
+    "000913": ["沪深300医药卫生指数", "industry", ["370000"], "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2025-08-08/512010_20250808_YLIW.pdf", "选样限于沪深300的医药卫生板块，与申万医药生物作业务范围对照"],
+    "399976": ["中证新能源汽车指数", "thematic", ["280500", "630700"], "https://etf.sse.com.cn/fund/learning/introduce/c/5704327.shtml", "跨产业链选样，涉及整车和动力电池"],
+    "930713": ["中证人工智能主题指数", "thematic", ["270000", "710000"], "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/20231208175424-930713_Index_Methodology_cn.pdf", "覆盖人工智能基础资源、技术及应用，涉及电子硬件与计算机技术"],
+    "H30590": ["中证机器人指数", "thematic", ["640700"], "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/20231208180051-H30590_Index_Methodology_cn.pdf", "选样含自动化设备制造商和集成商，自动化设备仅是该主题的一部分"],
+    "000300": ["沪深300指数", "broad_market", [], "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2025-08-26/510310_20250826_O4FH.pdf", "跟踪跨行业沪深300基准"]
+  },
+  "products": [
+    ["512800.SH", "华宝中证银行ETF", "399986", "2017-08-03", "2026-03-31", "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-03-31/512800_20260331_88RL.pdf"],
+    ["516310.SH", "易方达中证银行ETF", "399986", "2021-05-28", "2021-05-28", "https://etf.sse.com.cn/fundtrends/c/5473763.shtml"],
+    ["512480.SH", "国联安半导体ETF", "H30184", "2019-06-12", "2025-04-09", "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2025-04-09/512480_20250409_VFF0.pdf"],
+    ["512010.SH", "易方达沪深300医药ETF", "000913", "2013-10-28", "2025-08-08", "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2025-08-08/512010_20250808_YLIW.pdf"],
+    ["515030.SH", "华夏中证新能源汽车ETF", "399976", "2020-03-04", "2025-03-21", "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2025-03-21/515030_20250321_Q1IN.pdf"],
+    ["159819.SZ", "易方达中证人工智能主题ETF", "930713", "2020-09-23", "2025-08-08", "https://cdn.efunds.com.cn/owch/data/bulletin/20250808/易方达中证人工智能主题交易型开放式指数证券投资基金基金产品资料概要更新.pdf"],
+    ["562500.SH", "华夏中证机器人ETF", "H30590", "2021-12-29", "2025-12-11", "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2025-12-11/562500_20251211_IUGJ.pdf"],
+    ["510310.SH", "易方达沪深300ETF", "000300", "2013-03-25", "2025-08-26", "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2025-08-26/510310_20250826_O4FH.pdf"]
+  ]
+}

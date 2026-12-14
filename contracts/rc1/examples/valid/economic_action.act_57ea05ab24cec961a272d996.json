@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0.0-rc1",
+  "record_id": "rec_action_rate_decision",
+  "recorded_at": "2024-04-02T08:00:00Z",
+  "registry_versions": {
+    "vocabulary": "1.0.0-rc1",
+    "event_taxonomy": "1.0.0-rc1",
+    "sources": "1.0.0-rc1",
+    "semantic_channels": "1.0.0-rc1",
+    "economic_directions": "1.0.0-rc1",
+    "relationship_types": "1.0.0-rc1",
+    "linkage_methods": "1.0.0-rc1",
+    "taxonomy_channel_mappings": "1.0.0-rc1"
+  },
+  "economic_action_id": "act_57ea05ab24cec961a272d996",
+  "identity": {
+    "actor_entity_ids": [
+      "ent_central_bank"
+    ],
+    "object_entity_ids": [],
+    "event_type": "rate_action",
+    "event_subtype": "policy_rate_setting",
+    "scope_key": "ab39598759c93d11aef80276478248aa8365cb3f74595195ad0896ab14c124d7",
+    "occurrence_key": "source_action:evt_rate_decision"
+  },
+  "identity_fingerprint": "57ea05ab24cec961a272d99643dc7f2e8e0939d8d10c519edefce7fce41dfd67",
+  "identity_status": "resolved",
+  "identity_explanation": "Resolved source action anchor, actors, objects, mechanism and scope; amounts/outlets excluded.",
+  "events": [
+    {
+      "event_id": "evt_rate_decision",
+      "record_id": "rec_extraction_decision"
+    }
+  ],
+  "availability": {
+    "known_from": "2024-04-02T08:00:00Z",
+    "available_at": "2024-04-02T08:00:00Z"
+  }
+}

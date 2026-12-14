@@ -1,0 +1,13 @@
+{
+  "observed_at": "2026-11-16T17:40:00+08:00",
+  "entities": [
+    {"entity_id":"group:huawei","entity_type":"enterprise_group","canonical_name":"华为投资控股有限公司","aliases":["华为","华为集团","Huawei"],"valid_from":"2024-12-31","source":"Huawei 2024 annual report","evidence":"https://www.huawei.com/cn/annual-report/2024/"},
+    {"entity_id":"private:huawei_technologies","entity_type":"unlisted_company","canonical_name":"华为技术有限公司","aliases":["Huawei Technologies Co., Ltd."],"valid_from":"2024-12-31","source":"Huawei 2024 annual report, subsidiaries","evidence":"https://www.huawei.com/minisite/annual-report-download/annual_report_2024_cn.pdf"},
+    {"entity_id":"private:openai_group","entity_type":"unlisted_company","canonical_name":"OpenAI Group PBC","aliases":["OpenAI","OpenAI Group"],"valid_from":"2025-10-28","source":"OpenAI recapitalization","evidence":"https://openai.com/index/built-to-benefit-everyone/"},
+    {"entity_id":"regulator:pboc","entity_type":"government_regulator","canonical_name":"中国人民银行","aliases":["人民银行","PBOC"],"valid_from":"2023-10-13","source":"国务院","evidence":"https://app.www.gov.cn/govdata/gov/202310/13/508173/article.html"},
+    {"entity_id":"regulator:nfra","entity_type":"government_regulator","canonical_name":"国家金融监督管理总局","aliases":["金融监管总局"],"valid_from":"2023-10-13","source":"国务院","evidence":"https://app.www.gov.cn/govdata/gov/202310/13/508173/article.html"},
+    {"entity_id":"regulator:csrc","entity_type":"government_regulator","canonical_name":"中国证券监督管理委员会","aliases":["中国证监会","证监会","CSRC"],"valid_from":"2023-03-11","source":"国务院机构改革方案","evidence":"https://www.moe.gov.cn/jyb_xwfb/xw_zt/moe_357/2023/2023_zt02/yw/202303/t20230311_1050340.html"},
+    {"entity_id":"government:nbs","entity_type":"government_regulator","canonical_name":"国家统计局","aliases":["中国国家统计局","National Bureau of Statistics of China"],"valid_from":"2024-04-17","source":"国家统计局","evidence":"https://www.stats.gov.cn/zt_18555/ztsj/jzgj/jzsc2023/202404/P020240417553133577139.pdf"},
+    {"entity_id":"igo:opec","entity_type":"intergovernmental_organization","canonical_name":"石油输出国组织","aliases":["欧佩克","OPEC","Organization of the Petroleum Exporting Countries"],"valid_from":"2022-09-14","source":"OPEC press release","evidence":"https://www.opec.org/pr-detail/77-14-sep-2022.html"}
+  ]
+}

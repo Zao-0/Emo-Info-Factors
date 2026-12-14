@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.finlm.example/1.0.0-rc1-official.2/economic_action.schema.json",
+  "title": "FinLM economic action v1",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "enum": [
+        "1.0.0-rc1",
+        "1.0.0-rc1-official.1",
+        "1.0.0-rc1-official.2"
+      ]
+    },
+    "record_id": {
+      "$ref": "common.schema.json#/$defs/record_id"
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$"
+    },
+    "supersedes_record_id": {
+      "$ref": "common.schema.json#/$defs/record_id"
+    },
+    "economic_action_id": {
+      "$ref": "common.schema.json#/$defs/action_id"
+    },
+    "registry_versions": {
+      "$ref": "common.schema.json#/$defs/registry_versions"
+    },
+    "identity": {
+      "type": "object",
+      "properties": {
+        "actor_entity_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^ent_[a-z0-9][a-z0-9_-]{2,95}$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "object_entity_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^ent_[a-z0-9][a-z0-9_-]{2,95}$"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "event_type": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]+$"
+        },
+        "event_subtype": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]+$"
+        },
+        "scope_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "occurrence_key": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "actor_entity_ids",
+        "object_entity_ids",
+        "event_type",
+        "event_subtype",
+        "scope_key",
+        "occurrence_key"
+      ],
+      "additionalProperties": false
+    },
+    "identity_fingerprint": {
+      "$ref": "common.schema.json#/$defs/sha256"
+    },
+    "identity_status": {
+      "enum": [
+        "resolved",
+        "provisional"
+      ]
+    },
+    "identity_explanation": {
+      "type": "string",
+      "minLength": 1
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/event_ref"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "availability": {
+      "$ref": "common.schema.json#/$defs/availability"
+    }
+  },
+  "required": [
+    "schema_version",
+    "record_id",
+    "recorded_at",
+    "economic_action_id",
+    "registry_versions",
+    "identity",
+    "identity_fingerprint",
+    "identity_status",
+    "identity_explanation",
+    "events",
+    "availability"
+  ],
+  "additionalProperties": false
+}

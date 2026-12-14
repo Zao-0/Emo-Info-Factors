@@ -1,0 +1,486 @@
+{
+  "version": "explicit_expression_v1",
+  "first_day": "2026-10-26",
+  "last_day": "2026-11-25",
+  "pages_per_endpoint_and_four_hour_band_per_run": 1,
+  "max_rows_per_page": 400,
+  "kol_annotations": [
+    {
+      "source": "data/raw_kol/bilibili/2233213/dynamics/1265370379897012248/content/17430d65a956b04d8dc438485d7b243249b214235efa68452da2432331de5224/record.json",
+      "scope_evidence": "过去一个月，A股跌得有点惨",
+      "scope_id": "CN_A",
+      "labels": [
+        {
+          "metric": "KOL_RISK_WARNING",
+          "value": 1,
+          "quote": "不管看多看空，都谨慎一些，总归是没有错的。"
+        },
+        {
+          "metric": "KOL_REASSURANCE",
+          "value": 1,
+          "quote": "但我觉得也已经不是一个需要特别悲观的时候。"
+        }
+      ]
+    },
+    {
+      "source": "data/raw_kol/bilibili/322005137/dynamics/1264536026675675144/content/d337d68a62069ddcb28723e873a2cbc64d8f4251c306b8091ee23b5bf1741732/record.json",
+      "scope_evidence": "对明日A股开盘",
+      "scope_id": "CN_A",
+      "labels": [
+        {
+          "metric": "KOL_OUTLOOK",
+          "value": -1,
+          "quote": "对明日A股开盘继续强烈负面引导"
+        }
+      ]
+    }
+  ],
+  "reviewed_posts": [
+    {
+      "id": "1789447891",
+      "source": "data/raw_retail/cnopendata/sentiment-window-20261029-noon-20261030/queries/posts-s0011-p0002/responses/0000-535725fe3707dbcd9ed7c30785963851504d35d319fbae52b2e3d20fe865cd1d.json",
+      "row_index": 229,
+      "slot": "MARKET",
+      "symbol": null,
+      "target_quote": "A股",
+      "labels": [
+        {
+          "metric": "RETAIL_STANCE",
+          "value": -1,
+          "quote": "某股可能未来几十年，都不会再有大牛市了。"
+        }
+      ]
+    },
+    {
+      "id": "9972822055",
+      "source": "data/raw_retail/cnopendata/sentiment-20261104-replies/queries/replies-s0293-p0001/responses/0000-135cf124e135cf846b101e6c8cac62156ec790f80cb2eb1434e4d4406cb309d8.json",
+      "row_index": 11,
+      "slot": "MARKET",
+      "symbol": null,
+      "target_quote": "A股",
+      "labels": [
+        {
+          "metric": "RETAIL_STANCE",
+          "value": 1,
+          "quote": "看好下周A股全面反弹"
+        }
+      ]
+    },
+    {
+      "id": "1791252558",
+      "source": "data/raw_retail/cnopendata/sentiment-20261105-posts/queries/posts-s0109-p0019/responses/0000-f302e9d6641559a573b71e57eb948f78cf9cdf4d42ca32c827d65e6df8687e75.json",
+      "row_index": 206,
+      "slot": "MARKET",
+      "symbol": null,
+      "target_quote": "A股",
+      "labels": [
+        {
+          "metric": "RETAIL_STANCE",
+          "value": 1,
+          "quote": "A股已阶段性错杀"
+        }
+      ]
+    },
+    {
+      "id": "1792792076",
+      "source": "data/raw_retail/cnopendata/sentiment-20261109-posts/queries/posts-s0150-p0001/responses/0000-be7beb159e3ec168f8282b0b4ad800325b862148f9f6fd85a4fa33df60738cf2.json",
+      "row_index": 158,
+      "slot": "MARKET",
+      "symbol": null,
+      "target_quote": "A股",
+      "labels": [
+        {
+          "metric": "RETAIL_STANCE",
+          "value": 1,
+          "quote": "我相信A股独立行情 这个月再大跌绝对黄金坑"
+        }
+      ]
+    },
+    {
+      "id": "9978231476",
+      "source": "data/raw_retail/cnopendata/sentiment-20261116-replies/queries/replies-s0087-p0001/responses/0000-db80a36213a4919ab022347195bacde9dafbd4d1e1a07a64114187615860e32d.json",
+      "row_index": 985,
+      "slot": "MARKET",
+      "symbol": null,
+      "target_quote": "A股",
+      "labels": [
+        {
+          "metric": "RETAIL_STANCE",
+          "value": -1,
+          "quote": "中期趋势不会回头，跌至3000点以下己成定局"
+        }
+      ]
+    },
+    {
+      "id": "1789448633",
+      "source": "data/raw_retail/cnopendata/sentiment-window-20261029-noon-20261030/queries/posts-s0011-p0002/responses/0000-535725fe3707dbcd9ed7c30785963851504d35d319fbae52b2e3d20fe865cd1d.json",
+      "row_index": 858,
+      "slot": "SELF",
+      "symbol": "600522.SH",
+      "target_quote": "$中天科技(SH600522)$",
+      "labels": [
+        {
+          "metric": "RETAIL_FEAR_SHARE",
+          "value": 1,
+          "quote": "我就害怕又是一个扎心的日子"
+        }
+      ]
+    },
+    {
+      "id": "1790216779",
+      "source": "data/raw_retail/cnopendata/sentiment-20261104-posts/queries/posts-s0068-p0001/responses/0000-c188fc78627625a9fbf2d3fb5e6ca333336eded3ffd3e2b650c8b0a51fb2a40d.json",
+      "row_index": 718,
+      "slot": "SELF",
+      "symbol": "002384.SZ",
+      "target_quote": "$东山精密(SZ002384)$",
+      "labels": [
+        {
+          "metric": "RETAIL_FEAR_SHARE",
+          "value": 1,
+          "quote": "太害怕了，125买的，一路到现在"
+        }
+      ]
+    },
+    {
+      "id": "1790216938",
+      "source": "data/raw_retail/cnopendata/sentiment-20261104-posts/queries/posts-s0068-p0001/responses/0000-c188fc78627625a9fbf2d3fb5e6ca333336eded3ffd3e2b650c8b0a51fb2a40d.json",
+      "row_index": 868,
+      "slot": "SELF",
+      "symbol": "601669.SH",
+      "target_quote": "$中国电建(SH601669)$",
+      "labels": [
+        {
+          "metric": "RETAIL_FEAR_SHARE",
+          "value": 0,
+          "quote": "我没有害怕，也没有恐慌的感觉"
+        }
+      ]
+    },
+    {
+      "id": "1793432213",
+      "source": "data/raw_retail/cnopendata/sentiment-20261110-posts/queries/posts-s0223-p0001/responses/0000-2f50160f026d80667ca7add6b16884f839bd070f950f76d4787e602bc7f09563.json",
+      "row_index": 83,
+      "slot": "SELF",
+      "symbol": "300413.SZ",
+      "target_quote": "$芒果超媒(SZ300413)$",
+      "labels": [
+        {
+          "metric": "RETAIL_FEAR_SHARE",
+          "value": 1,
+          "quote": "唱的我害怕"
+        }
+      ]
+    },
+    {
+      "id": "1793848072",
+      "source": "data/raw_retail/cnopendata/sentiment-20261110-posts/queries/posts-s0311-p0001/responses/0000-3ea35536d9c38fc986d5deb63ffb7c8d570de4133dd265790db9c38610308565.json",
+      "row_index": 205,
+      "slot": "SELF",
+      "symbol": "002703.SZ",
+      "target_quote": "$浙江世宝(SZ002703)$",
+      "labels": [
+        {
+          "metric": "RETAIL_FEAR_SHARE",
+          "value": 1,
+          "quote": "尾盘拉升，有点害怕"
+        }
+      ]
+    },
+    {
+      "id": "1799051097",
+      "source": "data/raw_retail/cnopendata/sentiment-20261123-posts/queries/posts-s0097-p0009/responses/0000-b0c644ffe06efcb2f85a7362b221d287c5d2c3f9d2d6ffc6bb109128d68eace1.json",
+      "row_index": 570,
+      "slot": "SELF",
+      "symbol": "300751.SZ",
+      "target_quote": "$迈为股份(SZ300751)$",
+      "labels": [
+        {
+          "metric": "RETAIL_FEAR_SHARE",
+          "value": 1,
+          "quote": "害怕。不敢买。"
+        }
+      ]
+    },
+    {
+      "id": "1789886214",
+      "source": "data/raw_retail/cnopendata/sentiment-window-20261030-20261101/queries/posts-s0000-p0025/responses/0000-58dd918561c584027b8583d87188e5b4a6254e5128bc858a881311dd859a8cb4.json",
+      "row_index": 805,
+      "slot": "SELF",
+      "symbol": "002389.SZ",
+      "target_quote": "$航天彩虹(SZ002389)$",
+      "labels": [
+        {
+          "metric": "RETAIL_STANCE",
+          "value": 1,
+          "quote": "虽然我看好，我极其想买"
+        }
+      ]
+    },
+    {
+      "id": "1790309013",
+      "source": "data/raw_retail/cnopendata/sentiment-20261104-posts/queries/posts-s0198-p0001/responses/0000-ed8e9ee0817b2d803f5c4b7bc78e4680ae25ccee17ea4f2c0a93b73b606a7fa9.json",
+      "row_index": 67,
+      "slot": "SELF",
+      "symbol": "001239.SZ",
+      "target_quote": "$永达股份(SZ001239)$",
+      "labels": [
+        {
+          "metric": "RETAIL_STANCE",
+          "value": 1,
+          "quote": "我看好你"
+        }
+      ]
+    },
+    {
+      "id": "1790103002",
+      "source": "data/raw_retail/cnopendata/sentiment-20261104-posts/queries/posts-s0011-p0002/responses/0000-65e9b2b31d0ffa4bbf40fa9605ecdd934649ab6afb99ea251f779671b6816d87.json",
+      "row_index": 566,
+      "slot": "SELF",
+      "symbol": "002384.SZ",
+      "target_quote": "$东山精密(SZ002384)$",
+      "labels": [
+        {
+          "metric": "RETAIL_STANCE",
+          "value": 1,
+          "quote": "再怎么的回落都会出现反弹，下周看涨"
+        }
+      ]
+    },
+    {
+      "id": "1790309060",
+      "source": "data/raw_retail/cnopendata/sentiment-20261104-posts/queries/posts-s0198-p0001/responses/0000-ed8e9ee0817b2d803f5c4b7bc78e4680ae25ccee17ea4f2c0a93b73b606a7fa9.json",
+      "row_index": 108,
+      "slot": "SELF",
+      "symbol": "002384.SZ",
+      "target_quote": "$东山精密(SZ002384)$",
+      "labels": [
+        {
+          "metric": "RETAIL_STANCE",
+          "value": 1,
+          "quote": "看好一波反弹。明天低开就中仓位抄底。"
+        }
+      ]
+    },
+    {
+      "id": "1793848153",
+      "source": "data/raw_retail/cnopendata/sentiment-20261110-posts/queries/posts-s0311-p0001/responses/0000-3ea35536d9c38fc986d5deb63ffb7c8d570de4133dd265790db9c38610308565.json",
+      "row_index": 264,
+      "slot": "SELF",
+      "symbol": "301569.SZ",
+      "target_quote": "$联亚药业(SZ301569)$",
+      "labels": [
+        {
+          "metric": "RETAIL_STANCE",
+          "value": 1,
+          "quote": "看好它未来上100元"
+        }
+      ]
+    },
+    {
+      "id": "1798500158",
+      "source": "data/raw_retail/cnopendata/sentiment-20261123-posts/queries/posts-s0011-p0002/responses/0000-d9cb3d308821c151bc6d426ba20209ba9ee3e0312f15e3d613fb58d258a9ead1.json",
+      "row_index": 158,
+      "slot": "SELF",
+      "symbol": "000889.SZ",
+      "target_quote": "$中嘉博创(SZ000889)$",
+      "labels": [
+        {
+          "metric": "RETAIL_STANCE",
+          "value": 1,
+          "quote": "旗帜鲜明地看多做多"
+        }
+      ]
+    },
+    {
+      "id": "1799358063",
+      "source": "data/raw_retail/cnopendata/sentiment-20261123-posts/queries/posts-s0121-p0004/responses/0000-827fb66d0939b8c663b41bc4df3d1a3cb5be74bca17b09fbe31ff8d72e4daea5.json",
+      "row_index": 186,
+      "slot": "SELF",
+      "symbol": "002314.SZ",
+      "target_quote": "$南山控股(SZ002314)$",
+      "labels": [
+        {
+          "metric": "RETAIL_STANCE",
+          "value": -1,
+          "quote": "看多这种公司是致命的，这种公司存在硬伤很难好转"
+        }
+      ]
+    },
+    {
+      "id": "1799358517",
+      "source": "data/raw_retail/cnopendata/sentiment-20261123-posts/queries/posts-s0121-p0004/responses/0000-827fb66d0939b8c663b41bc4df3d1a3cb5be74bca17b09fbe31ff8d72e4daea5.json",
+      "row_index": 558,
+      "slot": "SELF",
+      "symbol": "600019.SH",
+      "target_quote": "$宝钢股份(SH600019)$",
+      "labels": [
+        {
+          "metric": "RETAIL_STANCE",
+          "value": 1,
+          "quote": "看好宝钢，支持宝钢"
+        }
+      ]
+    },
+    {
+      "id": "1799452693",
+      "source": "data/raw_retail/cnopendata/sentiment-20261123-posts/queries/posts-s0166-p0001/responses/0000-823ad8058518a71596edab927e516cba320609cf90b6586d3bad83681ee04880.json",
+      "row_index": 458,
+      "slot": "SELF",
+      "symbol": "601899.SH",
+      "target_quote": "$紫金矿业(SH601899)$",
+      "labels": [
+        {
+          "metric": "RETAIL_STANCE",
+          "value": -1,
+          "quote": "周一22.56大概率会破了"
+        }
+      ]
+    },
+    {
+      "id": "414735282",
+      "source": "data/raw_retail/cnopendata/sentiment-window-20261030-20261102/queries/xueqiu_posts-s0000-p0001/responses/0000-6b8e58281fc3c1599e759f10cf4b7be25b1d7f7b424601e6935dbcd6be6795c8.json",
+      "row_index": 803,
+      "slot": "SELF",
+      "symbol": "605499.SH",
+      "target_quote": "$东鹏饮料(SH605499)$",
+      "labels": [
+        {
+          "metric": "PROFESSIONAL_THESIS_COUNT",
+          "value": 1,
+          "quote": "但这个数至少说明——渠道没在撤，还在往里加钱。",
+          "thesis_id": "distributor_prepayments"
+        },
+        {
+          "metric": "PROFESSIONAL_THESIS_COUNT",
+          "value": 1,
+          "quote": "10%的销售增长，91%的应收增长，这两个数差得有点远。",
+          "thesis_id": "receivables_growth"
+        }
+      ]
+    },
+    {
+      "id": "415962812",
+      "source": "data/raw_retail/cnopendata/sentiment-20261109-xueqiu_posts/queries/xueqiu_posts-s0065-p0001/responses/0000-6ecc9de02e964e8c10e50d71619e0bde143a2d7eece219b41f44fa69d6bc1ccc.json",
+      "row_index": 70,
+      "slot": "SELF",
+      "symbol": "600808.SH",
+      "target_quote": "$马钢股份(SH600808)$",
+      "labels": [
+        {
+          "metric": "PROFESSIONAL_THESIS_COUNT",
+          "value": 1,
+          "quote": "特别是账面上还趴着51亿的并购资金",
+          "thesis_id": "cash_for_ma"
+        },
+        {
+          "metric": "PROFESSIONAL_STANCE",
+          "value": 1,
+          "quote": "基于这些利好预期"
+        }
+      ]
+    },
+    {
+      "id": "414732857",
+      "source": "data/raw_retail/cnopendata/sentiment-window-20261030-20261102/queries/xueqiu_posts-s0000-p0001/responses/0000-6b8e58281fc3c1599e759f10cf4b7be25b1d7f7b424601e6935dbcd6be6795c8.json",
+      "row_index": 506,
+      "slot": "SELF",
+      "symbol": "000792.SZ",
+      "target_quote": "$盐湖股份(SZ000792)$",
+      "labels": [
+        {
+          "metric": "PROFESSIONAL_THESIS_COUNT",
+          "value": 1,
+          "quote": "未来如果分红到位，平均ROE我认为会去20%以上",
+          "thesis_id": "payout_effect_on_roe"
+        }
+      ]
+    },
+    {
+      "id": "416873098",
+      "source": "data/raw_retail/cnopendata/sentiment-20261119-xueqiu_posts/queries/xueqiu_posts-s0000-p0001/responses/0000-cb66c2136d98a8ba4773a78a07ff83f0a69259be7c6fbc211cb9a0a6d4e075fb.json",
+      "row_index": 6,
+      "slot": "SELF",
+      "symbol": "002384.SZ",
+      "target_quote": "$东山精密(SZ002384)$",
+      "labels": [
+        {
+          "metric": "PROFESSIONAL_THESIS_COUNT",
+          "value": 1,
+          "quote": "现在市场只能给它部分光模块的估值➕传统业务估值的平均pe",
+          "thesis_id": "segment_disclosure_valuation"
+        }
+      ]
+    },
+    {
+      "id": "417000893",
+      "source": "data/raw_retail/cnopendata/sentiment-20261119-xueqiu_posts/queries/xueqiu_posts-s0172-p0001/responses/0000-36ce78b39bd767a0b016d7ba26a19a46ed2f2715b7a5ad20494517d140956d2e.json",
+      "row_index": 60,
+      "slot": "SELF",
+      "symbol": "601138.SH",
+      "target_quote": "$工业富联(SH601138)$",
+      "labels": [
+        {
+          "metric": "PROFESSIONAL_THESIS_COUNT",
+          "value": 1,
+          "quote": "毛利率7个点，净利率4个点",
+          "thesis_id": "low_margin_bargaining_power"
+        }
+      ]
+    },
+    {
+      "id": "416943690",
+      "source": "data/raw_retail/cnopendata/sentiment-20261119-xueqiu_posts/queries/xueqiu_posts-s0155-p0001/responses/0000-39abcd992aba41e4bf6406160299e8cc3568396612544c7399bff52559c658e5.json",
+      "row_index": 60,
+      "slot": "SELF",
+      "symbol": "601127.SH",
+      "target_quote": "$赛力斯(SH601127)$",
+      "labels": [
+        {
+          "metric": "PROFESSIONAL_STANCE",
+          "value": 1,
+          "quote": "赛力斯价值回归令人期待"
+        }
+      ]
+    },
+    {
+      "id": "416943699",
+      "source": "data/raw_retail/cnopendata/sentiment-20261119-xueqiu_posts/queries/xueqiu_posts-s0155-p0001/responses/0000-39abcd992aba41e4bf6406160299e8cc3568396612544c7399bff52559c658e5.json",
+      "row_index": 61,
+      "slot": "SELF",
+      "symbol": "600183.SH",
+      "target_quote": "$生益科技(SH600183)$",
+      "labels": [
+        {
+          "metric": "PROFESSIONAL_STANCE",
+          "value": 1,
+          "quote": "生益科技 | 看多"
+        },
+        {
+          "metric": "PROFESSIONAL_THESIS_COUNT",
+          "value": 1,
+          "quote": "利润弹性明显高于收入",
+          "thesis_id": "product_mix_drives_margin"
+        }
+      ]
+    },
+    {
+      "id": "417214761",
+      "source": "data/raw_retail/cnopendata/sentiment-20261119-xueqiu_posts/queries/xueqiu_posts-s0276-p0001/responses/0000-5175923d961fe5e73869f079031200efe2d23d584f32ace1348defe0199618ee.json",
+      "row_index": 131,
+      "slot": "SELF",
+      "symbol": "000858.SZ",
+      "target_quote": "$五粮液(SZ000858)$",
+      "labels": [
+        {
+          "metric": "PROFESSIONAL_THESIS_COUNT",
+          "value": 1,
+          "quote": "汾酒是五粮液更现实的规模挑战者",
+          "thesis_id": "challenger_scale_gap"
+        }
+      ]
+    }
+  ],
+  "review_exclusions": [
+    "eastmoney_guba:posts:1790281262"
+  ]
+}

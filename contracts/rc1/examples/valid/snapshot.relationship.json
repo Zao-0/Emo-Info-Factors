@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0.0-rc1",
+  "record_id": "rec_snapshot_relationship",
+  "recorded_at": "2024-04-01T00:00:00Z",
+  "snapshot_id": "snp_relationship",
+  "snapshot_version": "2024Q2-fixture-v1",
+  "kind": "relationship",
+  "quarter": "2024Q2",
+  "mode": "quarterly_historical",
+  "status": "frozen",
+  "knowledge_cutoff": "2024-03-31T23:59:59Z",
+  "availability_mode": "public_information_replay",
+  "first_decision_cutoff": "2024-04-01T15:59:59.999999Z",
+  "members": [
+    "rec_relationship_ascend_supplier",
+    "rec_relationship_supplier_customer_a",
+    "rec_relationship_supplier_customer_b",
+    "rec_relationship_supplier_customer_c"
+  ],
+  "members_sha256": "d7f5e726c1de2f1e530f5e1cac8abf356420a3af0ed1fa98771db30cbbaf9115",
+  "registry_versions": {
+    "vocabulary": "1.0.0-rc1",
+    "event_taxonomy": "1.0.0-rc1",
+    "sources": "1.0.0-rc1",
+    "semantic_channels": "1.0.0-rc1",
+    "economic_directions": "1.0.0-rc1",
+    "relationship_types": "1.0.0-rc1",
+    "linkage_methods": "1.0.0-rc1",
+    "taxonomy_channel_mappings": "1.0.0-rc1"
+  }
+}

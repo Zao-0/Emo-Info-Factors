@@ -1,0 +1,332 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://finml.local/contracts/information-v2.1/engagement_snapshot.schema.json",
+  "title": "engagement_snapshot",
+  "description": "Independent client-observed cumulative engagement snapshot. Missing or invalid metrics remain null with an explicit status. Provider crawler time is not client observation time.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "finml.engagement_snapshot/0.1.0"
+    },
+    "normalizer_version": {
+      "const": "0.1.0"
+    },
+    "post_identity": {
+      "type": "string",
+      "pattern": "^guba_post_[a-f0-9]{64}$"
+    },
+    "source_id": {
+      "const": "cnopendata_guba_posts"
+    },
+    "provider": {
+      "const": "CnOpenData"
+    },
+    "upstream_platform": {
+      "const": "eastmoney_guba"
+    },
+    "source_document_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "available_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source_observation": {
+      "type": "object",
+      "properties": {
+        "run_dir": {
+          "type": "string",
+          "minLength": 1
+        },
+        "response_file": {
+          "type": "string",
+          "pattern": "^responses/[^/\\\\]+\\.json$"
+        },
+        "response_file_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "row_index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "source_row_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "run_dir",
+        "response_file",
+        "response_file_sha256",
+        "row_index",
+        "source_row_sha256"
+      ],
+      "additionalProperties": false
+    },
+    "source_coverage": {
+      "const": "unknown"
+    },
+    "historical_replay_eligible": {
+      "const": false
+    },
+    "record_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "record_id": {
+      "type": "string",
+      "pattern": "^ges_[a-f0-9]{64}$"
+    },
+    "post_record_id": {
+      "type": "string",
+      "pattern": "^rrp_[a-f0-9]{64}$"
+    },
+    "observed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "metrics": {
+      "type": "object",
+      "properties": {
+        "read_count": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "status": {
+                  "const": "observed"
+                }
+              },
+              "required": [
+                "value",
+                "status"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "const": null
+                },
+                "status": {
+                  "enum": [
+                    "not_reported",
+                    "invalid_value"
+                  ]
+                }
+              },
+              "required": [
+                "value",
+                "status"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "comment_count": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "status": {
+                  "const": "observed"
+                }
+              },
+              "required": [
+                "value",
+                "status"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "const": null
+                },
+                "status": {
+                  "enum": [
+                    "not_reported",
+                    "invalid_value"
+                  ]
+                }
+              },
+              "required": [
+                "value",
+                "status"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "like_count": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "status": {
+                  "const": "observed"
+                }
+              },
+              "required": [
+                "value",
+                "status"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "const": null
+                },
+                "status": {
+                  "enum": [
+                    "not_reported",
+                    "invalid_value"
+                  ]
+                }
+              },
+              "required": [
+                "value",
+                "status"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "share_count": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "status": {
+                  "const": "observed"
+                }
+              },
+              "required": [
+                "value",
+                "status"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "const": null
+                },
+                "status": {
+                  "enum": [
+                    "not_reported",
+                    "invalid_value"
+                  ]
+                }
+              },
+              "required": [
+                "value",
+                "status"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "read_count",
+        "comment_count",
+        "like_count",
+        "share_count"
+      ],
+      "additionalProperties": false
+    },
+    "provider_crawler_time": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "provider_crawler_time_raw": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "provider_crawler_time_status": {
+      "enum": [
+        "not_reported",
+        "invalid_or_timezone_missing",
+        "reported_offset_timestamp"
+      ]
+    },
+    "last_reply_time": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "last_reply_time_raw": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "last_reply_time_status": {
+      "enum": [
+        "not_reported",
+        "invalid_or_timezone_missing",
+        "reported_offset_timestamp"
+      ]
+    },
+    "observation_basis": {
+      "const": "client_observed_provider_snapshot"
+    }
+  },
+  "required": [
+    "schema_version",
+    "normalizer_version",
+    "post_identity",
+    "source_id",
+    "provider",
+    "upstream_platform",
+    "source_document_id",
+    "available_at",
+    "source_observation",
+    "source_coverage",
+    "historical_replay_eligible",
+    "record_sha256",
+    "record_id",
+    "post_record_id",
+    "observed_at",
+    "metrics",
+    "provider_crawler_time",
+    "provider_crawler_time_raw",
+    "provider_crawler_time_status",
+    "last_reply_time",
+    "last_reply_time_raw",
+    "last_reply_time_status",
+    "observation_basis"
+  ],
+  "additionalProperties": false
+}

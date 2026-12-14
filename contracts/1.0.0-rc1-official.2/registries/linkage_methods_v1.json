@@ -1,0 +1,143 @@
+{
+  "registry_namespace": "finlm.ontology",
+  "registry_id": "linkage_methods",
+  "registry_version": "1.0.0-rc1",
+  "entries": [
+    {
+      "linkage_method": "direct_entity",
+      "definition": "证券发行实体是已消歧的事件主体、对象或其他直接参与方",
+      "required_evidence": [
+        "resolved_event_participant",
+        "security_mapping"
+      ],
+      "required_snapshots": [
+        "entity",
+        "security_mapping"
+      ],
+      "path_kind": "none",
+      "deterministic": true,
+      "default_max_relationship_hops": 1,
+      "example": "公司财报→该公司股票",
+      "invalid_example": "同名公司或新闻仅提到同行",
+      "semantic_policy": "关联不等于因果；目标effect必须另存视角、规则、假设、来源和scope，禁止自动复制源测量数值"
+    },
+    {
+      "linkage_method": "entity_hierarchy",
+      "definition": "最窄业务实体沿已证明父级到证券发行实体",
+      "required_evidence": [
+        "parent_membership",
+        "scope_match",
+        "security_mapping"
+      ],
+      "required_snapshots": [
+        "entity",
+        "security_mapping"
+      ],
+      "path_kind": "hierarchy",
+      "deterministic": true,
+      "default_max_relationship_hops": 1,
+      "example": "昇腾业务单元→母公司证券（若存在）",
+      "invalid_example": "昇腾事件横向传到汽车业务单元",
+      "semantic_policy": "关联不等于因果；目标effect必须另存视角、规则、假设、来源和scope，禁止自动复制源测量数值"
+    },
+    {
+      "linkage_method": "relationship_graph",
+      "definition": "经具名时点有效经济边关联",
+      "required_evidence": [
+        "relationship_record",
+        "scope_match",
+        "security_mapping"
+      ],
+      "required_snapshots": [
+        "entity",
+        "relationship",
+        "security_mapping"
+      ],
+      "path_kind": "relationship",
+      "deterministic": true,
+      "default_max_relationship_hops": 1,
+      "example": "供应中断→供应商的客户",
+      "invalid_example": "无边、过期边、另一产品业务的边",
+      "semantic_policy": "关联不等于因果；目标effect必须另存视角、规则、假设、来源和scope，禁止自动复制源测量数值"
+    },
+    {
+      "linkage_method": "profile_exposure",
+      "definition": "已披露的实体投入或收入暴露匹配经济驱动",
+      "required_evidence": [
+        "exposure_record",
+        "driver_match",
+        "security_mapping"
+      ],
+      "required_snapshots": [
+        "entity",
+        "security_mapping",
+        "exposure"
+      ],
+      "path_kind": "none",
+      "deterministic": true,
+      "default_max_relationship_hops": 1,
+      "example": "谷物价格→具名饲料成本暴露",
+      "invalid_example": "仅凭畜牧行业名称填0.36%全公司成本降幅",
+      "semantic_policy": "关联不等于因果；目标effect必须另存视角、规则、假设、来源和scope，禁止自动复制源测量数值"
+    },
+    {
+      "linkage_method": "industry_scope",
+      "definition": "事件行业与当时实体所属行业一致",
+      "required_evidence": [
+        "industry_membership",
+        "industry_match",
+        "security_mapping"
+      ],
+      "required_snapshots": [
+        "entity",
+        "security_mapping"
+      ],
+      "path_kind": "none",
+      "deterministic": true,
+      "default_max_relationship_hops": 1,
+      "example": "行业存货消息→该行业成员",
+      "invalid_example": "现今行业分类回填到历史",
+      "semantic_policy": "关联不等于因果；目标effect必须另存视角、规则、假设、来源和scope，禁止自动复制源测量数值"
+    },
+    {
+      "linkage_method": "macro_exposure",
+      "definition": "政策或宏观驱动匹配实体经济暴露",
+      "required_evidence": [
+        "exposure_record",
+        "driver_match",
+        "security_mapping"
+      ],
+      "required_snapshots": [
+        "entity",
+        "security_mapping",
+        "exposure"
+      ],
+      "path_kind": "none",
+      "deterministic": true,
+      "default_max_relationship_hops": 1,
+      "example": "政策利率→有相关利率暴露的银行",
+      "invalid_example": "建立央行到每家公司的虚构供应商边",
+      "semantic_policy": "关联不等于因果；目标effect必须另存视角、规则、假设、来源和scope，禁止自动复制源测量数值"
+    },
+    {
+      "linkage_method": "regulatory_exposure",
+      "definition": "监管对象、地域和实体业务相匹配",
+      "required_evidence": [
+        "exposure_record",
+        "jurisdiction_match",
+        "security_mapping"
+      ],
+      "required_snapshots": [
+        "entity",
+        "security_mapping",
+        "exposure"
+      ],
+      "path_kind": "none",
+      "deterministic": true,
+      "default_max_relationship_hops": 1,
+      "example": "游戏监管→受管辖游戏业务",
+      "invalid_example": "海外无适用性的同名监管规则",
+      "semantic_policy": "关联不等于因果；目标effect必须另存视角、规则、假设、来源和scope，禁止自动复制源测量数值"
+    }
+  ]
+}

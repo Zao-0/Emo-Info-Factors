@@ -1,0 +1,22 @@
+{
+  "model": "gpt-5.6-luna",
+  "reasoning_effort": "medium",
+  "start_inclusive": "2026-10-15T01:56:07Z",
+  "stream_start_inclusive": {
+    "flash": "2026-10-15T02:08:12Z",
+    "news": "2026-10-15T01:56:07Z"
+  },
+  "end_exclusive": "2026-10-16T01:20:58Z",
+  "start_basis": "latest saved publication per stream; inclusive overlap and stable-source deduplication",
+  "timezone": "Asia/Shanghai",
+  "output_dir": "data/raw_news/jin10",
+  "source_data_dir": "data/raw_news/jin10/source_data",
+  "report_dir": "data/raw_news/jin10/source_data",
+  "report_prefix": "_incremental_20261016_am",
+  "prior_instruction": "config/rounds/jin10-incremental-schema-checked.md",
+  "calendar_path": "config/calendars/xshg-2019-2026.json",
+  "batch_items_min": 7,
+  "batch_items_max": 10,
+  "pause_seconds_min": 5,
+  "pause_seconds_max": 10
+}

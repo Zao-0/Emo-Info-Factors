@@ -1,0 +1,1184 @@
+We have reviewed the first real-data output:
+
+```text
+structured_event_20260915.json
+```
+
+generated from the Jin10 source sample using FinLM Ontology/Schema `v1.0.0-rc1`.
+
+The RC1 ontology and schemas are NOT being redesigned in this task.
+
+The first run is considered a useful contract-valid baseline, but NOT yet a successful semantic extraction run.
+
+Your task is to RE-RUN structured-event extraction from the exact same original Jin10 raw source documents and produce a substantially improved second version.
+
+Do NOT merely patch the existing JSON mechanically.
+
+Re-read:
+
+```text
+00_PROJECT_SPEC.md
+01C_EVENT_EXTRACTOR.md
+
+FINALIZATION.md
+SCHEMA_DESIGN_NOTES.md
+
+schemas/
+registries/
+ontology/
+```
+
+and treat RC1 as authoritative.
+
+---
+
+# 1. Main lesson from the first run
+
+The first run appears to have optimized primarily for:
+
+```text
+schema validity
+taxonomy validity
+provenance validity
+```
+
+rather than complete semantic extraction.
+
+This task must instead optimize for:
+
+```text
+source-grounded semantic completeness
++
+RC1 contract validity
+```
+
+while remaining conservative and avoiding hallucination.
+
+A valid JSON record with most economic information left unstructured is NOT considered successful.
+
+---
+
+# 2. Mandatory extraction sequence
+
+For every source document, follow this order:
+
+```text
+1. understand the source document
+2. identify all economically material atomic events
+3. identify all material participants
+4. determine the actual economic action
+5. classify the event taxonomy
+6. evaluate eligible semantic channels
+7. determine economic direction for each supported channel
+8. extract and semantically type measurements
+9. determine lifecycle/status/conditionality
+10. attach evidence/provenance
+11. resolve entities where defensible
+12. assemble the persistent RC1 record
+13. validate
+```
+
+Do NOT jump directly from:
+
+```text
+raw text
+→ taxonomy subtype
+→ valid JSON
+```
+
+---
+
+# 3. Atomic-event extraction is mandatory
+
+One document may contain zero, one, or multiple economically distinct events.
+
+Split economically distinct facts rather than compressing an entire article into one broad event.
+
+For example, a macroeconomic release containing:
+
+```text
+industrial production
+retail sales
+fixed-asset investment
+real-estate investment
+employment
+```
+
+must NOT automatically become:
+
+```text
+one event
+macro_activity → mixed
+```
+
+merely because different indicators move differently.
+
+`mixed` means materially opposing movements WITHIN the same semantic dimension.
+
+It must not be used as a shortcut for failing to decompose a multi-topic document.
+
+Create separate atomic events where the underlying economic quantities/actions are distinct.
+
+---
+
+# 4. Final document-level consolidation
+
+The first run produced multiple Structured Event records for some source documents.
+
+For final persistent output, prefer:
+
+```text
+one source-document revision
+→ one Structured Event record
+→ events[]
+```
+
+containing all material atomic events extracted from that source document.
+
+Intermediate extraction shards are allowed internally, but they are not the final persistent representation.
+
+If shards are used:
+
+```text
+shard extraction
+→ partial
+→ consolidation
+→ final document record
+```
+
+`coverage = complete` must mean that the material economic content of the source document has been covered, not merely that one extracted fragment is complete.
+
+Do not produce multiple separate `coverage=complete` records for different fragments of the same source-document revision unless the RC1 contract explicitly requires that behavior.
+
+---
+
+# 5. Extract the REAL economic action
+
+Do NOT use:
+
+```text
+action.verb = "reports"
+```
+
+as the universal default.
+
+`action.verb` should describe what the economic actor actually did or what economic variable actually changed.
+
+Examples:
+
+```text
+LATAM obtained a loan
+→ obtains / borrows / secures_financing
+
+New York City filed a lawsuit
+→ files / challenges
+
+Waymo entered the Las Vegas market
+→ launches / enters
+
+EU extended sanctions
+→ extends
+
+SPR inventory declined
+→ declines
+
+Company raised guidance
+→ raises
+
+Company launched a product
+→ launches
+```
+
+Use concise normalized verbs consistent with the source.
+
+`reports`, `states`, `says`, or equivalent reporting verbs are appropriate only when the economic event really IS a reporting/disclosure/statement action and no stronger underlying economic action is asserted.
+
+The newswire's act of reporting must not replace the economic action.
+
+---
+
+# 6. Participant recall must improve substantially
+
+Extract ALL material event participants that are explicit in the source.
+
+Do not keep only one convenient primary entity.
+
+Examples from the current corpus include structures such as:
+
+```text
+Canada
+Spain
+United Kingdom
+```
+
+in a joint agreement.
+
+Likewise:
+
+```text
+Google Cloud
+NVIDIA
+```
+
+in a technology-support/integration event.
+
+Likewise a financial-technology integration may mention:
+
+```text
+Anthropic
+Claude
+BlackRock
+Vanguard
+Charles Schwab
+iCapital
+...
+```
+
+Not every mentioned organization must become the event subject, but economically relevant participants must not disappear.
+
+Use the appropriate participant roles available in RC1.
+
+If an entity cannot be resolved safely:
+
+```text
+resolution_status = unresolved
+```
+
+Preserve the raw mention.
+
+Do NOT invent an entity ID merely to increase resolution rate.
+
+The document-level:
+
+```text
+mentioned_entities
+primary_entities
+industries
+regions
+```
+
+should likewise reflect the source rather than routinely containing only one entity.
+
+---
+
+# 7. Do not replace named actors with overly broad entities
+
+If the source explicitly says:
+
+```text
+a named president
+a named senator
+a named company executive
+a named corporation
+```
+
+do not automatically collapse the participant into:
+
+```text
+United States
+Germany
+EU
+```
+
+unless the event actually represents the state/government entity.
+
+Preserve the narrowest defensible economic/policy actor supported by the entity universe.
+
+If the ontology/entity registry does not support that actor type, retain the explicit unresolved mention rather than substituting an inaccurate broader entity.
+
+---
+
+# 8. Semantic-channel evaluation is mandatory for EVERY event
+
+The first run produced many valid taxonomy events but left:
+
+```text
+semantic_channels = []
+```
+
+even when the economic dimension was obvious.
+
+This must change.
+
+For every atomic event:
+
+1. retrieve the eligible candidate channels from the taxonomy-channel mapping;
+2. inspect the actual source evidence;
+3. explicitly decide whether each candidate is supported;
+4. emit every supported channel;
+5. reject unsupported candidates.
+
+Taxonomy-channel mappings remain:
+
+```text
+candidate eligibility
+```
+
+NOT automatic emission.
+
+But candidate evaluation itself is mandatory.
+
+A semantic channel may remain absent only when no registered channel is defensibly supported by the source.
+
+---
+
+# 9. Empty semantic channels must be exceptional, not a default
+
+Do NOT require every event to have a channel artificially.
+
+Some categorical events legitimately may have no useful semantic channel.
+
+However:
+
+```text
+semantic_channels = []
+```
+
+must result from an explicit semantic decision, not from skipped processing.
+
+Create an extraction QA sidecar/report recording, for every event with no emitted channel:
+
+```text
+event_id
+taxonomy
+candidate_channels_considered
+rejection_reason
+```
+
+Do not add non-schema QA fields into the production structured-event record if RC1 does not allow them.
+
+---
+
+# 10. A known channel with unknown movement is NOT an empty channel
+
+If the economic dimension is known but its direction cannot be established, use:
+
+```text
+economic_direction = unknown
+```
+
+rather than dropping the semantic channel.
+
+Example:
+
+```text
+1 EUR = 1.1557 USD
+```
+
+clearly concerns:
+
+```text
+fx_rate
+```
+
+even if no prior value or change direction is provided.
+
+A valid representation may therefore be conceptually:
+
+```text
+fx_rate
+→ unknown
+→ 1.1557 USD/EUR
+```
+
+subject to the exact RC1 unit/measurement representation.
+
+By contrast:
+
+```text
+USD index rose 0.27%
+```
+
+supports:
+
+```text
+fx_rate
+→ increase
+→ +0.27%
+```
+
+or the registered equivalent channel.
+
+Use the actual channel IDs defined by RC1; do not invent new ones.
+
+---
+
+# 11. Structural events may use `not_applicable`
+
+Do not drop semantic information merely because increase/decrease is meaningless.
+
+For structural dimensions use:
+
+```text
+not_applicable
+```
+
+where required by RC1.
+
+For example:
+
+```text
+organizational structure change
+customer composition change
+governance structure change
+```
+
+may have measurements while still using:
+
+```text
+economic_direction = not_applicable
+```
+
+---
+
+# 12. Preserve the final RC1 meaning of `mixed`
+
+Use:
+
+```text
+mixed
+```
+
+when materially important opposing developments exist within the same semantic dimension, even if an aggregate metric is approximately unchanged.
+
+Example:
+
+```text
+Europe demand -18%
+Latin America demand strongly higher
+Australia demand strongly higher
+total shipments +1%
+```
+
+may support:
+
+```text
+demand → mixed
+```
+
+while also preserving:
+
+```text
+total_shipment_growth = +1%
+```
+
+as a measurement.
+
+Do not replace economically rich mixed information with `unchanged` or weak `increase` merely because a net metric is close to zero.
+
+---
+
+# 13. Measurements must be semantically typed
+
+The first run extracted many numbers, but often used generic metrics such as:
+
+```text
+reported_amount
+reported_percentage
+reported_relative_change
+reported_price
+```
+
+These are acceptable FALLBACK metrics only.
+
+Whenever the economic meaning is clear from the source, use the most specific defensible metric representation supported by RC1.
+
+Examples:
+
+```text
+5.05 billion/505 million loan
+→ loan / financing principal amount
+
+SPR inventory 285 million barrels
+→ inventory level
+
+SPR inventory decline 3.6 million barrels
+→ inventory change
+
+commercial fleet > 4,000 vehicles
+→ fleet / capacity-related count
+
+settlement payment > $384m
+→ settlement/payment amount lower bound
+```
+
+Do not invent metric names outside the allowed contract. If RC1 requires generic metric names because no registered semantic metric exists, retain the fallback and flag the case in the QA report as a potential future vocabulary improvement.
+
+Do not modify the ontology during this rerun.
+
+---
+
+# 14. Extract ALL materially relevant measurements
+
+One economic statement may contain multiple measurements.
+
+For example:
+
+> SPR inventory fell by approximately 3.6 million barrels to 285 million barrels, the lowest since 1982.
+
+Preserve separately:
+
+```text
+inventory change ≈ -3.6m barrels
+inventory level ≈ 285m barrels
+historical comparison/reference = lowest since 1982
+```
+
+where supported by RC1.
+
+Do not discard numbers merely because one value has already been extracted.
+
+---
+
+# 15. Measurement direction and semantic direction must agree
+
+For scalar channels, semantic direction should be supported by measurement/evidence where available.
+
+Examples:
+
+```text
+inventory change = -3.6m
+→ inventory = decrease
+
+USD index +0.27%
+→ fx-rate/index dimension = increase
+
+fleet expected to continue growing
+→ relevant capacity/fleet dimension = increase/planned
+```
+
+Do not infer return direction.
+
+---
+
+# 16. Preserve expectation/comparison semantics
+
+Continue using the approved RC1 comparison model.
+
+Keep distinct:
+
+```text
+actual
+prior period
+YoY/QoQ comparison
+consensus
+company guidance
+analyst estimate
+policy target
+derived surprise
+```
+
+Preserve:
+
+```text
+observed
+enriched
+derived
+```
+
+correctly.
+
+Do not fabricate consensus or previous values that were not supplied by the source/enrichment data.
+
+---
+
+# 17. Do not overuse `coverage_update`
+
+The first run uses generic narrative taxonomy as a frequent fallback.
+
+For every proposed:
+
+```text
+narrative_market
+→ narrative_update
+→ coverage_update
+```
+
+first check whether a more specific registered event subtype accurately describes the economic/policy action.
+
+Examples may involve:
+
+```text
+diplomatic negotiation
+policy guidance
+regulatory action
+product/technology action
+corporate strategy
+formal analyst/research action
+geopolitical proposal
+```
+
+Use `coverage_update` only when the event is genuinely primarily a narrative/coverage development.
+
+Do NOT force a specific taxonomy if none fits.
+
+If no existing subtype adequately represents the event, keep the best defensible fallback and add it to an ontology-gap QA report.
+
+Do not silently create new taxonomy values.
+
+---
+
+# 18. Taxonomy must agree with event status
+
+Do not upgrade:
+
+```text
+discussion
+proposal
+intention
+plan
+conditional willingness
+exploration
+request
+```
+
+into a completed event subtype.
+
+For example:
+
+```text
+"plans to seek more free allowances"
+```
+
+is not necessarily:
+
+```text
+rule_adoption
+```
+
+Likewise:
+
+```text
+"agreed to begin discussions about a large investment"
+```
+
+must not automatically become a completed:
+
+```text
+investment_program
+```
+
+if the investment itself has not been approved/committed.
+
+Likewise:
+
+```text
+proposal for ceasefire
+conditional willingness for ceasefire
+```
+
+must not be represented as an already concluded ceasefire agreement merely because the nearest subtype contains the word `agreement`.
+
+Use the most accurate existing taxonomy + event status + lifecycle combination.
+
+If RC1 lacks an adequate distinction, flag it in the QA report rather than overstating the event.
+
+---
+
+# 19. Lifecycle must be content-driven, not templated
+
+Do not default most news to:
+
+```text
+formal_announcement
+active
+```
+
+without evaluating the underlying event.
+
+Use RC1 lifecycle semantics to distinguish where appropriate:
+
+```text
+guidance
+preannouncement
+formal announcement
+official decision
+implementation
+revision
+cancellation
+non-realization
+resolution
+```
+
+A market measurement is not automatically the same kind of lifecycle object as a corporate announcement.
+
+Use only values allowed by RC1.
+
+If the schema does not provide an exact lifecycle state for a specific measurement-style event, choose the least misleading allowed value and report this as a schema/ontology fit issue.
+
+---
+
+# 20. `event_status` should describe the underlying claim
+
+Do not confuse:
+
+```text
+"the source definitely said this"
+```
+
+with:
+
+```text
+"the future event is certain"
+```
+
+Examples:
+
+```text
+company plans...
+government may...
+if Russia agrees, Ukraine would...
+companies are exploring...
+```
+
+should preserve:
+
+```text
+planned / possible / conditional
+```
+
+even when the existence of the quote itself is certain.
+
+---
+
+# 21. Correct point-in-time timestamp semantics
+
+The first run frequently used the crawler/retrieval time as `known_from`.
+
+For a publicly timestamped Jin10 item, source-grounded information should normally use the earliest defensible public publication time as:
+
+```text
+known_from
+```
+
+not the later crawler retrieval time.
+
+Keep distinct:
+
+```text
+published_at
+known_from
+retrieved_at
+available_at
+```
+
+For a source-grounded event extracted only from one Jin10 document:
+
+```text
+known_from
+≈ earliest defensible source publication time
+```
+
+unless the source itself provides a later availability constraint.
+
+`available_at` remains the time the structured representation becomes available in our processing system.
+
+---
+
+# 22. Enriched records must use the latest required evidence time
+
+If an event representation uses additional later documents:
+
+```text
+evidence A published at t1
+evidence B published at t2
+```
+
+then any enriched representation requiring both A and B cannot be historically available before:
+
+```text
+max(known_from(A), known_from(B))
+```
+
+Do not give the enriched representation the earlier t1 information time.
+
+---
+
+# 23. Do NOT retroactively destroy the earlier information state
+
+This is especially important for repeated Jin10 flashes.
+
+Example:
+
+```text
+00:00  short Waymo announcement
+00:00:48 additional details
+01:51 full detailed article
+```
+
+These may refer to the same underlying economic action.
+
+The later documents may enrich the resolved Economic Action / Cluster.
+
+But the historical pipeline must still be able to reconstruct what was known at:
+
+```text
+00:00
+00:01
+01:00
+02:00
+```
+
+Do not overwrite the original early information state with details that arrived later.
+
+Preserve separate source documents/events/evidence arrival times and let Economic Action / Cluster resolution associate them.
+
+Point-in-time replay must recover incremental evidence arrival.
+
+---
+
+# 24. Economic Action resolution must not become aggressive merging
+
+Repeated reports of the same real-world action may share one Economic Action / Cluster after resolution.
+
+But separate actions in one development must remain separate.
+
+Example:
+
+```text
+Trump says Iran wants an agreement
+Iranian source denies that claim
+later formal negotiation begins
+later agreement occurs
+```
+
+These are not simply duplicate reports.
+
+They may belong to one broader Event Episode while representing distinct statements/actions/clashes in information state.
+
+Preserve contradiction rather than merging it away.
+
+---
+
+# 25. Source versus target semantics
+
+This rerun remains a Structured Event extraction task.
+
+Emit source-perspective semantics only.
+
+Do NOT infer:
+
+```text
+company stock should rise
+downstream stock should fall
+supplier risk for Company B
+```
+
+unless that semantic statement itself is directly part of the source event and allowed by the source-perspective ontology.
+
+Target-asset effects belong to Event–Asset / Impact processing.
+
+---
+
+# 26. Specific regression cases from the first run
+
+Use at least the following cases as mandatory manual/regression checks.
+
+## A. USD index movement
+
+Source concept:
+
+```text
+USD index rose 0.27%
+```
+
+The new result should not have:
+
+```text
+semantic_channels = []
+```
+
+It should represent the registered FX semantic dimension with:
+
+```text
+direction = increase
+measurement ≈ +0.27%
+```
+
+---
+
+## B. FX level only
+
+Source concept:
+
+```text
+1 EUR = 1.1557 USD
+```
+
+The FX semantic dimension should be represented even if no change direction is available.
+
+Use:
+
+```text
+direction = unknown
+```
+
+where appropriate rather than dropping the channel.
+
+---
+
+## C. Strategic Petroleum Reserve
+
+Source concept:
+
+```text
+inventory fell about 3.6m barrels
+to 285m barrels
+lowest since 1982
+```
+
+Extract the inventory semantic channel plus the distinct measurements/comparison information.
+
+---
+
+## D. Waymo market entry
+
+Preserve the successful behavior:
+
+```text
+market_access → increase
+```
+
+for entry into Las Vegas.
+
+Also correctly represent supported fleet/capacity information from later evidence without retroactively making it available at the earliest timestamp.
+
+---
+
+## E. Waymo fleet statement
+
+Source:
+
+```text
+commercial fleet exceeds 4,000
+and will continue growing
+```
+
+Do not extract only the number.
+
+Evaluate the registered capacity/fleet-related semantic channel and planned/expected direction.
+
+---
+
+## F. LATAM loan
+
+Source:
+
+```text
+LATAM obtained a $505m loan to finance new aircraft
+```
+
+Use a real economic action such as financing/borrowing rather than:
+
+```text
+reports
+```
+
+Extract the financing amount with appropriate semantic typing.
+
+Evaluate eligible debt/liquidity/financing-related channels conservatively using RC1 mappings.
+
+---
+
+## G. Canada / Spain / UK agreement
+
+All three explicit parties should survive participant extraction.
+
+---
+
+## H. Google Cloud / NVIDIA integration
+
+Do not retain only Google Cloud.
+
+Preserve NVIDIA and the relevant technology/product mention as allowed by the entity model.
+
+---
+
+## I. Anthropic financial product
+
+Preserve the main Anthropic/Claude product action and material explicitly named financial integration partners.
+
+Do not collapse all named economic entities into one participant.
+
+---
+
+## J. Narrative sentiment
+
+A clearly favorable or adverse public narrative about a topic should evaluate:
+
+```text
+narrative_sentiment
+```
+
+separately from:
+
+```text
+narrative_intensity
+```
+
+Do not leave every `sentiment_report` without semantic effects.
+
+---
+
+## K. Conditional ceasefire statement
+
+Source concept:
+
+```text
+if Russia agrees to an energy ceasefire, Ukraine is willing to agree
+```
+
+Preserve:
+
+```text
+conditional = true
+```
+
+and do not classify the event as if a ceasefire agreement has already been concluded.
+
+---
+
+## L. Planned regulatory request
+
+Source concept:
+
+```text
+EU countries plan to seek more free industrial carbon allowances
+```
+
+Do not turn an intention/request into already adopted regulation.
+
+---
+
+# 27. Semantic completeness QA report
+
+Alongside the new Structured Event JSON, produce:
+
+```text
+STRUCTURED_EVENT_RERUN_QA.md
+```
+
+containing at least:
+
+```text
+number of source documents
+number of final structured records
+number of atomic events
+
+events per document distribution
+
+events with semantic channels
+events without semantic channels
+
+events with quantitative evidence
+events with quantitative evidence but no semantic channel
+
+number and share of action.verb == reports
+
+participant-count distribution
+documents with >1 explicit named entity but only 1 extracted participant
+
+top taxonomy families/types/subtypes
+coverage_update count/share
+
+top semantic channels
+direction distribution
+
+top measurement metrics
+share of generic reported_* metrics
+
+resolved/unresolved entity counts
+
+source_grounded vs enriched counts
+
+known_from - published_at distribution
+available_at - known_from distribution
+
+provisional/resolved economic-action counts
+
+ontology-gap cases
+schema-fit cases
+channel-rejection audit summary
+```
+
+Do not optimize metrics by hallucinating information.
+
+The report is diagnostic.
+
+---
+
+# 28. Compare directly against the first run
+
+Produce:
+
+```text
+STRUCTURED_EVENT_RERUN_DIFF.md
+```
+
+comparing the first result and the rerun on the SAME raw source sample.
+
+At minimum compare:
+
+```text
+atomic event count
+semantic-channel coverage
+quantitative-evidence coverage
+action verb diversity
+participant recall
+coverage_update use
+specific-vs-generic measurement typing
+timestamp semantics
+entity-resolution behavior
+schema/semantic validation results
+```
+
+Include several concrete before/after examples.
+
+Do not claim improvement merely because counts increase.
+
+Explain whether the new records preserve more economically meaningful information.
+
+---
+
+# 29. Validation
+
+The new output must still pass the full RC1 validation suite.
+
+Run:
+
+```text
+schema validation
+semantic validation
+registry consistency validation
+point-in-time checks
+negative fixtures/regression tests
+```
+
+Do not weaken validators to make the new output pass.
+
+If a high-quality extraction conflicts with the current contract, preserve the contract and report the conflict separately.
+
+---
+
+# 30. Deliverables
+
+Produce:
+
+```text
+structured_event_20260915_v2.json
+
+STRUCTURED_EVENT_RERUN_QA.md
+STRUCTURED_EVENT_RERUN_DIFF.md
+```
+
+plus any new extractor regression tests required by this task.
+
+Do not modify Ontology v1.0.0-rc1 or Schema v1.0.0-rc1 during this rerun.
+
+At the end, report:
+
+1. what extraction logic changed;
+2. what assembler logic changed;
+3. which first-run failure modes were corrected;
+4. which remain unresolved;
+5. whether the same data now appears suitable for proceeding to larger Structured Event smoke testing.

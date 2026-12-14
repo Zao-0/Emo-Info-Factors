@@ -1,0 +1,58 @@
+{
+  "config_version": "cn-news-luna-v2",
+  "model": "gpt-5.6-luna",
+  "reasoning_effort": "medium",
+  "execution_backend": "native_subagent",
+  "round_id": "cn-news-20260101-20260913-v1",
+  "round_instruction": "config/rounds/cn-news-20260101-20260913-v1.md",
+  "window": {
+    "timezone": "Asia/Shanghai",
+    "start_inclusive": "2026-01-01T00:00:00+08:00",
+    "end_exclusive": "2026-09-14T00:00:00+08:00",
+    "partition_date_basis": "published_at_bjt"
+  },
+  "sources": {
+    "jin10": {
+      "enabled": true,
+      "channels": {
+        "flash": "data/raw_news/jin10/flash_yyyymmdd.json",
+        "news": "data/raw_news/jin10/news_yyyymmdd.json"
+      },
+      "tool_route": "functions.exec -> ALL_TOOLS/tools.mcp__jin10__*",
+      "required_tools": [
+        "mcp__jin10__list_flash",
+        "mcp__jin10__list_news",
+        "mcp__jin10__get_news"
+      ],
+      "source_data_dir": "data/raw_news/jin10/source_data",
+      "report_dir": "data/raw_news/jin10/source_data"
+    },
+    "cls": {
+      "enabled": true,
+      "channels": {
+        "tele": "data/raw_news/cls/tele_yyyymmdd.json",
+        "article_reserved": "data/raw_news/cls/article_yyyymmdd.json",
+        "report_reserved": "data/raw_news/cls/report_yyyymmdd.json"
+      },
+      "active_channels": [
+        "tele"
+      ],
+      "tool_route": "public detail HTML via requests/httpx; parse __NEXT_DATA__",
+      "round_config": "config/cls_detail_luna_round.json",
+      "round_instruction": "config/rounds/cls-detail-luna-v1.md",
+      "source_specific_round_overrides_legacy_window": true
+    }
+  },
+  "daily_file_container": "json_array",
+  "record_schema": "schemas/raw_news.schema.json",
+  "validate_each_array_item": true,
+  "batch_size_min": 7,
+  "batch_size_max": 10,
+  "pause_seconds_min": 5,
+  "pause_seconds_max": 10,
+  "other_sources_enabled": false,
+  "preflight": {
+    "jin10_mcp": "verified",
+    "cls_desktop_window": "verified"
+  }
+}

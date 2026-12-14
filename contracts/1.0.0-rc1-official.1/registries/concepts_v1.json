@@ -1,0 +1,47 @@
+{
+  "registry_namespace": "finlm.ontology",
+  "registry_id": "concepts",
+  "registry_version": "1.0.0-rc1",
+  "entries": [
+    {
+      "concept": "event_taxonomy",
+      "definition": "事件发生了哪一种经济动作或信息发布"
+    },
+    {
+      "concept": "semantic_channel",
+      "definition": "被描述的经济维度及其固定正轴"
+    },
+    {
+      "concept": "economic_direction",
+      "definition": "该经济维度在同口径下的绝对变化方向"
+    },
+    {
+      "concept": "measurement",
+      "definition": "有单位、口径、期间及provenance的数值或类别；derived用于可复算数学结果"
+    },
+    {
+      "concept": "relationship",
+      "definition": "具名经济实体之间可证明且时点有效的连接"
+    },
+    {
+      "concept": "exposure",
+      "definition": "实体业务对经济驱动的范围化敏感性；不等于交易关系"
+    },
+    {
+      "concept": "linkage_method",
+      "definition": "依据什么已知事实将事件纳入某证券的候选事件集合"
+    },
+    {
+      "concept": "event_cluster",
+      "definition": "同一经济动作的多个报道或抽取断言的集合"
+    },
+    {
+      "concept": "economic_action",
+      "definition": "同一主体、动作机制、对象、范围和发生锚点定义的独立经济行为或信息发布"
+    },
+    {
+      "concept": "event_episode",
+      "definition": "多个独立动作共同属于的持续经济发展过程"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0.0-rc1",
+  "record_id": "rec_factor_independent_action_count",
+  "recorded_at": "2024-03-20T08:00:00Z",
+  "factor_id": "fac_independent_action_count",
+  "registry_versions": {
+    "vocabulary": "1.0.0-rc1",
+    "event_taxonomy": "1.0.0-rc1",
+    "sources": "1.0.0-rc1",
+    "semantic_channels": "1.0.0-rc1",
+    "economic_directions": "1.0.0-rc1",
+    "relationship_types": "1.0.0-rc1",
+    "linkage_methods": "1.0.0-rc1",
+    "taxonomy_channel_mappings": "1.0.0-rc1"
+  },
+  "factor_version": "1.0.0-rc1",
+  "factor_name": "independent action count",
+  "family": "information_state",
+  "factor_type": "event_information",
+  "formula": {
+    "language": "mathematical_text",
+    "expression": "count(distinct action_id in selected clusters)"
+  },
+  "required_fields": [
+    {
+      "namespace": "event",
+      "field": "action_id"
+    }
+  ],
+  "lookback": {
+    "sessions": 0,
+    "window_derived": false
+  },
+  "interpretation": "Synthetic definition: count(distinct action_id in selected clusters)",
+  "unit": {
+    "code": "count"
+  },
+  "missing_value_policy": {
+    "method": "preserve_missing",
+    "description": "Keep reason-coded missing values"
+  },
+  "normalization_policy": {
+    "method": "none",
+    "description": "Retain declared unit"
+  },
+  "availability_rule": "All dependencies known before target cutoff",
+  "status": "active"
+}

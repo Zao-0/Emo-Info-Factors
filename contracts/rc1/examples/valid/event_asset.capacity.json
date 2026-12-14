@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0.0-rc1",
+  "record_id": "rec_link_capacity",
+  "recorded_at": "2024-04-02T08:00:00Z",
+  "event_asset_id": "lnk_capacity",
+  "registry_versions": {
+    "vocabulary": "1.0.0-rc1",
+    "event_taxonomy": "1.0.0-rc1",
+    "sources": "1.0.0-rc1",
+    "semantic_channels": "1.0.0-rc1",
+    "economic_directions": "1.0.0-rc1",
+    "relationship_types": "1.0.0-rc1",
+    "linkage_methods": "1.0.0-rc1",
+    "taxonomy_channel_mappings": "1.0.0-rc1"
+  },
+  "event": {
+    "event_id": "evt_capacity",
+    "record_id": "rec_extraction_interim"
+  },
+  "decision": {
+    "security": {
+      "security_id": "sec_supplier_common",
+      "record_id": "rec_mapping_supplier"
+    },
+    "decision_date": "2024-04-02",
+    "decision_cutoff": "2024-04-02T15:59:59.999999Z",
+    "market": "cn",
+    "timezone": "Asia/Shanghai",
+    "calendar_id": "XSHG",
+    "calendar_version": "fixture-calendar-v1",
+    "decision_cutoff_version": "local-eod-v1",
+    "availability_mode": "public_information_replay"
+  },
+  "target_entity_id": "ent_supplier",
+  "origin_entity_id": "ent_supplier",
+  "event_role": "direct",
+  "snapshots": {
+    "entity": {
+      "snapshot_id": "snp_entity",
+      "record_id": "rec_snapshot_entity",
+      "snapshot_version": "2024Q2-fixture-v1"
+    },
+    "relationship": {
+      "snapshot_id": "snp_relationship",
+      "record_id": "rec_snapshot_relationship",
+      "snapshot_version": "2024Q2-fixture-v1"
+    },
+    "security_mapping": {
+      "snapshot_id": "snp_security_mapping",
+      "record_id": "rec_snapshot_security_mapping",
+      "snapshot_version": "2024Q2-fixture-v1"
+    }
+  },
+  "availability": {
+    "known_from": "2024-04-02T08:00:00Z",
+    "available_at": "2024-04-02T08:00:00Z"
+  },
+  "method": "deterministic",
+  "rule_version": "one-hop-v1",
+  "link_provenance": {
+    "explanation": "Issuer is the capacity event's subject",
+    "supporting_entity_ids": [
+      "ent_supplier"
+    ]
+  },
+  "linkage_method": "direct_entity",
+  "support_record_ids": [
+    "rec_entity_supplier",
+    "rec_mapping_supplier"
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "$id": "https://schemas.finlm.example/information-v2.1/cnopendata/provider_response.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "else": {
+        "properties": {
+          "upstream_platform": {
+            "const": "eastmoney_guba"
+          }
+        }
+      },
+      "if": {
+        "properties": {
+          "endpoint": {
+            "const": "xueqiu_posts"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "upstream_platform": {
+            "const": "xueqiu"
+          }
+        }
+      }
+    }
+  ],
+  "description": "Provider response envelope only. Does not claim historical body availability or complete source coverage. Failed requests are recorded in the run manifest and are not empty successful responses.",
+  "properties": {
+    "api_code": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "application_status": {
+      "enum": [
+        "api_success",
+        "http_success_unverified_envelope"
+      ]
+    },
+    "attempts": {
+      "maximum": 6,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "available_at": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "endpoint": {
+      "enum": [
+        "posts",
+        "replies",
+        "xueqiu_posts"
+      ]
+    },
+    "first_seen_at": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "historical_content_version": {
+      "const": "unverified"
+    },
+    "http_status": {
+      "maximum": 299,
+      "minimum": 200,
+      "type": "integer"
+    },
+    "known_from": {
+      "type": "null"
+    },
+    "observed_at": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "pagination_completeness": {
+      "const": "unknown"
+    },
+    "payload": {
+      "type": [
+        "object",
+        "array"
+      ]
+    },
+    "payload_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "provider": {
+      "const": "CnOpenData"
+    },
+    "public_query_params": {
+      "additionalProperties": {
+        "oneOf": [
+          {
+            "type": [
+              "string",
+              "number",
+              "boolean"
+            ]
+          },
+          {
+            "items": {
+              "type": [
+                "string",
+                "number",
+                "boolean"
+              ]
+            },
+            "type": "array"
+          }
+        ]
+      },
+      "type": "object"
+    },
+    "published_at": {
+      "type": "null"
+    },
+    "record_count": {
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "record_shape_status": {
+      "enum": [
+        "not_configured",
+        "configured_path_not_found",
+        "configured_path_not_array",
+        "configured_path_array"
+      ]
+    },
+    "redactions_applied": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "request_id": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "finml.cnopendata.raw_response/0.1.0"
+    },
+    "source_coverage": {
+      "const": "unknown"
+    },
+    "upstream_platform": {
+      "enum": [
+        "eastmoney_guba",
+        "xueqiu"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "provider",
+    "upstream_platform",
+    "endpoint",
+    "request_id",
+    "public_query_params",
+    "observed_at",
+    "first_seen_at",
+    "available_at",
+    "published_at",
+    "known_from",
+    "historical_content_version",
+    "http_status",
+    "api_code",
+    "application_status",
+    "attempts",
+    "redactions_applied",
+    "payload_sha256",
+    "payload",
+    "record_count",
+    "record_shape_status",
+    "source_coverage",
+    "pagination_completeness"
+  ],
+  "title": "CnOpenData immutable provider response observation v0.1.0",
+  "type": "object"
+}

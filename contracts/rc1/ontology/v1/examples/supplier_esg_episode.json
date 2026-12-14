@@ -1,0 +1,786 @@
+{
+  "ontology_version": "1.0.0-rc1",
+  "case_id": "supplier_esg_episode",
+  "description": "SYNTHETIC / 三篇转载是一项争议动作；三家客户调查是另外三项独立动作",
+  "evidence": [
+    {
+      "record_id": "rec_evidence_allegation",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "evidence_id": "evd_allegation",
+      "document_id": "doc_allegation",
+      "outlet_id": "synthetic_fixture",
+      "provenance_root_id": "root_allegation",
+      "source_role": "supplied_document",
+      "source_version": "fixture-1",
+      "source_reference": "synthetic:allegation",
+      "text": "示例供应商被指违反环境规定，尚未有最终认定。",
+      "content_sha256": "d82a547404d3517465668ab19f4c018c083682acf1b987119f09ea1bad15913e"
+    },
+    {
+      "record_id": "rec_evidence_repeat_a",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "evidence_id": "evd_repeat_a",
+      "document_id": "doc_repeat_a",
+      "outlet_id": "reuters",
+      "provenance_root_id": "root_allegation",
+      "source_role": "supplied_document",
+      "source_version": "fixture-1",
+      "source_reference": "synthetic:repeat_a",
+      "text": "转载同一环境争议声明，没有新增事实。",
+      "content_sha256": "219f1165db2fba354dac0dc6bf75a8b40fe824167f02ca7344d59437ee2ada1c"
+    },
+    {
+      "record_id": "rec_evidence_repeat_b",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "evidence_id": "evd_repeat_b",
+      "document_id": "doc_repeat_b",
+      "outlet_id": "bloomberg",
+      "provenance_root_id": "root_allegation",
+      "source_role": "supplied_document",
+      "source_version": "fixture-1",
+      "source_reference": "synthetic:repeat_b",
+      "text": "转载同一环境争议声明，没有新增事实。",
+      "content_sha256": "219f1165db2fba354dac0dc6bf75a8b40fe824167f02ca7344d59437ee2ada1c"
+    },
+    {
+      "record_id": "rec_evidence_investigation_a",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "evidence_id": "evd_investigation_a",
+      "document_id": "doc_investigation_a",
+      "outlet_id": "synthetic_fixture",
+      "provenance_root_id": "root_investigation_a",
+      "source_role": "supplied_document",
+      "source_version": "fixture-1",
+      "source_reference": "synthetic:investigation_a",
+      "text": "客户a独立宣布调查该供应商。",
+      "content_sha256": "40669ddabf16fbfbbb9be93531e18ad3c3d8e366ebe4aa8d7353f265dc15968e"
+    },
+    {
+      "record_id": "rec_evidence_investigation_b",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "evidence_id": "evd_investigation_b",
+      "document_id": "doc_investigation_b",
+      "outlet_id": "synthetic_fixture",
+      "provenance_root_id": "root_investigation_b",
+      "source_role": "supplied_document",
+      "source_version": "fixture-1",
+      "source_reference": "synthetic:investigation_b",
+      "text": "客户b独立宣布调查该供应商。",
+      "content_sha256": "b131c7647bad6bb3e4ceb07d0fb308bfae45e916283d3761d0b79b01d92b2fda"
+    },
+    {
+      "record_id": "rec_evidence_investigation_c",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "evidence_id": "evd_investigation_c",
+      "document_id": "doc_investigation_c",
+      "outlet_id": "synthetic_fixture",
+      "provenance_root_id": "root_investigation_c",
+      "source_role": "supplied_document",
+      "source_version": "fixture-1",
+      "source_reference": "synthetic:investigation_c",
+      "text": "客户c独立宣布调查该供应商。",
+      "content_sha256": "fe020bbc5e42f298572ea38c09bc02e088df8ac9cb77bc07cf67b2e7d30ac557"
+    }
+  ],
+  "entities": [
+    {
+      "record_id": "rec_entity_company",
+      "known_from": "2024-03-20T08:00:00Z",
+      "available_at": "2024-03-20T08:00:00Z",
+      "entity_id": "ent_company",
+      "name": "示例上市公司",
+      "entity_type": "listed_company",
+      "parent_entity_ids": [],
+      "industry_ids": [],
+      "security_ids": [
+        "sec_company"
+      ]
+    },
+    {
+      "record_id": "rec_entity_customer_a",
+      "known_from": "2024-03-20T08:00:00Z",
+      "available_at": "2024-03-20T08:00:00Z",
+      "entity_id": "ent_customer_a",
+      "name": "独立客户a",
+      "entity_type": "private_company",
+      "parent_entity_ids": [],
+      "industry_ids": [],
+      "security_ids": []
+    },
+    {
+      "record_id": "rec_entity_customer_b",
+      "known_from": "2024-03-20T08:00:00Z",
+      "available_at": "2024-03-20T08:00:00Z",
+      "entity_id": "ent_customer_b",
+      "name": "独立客户b",
+      "entity_type": "private_company",
+      "parent_entity_ids": [],
+      "industry_ids": [],
+      "security_ids": []
+    },
+    {
+      "record_id": "rec_entity_customer_c",
+      "known_from": "2024-03-20T08:00:00Z",
+      "available_at": "2024-03-20T08:00:00Z",
+      "entity_id": "ent_customer_c",
+      "name": "独立客户c",
+      "entity_type": "private_company",
+      "parent_entity_ids": [],
+      "industry_ids": [],
+      "security_ids": []
+    }
+  ],
+  "security_mappings": [
+    {
+      "record_id": "rec_security_company",
+      "known_from": "2024-03-20T08:00:00Z",
+      "available_at": "2024-03-20T08:00:00Z",
+      "security_id": "sec_company",
+      "entity_id": "ent_company",
+      "symbol": "COMPANY.FIXTURE",
+      "exchange_mic": "XSHG",
+      "currency": "CNY",
+      "valid_from": {
+        "precision": "year",
+        "value": "2020"
+      },
+      "valid_to": null
+    }
+  ],
+  "relationships": [],
+  "exposures": [],
+  "snapshots": [],
+  "events": [
+    {
+      "record_id": "rec_event_allegation",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_id": "evt_allegation",
+      "document_id": "doc_allegation",
+      "driver_ids": [],
+      "industry_ids": [],
+      "related_entity_ids": [],
+      "taxonomy": {
+        "event_family": "esg",
+        "event_type": "controversy_action",
+        "event_subtype": "environmental_allegation"
+      },
+      "actor_entity_ids": [
+        "ent_company"
+      ],
+      "object_entity_ids": [],
+      "scope": {
+        "entity_ids": [
+          "ent_company"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "statement": "示例供应商被指违反环境规定，尚未有最终认定。",
+      "assertion_status": "allegation",
+      "lifecycle_stage": "formal_announcement",
+      "state": "actual",
+      "economic_action_id": "act_3b1dc7d5f5eda9d821c7c61f",
+      "measurements": [],
+      "evidence_ids": [
+        "evd_allegation"
+      ]
+    },
+    {
+      "record_id": "rec_event_repeat_a",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_id": "evt_repeat_a",
+      "document_id": "doc_repeat_a",
+      "driver_ids": [],
+      "industry_ids": [],
+      "related_entity_ids": [],
+      "taxonomy": {
+        "event_family": "esg",
+        "event_type": "controversy_action",
+        "event_subtype": "environmental_allegation"
+      },
+      "actor_entity_ids": [
+        "ent_company"
+      ],
+      "object_entity_ids": [],
+      "scope": {
+        "entity_ids": [
+          "ent_company"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "statement": "转载同一环境争议声明，没有新增事实。",
+      "assertion_status": "allegation",
+      "lifecycle_stage": "formal_announcement",
+      "state": "actual",
+      "economic_action_id": "act_3b1dc7d5f5eda9d821c7c61f",
+      "measurements": [],
+      "evidence_ids": [
+        "evd_repeat_a"
+      ]
+    },
+    {
+      "record_id": "rec_event_repeat_b",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_id": "evt_repeat_b",
+      "document_id": "doc_repeat_b",
+      "driver_ids": [],
+      "industry_ids": [],
+      "related_entity_ids": [],
+      "taxonomy": {
+        "event_family": "esg",
+        "event_type": "controversy_action",
+        "event_subtype": "environmental_allegation"
+      },
+      "actor_entity_ids": [
+        "ent_company"
+      ],
+      "object_entity_ids": [],
+      "scope": {
+        "entity_ids": [
+          "ent_company"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "statement": "转载同一环境争议声明，没有新增事实。",
+      "assertion_status": "allegation",
+      "lifecycle_stage": "formal_announcement",
+      "state": "actual",
+      "economic_action_id": "act_3b1dc7d5f5eda9d821c7c61f",
+      "measurements": [],
+      "evidence_ids": [
+        "evd_repeat_b"
+      ]
+    },
+    {
+      "record_id": "rec_event_investigation_a",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_id": "evt_investigation_a",
+      "document_id": "doc_investigation_a",
+      "driver_ids": [],
+      "industry_ids": [],
+      "related_entity_ids": [],
+      "taxonomy": {
+        "event_family": "esg",
+        "event_type": "investigation_action",
+        "event_subtype": "customer_investigation"
+      },
+      "actor_entity_ids": [
+        "ent_customer_a"
+      ],
+      "object_entity_ids": [
+        "ent_company"
+      ],
+      "scope": {
+        "entity_ids": [
+          "ent_customer_a"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "statement": "客户a独立宣布调查该供应商。",
+      "assertion_status": "reported_fact",
+      "lifecycle_stage": "formal_announcement",
+      "state": "actual",
+      "economic_action_id": "act_94b59e9353f38da235eba489",
+      "measurements": [],
+      "evidence_ids": [
+        "evd_investigation_a"
+      ],
+      "review_trigger": "concrete_allegation"
+    },
+    {
+      "record_id": "rec_event_investigation_b",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_id": "evt_investigation_b",
+      "document_id": "doc_investigation_b",
+      "driver_ids": [],
+      "industry_ids": [],
+      "related_entity_ids": [],
+      "taxonomy": {
+        "event_family": "esg",
+        "event_type": "investigation_action",
+        "event_subtype": "customer_investigation"
+      },
+      "actor_entity_ids": [
+        "ent_customer_b"
+      ],
+      "object_entity_ids": [
+        "ent_company"
+      ],
+      "scope": {
+        "entity_ids": [
+          "ent_customer_b"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "statement": "客户b独立宣布调查该供应商。",
+      "assertion_status": "reported_fact",
+      "lifecycle_stage": "formal_announcement",
+      "state": "actual",
+      "economic_action_id": "act_6fd44f5deb80d237ac8579eb",
+      "measurements": [],
+      "evidence_ids": [
+        "evd_investigation_b"
+      ],
+      "review_trigger": "concrete_allegation"
+    },
+    {
+      "record_id": "rec_event_investigation_c",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_id": "evt_investigation_c",
+      "document_id": "doc_investigation_c",
+      "driver_ids": [],
+      "industry_ids": [],
+      "related_entity_ids": [],
+      "taxonomy": {
+        "event_family": "esg",
+        "event_type": "investigation_action",
+        "event_subtype": "customer_investigation"
+      },
+      "actor_entity_ids": [
+        "ent_customer_c"
+      ],
+      "object_entity_ids": [
+        "ent_company"
+      ],
+      "scope": {
+        "entity_ids": [
+          "ent_customer_c"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "statement": "客户c独立宣布调查该供应商。",
+      "assertion_status": "reported_fact",
+      "lifecycle_stage": "formal_announcement",
+      "state": "actual",
+      "economic_action_id": "act_864dc7fba380b67835e31b19",
+      "measurements": [],
+      "evidence_ids": [
+        "evd_investigation_c"
+      ],
+      "review_trigger": "concrete_allegation"
+    }
+  ],
+  "effects": [
+    {
+      "record_id": "rec_effect_allegation_risk",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "effect_id": "eff_allegation_risk",
+      "event_id": "evt_allegation",
+      "channel_id": "legal_risk",
+      "economic_direction": "unknown",
+      "direction_basis": "no_direction_evidence",
+      "direction_evidence_status": "insufficient",
+      "perspective": "source",
+      "entity_id": "ent_company",
+      "scope": {
+        "entity_ids": [
+          "ent_company"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "state": "actual",
+      "measurement_refs": [],
+      "components": [],
+      "provenance": {
+        "source_type": "observed",
+        "evidence_ids": [
+          "evd_allegation"
+        ],
+        "assumptions": [],
+        "dependency_record_ids": []
+      }
+    },
+    {
+      "record_id": "rec_effect_customer_risk_a",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "effect_id": "eff_customer_risk_a",
+      "event_id": "evt_investigation_a",
+      "channel_id": "customer_risk",
+      "economic_direction": "unknown",
+      "direction_basis": "no_direction_evidence",
+      "direction_evidence_status": "insufficient",
+      "perspective": "source",
+      "entity_id": "ent_customer_a",
+      "scope": {
+        "entity_ids": [
+          "ent_customer_a"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "state": "actual",
+      "measurement_refs": [],
+      "components": [],
+      "provenance": {
+        "source_type": "observed",
+        "evidence_ids": [
+          "evd_investigation_a"
+        ],
+        "assumptions": [],
+        "dependency_record_ids": []
+      }
+    },
+    {
+      "record_id": "rec_effect_customer_risk_b",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "effect_id": "eff_customer_risk_b",
+      "event_id": "evt_investigation_b",
+      "channel_id": "customer_risk",
+      "economic_direction": "unknown",
+      "direction_basis": "no_direction_evidence",
+      "direction_evidence_status": "insufficient",
+      "perspective": "source",
+      "entity_id": "ent_customer_b",
+      "scope": {
+        "entity_ids": [
+          "ent_customer_b"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "state": "actual",
+      "measurement_refs": [],
+      "components": [],
+      "provenance": {
+        "source_type": "observed",
+        "evidence_ids": [
+          "evd_investigation_b"
+        ],
+        "assumptions": [],
+        "dependency_record_ids": []
+      }
+    },
+    {
+      "record_id": "rec_effect_customer_risk_c",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "effect_id": "eff_customer_risk_c",
+      "event_id": "evt_investigation_c",
+      "channel_id": "customer_risk",
+      "economic_direction": "unknown",
+      "direction_basis": "no_direction_evidence",
+      "direction_evidence_status": "insufficient",
+      "perspective": "source",
+      "entity_id": "ent_customer_c",
+      "scope": {
+        "entity_ids": [
+          "ent_customer_c"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "state": "actual",
+      "measurement_refs": [],
+      "components": [],
+      "provenance": {
+        "source_type": "observed",
+        "evidence_ids": [
+          "evd_investigation_c"
+        ],
+        "assumptions": [],
+        "dependency_record_ids": []
+      }
+    }
+  ],
+  "actions": [
+    {
+      "record_id": "rec_action_allegation",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "economic_action_id": "act_3b1dc7d5f5eda9d821c7c61f",
+      "identity": {
+        "actor_entity_ids": [
+          "ent_company"
+        ],
+        "object_entity_ids": [],
+        "event_type": "controversy_action",
+        "event_subtype": "environmental_allegation",
+        "scope_key": "{\"business_units\": [], \"entity_ids\": [\"ent_company\"], \"metric_basis\": \"stated source metric\", \"period\": \"2024 report period\", \"products\": [], \"regions\": [], \"segments\": []}",
+        "occurrence_key": "original_environmental_allegation:case_01"
+      },
+      "identity_fingerprint": "3b1dc7d5f5eda9d821c7c61fa4586d00be1609a80ec6f332dfd5f9fedf808883",
+      "identity_status": "resolved",
+      "identity_evidence_ids": [
+        "evd_allegation",
+        "evd_repeat_a",
+        "evd_repeat_b"
+      ],
+      "identity_explanation": "同一主体、动作、对象、范围与具名源动作锚点；数值和转载机构不参与身份计算",
+      "event_ids": [
+        "evt_allegation",
+        "evt_repeat_a",
+        "evt_repeat_b"
+      ]
+    },
+    {
+      "record_id": "rec_action_investigation_a",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "economic_action_id": "act_94b59e9353f38da235eba489",
+      "identity": {
+        "actor_entity_ids": [
+          "ent_customer_a"
+        ],
+        "object_entity_ids": [
+          "ent_company"
+        ],
+        "event_type": "investigation_action",
+        "event_subtype": "customer_investigation",
+        "scope_key": "{\"business_units\": [], \"entity_ids\": [\"ent_customer_a\"], \"metric_basis\": \"stated source metric\", \"period\": \"2024 report period\", \"products\": [], \"regions\": [], \"segments\": []}",
+        "occurrence_key": "source-action:investigation_a"
+      },
+      "identity_fingerprint": "94b59e9353f38da235eba489546d0a6edb03b177b65a91855f2ef3997e585b1a",
+      "identity_status": "resolved",
+      "identity_evidence_ids": [
+        "evd_investigation_a"
+      ],
+      "identity_explanation": "同一主体、动作、对象、范围与具名源动作锚点；数值和转载机构不参与身份计算",
+      "event_ids": [
+        "evt_investigation_a"
+      ]
+    },
+    {
+      "record_id": "rec_action_investigation_b",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "economic_action_id": "act_6fd44f5deb80d237ac8579eb",
+      "identity": {
+        "actor_entity_ids": [
+          "ent_customer_b"
+        ],
+        "object_entity_ids": [
+          "ent_company"
+        ],
+        "event_type": "investigation_action",
+        "event_subtype": "customer_investigation",
+        "scope_key": "{\"business_units\": [], \"entity_ids\": [\"ent_customer_b\"], \"metric_basis\": \"stated source metric\", \"period\": \"2024 report period\", \"products\": [], \"regions\": [], \"segments\": []}",
+        "occurrence_key": "source-action:investigation_b"
+      },
+      "identity_fingerprint": "6fd44f5deb80d237ac8579eb435c9409a7369e7287cbe6c41e55d51338007aa7",
+      "identity_status": "resolved",
+      "identity_evidence_ids": [
+        "evd_investigation_b"
+      ],
+      "identity_explanation": "同一主体、动作、对象、范围与具名源动作锚点；数值和转载机构不参与身份计算",
+      "event_ids": [
+        "evt_investigation_b"
+      ]
+    },
+    {
+      "record_id": "rec_action_investigation_c",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "economic_action_id": "act_864dc7fba380b67835e31b19",
+      "identity": {
+        "actor_entity_ids": [
+          "ent_customer_c"
+        ],
+        "object_entity_ids": [
+          "ent_company"
+        ],
+        "event_type": "investigation_action",
+        "event_subtype": "customer_investigation",
+        "scope_key": "{\"business_units\": [], \"entity_ids\": [\"ent_customer_c\"], \"metric_basis\": \"stated source metric\", \"period\": \"2024 report period\", \"products\": [], \"regions\": [], \"segments\": []}",
+        "occurrence_key": "source-action:investigation_c"
+      },
+      "identity_fingerprint": "864dc7fba380b67835e31b195e1214ac145d9ac38f1dddf8e168b488288ec313",
+      "identity_status": "resolved",
+      "identity_evidence_ids": [
+        "evd_investigation_c"
+      ],
+      "identity_explanation": "同一主体、动作、对象、范围与具名源动作锚点；数值和转载机构不参与身份计算",
+      "event_ids": [
+        "evt_investigation_c"
+      ]
+    }
+  ],
+  "clusters": [
+    {
+      "record_id": "rec_cluster_0",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_cluster_id": "clu_action_0",
+      "economic_action_id": "act_3b1dc7d5f5eda9d821c7c61f",
+      "event_ids": [
+        "evt_allegation",
+        "evt_repeat_a",
+        "evt_repeat_b"
+      ],
+      "report_evidence_ids": [
+        "evd_allegation",
+        "evd_repeat_a",
+        "evd_repeat_b"
+      ],
+      "counts": {
+        "report_count": 3,
+        "unique_outlet_count": 3,
+        "provenance_root_count": 1,
+        "independent_action_count": 1
+      }
+    },
+    {
+      "record_id": "rec_cluster_1",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_cluster_id": "clu_action_1",
+      "economic_action_id": "act_94b59e9353f38da235eba489",
+      "event_ids": [
+        "evt_investigation_a"
+      ],
+      "report_evidence_ids": [
+        "evd_investigation_a"
+      ],
+      "counts": {
+        "report_count": 1,
+        "unique_outlet_count": 1,
+        "provenance_root_count": 1,
+        "independent_action_count": 1
+      }
+    },
+    {
+      "record_id": "rec_cluster_2",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_cluster_id": "clu_action_2",
+      "economic_action_id": "act_6fd44f5deb80d237ac8579eb",
+      "event_ids": [
+        "evt_investigation_b"
+      ],
+      "report_evidence_ids": [
+        "evd_investigation_b"
+      ],
+      "counts": {
+        "report_count": 1,
+        "unique_outlet_count": 1,
+        "provenance_root_count": 1,
+        "independent_action_count": 1
+      }
+    },
+    {
+      "record_id": "rec_cluster_3",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_cluster_id": "clu_action_3",
+      "economic_action_id": "act_864dc7fba380b67835e31b19",
+      "event_ids": [
+        "evt_investigation_c"
+      ],
+      "report_evidence_ids": [
+        "evd_investigation_c"
+      ],
+      "counts": {
+        "report_count": 1,
+        "unique_outlet_count": 1,
+        "provenance_root_count": 1,
+        "independent_action_count": 1
+      }
+    }
+  ],
+  "episodes": [
+    {
+      "record_id": "rec_episode_supplier_esg_episode",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_episode_id": "epi_supplier_esg_episode",
+      "title": "SYNTHETIC / 三篇转载是一项争议动作；三家客户调查是另外三项独立动作",
+      "economic_action_ids": [
+        "act_3b1dc7d5f5eda9d821c7c61f",
+        "act_94b59e9353f38da235eba489",
+        "act_6fd44f5deb80d237ac8579eb",
+        "act_864dc7fba380b67835e31b19"
+      ],
+      "transitions": [
+        {
+          "from_action_id": "act_3b1dc7d5f5eda9d821c7c61f",
+          "to_action_id": "act_94b59e9353f38da235eba489",
+          "relation": "responds_to",
+          "known_from": "2024-04-02T08:00:00Z",
+          "evidence_ids": [
+            "evd_investigation_a"
+          ]
+        },
+        {
+          "from_action_id": "act_3b1dc7d5f5eda9d821c7c61f",
+          "to_action_id": "act_6fd44f5deb80d237ac8579eb",
+          "relation": "responds_to",
+          "known_from": "2024-04-02T08:00:00Z",
+          "evidence_ids": [
+            "evd_investigation_b"
+          ]
+        },
+        {
+          "from_action_id": "act_3b1dc7d5f5eda9d821c7c61f",
+          "to_action_id": "act_864dc7fba380b67835e31b19",
+          "relation": "responds_to",
+          "known_from": "2024-04-02T08:00:00Z",
+          "evidence_ids": [
+            "evd_investigation_c"
+          ]
+        }
+      ],
+      "independent_action_count": 4
+    }
+  ],
+  "links": []
+}

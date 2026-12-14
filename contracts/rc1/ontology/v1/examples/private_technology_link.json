@@ -1,0 +1,414 @@
+{
+  "ontology_version": "1.0.0-rc1",
+  "case_id": "private_technology_link",
+  "description": "SYNTHETIC / 非上市技术业务通过时点供应关系连接上市使用方，发布产品不自动证明性能提升",
+  "evidence": [
+    {
+      "record_id": "rec_evidence_relationship_technology_supply",
+      "known_from": "2024-03-20T08:00:00Z",
+      "available_at": "2024-03-20T08:00:00Z",
+      "evidence_id": "evd_relationship_technology_supply",
+      "document_id": "doc_relationship_technology_supply",
+      "outlet_id": "synthetic_fixture",
+      "provenance_root_id": "root_relationship_technology_supply",
+      "source_role": "supplied_document",
+      "source_version": "fixture-1",
+      "source_reference": "synthetic:relationship_technology_supply",
+      "text": "已披露具名技术产品的供应合同，经济关系自2023年存在。",
+      "content_sha256": "9e389667c81f2c37c3054d6cc9f42e6ade69a130ab4f39d022d21357b498c278"
+    },
+    {
+      "record_id": "rec_evidence_release",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "evidence_id": "evd_release",
+      "document_id": "doc_release",
+      "outlet_id": "synthetic_fixture",
+      "provenance_root_id": "root_release",
+      "source_role": "supplied_document",
+      "source_version": "fixture-1",
+      "source_reference": "synthetic:release",
+      "text": "示例非上市集团的加速器业务发布新产品，没有披露同口径性能提升。",
+      "content_sha256": "800aafaf7c646921bea985ffc3ed7b266c17167d47dce71d59ff8ed70ecc2dd4"
+    }
+  ],
+  "entities": [
+    {
+      "record_id": "rec_entity_company",
+      "known_from": "2024-03-20T08:00:00Z",
+      "available_at": "2024-03-20T08:00:00Z",
+      "entity_id": "ent_company",
+      "name": "示例上市公司",
+      "entity_type": "listed_company",
+      "parent_entity_ids": [],
+      "industry_ids": [],
+      "security_ids": [
+        "sec_company"
+      ]
+    },
+    {
+      "record_id": "rec_entity_private_group",
+      "known_from": "2024-03-20T08:00:00Z",
+      "available_at": "2024-03-20T08:00:00Z",
+      "entity_id": "ent_private_group",
+      "name": "示例非上市科技集团",
+      "entity_type": "private_company",
+      "parent_entity_ids": [],
+      "industry_ids": [],
+      "security_ids": []
+    },
+    {
+      "record_id": "rec_entity_accelerator_unit",
+      "known_from": "2024-03-20T08:00:00Z",
+      "available_at": "2024-03-20T08:00:00Z",
+      "entity_id": "ent_accelerator_unit",
+      "name": "示例加速器业务",
+      "entity_type": "business_unit",
+      "parent_entity_ids": [
+        "ent_private_group"
+      ],
+      "industry_ids": [],
+      "security_ids": []
+    },
+    {
+      "record_id": "rec_entity_automotive_unit",
+      "known_from": "2024-03-20T08:00:00Z",
+      "available_at": "2024-03-20T08:00:00Z",
+      "entity_id": "ent_automotive_unit",
+      "name": "同集团汽车业务",
+      "entity_type": "business_unit",
+      "parent_entity_ids": [
+        "ent_private_group"
+      ],
+      "industry_ids": [],
+      "security_ids": []
+    }
+  ],
+  "security_mappings": [
+    {
+      "record_id": "rec_security_company",
+      "known_from": "2024-03-20T08:00:00Z",
+      "available_at": "2024-03-20T08:00:00Z",
+      "security_id": "sec_company",
+      "entity_id": "ent_company",
+      "symbol": "COMPANY.FIXTURE",
+      "exchange_mic": "XSHG",
+      "currency": "CNY",
+      "valid_from": {
+        "precision": "year",
+        "value": "2020"
+      },
+      "valid_to": null
+    }
+  ],
+  "relationships": [
+    {
+      "record_id": "rec_relationship_technology_supply",
+      "known_from": "2024-03-20T08:00:00Z",
+      "available_at": "2024-03-20T08:00:00Z",
+      "relationship_id": "rel_technology_supply",
+      "source_entity_id": "ent_accelerator_unit",
+      "target_entity_id": "ent_company",
+      "relationship_type": "technology_supplier_to",
+      "scope": {
+        "entity_ids": [
+          "ent_accelerator_unit"
+        ],
+        "products": [
+          "accelerator"
+        ],
+        "regions": [],
+        "business_units": [
+          "ent_accelerator_unit"
+        ],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "valid_from": {
+        "precision": "month",
+        "value": "2023-10"
+      },
+      "valid_to": null,
+      "status": "active",
+      "provenance": {
+        "source_type": "observed",
+        "evidence_ids": [
+          "evd_relationship_technology_supply"
+        ],
+        "assumptions": [],
+        "dependency_record_ids": []
+      }
+    }
+  ],
+  "exposures": [],
+  "snapshots": [
+    {
+      "snapshot_id": "snp_entity",
+      "version": "2024Q2-fixture-v1",
+      "kind": "entity",
+      "known_from": "2024-03-31T23:00:00Z",
+      "available_at": "2024-03-31T23:00:00Z",
+      "member_record_ids": [
+        "rec_entity_company",
+        "rec_entity_private_group",
+        "rec_entity_accelerator_unit",
+        "rec_entity_automotive_unit"
+      ]
+    },
+    {
+      "snapshot_id": "snp_relationship",
+      "version": "2024Q2-fixture-v1",
+      "kind": "relationship",
+      "known_from": "2024-03-31T23:00:00Z",
+      "available_at": "2024-03-31T23:00:00Z",
+      "member_record_ids": [
+        "rec_relationship_technology_supply"
+      ]
+    },
+    {
+      "snapshot_id": "snp_exposure",
+      "version": "2024Q2-fixture-v1",
+      "kind": "exposure",
+      "known_from": "2024-03-31T23:00:00Z",
+      "available_at": "2024-03-31T23:00:00Z",
+      "member_record_ids": []
+    },
+    {
+      "snapshot_id": "snp_security_mapping",
+      "version": "2024Q2-fixture-v1",
+      "kind": "security_mapping",
+      "known_from": "2024-03-31T23:00:00Z",
+      "available_at": "2024-03-31T23:00:00Z",
+      "member_record_ids": [
+        "rec_security_company"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "record_id": "rec_event_release",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_id": "evt_release",
+      "document_id": "doc_release",
+      "driver_ids": [],
+      "industry_ids": [],
+      "related_entity_ids": [],
+      "taxonomy": {
+        "event_family": "innovation",
+        "event_type": "product_action",
+        "event_subtype": "product_launch"
+      },
+      "actor_entity_ids": [
+        "ent_accelerator_unit"
+      ],
+      "object_entity_ids": [],
+      "scope": {
+        "entity_ids": [
+          "ent_accelerator_unit"
+        ],
+        "products": [
+          "accelerator"
+        ],
+        "regions": [],
+        "business_units": [
+          "ent_accelerator_unit"
+        ],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "statement": "示例非上市集团的加速器业务发布新产品，没有披露同口径性能提升。",
+      "assertion_status": "reported_fact",
+      "lifecycle_stage": "formal_announcement",
+      "state": "actual",
+      "economic_action_id": "act_9c0460c1e97d9b2a5626a6ad",
+      "measurements": [],
+      "evidence_ids": [
+        "evd_release"
+      ]
+    }
+  ],
+  "effects": [
+    {
+      "record_id": "rec_effect_release",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "effect_id": "eff_release",
+      "event_id": "evt_release",
+      "channel_id": "product_portfolio",
+      "economic_direction": "not_applicable",
+      "direction_basis": "categorical_transition",
+      "direction_evidence_status": "supported",
+      "perspective": "source",
+      "entity_id": "ent_accelerator_unit",
+      "scope": {
+        "entity_ids": [
+          "ent_accelerator_unit"
+        ],
+        "products": [
+          "accelerator"
+        ],
+        "regions": [],
+        "business_units": [
+          "ent_accelerator_unit"
+        ],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "state": "actual",
+      "measurement_refs": [],
+      "components": [],
+      "provenance": {
+        "source_type": "observed",
+        "evidence_ids": [
+          "evd_release"
+        ],
+        "assumptions": [],
+        "dependency_record_ids": []
+      }
+    },
+    {
+      "record_id": "rec_effect_capability",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "effect_id": "eff_capability",
+      "event_id": "evt_release",
+      "channel_id": "technology_capability",
+      "economic_direction": "unknown",
+      "direction_basis": "no_direction_evidence",
+      "direction_evidence_status": "insufficient",
+      "perspective": "source",
+      "entity_id": "ent_accelerator_unit",
+      "scope": {
+        "entity_ids": [
+          "ent_accelerator_unit"
+        ],
+        "products": [
+          "accelerator"
+        ],
+        "regions": [],
+        "business_units": [
+          "ent_accelerator_unit"
+        ],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "state": "actual",
+      "measurement_refs": [],
+      "components": [],
+      "provenance": {
+        "source_type": "observed",
+        "evidence_ids": [
+          "evd_release"
+        ],
+        "assumptions": [],
+        "dependency_record_ids": []
+      }
+    }
+  ],
+  "actions": [
+    {
+      "record_id": "rec_action_release",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "economic_action_id": "act_9c0460c1e97d9b2a5626a6ad",
+      "identity": {
+        "actor_entity_ids": [
+          "ent_accelerator_unit"
+        ],
+        "object_entity_ids": [],
+        "event_type": "product_action",
+        "event_subtype": "product_launch",
+        "scope_key": "{\"business_units\": [\"ent_accelerator_unit\"], \"entity_ids\": [\"ent_accelerator_unit\"], \"metric_basis\": \"stated source metric\", \"period\": \"2024 report period\", \"products\": [\"accelerator\"], \"regions\": [], \"segments\": []}",
+        "occurrence_key": "source-action:release"
+      },
+      "identity_fingerprint": "9c0460c1e97d9b2a5626a6ad7f63b184ff1dc3d61834d89db848990943080943",
+      "identity_status": "resolved",
+      "identity_evidence_ids": [
+        "evd_release"
+      ],
+      "identity_explanation": "同一主体、动作、对象、范围与具名源动作锚点；数值和转载机构不参与身份计算",
+      "event_ids": [
+        "evt_release"
+      ]
+    }
+  ],
+  "clusters": [
+    {
+      "record_id": "rec_cluster_0",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_cluster_id": "clu_action_0",
+      "economic_action_id": "act_9c0460c1e97d9b2a5626a6ad",
+      "event_ids": [
+        "evt_release"
+      ],
+      "report_evidence_ids": [
+        "evd_release"
+      ],
+      "counts": {
+        "report_count": 1,
+        "unique_outlet_count": 1,
+        "provenance_root_count": 1,
+        "independent_action_count": 1
+      }
+    }
+  ],
+  "episodes": [],
+  "links": [
+    {
+      "record_id": "rec_link_technology",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "link_id": "lnk_technology",
+      "event_id": "evt_release",
+      "target_entity_id": "ent_company",
+      "security_id": "sec_company",
+      "event_role": "upstream",
+      "linkage_method": "relationship_graph",
+      "decision_cutoff": "2024-04-02T15:59:59.999999Z",
+      "availability_mode": "public_information_replay",
+      "snapshot_ids": [
+        "snp_entity",
+        "snp_relationship",
+        "snp_exposure",
+        "snp_security_mapping"
+      ],
+      "support_record_ids": [
+        "rec_entity_company",
+        "rec_security_company",
+        "rec_relationship_technology_supply",
+        "rec_entity_accelerator_unit"
+      ],
+      "path": [
+        {
+          "relationship_id": "rel_technology_supply",
+          "from_entity_id": "ent_accelerator_unit",
+          "to_entity_id": "ent_company"
+        }
+      ],
+      "scope": {
+        "entity_ids": [
+          "ent_accelerator_unit"
+        ],
+        "products": [
+          "accelerator"
+        ],
+        "regions": [],
+        "business_units": [
+          "ent_accelerator_unit"
+        ],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "rule_id": "link_relationship_graph_v1",
+      "explanation": "按本体登记规则及所引用的时点证据纳入目标资产候选集；不自动判断经济效应或证券回报",
+      "max_graph_hops": 1
+    }
+  ]
+}

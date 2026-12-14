@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0.0-rc1",
+  "record_id": "rec_entity_supplier",
+  "recorded_at": "2024-03-20T08:00:00Z",
+  "entity_id": "ent_supplier",
+  "registry_versions": {
+    "vocabulary": "1.0.0-rc1",
+    "event_taxonomy": "1.0.0-rc1",
+    "sources": "1.0.0-rc1",
+    "semantic_channels": "1.0.0-rc1",
+    "economic_directions": "1.0.0-rc1",
+    "relationship_types": "1.0.0-rc1",
+    "linkage_methods": "1.0.0-rc1",
+    "taxonomy_channel_mappings": "1.0.0-rc1"
+  },
+  "canonical_name": "Example Supplier",
+  "entity_type": "listed_company",
+  "aliases": [],
+  "listing_status": "listed",
+  "parent_entity_ids": [],
+  "business_scope": {
+    "description": "Example Supplier"
+  },
+  "profile": {
+    "description": {
+      "text": "Synthetic entity profile for schema validation",
+      "provenance": {
+        "source_type": "enriched",
+        "external_sources": [
+          {
+            "source_id": "synthetic_database",
+            "reference": "Synthetic profile fixture, not a real assertion",
+            "source_version": "fixture-v1",
+            "known_from": "2024-03-20T08:00:00Z",
+            "retrieved_at": "2024-03-20T08:00:00Z"
+          }
+        ]
+      }
+    },
+    "provenance": {
+      "source_type": "enriched",
+      "external_sources": [
+        {
+          "source_id": "synthetic_database",
+          "reference": "Synthetic profile fixture, not a real assertion",
+          "source_version": "fixture-v1",
+          "known_from": "2024-03-20T08:00:00Z",
+          "retrieved_at": "2024-03-20T08:00:00Z"
+        }
+      ]
+    },
+    "products": [],
+    "business_segments": [
+      "supplier"
+    ]
+  },
+  "temporal": {
+    "valid_from": {
+      "precision": "month",
+      "value": "2023-10"
+    },
+    "valid_to": null,
+    "known_from": "2024-03-20T08:00:00Z",
+    "available_at": "2024-03-20T08:00:00Z"
+  },
+  "snapshot_version": "2024Q2-fixture-v1",
+  "status": "active",
+  "provenance": {
+    "source_type": "enriched",
+    "external_sources": [
+      {
+        "source_id": "synthetic_database",
+        "reference": "Synthetic profile fixture, not a real assertion",
+        "source_version": "fixture-v1",
+        "known_from": "2024-03-20T08:00:00Z",
+        "retrieved_at": "2024-03-20T08:00:00Z"
+      }
+    ]
+  },
+  "evidence": []
+}

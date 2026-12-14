@@ -1,0 +1,275 @@
+{
+  "ontology_version": "1.0.0-rc1",
+  "case_id": "industry_inventory",
+  "description": "SYNTHETIC / 行业范围按时点成员身份关联",
+  "evidence": [
+    {
+      "record_id": "rec_evidence_industry_inventory",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "evidence_id": "evd_industry_inventory",
+      "document_id": "doc_industry_inventory",
+      "outlet_id": "synthetic_fixture",
+      "provenance_root_id": "root_industry_inventory",
+      "source_role": "supplied_document",
+      "source_version": "fixture-1",
+      "source_reference": "synthetic:industry_inventory",
+      "text": "行业报告显示半导体行业库存上升，但未披露数值。",
+      "content_sha256": "932b579eb18ce221cf787f563f8f4eb6bab3f27cd7101f4ef92279b346ce3cbf"
+    }
+  ],
+  "entities": [
+    {
+      "record_id": "rec_entity_company",
+      "known_from": "2024-03-20T08:00:00Z",
+      "available_at": "2024-03-20T08:00:00Z",
+      "entity_id": "ent_company",
+      "name": "示例上市公司",
+      "entity_type": "listed_company",
+      "parent_entity_ids": [],
+      "industry_ids": [
+        "semiconductors"
+      ],
+      "security_ids": [
+        "sec_company"
+      ]
+    },
+    {
+      "record_id": "rec_entity_industry",
+      "known_from": "2024-03-20T08:00:00Z",
+      "available_at": "2024-03-20T08:00:00Z",
+      "entity_id": "ent_industry",
+      "name": "示例半导体行业",
+      "entity_type": "industry",
+      "parent_entity_ids": [],
+      "industry_ids": [],
+      "security_ids": []
+    }
+  ],
+  "security_mappings": [
+    {
+      "record_id": "rec_security_company",
+      "known_from": "2024-03-20T08:00:00Z",
+      "available_at": "2024-03-20T08:00:00Z",
+      "security_id": "sec_company",
+      "entity_id": "ent_company",
+      "symbol": "COMPANY.FIXTURE",
+      "exchange_mic": "XSHG",
+      "currency": "CNY",
+      "valid_from": {
+        "precision": "year",
+        "value": "2020"
+      },
+      "valid_to": null
+    }
+  ],
+  "relationships": [],
+  "exposures": [],
+  "snapshots": [
+    {
+      "snapshot_id": "snp_entity",
+      "version": "2024Q2-fixture-v1",
+      "kind": "entity",
+      "known_from": "2024-03-31T23:00:00Z",
+      "available_at": "2024-03-31T23:00:00Z",
+      "member_record_ids": [
+        "rec_entity_company",
+        "rec_entity_industry"
+      ]
+    },
+    {
+      "snapshot_id": "snp_relationship",
+      "version": "2024Q2-fixture-v1",
+      "kind": "relationship",
+      "known_from": "2024-03-31T23:00:00Z",
+      "available_at": "2024-03-31T23:00:00Z",
+      "member_record_ids": []
+    },
+    {
+      "snapshot_id": "snp_exposure",
+      "version": "2024Q2-fixture-v1",
+      "kind": "exposure",
+      "known_from": "2024-03-31T23:00:00Z",
+      "available_at": "2024-03-31T23:00:00Z",
+      "member_record_ids": []
+    },
+    {
+      "snapshot_id": "snp_security_mapping",
+      "version": "2024Q2-fixture-v1",
+      "kind": "security_mapping",
+      "known_from": "2024-03-31T23:00:00Z",
+      "available_at": "2024-03-31T23:00:00Z",
+      "member_record_ids": [
+        "rec_security_company"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "record_id": "rec_event_industry_inventory",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_id": "evt_industry_inventory",
+      "document_id": "doc_industry_inventory",
+      "driver_ids": [],
+      "industry_ids": [
+        "semiconductors"
+      ],
+      "related_entity_ids": [],
+      "taxonomy": {
+        "event_family": "industry_geopolitics",
+        "event_type": "industry_update",
+        "event_subtype": "industry_inventory_update"
+      },
+      "actor_entity_ids": [
+        "ent_industry"
+      ],
+      "object_entity_ids": [],
+      "scope": {
+        "entity_ids": [
+          "ent_industry"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "statement": "行业报告显示半导体行业库存上升，但未披露数值。",
+      "assertion_status": "reported_fact",
+      "lifecycle_stage": "formal_announcement",
+      "state": "actual",
+      "economic_action_id": "act_49387d2eb1d797c790d45c7b",
+      "measurements": [],
+      "evidence_ids": [
+        "evd_industry_inventory"
+      ]
+    }
+  ],
+  "effects": [
+    {
+      "record_id": "rec_effect_industry_inventory",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "effect_id": "eff_industry_inventory",
+      "event_id": "evt_industry_inventory",
+      "channel_id": "inventory",
+      "economic_direction": "increase",
+      "direction_basis": "explicit_change",
+      "direction_evidence_status": "supported",
+      "perspective": "source",
+      "entity_id": "ent_industry",
+      "scope": {
+        "entity_ids": [
+          "ent_industry"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "state": "actual",
+      "measurement_refs": [],
+      "components": [],
+      "provenance": {
+        "source_type": "observed",
+        "evidence_ids": [
+          "evd_industry_inventory"
+        ],
+        "assumptions": [],
+        "dependency_record_ids": []
+      }
+    }
+  ],
+  "actions": [
+    {
+      "record_id": "rec_action_industry_inventory",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "economic_action_id": "act_49387d2eb1d797c790d45c7b",
+      "identity": {
+        "actor_entity_ids": [
+          "ent_industry"
+        ],
+        "object_entity_ids": [],
+        "event_type": "industry_update",
+        "event_subtype": "industry_inventory_update",
+        "scope_key": "{\"business_units\": [], \"entity_ids\": [\"ent_industry\"], \"metric_basis\": \"stated source metric\", \"period\": \"2024 report period\", \"products\": [], \"regions\": [], \"segments\": []}",
+        "occurrence_key": "source-action:industry_inventory"
+      },
+      "identity_fingerprint": "49387d2eb1d797c790d45c7b10b985e21c50e6395e9af0dc73e7f96f1925b795",
+      "identity_status": "resolved",
+      "identity_evidence_ids": [
+        "evd_industry_inventory"
+      ],
+      "identity_explanation": "同一主体、动作、对象、范围与具名源动作锚点；数值和转载机构不参与身份计算",
+      "event_ids": [
+        "evt_industry_inventory"
+      ]
+    }
+  ],
+  "clusters": [
+    {
+      "record_id": "rec_cluster_0",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "event_cluster_id": "clu_action_0",
+      "economic_action_id": "act_49387d2eb1d797c790d45c7b",
+      "event_ids": [
+        "evt_industry_inventory"
+      ],
+      "report_evidence_ids": [
+        "evd_industry_inventory"
+      ],
+      "counts": {
+        "report_count": 1,
+        "unique_outlet_count": 1,
+        "provenance_root_count": 1,
+        "independent_action_count": 1
+      }
+    }
+  ],
+  "episodes": [],
+  "links": [
+    {
+      "record_id": "rec_link_industry_inventory",
+      "known_from": "2024-04-02T08:00:00Z",
+      "available_at": "2024-04-02T08:00:00Z",
+      "link_id": "lnk_industry_inventory",
+      "event_id": "evt_industry_inventory",
+      "target_entity_id": "ent_company",
+      "security_id": "sec_company",
+      "event_role": "industry",
+      "linkage_method": "industry_scope",
+      "decision_cutoff": "2024-04-02T15:59:59.999999Z",
+      "availability_mode": "public_information_replay",
+      "snapshot_ids": [
+        "snp_entity",
+        "snp_relationship",
+        "snp_exposure",
+        "snp_security_mapping"
+      ],
+      "support_record_ids": [
+        "rec_entity_company",
+        "rec_security_company"
+      ],
+      "scope": {
+        "entity_ids": [
+          "ent_industry"
+        ],
+        "products": [],
+        "regions": [],
+        "business_units": [],
+        "segments": [],
+        "metric_basis": "stated source metric",
+        "period": "2024 report period"
+      },
+      "rule_id": "link_industry_scope_v1",
+      "explanation": "按本体登记规则及所引用的时点证据纳入目标资产候选集；不自动判断经济效应或证券回报",
+      "industry_id": "semiconductors"
+    }
+  ]
+}

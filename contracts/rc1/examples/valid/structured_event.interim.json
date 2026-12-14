@@ -1,0 +1,481 @@
+{
+  "schema_version": "1.0.0-rc1",
+  "record_id": "rec_extraction_interim",
+  "recorded_at": "2024-04-02T08:00:00Z",
+  "document_id": "doc_interim",
+  "source_document": {
+    "document_id": "doc_interim",
+    "record_id": "rec_raw_interim"
+  },
+  "registry_versions": {
+    "vocabulary": "1.0.0-rc1",
+    "event_taxonomy": "1.0.0-rc1",
+    "sources": "1.0.0-rc1",
+    "semantic_channels": "1.0.0-rc1",
+    "economic_directions": "1.0.0-rc1",
+    "relationship_types": "1.0.0-rc1",
+    "linkage_methods": "1.0.0-rc1",
+    "taxonomy_channel_mappings": "1.0.0-rc1"
+  },
+  "document_meta": {
+    "published_at": "2024-04-02T08:00:00Z",
+    "source": "synthetic_fixture",
+    "source_type": "primary_document",
+    "language": "en",
+    "document_type": "earnings_report",
+    "title": "SYNTHETIC: interim",
+    "market_day_labels": [
+      {
+        "market": "cn",
+        "calendar_id": "XSHG",
+        "calendar_version": "fixture-calendar-v1",
+        "timezone": "Asia/Shanghai",
+        "local_date": "2024-04-02",
+        "day_type": "trading_day"
+      },
+      {
+        "market": "us",
+        "calendar_id": "XNYS",
+        "calendar_version": "fixture-calendar-v1",
+        "timezone": "America/New_York",
+        "local_date": "2024-04-02",
+        "day_type": "trading_day"
+      }
+    ]
+  },
+  "document_scope": {
+    "primary_entities": [],
+    "mentioned_entities": [],
+    "industries": [],
+    "regions": [],
+    "topics": []
+  },
+  "availability": {
+    "known_from": "2024-04-02T08:00:00Z",
+    "available_at": "2024-04-02T08:00:00Z"
+  },
+  "events": [
+    {
+      "event_id": "evt_capacity",
+      "event_episode_id": "epi_capacity",
+      "taxonomy": {
+        "event_family": "operations",
+        "event_type": "capacity_update",
+        "event_subtype": "capacity_measurement",
+        "provenance": {
+          "source_type": "inferred",
+          "evidence_ids": [
+            "evd_capacity"
+          ],
+          "method": "Source-only semantic classification"
+        }
+      },
+      "participants": [
+        {
+          "role": "subject",
+          "mention": "Example Supplier",
+          "resolution_status": "resolved",
+          "entity_id": "ent_supplier",
+          "provenance": {
+            "source_type": "observed",
+            "evidence_ids": [
+              "evd_capacity"
+            ]
+          }
+        }
+      ],
+      "action": {
+        "verb": "reports",
+        "description": "Illustrative interim report: capacity grew 23.3% YoY; revenue grew 8% YoY; Customer A accounted for 11% of revenue. Reference period: H2 2023.",
+        "provenance": {
+          "source_type": "observed",
+          "evidence_ids": [
+            "evd_capacity"
+          ]
+        }
+      },
+      "event_status": {
+        "assertion_type": "statement",
+        "status": "reported",
+        "certainty": "confirmed",
+        "conditional": false,
+        "provenance": {
+          "source_type": "observed",
+          "evidence_ids": [
+            "evd_capacity"
+          ]
+        }
+      },
+      "time": {
+        "valid_from": {
+          "precision": "date",
+          "value": "2024-04-02"
+        },
+        "valid_to": null,
+        "known_from": "2024-04-02T08:00:00Z",
+        "available_at": "2024-04-02T08:00:00Z"
+      },
+      "lifecycle": {
+        "stage": "formal_announcement",
+        "status": "active",
+        "provenance": {
+          "source_type": "observed",
+          "evidence_ids": [
+            "evd_capacity"
+          ]
+        }
+      },
+      "quantitative_evidence": [
+        {
+          "metric": "capacity_growth",
+          "measurement": {
+            "status": "present",
+            "value": 23.3
+          },
+          "unit": {
+            "code": "percent"
+          },
+          "value_type": "relative_change",
+          "period": {
+            "kind": "comparison",
+            "comparison": "yoy",
+            "label": "H2 2023 versus H2 2022"
+          },
+          "scope": {
+            "description": "Example Supplier",
+            "entity_ids": [
+              "ent_supplier"
+            ]
+          },
+          "provenance": {
+            "source_type": "observed",
+            "evidence_ids": [
+              "evd_capacity"
+            ]
+          },
+          "measurement_id": "msr_capacity_0"
+        }
+      ],
+      "conditions": [],
+      "semantic_channels": [],
+      "interpretations": [],
+      "evidence": [
+        {
+          "evidence_id": "evd_capacity",
+          "document": {
+            "document_id": "doc_interim",
+            "record_id": "rec_raw_interim"
+          },
+          "source_role": "supplied_document",
+          "known_from": "2024-04-02T08:00:00Z",
+          "locator": {
+            "kind": "table_cell",
+            "reference": "Table 1, capacity row"
+          },
+          "quote": "Illustrative interim report: capacity grew 23.3% YoY; revenue grew 8% YoY; Customer A accounted for 11% of revenue. Reference period: H2 2023.",
+          "content_sha256": "21eeaaf699c866c2267d3334e86b71a1b1918f5b5719a979603bc66da6c05515"
+        }
+      ],
+      "scope": {
+        "description": "Source economic action scope",
+        "entity_ids": [
+          "ent_supplier"
+        ]
+      },
+      "driver_ids": [],
+      "industry_ids": [],
+      "economic_action_id": "act_f51506a53cc04f1171392f89"
+    },
+    {
+      "event_id": "evt_revenue",
+      "event_episode_id": "epi_revenue",
+      "taxonomy": {
+        "event_family": "financial_performance",
+        "event_type": "revenue_update",
+        "event_subtype": "revenue_measurement",
+        "provenance": {
+          "source_type": "inferred",
+          "evidence_ids": [
+            "evd_revenue"
+          ],
+          "method": "Source-only semantic classification"
+        }
+      },
+      "participants": [
+        {
+          "role": "subject",
+          "mention": "Example Supplier",
+          "resolution_status": "resolved",
+          "entity_id": "ent_supplier",
+          "provenance": {
+            "source_type": "observed",
+            "evidence_ids": [
+              "evd_revenue"
+            ]
+          }
+        }
+      ],
+      "action": {
+        "verb": "reports",
+        "description": "Illustrative interim report: capacity grew 23.3% YoY; revenue grew 8% YoY; Customer A accounted for 11% of revenue. Reference period: H2 2023.",
+        "provenance": {
+          "source_type": "observed",
+          "evidence_ids": [
+            "evd_revenue"
+          ]
+        }
+      },
+      "event_status": {
+        "assertion_type": "statement",
+        "status": "reported",
+        "certainty": "confirmed",
+        "conditional": false,
+        "provenance": {
+          "source_type": "observed",
+          "evidence_ids": [
+            "evd_revenue"
+          ]
+        }
+      },
+      "time": {
+        "valid_from": {
+          "precision": "date",
+          "value": "2024-04-02"
+        },
+        "valid_to": null,
+        "known_from": "2024-04-02T08:00:00Z",
+        "available_at": "2024-04-02T08:00:00Z"
+      },
+      "lifecycle": {
+        "stage": "formal_announcement",
+        "status": "active",
+        "provenance": {
+          "source_type": "observed",
+          "evidence_ids": [
+            "evd_revenue"
+          ]
+        }
+      },
+      "quantitative_evidence": [
+        {
+          "metric": "revenue_growth",
+          "measurement": {
+            "status": "present",
+            "value": 8
+          },
+          "unit": {
+            "code": "percent"
+          },
+          "value_type": "relative_change",
+          "period": {
+            "kind": "comparison",
+            "comparison": "yoy",
+            "label": "H2 2023 versus H2 2022"
+          },
+          "scope": {
+            "description": "Example Supplier",
+            "entity_ids": [
+              "ent_supplier"
+            ]
+          },
+          "provenance": {
+            "source_type": "observed",
+            "evidence_ids": [
+              "evd_revenue"
+            ]
+          },
+          "measurement_id": "msr_revenue_0"
+        }
+      ],
+      "conditions": [],
+      "semantic_channels": [],
+      "interpretations": [],
+      "evidence": [
+        {
+          "evidence_id": "evd_revenue",
+          "document": {
+            "document_id": "doc_interim",
+            "record_id": "rec_raw_interim"
+          },
+          "source_role": "supplied_document",
+          "known_from": "2024-04-02T08:00:00Z",
+          "locator": {
+            "kind": "table_cell",
+            "reference": "Table 1, capacity row"
+          },
+          "quote": "Illustrative interim report: capacity grew 23.3% YoY; revenue grew 8% YoY; Customer A accounted for 11% of revenue. Reference period: H2 2023.",
+          "content_sha256": "21eeaaf699c866c2267d3334e86b71a1b1918f5b5719a979603bc66da6c05515"
+        }
+      ],
+      "scope": {
+        "description": "Source economic action scope",
+        "entity_ids": [
+          "ent_supplier"
+        ]
+      },
+      "driver_ids": [],
+      "industry_ids": [],
+      "economic_action_id": "act_8413afd11ca497fca3e88d50"
+    },
+    {
+      "event_id": "evt_customer_share",
+      "event_episode_id": "epi_customer_share",
+      "taxonomy": {
+        "event_family": "commercial",
+        "event_type": "customer_risk_update",
+        "event_subtype": "concentration_update",
+        "provenance": {
+          "source_type": "inferred",
+          "evidence_ids": [
+            "evd_customer_share"
+          ],
+          "method": "Source-only semantic classification"
+        }
+      },
+      "participants": [
+        {
+          "role": "subject",
+          "mention": "Example Supplier",
+          "resolution_status": "resolved",
+          "entity_id": "ent_supplier",
+          "provenance": {
+            "source_type": "observed",
+            "evidence_ids": [
+              "evd_customer_share"
+            ]
+          }
+        },
+        {
+          "role": "object",
+          "mention": "Example Customer A",
+          "resolution_status": "resolved",
+          "entity_id": "ent_customer_a",
+          "provenance": {
+            "source_type": "observed",
+            "evidence_ids": [
+              "evd_customer_share"
+            ]
+          }
+        }
+      ],
+      "action": {
+        "verb": "reports",
+        "description": "Illustrative interim report: capacity grew 23.3% YoY; revenue grew 8% YoY; Customer A accounted for 11% of revenue. Reference period: H2 2023.",
+        "provenance": {
+          "source_type": "observed",
+          "evidence_ids": [
+            "evd_customer_share"
+          ]
+        }
+      },
+      "event_status": {
+        "assertion_type": "statement",
+        "status": "reported",
+        "certainty": "confirmed",
+        "conditional": false,
+        "provenance": {
+          "source_type": "observed",
+          "evidence_ids": [
+            "evd_customer_share"
+          ]
+        }
+      },
+      "time": {
+        "valid_from": {
+          "precision": "date",
+          "value": "2024-04-02"
+        },
+        "valid_to": null,
+        "known_from": "2024-04-02T08:00:00Z",
+        "available_at": "2024-04-02T08:00:00Z"
+      },
+      "lifecycle": {
+        "stage": "formal_announcement",
+        "status": "active",
+        "provenance": {
+          "source_type": "observed",
+          "evidence_ids": [
+            "evd_customer_share"
+          ]
+        }
+      },
+      "quantitative_evidence": [
+        {
+          "metric": "customer_revenue_share",
+          "measurement": {
+            "status": "present",
+            "value": 11
+          },
+          "unit": {
+            "code": "percent"
+          },
+          "value_type": "share",
+          "period": {
+            "kind": "interval",
+            "start": {
+              "precision": "date",
+              "value": "2023-07-01"
+            },
+            "end": {
+              "precision": "date",
+              "value": "2024-01-01"
+            }
+          },
+          "scope": {
+            "description": "Example Supplier",
+            "entity_ids": [
+              "ent_supplier"
+            ]
+          },
+          "provenance": {
+            "source_type": "observed",
+            "evidence_ids": [
+              "evd_customer_share"
+            ]
+          },
+          "measurement_id": "msr_customer_share_0"
+        }
+      ],
+      "conditions": [],
+      "semantic_channels": [],
+      "interpretations": [],
+      "evidence": [
+        {
+          "evidence_id": "evd_customer_share",
+          "document": {
+            "document_id": "doc_interim",
+            "record_id": "rec_raw_interim"
+          },
+          "source_role": "supplied_document",
+          "known_from": "2024-04-02T08:00:00Z",
+          "locator": {
+            "kind": "table_cell",
+            "reference": "Table 1, capacity row"
+          },
+          "quote": "Illustrative interim report: capacity grew 23.3% YoY; revenue grew 8% YoY; Customer A accounted for 11% of revenue. Reference period: H2 2023.",
+          "content_sha256": "21eeaaf699c866c2267d3334e86b71a1b1918f5b5719a979603bc66da6c05515"
+        }
+      ],
+      "scope": {
+        "description": "Source economic action scope",
+        "entity_ids": [
+          "ent_supplier",
+          "ent_customer_a"
+        ]
+      },
+      "driver_ids": [],
+      "industry_ids": [],
+      "economic_action_id": "act_b7f6501581961050561f2494"
+    }
+  ],
+  "extraction_meta": {
+    "model": "synthetic_fixture",
+    "model_version": "fixture-v1",
+    "prompt_version": "fixture-v1",
+    "extractor_version": "fixture-v1",
+    "generated_at": "2024-04-02T08:00:00Z",
+    "mode": "source_grounded",
+    "validation_status": "unvalidated",
+    "coverage": "complete"
+  }
+}

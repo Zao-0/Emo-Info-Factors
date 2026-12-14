@@ -1,0 +1,649 @@
+{
+  "registry_namespace": "finlm.ontology",
+  "registry_id": "relationship_types",
+  "registry_version": "1.0.0-rc1",
+  "entries": [
+    {
+      "relationship_type": "supplier_of",
+      "definition": "实体向另一实体供给货物或服务",
+      "directed": true,
+      "inverse": "customer_of",
+      "canonical_storage_type": "supplier_of",
+      "canonicalize_by_swapping": false,
+      "typical_source_entity": "organization",
+      "typical_target_entity": "organization",
+      "scope_dimensions": [
+        "business_unit",
+        "product",
+        "technology",
+        "geography",
+        "contract"
+      ],
+      "propagation": "eligible_with_event_scope_and_time_evidence",
+      "source_event_role_for_target": "upstream",
+      "return_sign": null,
+      "exclusions": [
+        "广义宏观、行业或原材料价格敏感性不是具名实体交易关系"
+      ]
+    },
+    {
+      "relationship_type": "customer_of",
+      "definition": "上述方向的逆关系：实体向另一实体供给货物或服务",
+      "directed": true,
+      "inverse": "supplier_of",
+      "canonical_storage_type": "supplier_of",
+      "canonicalize_by_swapping": true,
+      "typical_source_entity": "organization",
+      "typical_target_entity": "organization",
+      "scope_dimensions": [
+        "business_unit",
+        "product",
+        "technology",
+        "geography",
+        "contract"
+      ],
+      "propagation": "eligible_with_event_scope_and_time_evidence",
+      "source_event_role_for_target": "downstream",
+      "return_sign": null,
+      "exclusions": [
+        "广义宏观、行业或原材料价格敏感性不是具名实体交易关系"
+      ]
+    },
+    {
+      "relationship_type": "subsidiary_of",
+      "definition": "实体是另一实体控制下的法律或运营子公司",
+      "directed": true,
+      "inverse": "parent_of",
+      "canonical_storage_type": "subsidiary_of",
+      "canonicalize_by_swapping": false,
+      "typical_source_entity": "organization",
+      "typical_target_entity": "organization",
+      "scope_dimensions": [
+        "business_unit",
+        "product",
+        "technology",
+        "geography",
+        "contract"
+      ],
+      "propagation": "eligible_with_event_scope_and_time_evidence",
+      "source_event_role_for_target": "group_member",
+      "return_sign": null,
+      "exclusions": [
+        "广义宏观、行业或原材料价格敏感性不是具名实体交易关系"
+      ]
+    },
+    {
+      "relationship_type": "parent_of",
+      "definition": "上述方向的逆关系：实体是另一实体控制下的法律或运营子公司",
+      "directed": true,
+      "inverse": "subsidiary_of",
+      "canonical_storage_type": "subsidiary_of",
+      "canonicalize_by_swapping": true,
+      "typical_source_entity": "organization",
+      "typical_target_entity": "organization",
+      "scope_dimensions": [
+        "business_unit",
+        "product",
+        "technology",
+        "geography",
+        "contract"
+      ],
+      "propagation": "eligible_with_event_scope_and_time_evidence",
+      "source_event_role_for_target": "parent",
+      "return_sign": null,
+      "exclusions": [
+        "广义宏观、行业或原材料价格敏感性不是具名实体交易关系"
+      ]
+    },
+    {
+      "relationship_type": "owned_by",
+      "definition": "实体存在可证明的所有权持有人",
+      "directed": true,
+      "inverse": "owner_of",
+      "canonical_storage_type": "owned_by",
+      "canonicalize_by_swapping": false,
+      "typical_source_entity": "organization",
+      "typical_target_entity": "organization_or_person",
+      "scope_dimensions": [
+        "business_unit",
+        "product",
+        "technology",
+        "geography",
+        "contract"
+      ],
+      "propagation": "eligible_with_event_scope_and_time_evidence",
+      "source_event_role_for_target": "investee",
+      "return_sign": null,
+      "exclusions": [
+        "广义宏观、行业或原材料价格敏感性不是具名实体交易关系"
+      ]
+    },
+    {
+      "relationship_type": "owner_of",
+      "definition": "上述方向的逆关系：实体存在可证明的所有权持有人",
+      "directed": true,
+      "inverse": "owned_by",
+      "canonical_storage_type": "owned_by",
+      "canonicalize_by_swapping": true,
+      "typical_source_entity": "organization_or_person",
+      "typical_target_entity": "organization",
+      "scope_dimensions": [
+        "business_unit",
+        "product",
+        "technology",
+        "geography",
+        "contract"
+      ],
+      "propagation": "eligible_with_event_scope_and_time_evidence",
+      "source_event_role_for_target": "investor",
+      "return_sign": null,
+      "exclusions": [
+        "广义宏观、行业或原材料价格敏感性不是具名实体交易关系"
+      ]
+    },
+    {
+      "relationship_type": "investor_in",
+      "definition": "实体持有对另一实体的经济投资权益",
+      "directed": true,
+      "inverse": "investee_of",
+      "canonical_storage_type": "investor_in",
+      "canonicalize_by_swapping": false,
+      "typical_source_entity": "organization_or_person",
+      "typical_target_entity": "organization",
+      "scope_dimensions": [
+        "business_unit",
+        "product",
+        "technology",
+        "geography",
+        "contract"
+      ],
+      "propagation": "eligible_with_event_scope_and_time_evidence",
+      "source_event_role_for_target": "investor",
+      "return_sign": null,
+      "exclusions": [
+        "广义宏观、行业或原材料价格敏感性不是具名实体交易关系"
+      ]
+    },
+    {
+      "relationship_type": "investee_of",
+      "definition": "上述方向的逆关系：实体持有对另一实体的经济投资权益",
+      "directed": true,
+      "inverse": "investor_in",
+      "canonical_storage_type": "investor_in",
+      "canonicalize_by_swapping": true,
+      "typical_source_entity": "organization",
+      "typical_target_entity": "organization_or_person",
+      "scope_dimensions": [
+        "business_unit",
+        "product",
+        "technology",
+        "geography",
+        "contract"
+      ],
+      "propagation": "eligible_with_event_scope_and_time_evidence",
+      "source_event_role_for_target": "investee",
+      "return_sign": null,
+      "exclusions": [
+        "广义宏观、行业或原材料价格敏感性不是具名实体交易关系"
+      ]
+    },
+    {
+      "relationship_type": "technology_supplier_to",
+      "definition": "实体向对方提供明确技术产品服务",
+      "directed": true,
+      "inverse": "technology_customer_of",
+      "canonical_storage_type": "technology_supplier_to",
+      "canonicalize_by_swapping": false,
+      "typical_source_entity": "organization",
+      "typical_target_entity": "organization",
+      "scope_dimensions": [
+        "business_unit",
+        "product",
+        "technology",
+        "geography",
+        "contract"
+      ],
+      "propagation": "eligible_with_event_scope_and_time_evidence",
+      "source_event_role_for_target": "upstream",
+      "return_sign": null,
+      "exclusions": [
+        "广义宏观、行业或原材料价格敏感性不是具名实体交易关系"
+      ]
+    },
+    {
+      "relationship_type": "technology_customer_of",
+      "definition": "上述方向的逆关系：实体向对方提供明确技术产品服务",
+      "directed": true,
+      "inverse": "technology_supplier_to",
+      "canonical_storage_type": "technology_supplier_to",
+      "canonicalize_by_swapping": true,
+      "typical_source_entity": "organization",
+      "typical_target_entity": "organization",
+      "scope_dimensions": [
+        "business_unit",
+        "product",
+        "technology",
+        "geography",
+        "contract"
+      ],
+      "propagation": "eligible_with_event_scope_and_time_evidence",
+      "source_event_role_for_target": "downstream",
+      "return_sign": null,
+      "exclusions": [
+        "广义宏观、行业或原材料价格敏感性不是具名实体交易关系"
+      ]
+    },
+    {
+      "relationship_type": "technology_dependency_on",
+      "definition": "实体依赖明确技术实体或具名技术提供者",
+      "directed": true,
+      "inverse": "technology_depended_on_by",
+      "canonical_storage_type": "technology_dependency_on",
+      "canonicalize_by_swapping": false,
+      "typical_source_entity": "organization",
+      "typical_target_entity": "technology_or_organization",
+      "scope_dimensions": [
+        "business_unit",
+        "product",
+        "technology",
+        "geography",
+        "contract"
+      ],
+      "propagation": "eligible_with_event_scope_and_time_evidence",
+      "source_event_role_for_target": "dependent",
+      "return_sign": null,
+      "exclusions": [
+        "广义宏观、行业或原材料价格敏感性不是具名实体交易关系"
+      ]
+    },
+    {
+      "relationship_type": "technology_depended_on_by",
+      "definition": "上述方向的逆关系：实体依赖明确技术实体或具名技术提供者",
+      "directed": true,
+      "inverse": "technology_dependency_on",
+      "canonical_storage_type": "technology_dependency_on",
+      "canonicalize_by_swapping": true,
+      "typical_source_entity": "technology_or_organization",
+      "typical_target_entity": "organization",
+      "scope_dimensions": [
+        "business_unit",
+        "product",
+        "technology",
+        "geography",
+        "contract"
+      ],
+      "propagation": "eligible_with_event_scope_and_time_evidence",
+      "source_event_role_for_target": "provider",
+      "return_sign": null,
+      "exclusions": [
+        "广义宏观、行业或原材料价格敏感性不是具名实体交易关系"
+      ]
+    },
+    {
+      "relationship_type": "cloud_provider_to",
+      "definition": "实体向对方提供具名云服务",
+      "directed": true,
+      "inverse": "cloud_customer_of",
+      "canonical_storage_type": "cloud_provider_to",
+      "canonicalize_by_swapping": false,
+      "typical_source_entity": "organization",
+      "typical_target_entity": "organization",
+      "scope_dimensions": [
+        "business_unit",
+        "product",
+        "technology",
+        "geography",
+        "contract"
+      ],
+      "propagation": "eligible_with_event_scope_and_time_evidence",
+      "source_event_role_for_target": "upstream",
+      "return_sign": null,
+      "exclusions": [
+        "广义宏观、行业或原材料价格敏感性不是具名实体交易关系"
+      ]
+    },
+    {
+      "relationship_type": "cloud_customer_of",
+      "definition": "上述方向的逆关系：实体向对方提供具名云服务",
+      "directed": true,
+      "inverse": "cloud_provider_to",
+      "canonical_storage_type": "cloud_provider_to",
+      "canonicalize_by_swapping": true,
+      "typical_source_entity": "organization",
+      "typical_target_entity": "organization",
+      "scope_dimensions": [
+        "business_unit",
+        "product",
+        "technology",
+        "geography",
+        "contract"
+      ],
+      "propagation": "eligible_with_event_scope_and_time_evidence",
+      "source_event_role_for_target": "downstream",
+      "return_sign": null,
+      "exclusions": [
+        "广义宏观、行业或原材料价格敏感性不是具名实体交易关系"
+      ]
+    },
+    {
+      "relationship_type": "distribution_partner_of",
+      "definition": "实体为目标分销产品；不隐含生产",
+      "directed": true,
+      "inverse": "distributed_by",
+      "canonical_storage_type": "distribution_partner_of",
+      "canonicalize_by_swapping": false,
+      "typical_source_entity": "organization",
+      "typical_target_entity": "organization",
+      "scope_dimensions": [
+        "business_unit",
+        "product",
+        "technology",
+        "geography",
+        "contract"
+      ],
+      "propagation": "eligible_with_event_scope_and_time_evidence",
+      "source_event_role_for_target": "distributor",
+      "return_sign": null,
+      "exclusions": [
+        "广义宏观、行业或原材料价格敏感性不是具名实体交易关系"
+      ]
+    },
+    {
+      "relationship_type": "distributed_by",
+      "definition": "上述方向的逆关系：实体为目标分销产品；不隐含生产",
+      "directed": true,
+      "inverse": "distribution_partner_of",
+      "canonical_storage_type": "distribution_partner_of",
+      "canonicalize_by_swapping": true,
+      "typical_source_entity": "organization",
+      "typical_target_entity": "organization",
+      "scope_dimensions": [
+        "business_unit",
+        "product",
+        "technology",
+        "geography",
+        "contract"
+      ],
+      "propagation": "eligible_with_event_scope_and_time_evidence",
+      "source_event_role_for_target": "producer",
+      "return_sign": null,
+      "exclusions": [
+        "广义宏观、行业或原材料价格敏感性不是具名实体交易关系"
+      ]
+    },
+    {
+      "relationship_type": "licensor_to",
+      "definition": "实体向目标授予使用知识产权的许可",
+      "directed": true,
+      "inverse": "licensee_of",
+      "canonical_storage_type": "licensor_to",
+      "canonicalize_by_swapping": false,
+      "typical_source_entity": "organization_or_person",
+      "typical_target_entity": "organization",
+      "scope_dimensions": [
+        "business_unit",
+        "product",
+        "technology",
+        "geography",
+        "contract"
+      ],
+      "propagation": "eligible_with_event_scope_and_time_evidence",
+      "source_event_role_for_target": "licensor",
+      "return_sign": null,
+      "exclusions": [
+        "广义宏观、行业或原材料价格敏感性不是具名实体交易关系"
+      ]
+    },
+    {
+      "relationship_type": "licensee_of",
+      "definition": "上述方向的逆关系：实体向目标授予使用知识产权的许可",
+      "directed": true,
+      "inverse": "licensor_to",
+      "canonical_storage_type": "licensor_to",
+      "canonicalize_by_swapping": true,
+      "typical_source_entity": "organization",
+      "typical_target_entity": "organization_or_person",
+      "scope_dimensions": [
+        "business_unit",
+        "product",
+        "technology",
+        "geography",
+        "contract"
+      ],
+      "propagation": "eligible_with_event_scope_and_time_evidence",
+      "source_event_role_for_target": "licensee",
+      "return_sign": null,
+      "exclusions": [
+        "广义宏观、行业或原材料价格敏感性不是具名实体交易关系"
+      ]
+    },
+    {
+      "relationship_type": "commodity_supplier_to",
+      "definition": "实体向目标供应具名实物商品",
+      "directed": true,
+      "inverse": "commodity_customer_of",
+      "canonical_storage_type": "commodity_supplier_to",
+      "canonicalize_by_swapping": false,
+      "typical_source_entity": "organization",
+      "typical_target_entity": "organization",
+      "scope_dimensions": [
+        "business_unit",
+        "product",
+        "technology",
+        "geography",
+        "contract"
+      ],
+      "propagation": "eligible_with_event_scope_and_time_evidence",
+      "source_event_role_for_target": "upstream",
+      "return_sign": null,
+      "exclusions": [
+        "广义宏观、行业或原材料价格敏感性不是具名实体交易关系"
+      ]
+    },
+    {
+      "relationship_type": "commodity_customer_of",
+      "definition": "上述方向的逆关系：实体向目标供应具名实物商品",
+      "directed": true,
+      "inverse": "commodity_supplier_to",
+      "canonical_storage_type": "commodity_supplier_to",
+      "canonicalize_by_swapping": true,
+      "typical_source_entity": "organization",
+      "typical_target_entity": "organization",
+      "scope_dimensions": [
+        "business_unit",
+        "product",
+        "technology",
+        "geography",
+        "contract"
+      ],
+      "propagation": "eligible_with_event_scope_and_time_evidence",
+      "source_event_role_for_target": "downstream",
+      "return_sign": null,
+      "exclusions": [
+        "广义宏观、行业或原材料价格敏感性不是具名实体交易关系"
+      ]
+    },
+    {
+      "relationship_type": "financing_provider_to",
+      "definition": "实体为目标提供具名信贷或融资",
+      "directed": true,
+      "inverse": "financed_by",
+      "canonical_storage_type": "financing_provider_to",
+      "canonicalize_by_swapping": false,
+      "typical_source_entity": "organization",
+      "typical_target_entity": "organization",
+      "scope_dimensions": [
+        "business_unit",
+        "product",
+        "technology",
+        "geography",
+        "contract"
+      ],
+      "propagation": "eligible_with_event_scope_and_time_evidence",
+      "source_event_role_for_target": "financier",
+      "return_sign": null,
+      "exclusions": [
+        "广义宏观、行业或原材料价格敏感性不是具名实体交易关系"
+      ]
+    },
+    {
+      "relationship_type": "financed_by",
+      "definition": "上述方向的逆关系：实体为目标提供具名信贷或融资",
+      "directed": true,
+      "inverse": "financing_provider_to",
+      "canonical_storage_type": "financing_provider_to",
+      "canonicalize_by_swapping": true,
+      "typical_source_entity": "organization",
+      "typical_target_entity": "organization",
+      "scope_dimensions": [
+        "business_unit",
+        "product",
+        "technology",
+        "geography",
+        "contract"
+      ],
+      "propagation": "eligible_with_event_scope_and_time_evidence",
+      "source_event_role_for_target": "borrower",
+      "return_sign": null,
+      "exclusions": [
+        "广义宏观、行业或原材料价格敏感性不是具名实体交易关系"
+      ]
+    },
+    {
+      "relationship_type": "joint_venture_participant_in",
+      "definition": "实体参与具名合资企业",
+      "directed": true,
+      "inverse": "joint_venture_has_participant",
+      "canonical_storage_type": "joint_venture_participant_in",
+      "canonicalize_by_swapping": false,
+      "typical_source_entity": "organization",
+      "typical_target_entity": "organization",
+      "scope_dimensions": [
+        "business_unit",
+        "product",
+        "technology",
+        "geography",
+        "contract"
+      ],
+      "propagation": "eligible_with_event_scope_and_time_evidence",
+      "source_event_role_for_target": "participant",
+      "return_sign": null,
+      "exclusions": [
+        "广义宏观、行业或原材料价格敏感性不是具名实体交易关系"
+      ]
+    },
+    {
+      "relationship_type": "joint_venture_has_participant",
+      "definition": "上述方向的逆关系：实体参与具名合资企业",
+      "directed": true,
+      "inverse": "joint_venture_participant_in",
+      "canonical_storage_type": "joint_venture_participant_in",
+      "canonicalize_by_swapping": true,
+      "typical_source_entity": "organization",
+      "typical_target_entity": "organization",
+      "scope_dimensions": [
+        "business_unit",
+        "product",
+        "technology",
+        "geography",
+        "contract"
+      ],
+      "propagation": "eligible_with_event_scope_and_time_evidence",
+      "source_event_role_for_target": "venture",
+      "return_sign": null,
+      "exclusions": [
+        "广义宏观、行业或原材料价格敏感性不是具名实体交易关系"
+      ]
+    },
+    {
+      "relationship_type": "competitor_of",
+      "definition": "同一产品市场存在竞争",
+      "directed": false,
+      "inverse": "competitor_of",
+      "canonical_storage_type": "competitor_of",
+      "canonicalize_by_swapping": false,
+      "typical_source_entity": "organization",
+      "typical_target_entity": "organization",
+      "scope_dimensions": [
+        "business_unit",
+        "product",
+        "geography",
+        "agreement"
+      ],
+      "propagation": "eligible_with_event_scope_and_time_evidence",
+      "source_event_role_for_target": "competitor",
+      "return_sign": null,
+      "exclusions": [
+        "共同出现于新闻不证明合作；合资伙伴关系不代替合资企业实体"
+      ]
+    },
+    {
+      "relationship_type": "strategic_partner_of",
+      "definition": "具名战略合作协议",
+      "directed": false,
+      "inverse": "strategic_partner_of",
+      "canonical_storage_type": "strategic_partner_of",
+      "canonicalize_by_swapping": false,
+      "typical_source_entity": "organization",
+      "typical_target_entity": "organization",
+      "scope_dimensions": [
+        "business_unit",
+        "product",
+        "geography",
+        "agreement"
+      ],
+      "propagation": "eligible_with_event_scope_and_time_evidence",
+      "source_event_role_for_target": "partner",
+      "return_sign": null,
+      "exclusions": [
+        "共同出现于新闻不证明合作；合资伙伴关系不代替合资企业实体"
+      ]
+    },
+    {
+      "relationship_type": "joint_venture_with",
+      "definition": "两个实体共同参与具名合资安排",
+      "directed": false,
+      "inverse": "joint_venture_with",
+      "canonical_storage_type": "joint_venture_with",
+      "canonicalize_by_swapping": false,
+      "typical_source_entity": "organization",
+      "typical_target_entity": "organization",
+      "scope_dimensions": [
+        "business_unit",
+        "product",
+        "geography",
+        "agreement"
+      ],
+      "propagation": "eligible_with_event_scope_and_time_evidence",
+      "source_event_role_for_target": "partner",
+      "return_sign": null,
+      "exclusions": [
+        "共同出现于新闻不证明合作；合资伙伴关系不代替合资企业实体"
+      ]
+    }
+  ],
+  "symmetric_storage": "按entity_id字典序保存一条边；反向检索不新增边",
+  "exposure_boundary": "具名交易/控制/依赖主体之间可证明的连接入图；商品价格、利率、行业和监管敏感性存入profile_exposure",
+  "legacy_aliases": {
+    "cloud_dependency": {
+      "maps_to": "cloud_customer_of",
+      "manual_review": false
+    },
+    "technology_dependency": {
+      "maps_to": "technology_dependency_on",
+      "manual_review": true
+    },
+    "commodity_dependency": {
+      "maps_to": "profile_exposure",
+      "manual_review": true
+    },
+    "distribution_partner": {
+      "maps_to": "distribution_partner_of",
+      "manual_review": true
+    },
+    "joint_venture": {
+      "maps_to": "joint_venture_participant_in",
+      "manual_review": true
+    }
+  }
+}

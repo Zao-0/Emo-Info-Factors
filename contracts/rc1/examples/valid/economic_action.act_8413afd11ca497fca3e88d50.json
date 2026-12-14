@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0.0-rc1",
+  "record_id": "rec_action_revenue",
+  "recorded_at": "2024-04-02T08:00:00Z",
+  "registry_versions": {
+    "vocabulary": "1.0.0-rc1",
+    "event_taxonomy": "1.0.0-rc1",
+    "sources": "1.0.0-rc1",
+    "semantic_channels": "1.0.0-rc1",
+    "economic_directions": "1.0.0-rc1",
+    "relationship_types": "1.0.0-rc1",
+    "linkage_methods": "1.0.0-rc1",
+    "taxonomy_channel_mappings": "1.0.0-rc1"
+  },
+  "economic_action_id": "act_8413afd11ca497fca3e88d50",
+  "identity": {
+    "actor_entity_ids": [
+      "ent_supplier"
+    ],
+    "object_entity_ids": [],
+    "event_type": "revenue_update",
+    "event_subtype": "revenue_measurement",
+    "scope_key": "0fb4f5c4794037337ca507ec5a856308ec98038e66a7e33a281295c59d4c37f0",
+    "occurrence_key": "source_action:evt_revenue"
+  },
+  "identity_fingerprint": "8413afd11ca497fca3e88d50176cc0f5de6c427129575353ac318857824dde26",
+  "identity_status": "resolved",
+  "identity_explanation": "Resolved source action anchor, actors, objects, mechanism and scope; amounts/outlets excluded.",
+  "events": [
+    {
+      "event_id": "evt_revenue",
+      "record_id": "rec_extraction_interim"
+    }
+  ],
+  "availability": {
+    "known_from": "2024-04-02T08:00:00Z",
+    "available_at": "2024-04-02T08:00:00Z"
+  }
+}

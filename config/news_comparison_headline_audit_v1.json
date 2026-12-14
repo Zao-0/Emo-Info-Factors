@@ -1,0 +1,16 @@
+{
+  "reviewer": "Codex independent review",
+  "inputs": "data/news/comparison_v1/calls/headline_000/prompt.txt",
+  "extractions": "data/news/comparison_v1/calls/headline_000/output.json",
+  "method": "逐一比对标题和输出事实、证据片段、最直接作用域、维度及其方向。仅使用本调用的七个标题。维度方向指经济属性，不涉及股票收益。",
+  "reviews": [
+    {"id":"doc_cls_detail_2483713","fact_supported":true,"scope_supported":true,"dimension_category_supported":true,"score_assessment":"合理","note":"获准进入III期是产品研发进展。输出保留试验阶段，未引申为上市审批或商业成功。"},
+    {"id":"doc_cls_detail_2483876","fact_supported":true,"scope_supported":true,"dimension_category_supported":true,"score_assessment":"有条件支持","note":"项目定点新增是业务机会，标题没有订单金额和收入确认，+1只可解释为机会增加。"},
+    {"id":"doc_cls_detail_2483901","fact_supported":true,"scope_supported":true,"dimension_category_supported":true,"score_assessment":"方向缺乏充分依据","note":"保留拟议状态、金额、全资子公司和资金用途。增资属于资本配置，标题不足以判断资本配置质量改善。"},
+    {"id":"doc_cls_detail_2483935","fact_supported":true,"scope_supported":true,"dimension_category_supported":true,"score_assessment":"方向取决于评分锚点","note":"回购计划、区间和公司主体均正确。若+1代表资本回报意向，有直接依据；若代表每股价值创造或回购已完成，标题不能支持。"},
+    {"id":"doc_cls_detail_2483944","fact_supported":true,"scope_supported":true,"dimension_category_supported":true,"score_assessment":"方向缺乏充分依据","note":"定增上限、拟议状态和项目用途都有依据。发行是否成功和项目效益未知，投资计划本身不能确认配置效率改善。"},
+    {"id":"doc_cls_detail_2483071","fact_supported":true,"scope_supported":true,"dimension_category_supported":true,"score_assessment":"方向有依据，强度缺少固定阈值","note":"保留同比、期间、排除农户和数值；投资下降的方向有据，-2与-1的区分需要锚点。"},
+    {"id":"doc_cls_detail_2483156","fact_supported":true,"scope_supported":true,"dimension_category_supported":true,"score_assessment":"只支持所述月份的方向","note":"标题明确是国家统计局对失业率上升的季节性解释。摘录漏掉了月份、指标变化和归因来源；整条标题支持事实，单看该摘录不足以复核完整陈述。"}
+  ],
+  "cross_cutting_evidence_note":"前五条的证据片段省略公司名前缀，固定资产投资的证据片段省略统计局来源。匹配到完整标题能恢复主体或来源；仅验证摘录是标题子串高估了证据充分性。"
+}

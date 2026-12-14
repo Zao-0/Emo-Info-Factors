@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0.0-rc1",
+  "record_id": "rec_action_investigation_customer_b",
+  "recorded_at": "2024-04-02T08:00:00Z",
+  "registry_versions": {
+    "vocabulary": "1.0.0-rc1",
+    "event_taxonomy": "1.0.0-rc1",
+    "sources": "1.0.0-rc1",
+    "semantic_channels": "1.0.0-rc1",
+    "economic_directions": "1.0.0-rc1",
+    "relationship_types": "1.0.0-rc1",
+    "linkage_methods": "1.0.0-rc1",
+    "taxonomy_channel_mappings": "1.0.0-rc1"
+  },
+  "economic_action_id": "act_b632202c953b90d9623c7c02",
+  "identity": {
+    "actor_entity_ids": [
+      "ent_customer_b"
+    ],
+    "object_entity_ids": [
+      "ent_supplier"
+    ],
+    "event_type": "investigation_action",
+    "event_subtype": "customer_investigation",
+    "scope_key": "4e83dcaaaba56b8153bd3efad34003fb08bc924b6db440e85bea10829fab232f",
+    "occurrence_key": "source_action:evt_investigation_customer_b"
+  },
+  "identity_fingerprint": "b632202c953b90d9623c7c02783ddf978e7125ddb53c3306f16511545a32a489",
+  "identity_status": "resolved",
+  "identity_explanation": "Resolved source action anchor, actors, objects, mechanism and scope; amounts/outlets excluded.",
+  "events": [
+    {
+      "event_id": "evt_investigation_customer_b",
+      "record_id": "rec_extraction_supplier_esg"
+    }
+  ],
+  "availability": {
+    "known_from": "2024-04-02T08:00:00Z",
+    "available_at": "2024-04-02T08:00:00Z"
+  }
+}
